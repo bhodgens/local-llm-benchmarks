@@ -64,15 +64,35 @@ log = L()
 def sh(cmd, timeout=3600, cwd=None):
     return subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout, cwd=cwd)
 
+# Snapshot whichever subagent-leg service was running on :8082 at lane start
+# (btl4-q4km OR gemma4-12b-qat OR ...) and restore THAT, not a hardcoded unit.
+# Lesson 2026-11-21: hardcoded btl4 restore reverted the user's requested gemma-4
+# prod state after the swap. Never assume the old model is still prod.
+import subprocess as _sp
+def _active_v100_subagent_unit():
+    for u in ("gemma4-12b-qat", "btl4-q4km"):
+        r = _sp.run(f"systemctl is-active {u}.service", shell=True, capture_output=True, text=True)
+        if r.stdout.strip() == "active":
+            return u
+    return None
+
+PROD_UNIT = _active_v100_subagent_unit()
+
 def stop_prod():
-    sh("sudo -n systemctl stop btl4-q4km.service")
-    time.sleep(5)
-    log.p("[prod] stopped btl4-q4km (V100 freed)")
+    if PROD_UNIT:
+        sh(f"sudo -n systemctl stop {PROD_UNIT}.service")
+        time.sleep(5)
+        log.p(f"[prod] stopped {PROD_UNIT} (V100 freed)")
+    else:
+        log.p("[prod] no V100 subagent unit active at start; nothing to stop")
 
 def start_prod():
-    sh("sudo -n systemctl start btl4-q4km.service")
-    time.sleep(5)
-    log.p("[prod] restart issued btl4-q4km")
+    if PROD_UNIT:
+        sh(f"sudo -n systemctl start {PROD_UNIT}.service")
+        time.sleep(5)
+        log.p(f"[prod] restart issued {PROD_UNIT}")
+    else:
+        log.p("[prod] nothing was running at lane start; not starting anything")
 
 def wait_health(port, tries=240):
     for _ in range(tries):
