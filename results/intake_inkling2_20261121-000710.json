@@ -1,0 +1,62 @@
+{
+ "Inkling-2-Mini Q8_0 (V100)": {
+  "speed": {
+   "decode_tps": 30.82
+  },
+  "prefill": {
+   "prompt_tps": null,
+   "raw": ""
+  },
+  "sanity": {
+   "error": "\n=== BenchKit gate: Inkling-2-Mini Q8_0 (V100) ===\n  FATAL: Server died: ile_impl: failed to load model\n0.04.438.062 E cmn  common_init_: failed to load model '/home/files/llms/inkling2-mini/Inkling-2-Mini-Q8_0.gguf'\n0.04.438.067 E srv    load_model: failed to\n\nBENCHKIT GATE COMPLETE\n"
+  },
+  "lcb": {
+   "pass_at_1": 0.7333333333333333,
+   "wall_s": 5187.0,
+   "log": "/tmp/lcb_inkling2-mini-q8-v100.log"
+  },
+  "humaneval": {
+   "pass_at_1": 0.75,
+   "wall_s": 1223.0,
+   "log": "/tmp/he_inkling2-mini-q8-v100.log"
+  },
+  "tau2": {
+   "tau2_reward": 0.0667,
+   "sims": 15,
+   "scored": 15,
+   "infra": 0,
+   "wall_s": 7295.2,
+   "log": "/tmp/tau2_Inkling_2_Mini_Q8_0_V100.log"
+  }
+ },
+ "Inkling-2-Mini IQ4_NL (V100)": {
+  "speed": {
+   "decode_tps": 33.81
+  },
+  "prefill": {
+   "prompt_tps": null,
+   "raw": ""
+  },
+  "sanity": {
+   "error": "\n=== BenchKit gate: Inkling-2-Mini IQ4_NL (V100) ===\n  FATAL: Server died: impl: failed to load model\n0.03.254.119 E cmn  common_init_: failed to load model '/home/files/llms/inkling2-mini/Inkling-2-Mini-IQ4_NL.gguf'\n0.03.254.125 E srv    load_model: failed to l\n\nBENCHKIT GATE COMPLETE\n"
+  },
+  "lcb": {
+   "pass_at_1": 0.6533333333333333,
+   "wall_s": 5149.4,
+   "log": "/tmp/lcb_inkling2-mini-iq4nl-v100.log"
+  },
+  "humaneval": {
+   "pass_at_1": 0.7333,
+   "wall_s": 1185.2,
+   "log": "/tmp/he_inkling2-mini-iq4nl-v100.log"
+  },
+  "tau2": {
+   "tau2_reward": 0.1333,
+   "sims": 15,
+   "scored": 15,
+   "infra": 0,
+   "wall_s": 2197.0,
+   "log": "/tmp/tau2_Inkling_2_Mini_IQ4_NL_V100.log"
+  }
+ }
+}
