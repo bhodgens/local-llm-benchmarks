@@ -2940,6 +2940,176 @@
    "note": "tok/s + prefill only (comparative). Fit ctx: q4_0 KV @8192; bloat-65536 ctx host-offloads KV and craters decode to ~13.5 t/s.",
    "livecodebench": {},
    "tau2": {}
+  },
+  {
+   "name": "Inkling-2-Mini Q8_0 (V100) [intake]",
+   "status": "complete",
+   "engine": "llama.cpp upstream (intake 2026-11-21)",
+   "decode_tps": 30.82,
+   "decode_tps_fork": 48.23,
+   "prompt_tps_fork": 1510.09,
+   "livecodebench": {
+    "pass_at_1": 0.7333333333333333,
+    "slice": "75q release_latest codegen"
+   },
+   "humaneval": {
+    "pass_at_1": 0.75,
+    "slice": "60q exec-scored"
+   },
+   "tau2": {
+    "reward": 0.0667,
+    "domain": "airline",
+    "tasks": 15
+   },
+   "notes": [
+    "upstream build had -ub32 corruption on >6.3K prompts; tau2 Q8 score is a floor",
+    "fork = carl0sfelipe inkling2-speed (2eb2530ec), sm_70"
+   ]
+  },
+  {
+   "name": "Inkling-2-Mini IQ4_NL (V100) [intake]",
+   "status": "complete",
+   "engine": "llama.cpp upstream (intake 2026-11-21)",
+   "decode_tps": 33.81,
+   "decode_tps_fork": 56.16,
+   "prompt_tps_fork": 1516.38,
+   "livecodebench": {
+    "pass_at_1": 0.6533333333333333,
+    "slice": "75q release_latest codegen"
+   },
+   "humaneval": {
+    "pass_at_1": 0.7333,
+    "slice": "60q exec-scored"
+   },
+   "tau2": {
+    "reward": 0.1333,
+    "domain": "airline",
+    "tasks": 15
+   },
+   "notes": [
+    "upstream build had -ub32 corruption on >6.3K prompts; tau2 Q8 score is a floor",
+    "fork = carl0sfelipe inkling2-speed (2eb2530ec), sm_70"
+   ]
+  },
+  {
+   "name": "Inkling-2-Mini Q8_0 no-reasoning (V100)",
+   "status": "complete",
+   "engine": "llama.cpp upstream, thinking off",
+   "livecodebench": {
+    "pass_at_1": 0.8,
+    "slice": "75q release_latest codegen"
+   },
+   "notes": [
+    "LCB rerun with reasoning_effort=none, score 0.8"
+   ]
+  },
+  {
+   "name": "Ling-3.2-air IQ1_S (V100)",
+   "status": "complete",
+   "gpu": "V100",
+   "decode_tps": 66.08,
+   "prompt_tps": 1043.91,
+   "prompt_tps_8192": 685.09,
+   "livecodebench": {
+    "pass_at_1": 0.29333333333333333,
+    "sanity_25": null,
+    "slice": "75q release_latest codegen"
+   },
+   "humaneval": {
+    "pass_at_1": 0.8,
+    "slice": "60q exec-scored"
+   },
+   "tau2": {
+    "reward": 0.1333,
+    "domain": "airline",
+    "tasks": 15
+   },
+   "engine": "llama.cpp upstream d35dc4d",
+   "quant": "IQ1_S",
+   "size_gib": 27.75,
+   "notes": [
+    "leg aborted mid-way ([Errno 2] No such file or directory: 'uv'); remaining scores from repair runs"
+   ]
+  },
+  {
+   "name": "Bonsai-2.5-27B PTQ1_0 (V100)",
+   "status": "complete",
+   "gpu": "V100",
+   "decode_tps": 63.79,
+   "prompt_tps": 884.97,
+   "prompt_tps_8192": 821.65,
+   "livecodebench": {
+    "pass_at_1": 0.8533333333333334,
+    "sanity_25": null,
+    "slice": "75q release_latest codegen"
+   },
+   "humaneval": {
+    "pass_at_1": 0.7,
+    "slice": "60q exec-scored"
+   },
+   "tau2": {
+    "reward": 0.4667,
+    "domain": "airline",
+    "tasks": 15
+   },
+   "engine": "PrismML llama.cpp 12218",
+   "quant": "PTQ1_0",
+   "size_gib": 5.58,
+   "notes": [
+    "leg aborted mid-way ([Errno 2] No such file or directory: 'uv'); remaining scores from repair runs"
+   ]
+  },
+  {
+   "name": "SenseNova-Loop-9B Q4_K_M (V100)",
+   "status": "complete",
+   "gpu": "V100",
+   "decode_tps": 9.42,
+   "prompt_tps": 1078.78,
+   "prompt_tps_8192": 973.99,
+   "livecodebench": {
+    "pass_at_1": 0.44,
+    "sanity_25": null,
+    "slice": "75q release_latest codegen"
+   },
+   "humaneval": {
+    "pass_at_1": 0.9167,
+    "slice": "60q exec-scored"
+   },
+   "tau2": {
+    "reward": 0.0667,
+    "domain": "airline",
+    "tasks": 15
+   },
+   "engine": "OpenSenseNova llama.cpp 24ea7bb",
+   "quant": "Q4_K_M",
+   "size_gib": 5.42,
+   "notes": []
+  },
+  {
+   "name": "Inkling-2-Mini Q8 (NInfer V100)",
+   "status": "complete",
+   "gpu": "V100",
+   "decode_tps": 84.4,
+   "prompt_tps": null,
+   "prompt_tps_8192": null,
+   "livecodebench": {
+    "pass_at_1": 0.72,
+    "sanity_25": 0.72,
+    "slice": "75q release_latest codegen"
+   },
+   "humaneval": {
+    "pass_at_1": null,
+    "slice": "60q exec-scored"
+   },
+   "tau2": {
+    "reward": null,
+    "domain": "airline",
+    "tasks": 15
+   },
+   "engine": "NInfer 0.19.0",
+   "quant": "q8 .ninfer",
+   "size_gib": 22.3,
+   "notes": []
   }
  ],
  "last_updated": "2026-11-07"
