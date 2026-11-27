@@ -1,0 +1,21 @@
+{
+ "engine": "prism b12232 rocm 7.2 gfx1151 Strix iGPU (R9700 untouched, hosts flashnext)",
+ "model": "Ternary-Bonsai-2.5-27B-PTQ1_0 (5,993,834,848 bytes, sha 929560ec9d37cf3cadd4b00cc87b51c570082a628dd830b4692dc0b2ed18dbbe)",
+ "bench_flags": "-fa on -ngl 999 -p 512,2048 -n 128 -r 2",
+ "bench_rows": {
+  "tg128": 26.74,
+  "pp512": 246.58,
+  "pp2048": 257.1
+ },
+ "server_sustained_under_traffic_tps": 25.65,
+ "serving": {
+  "unit": "bonsai25-ptq1-borg.service",
+  "port": 8453,
+  "slots": 4,
+  "ctx_per_slot": 262144,
+  "kv": "q4_0 K+V with -fa on",
+  "residency": "weights+KV in GTT/host RAM alongside strata flashnext (~74 GB RSS)"
+ },
+ "role": "subagent-model leg 2 (replaced gemma-4-12b-qat)",
+ "date": "2026-11-27"
+}
