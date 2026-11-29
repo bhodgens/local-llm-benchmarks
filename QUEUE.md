@@ -639,3 +639,30 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
 - Engine: upstream master (qwen3_5_moe already present); same new build as Flint lane
 - Fit: V100 32GB OK (21.7GB wts; linear-attn = small KV). 3060: no.
 - Intake: header check scripts/gguf_mtp_check.py (verify MTP presence in the GGUF, never filename); verify active-param math vs tweet's "3B active"; lane port 18096; LCB allowlist+lm_styles registration before LCB leg; tau2 sim on OTHER GPU; stop caimlas-minicpm-v100 for the V100 lane; thinking ON/OFF pair (Qwen lineage — probe template class first); downloads verified vs paths-info sizes (21.71/0.9/25.05 GB)
+
+## GigaChat4-708B-A41B (Sber/ai-sage) — STAGED, FIT BLOCKER on V100 (2026-11-29)
+
+- Source: https://huggingface.co/ai-sage/GigaChat4-708B-A41B (FP8) + GGUF repo ai-sage/GigaChat4-708B-A41B-GGUF
+- Target: socrates V100 (per user queue request)
+- What: 708B total / 41B active MoE (256e top-8 + 1 shared, 3 dense), 64L/7168h, 1M ctx (YaRN from 32K).
+  Hybrid attention: 48x GatedDeltaNet linear + 16x MLA+DSA (index_topk 2048, ships trained indexer weights).
+  Recurrent MTP drafter (1 layer) + separate DFlash2 drafter. MIT. Instant+reasoning per-request.
+- GGUF quants: Q4_K_M 429 GB (9 shards), Q6_K 583, Q8 755, BF16 1.42 TB. No quant below Q4_K_M published.
+- Engines: llama.cpp support is DAY-ZERO (official GGUF repo ships llama-server recipes incl. --spec-type draft-mtp);
+  vLLM/SGLang day-zero but FP8-native path needs Hopper/Ada -- V100 sm_70 has NO fp8, CUDA-only anyway.
+
+### BLOCKERS (708B on this box)
+1. socrates: 46 GB RAM, V100 32 GB VRAM, /home 180 GB free -> 429 GB GGUF does not fit in RAM, VRAM, or on disk.
+   Even a self-converted IQ2_XXS (~190 GB) exceeds box RAM + free disk.
+2. CPU-only would be the only mode anyway (41B active x ~2.5 B/tok -> single-digit t/s on 46 GB dual-channel).
+3. Needs: >=512 GB RAM host (EPYC/Threadripper class) + fast NVMe for mmap tier, or the vendor's own
+   8xH100/2-node recipe. NOT benchmarkable on the V100 as queued.
+
+### FALLBACK (same family, fits) — needs user ack to substitute
+- ai-sage/GigaChat4-37B-A4B-GGUF: Q4_K_M single file 23.3 GB -> fits V100 32 GB; 4B active; 1M ctx;
+  GDN linear layers = fixed recurrent state (cheap KV), MTP drafting official (150 -> 213 t/s on H100; expect
+  ~40-80 t/s on V100 + layer-split to 46 GB RAM for long ctx). This is the credible 1M-context orchestrator
+  candidate for the fleet plan. Intake: header check for MTP tensors (scripts/gguf_mtp_check.py), verify
+  active-param math, lane port 18097, --reasoning-format deepseek, thinking ON/OFF pair.
+- Queue disposition: 708B = STAGED-BLOCKED (revisit if a big-RAM box joins the fleet); 37B = queued,
+  awaiting user go for intake+bench lane.

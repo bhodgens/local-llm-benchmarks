@@ -1,0 +1,11 @@
+[05:53:30] registered LCB alias local/bonsai25-dflash-lora-v100
+[05:53:59] LCB sanity25: pass@1=None wall=20s acc=None
+[05:54:02] LCB full: pass@1=None wall=3s acc=None
+[05:56:04] HE: 0.9667 wall=122s
+[05:56:16] done
+[05:59:59] registered LCB alias local/bonsai25-dflash-lora-v100 (verified in store)
+[06:07:16] LCB sanity25: pass@1=None wall=429s acc=64.67
+[06:25:37] LCB full: pass@1=None wall=1101s acc=62.0
+[06:25:37] HE reused from earlier fresh run
+[06:43:14] tau2: reward=None pass=None sims=1 acc=70.93 wall=1020s
+[06:43:22] done

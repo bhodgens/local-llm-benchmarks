@@ -1,0 +1,18 @@
+# /home/caimlas/git/llama.cpp-prismml-b25/build-v100/bin/llama-server -m /home/files/llms/bonsai25/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf --host 127.0.0.1 --port 18098 -fa on -ngl 99 -c 65536 -np 1 --jinja --reasoning off --reasoning-format deepseek --no-webui -ngld 999 --model-draft /home/files/llms/bonsai25-drafter/Qwen3.8-27B-DFlash2-Q8_0.gguf --spec-type draft-dflash --spec-draft-n-max 7
+0.00.038.971 I srv  llama_server: initializing ...
+0.00.038.987 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.039.082 I srv  init_listene: The UI is disabled
+0.00.039.085 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.039.166 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.041.839 I srv    load_model: loading model '/home/files/llms/bonsai25/Ternary-Bonsai-2.5-27B-PTQ1_0.gguf'
+0.00.694.608 E llama_model_load: error loading model: unknown model architecture: 'qwen35-dflash-draft'
+0.00.694.618 E llama_model_load_from_file_impl: failed to load model
+0.00.694.651 W operator(): failed to measure the memory of the extra model, fitting without it: failed to load model
+0.03.617.275 I cmn          init: llama threadpool init, n_threads = 6
+0.04.085.022 I common_speculative_init_result: loading draft model '/home/files/llms/bonsai25-drafter/Qwen3.8-27B-DFlash2-Q8_0.gguf'
+0.04.085.542 E llama_model_load: error loading model: unknown model architecture: 'qwen35-dflash-draft'
+0.04.085.546 E llama_model_load_from_file_impl: failed to load model
+0.04.085.547 E common_speculative_init_result: failed to load draft model, '/home/files/llms/bonsai25-drafter/Qwen3.8-27B-DFlash2-Q8_0.gguf'
+0.04.085.551 E srv    load_model: failed to load draft model, '/home/files/llms/bonsai25-drafter/Qwen3.8-27B-DFlash2-Q8_0.gguf'
+0.04.085.558 I srv    operator(): operator(): cleaning up before exit...
+0.04.086.830 E srv  server_run_i: exiting due to model loading error
