@@ -746,6 +746,25 @@ tr:hover { background: #161b22; }
 .modal-bench .bench-kv { display: grid; grid-template-columns: 1fr 2fr; gap: 2px 12px; font-size: 0.82em; }
 .modal-bench .bench-kv .k { color: #8b949e; }
 .modal-bench .bench-kv .v { color: #c9d1d9; }
+
+/* Column range filters */
+.filter-panel { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 12px 15px; margin: 10px 0 18px; }
+.filter-panel-title { color: #8b949e; font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+.filter-hint { text-transform: none; letter-spacing: 0; color: #6e7681; font-size: 0.92em; margin-left: 8px; font-weight: 400; }
+.filter-grid { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.filter-item { display: flex; flex-direction: column; gap: 4px; }
+.filter-item label { color: #58a6ff; font-size: 0.78em; font-weight: 600; }
+.range-wrap { display: flex; align-items: center; gap: 5px; }
+.range-input { width: 78px; background: #0d1117; border: 1px solid #30363d; color: #c9d1d9; border-radius: 4px; padding: 4px 6px; font-size: 0.82em; font-family: inherit; }
+.range-input::placeholder { color: #484f58; }
+.range-input:focus { outline: none; border-color: #58a6ff; }
+.range-input.active { border-color: #d29922; background: #d2992211; color: #e3b341; }
+.range-sep { color: #484f58; font-size: 0.8em; }
+.filter-actions { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+.filter-actions button { background: #21262d; border: 1px solid #30363d; color: #c9d1d9; border-radius: 4px; padding: 4px 12px; cursor: pointer; font-size: 0.82em; font-family: inherit; }
+.filter-actions button:hover { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+#filterCount { color: #8b949e; font-size: 0.82em; }
+tr.filtered-out { display: none; }
 </style>
 </head>
 <body>
@@ -755,7 +774,7 @@ tr:hover { background: #161b22; }
   Hardware: RTX 3060 12GB + Tesla V100 32GB |
   Date: """ + datetime.now().strftime('%Y-%m-%d') + """ |
   """ + str(len(models)) + """ models tested |
-  Click column headers to sort |
+  Click column headers to sort | set min/max ranges to filter |
   Click model name or (i) icon for details
 </div>
 
@@ -768,7 +787,54 @@ tr:hover { background: #161b22; }
   <strong>Detail view:</strong> Click any model name to see settings, VRAM usage, wall times, errors, and retry history.
 </div>
 
-<h2>Full Results (click headers to sort, click model name for details)</h2>
+<h2>Full Results (click headers to sort, use range filters to narrow, click model name for details)</h2>
+
+<div class="filter-panel">
+  <div class="filter-panel-title">Range filters
+    <span class="filter-hint">blank = no bound &middot; values in the units the table shows (HumanEval / LCB / MTP as percent, tau2 as 0-1) &middot; rows without a value are hidden while a bound on that column is set</span>
+  </div>
+  <div class="filter-grid">
+    <div class="filter-item"><label>tok/s</label><div class="range-wrap">
+      <input class="range-input" type="number" step="any" data-filter="tps" data-bound="min" placeholder="min" aria-label="tok/s minimum">
+      <span class="range-sep">&ndash;</span>
+      <input class="range-input" type="number" step="any" data-filter="tps" data-bound="max" placeholder="max" aria-label="tok/s maximum">
+    </div></div>
+    <div class="filter-item"><label>Prefill tok/s</label><div class="range-wrap">
+      <input class="range-input" type="number" step="any" data-filter="prefill" data-bound="min" placeholder="min" aria-label="Prefill tok/s minimum">
+      <span class="range-sep">&ndash;</span>
+      <input class="range-input" type="number" step="any" data-filter="prefill" data-bound="max" placeholder="max" aria-label="Prefill tok/s maximum">
+    </div></div>
+    <div class="filter-item"><label>HumanEval %</label><div class="range-wrap">
+      <input class="range-input" type="number" step="any" data-filter="he" data-bound="min" placeholder="min" aria-label="HumanEval percent minimum">
+      <span class="range-sep">&ndash;</span>
+      <input class="range-input" type="number" step="any" data-filter="he" data-bound="max" placeholder="max" aria-label="HumanEval percent maximum">
+    </div></div>
+    <div class="filter-item"><label>LCB %</label><div class="range-wrap">
+      <input class="range-input" type="number" step="any" data-filter="lcb" data-bound="min" placeholder="min" aria-label="LiveCodeBench percent minimum">
+      <span class="range-sep">&ndash;</span>
+      <input class="range-input" type="number" step="any" data-filter="lcb" data-bound="max" placeholder="max" aria-label="LiveCodeBench percent maximum">
+    </div></div>
+    <div class="filter-item"><label>tau2</label><div class="range-wrap">
+      <input class="range-input" type="number" step="any" data-filter="tau2" data-bound="min" placeholder="min" aria-label="tau2 minimum">
+      <span class="range-sep">&ndash;</span>
+      <input class="range-input" type="number" step="any" data-filter="tau2" data-bound="max" placeholder="max" aria-label="tau2 maximum">
+    </div></div>
+    <div class="filter-item"><label>MTP acc %</label><div class="range-wrap">
+      <input class="range-input" type="number" step="any" data-filter="mtp" data-bound="min" placeholder="min" aria-label="MTP acceptance percent minimum">
+      <span class="range-sep">&ndash;</span>
+      <input class="range-input" type="number" step="any" data-filter="mtp" data-bound="max" placeholder="max" aria-label="MTP acceptance percent maximum">
+    </div></div>
+    <div class="filter-item"><label>tau2 time (min)</label><div class="range-wrap">
+      <input class="range-input" type="number" step="any" data-filter="tau2_time" data-bound="min" placeholder="min" aria-label="tau2 time minimum">
+      <span class="range-sep">&ndash;</span>
+      <input class="range-input" type="number" step="any" data-filter="tau2_time" data-bound="max" placeholder="max" aria-label="tau2 time maximum">
+    </div></div>
+  </div>
+  <div class="filter-actions">
+    <button id="resetFilters" type="button">Reset filters</button>
+    <span id="filterCount"></span>
+  </div>
+</div>
 <table id="resultsTable">
 <thead>
 <tr>
@@ -1127,24 +1193,27 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeModal();
 });
 
-// Sortable table
+// Sortable table + per-column range filters
 document.addEventListener('DOMContentLoaded', function() {
   const table = document.getElementById('resultsTable');
   const tbody = table.querySelector('tbody');
-  const headers = table.querySelectorAll('th');
+  const headers = Array.from(table.querySelectorAll('thead th'));
+  const COL_IDX = {};
+  headers.forEach((th, i) => { COL_IDX[th.getAttribute('data-key')] = i; });
+  const FILTER_KEYS = ['tps', 'prefill', 'he', 'lcb', 'tau2', 'mtp', 'tau2_time'];
+
   let sortDir = 'desc';
   let sortKey = 'tau2';
 
-  function getCellValue(row, key) {
+  function allRows() { return Array.from(tbody.querySelectorAll('tr')); }
+
+  function getCellValue(row, key, raw) {
     // Column position is derived from the header row's data-key order, so the
     // switch below can never go stale when columns are added/reordered.
-    const keyToIdx = {};
-    table.querySelectorAll('thead th').forEach((th, i) => {
-      keyToIdx[th.getAttribute('data-key')] = i;
-    });
-    const cells = row.querySelectorAll('td');
-    const ci = keyToIdx[key] !== undefined ? keyToIdx[key] : -1;
+    const ci = COL_IDX[key] !== undefined ? COL_IDX[key] : -1;
     if (ci < 0) return 0;
+    const cells = row.querySelectorAll('td');
+    if (!cells[ci]) return 0;
     const txt = cells[ci].textContent.trim();
     switch(key) {
       case 'idx': return parseInt(cells[ci].textContent);
@@ -1156,12 +1225,66 @@ document.addEventListener('DOMContentLoaded', function() {
         // numeric columns: strip non-numeric chars; N/A or '-' -> -1 (or 99999 for time)
         const n = parseFloat(txt.replace(/[^0-9.]/g, ''));
         if (!isNaN(n)) return n;
+        if (raw) return null;   // filter mode: an unmeasured cell never matches a bound
         return key === 'tau2_time' ? 99999 : -1;
     }
   }
 
+  function renumber() {
+    let n = 0;
+    allRows().forEach(row => {
+      if (row.classList.contains('filtered-out')) return;
+      const first = row.querySelector('td');
+      if (first) first.textContent = ++n;
+    });
+  }
+
+  function readRanges() {
+    const ranges = {};
+    FILTER_KEYS.forEach(k => {
+      const minEl = document.querySelector('.range-input[data-filter="' + k + '"][data-bound="min"]');
+      const maxEl = document.querySelector('.range-input[data-filter="' + k + '"][data-bound="max"]');
+      let mn = minEl && minEl.value.trim() !== '' ? parseFloat(minEl.value) : null;
+      let mx = maxEl && maxEl.value.trim() !== '' ? parseFloat(maxEl.value) : null;
+      if (mn !== null && isNaN(mn)) mn = null;
+      if (mx !== null && isNaN(mx)) mx = null;
+      if (minEl) minEl.classList.toggle('active', mn !== null);
+      if (maxEl) maxEl.classList.toggle('active', mx !== null);
+      if (mn !== null || mx !== null) {
+        ranges[k] = [mn === null ? -Infinity : mn, mx === null ? Infinity : mx];
+      }
+    });
+    return ranges;
+  }
+
+  function applyFilters() {
+    const ranges = readRanges();
+    const keys = Object.keys(ranges);
+    const rows = allRows();
+    let shown = 0;
+    rows.forEach(row => {
+      let ok = true;
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const v = getCellValue(row, k, true);
+        if (v === null) { ok = false; break; }
+        if (v < ranges[k][0] || v > ranges[k][1]) { ok = false; break; }
+      }
+      row.classList.toggle('filtered-out', !ok);
+      if (ok) shown++;
+    });
+    renumber();
+    const count = document.getElementById('filterCount');
+    if (count) {
+      count.textContent = keys.length === 0
+        ? rows.length + ' models shown'
+        : shown + ' of ' + rows.length + ' models shown (' + keys.length +
+          ' column filter' + (keys.length === 1 ? '' : 's') + ' active)';
+    }
+  }
+
   function sortTable(key, dir) {
-    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const rows = allRows();
     rows.sort((a, b) => {
       const av = getCellValue(a, key);
       const bv = getCellValue(b, key);
@@ -1170,10 +1293,8 @@ document.addEventListener('DOMContentLoaded', function() {
       }
       return dir === 'asc' ? av - bv : bv - av;
     });
-    rows.forEach((row, i) => {
-      tbody.appendChild(row);
-      row.querySelector('td').textContent = i + 1;
-    });
+    rows.forEach(row => tbody.appendChild(row));
+    applyFilters();   // renumber the visible rows in their new order
   }
 
   headers.forEach((th, i) => {
@@ -1193,9 +1314,24 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
+  // Range filter inputs
+  document.querySelectorAll('.range-input').forEach(inp => {
+    inp.addEventListener('input', applyFilters);
+    inp.addEventListener('change', applyFilters);
+  });
+  const resetBtn = document.getElementById('resetFilters');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      document.querySelectorAll('.range-input').forEach(function(inp) { inp.value = ''; });
+      applyFilters();
+    });
+  }
+
   // Default sort indicator
   const tau2Header = table.querySelector('th[data-key="tau2"]');
   if (tau2Header) tau2Header.classList.add('sorted-desc');
+
+  applyFilters();
 });
 </script>
 
