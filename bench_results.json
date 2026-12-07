@@ -956,30 +956,40 @@
   }
  },
  "Inkling-2-Mini-Q4_0.gguf [R9700 ZINC]": {
-  "decode_tps": 80.9,
-  "decode_note": "ZINC 0.2.0 ROCm gfx1201, Q4_0 fully resident 14.9GB, 131K ctx, single slot; DSpark mainline Q8_0 drafter measured LOSS (59.4 t/s) - run plain",
-  "prefill_tps": null,
-  "lcb_pass_at_1": 0.72,
-  "lcb_note": "54/75, thinking-on (ZINC template), temp 0",
-  "tau2": 0.0667,
-  "tau2_note": "terms max_steps 10, empty 4: ZINC 0.2.0 DROPS tools param (engine gap, not model behavior); not comparable to Lucebox rows",
-  "context": "131072 (tested; -c flag)",
-  "vram_gb": 20.8,
-  "hardware": "borg R9700 32GB",
+  "gpu": "borg R9700 (gfx1201 34GB)",
   "engine": "zinc 0.2.0 rocm",
-  "quant": "Q4_0 unsloth/zinc-managed",
+  "quant": "Q4_0 (zinc-managed)",
+  "decode_tps_1": 80.6,
+  "decode_tps_2": 81.3,
+  "decode_tps_avg": 80.9,
+  "decode_note": "ZINC 0.2.0 ROCm gfx1201, Q4_0 fully resident 14.9GB, 131K ctx, single slot. DSpark mainline Q8_0 drafter measured LOSS: 59.4 t/s (host-RAM NextN at 131K, 20% accept rate per server log) - run plain.",
+  "livecodebench": {
+   "pass_at_1": 0.72,
+   "pass_count": "54/75",
+   "note": "thinking-on (ZINC template), temp 0"
+  },
+  "tau2": {
+   "reward": 0.0667,
+   "tasks": 15,
+   "terms": {
+    "max_steps": 10,
+    "empty_response": 4,
+    "user_stop": 1
+   },
+   "note": "ZINC 0.2.0 drops tools param (engine gap, not model behavior); not comparable to Lucebox rows"
+  },
+  "vram_gb": 20.8,
   "date": "2026-12-07"
  },
  "Inkling-2-Mini-IQ4_NL.gguf [R9700 llama.cpp-HIP]": {
-  "decode_tps": 50.3,
-  "decode_note": "upstream llama.cpp master (inkling2_loop native), -ngl 99 -fa on, 65K ctx; engine-floor baseline vs Lucebox 77.9 / ZINC 80.9",
-  "lcb_pass_at_1": null,
-  "tau2": null,
-  "context": "65536",
-  "vram_gb": 19.5,
-  "hardware": "borg R9700 32GB",
+  "gpu": "borg R9700 (gfx1201 34GB)",
   "engine": "llama.cpp master HIP",
   "quant": "IQ4_NL",
+  "decode_tps_avg": 50.3,
+  "decode_note": "upstream llama.cpp master (inkling2_loop native), -ngl 99 -fa on q8_0 KV, 65K ctx; engine-floor baseline vs Lucebox 77.9 / ZINC 80.9",
+  "livecodebench": null,
+  "tau2": null,
+  "vram_gb": 19.5,
   "date": "2026-12-07"
  }
 }

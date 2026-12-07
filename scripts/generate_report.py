@@ -8,12 +8,41 @@ import json, glob, os, re, html
 from datetime import datetime
 
 PROGRESS_FILE = '/tmp/coding-bench/progress.json'
+PROGRESS_REPO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'results', 'progress.json')
 TPS_PROBES = '/tmp/coding-bench/tps_probes.json'
 LCB_OUTPUT_DIR = '/home/caimlas/git/LiveCodeBench/output'
 REPORT_OUT = '/home/caimlas/llm-benchmarks/report.html'
 
-with open(PROGRESS_FILE) as f:
-    progress = json.load(f)
+# Ledger is version-controlled at results/progress.json; /tmp copy is a scratch
+# mirror (tmpfs, wiped on reboot). Merge both per-model: the entry with the
+# newer end_time wins; if tied/unknown, prefer the entry with more filled score
+# fields, then the repo file (reviewed history beats scratch).
+def _filled(m):
+    return sum(1 for k in ('livecodebench', 'tau2') if m.get(k)) + (1 if m.get('decode_tps') else 0)
+
+def _load_merged():
+    repo = json.load(open(PROGRESS_REPO)) if os.path.exists(PROGRESS_REPO) else None
+    tmp = json.load(open(PROGRESS_FILE)) if os.path.exists(PROGRESS_FILE) else None
+    if repo is None and tmp is None:
+        raise SystemExit('no progress ledger found (results/progress.json or /tmp mirror)')
+    base: dict = dict(repo) if repo is not None else dict(tmp)
+    by_name = {}
+    for src, is_repo in ((tmp, False), (repo, True)):
+        if not src:
+            continue
+        for m in src.get('models', []):
+            cur = by_name.get(m['name'])
+            if cur is None:
+                by_name[m['name']] = m
+                continue
+            def key(e):
+                return (e.get('end_time') or e.get('start_time') or '', _filled(e), not is_repo)
+            if key(m) > key(cur):
+                by_name[m['name']] = m
+    base['models'] = list(by_name.values())
+    return base
+
+progress = _load_merged()
 
 try:
     with open(TPS_PROBES) as f:
