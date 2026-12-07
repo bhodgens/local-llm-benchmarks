@@ -1,0 +1,4 @@
+== posmask GPU parity: ws53-stock (n=256, ctx=8192, mtp -fa on) ==
+  ok: p0 identical (posmask ON path active)
+  ok: p1 identical (posmask ON path active)
+  ok: p2 identical (posmask ON path active)

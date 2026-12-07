@@ -1,0 +1,106 @@
+{
+ "cell": "C4-rawloop-T1-short",
+ "model": "/home/caimlas/models/looped-rawloop.gguf",
+ "T": 1,
+ "depth_logged": 1,
+ "server_pid": 3473539,
+ "requests": [
+  {
+   "file": "/home/caimlas/ws28-prompts/short_1.txt",
+   "usage": {
+    "completion_tokens": 96,
+    "prompt_tokens": 384,
+    "total_tokens": 480,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "gen": 99,
+   "acc": 61,
+   "samples": [
+    [
+     1.0,
+     33,
+     0,
+     0
+    ],
+    [
+     2.0,
+     0,
+     99,
+     61
+    ]
+   ],
+   "error": null
+  },
+  {
+   "file": "/home/caimlas/ws28-prompts/short_2.txt",
+   "usage": {
+    "completion_tokens": 96,
+    "prompt_tokens": 302,
+    "total_tokens": 398,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "gen": 99,
+   "acc": 61,
+   "samples": [
+    [
+     1.2,
+     0,
+     0,
+     0
+    ],
+    [
+     2.2,
+     91,
+     0,
+     0
+    ],
+    [
+     3.2,
+     0,
+     99,
+     61
+    ]
+   ],
+   "error": null
+  },
+  {
+   "file": "/home/caimlas/ws28-prompts/short_3.txt",
+   "usage": {
+    "completion_tokens": 96,
+    "prompt_tokens": 440,
+    "total_tokens": 536,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    }
+   },
+   "gen": 89,
+   "acc": 64,
+   "samples": [
+    [
+     1.0,
+     0,
+     0,
+     0
+    ],
+    [
+     2.0,
+     69,
+     0,
+     0
+    ],
+    [
+     3.0,
+     0,
+     89,
+     64
+    ]
+   ],
+   "error": null
+  }
+ ],
+ "peak_gpu_mib": 8986
+}

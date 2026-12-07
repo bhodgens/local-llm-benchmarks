@@ -1,0 +1,8 @@
+{"q": "1873_A", "tag": "kvclean", "sec": 52.9, "wall": "", "pos": -1, "sha16": "6b99e3099edd7b65", "poison": false, "finish": "stop"}
+{"q": "1873_B", "tag": "kvclean", "err": "Remote end closed connection without response"}
+{"q": "1873_D", "tag": "kvclean", "err": "<urlopen error [Errno 111] Connection refused>"}
+{"q": "1883_B", "tag": "kvclean", "err": "<urlopen error [Errno 111] Connection refused>"}
+{"q": "1883_C", "tag": "kvclean", "err": "<urlopen error [Errno 111] Connection refused>"}
+{"q": "1899_A", "tag": "kvclean", "err": "<urlopen error [Errno 111] Connection refused>"}
+{"q": "2727", "tag": "kvclean", "err": "<urlopen error [Errno 111] Connection refused>"}
+{"q": "2756", "tag": "kvclean", "err": "<urlopen error [Errno 111] Connection refused>"}

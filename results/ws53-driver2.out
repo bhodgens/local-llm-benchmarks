@@ -1,0 +1,21 @@
+PASS_COUNT 17 / 20 pass@1 0.85
+FAILED: ['1873_D', '1883_B', '1883_C']
+stockmtp off p0 rc=1 bytes=790 path=posmask off
+stockmtp on p0 rc=1 bytes=148 path=posmask on
+stockmtp off!=on
+stockfix off p3 rc=1 bytes=148 path=posmask off
+stockfix on p3 rc=1 bytes=148 path=posmask on
+stockfix2 on p3 rc=1 bytes=148 path=posmask on
+stockfix on-det identical
+stockfix off==on
+t3mtpfix off p2 rc=0 bytes=2411 path=posmask off
+t3mtpfix on p2 rc=0 bytes=2287 path=posmask on
+t3mtpfix2 on p2 rc=0 bytes=2287 path=posmask on
+t3mtp on-det DIFFER
+t3mtp off!=on
+t1mtpfix off p0 rc=0 bytes=1687 path=posmask off
+t1mtpfix on p0 rc=0 bytes=1687 path=posmask on
+t1mtpfix2 on p0 rc=0 bytes=1687 path=posmask on
+t1mtp on-det DIFFER
+t1mtp off!=on
+WS53-DONE gapfill

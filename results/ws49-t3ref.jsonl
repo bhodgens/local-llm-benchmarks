@@ -1,0 +1,8 @@
+{"q": "1873_A", "tag": "t3ref", "sec": 16.4, "wall": "", "pos": -1, "sha16": "12e0c17d9ab650d7", "poison": false, "finish": "stop"}
+{"q": "1873_B", "tag": "t3ref", "sec": 23.1, "wall": "", "pos": -1, "sha16": "5dce2862b1527976", "poison": false, "finish": "stop"}
+{"q": "1873_D", "tag": "t3ref", "sec": 70.6, "wall": "", "pos": -1, "sha16": "dd4b3cb9038a49eb", "poison": false, "finish": "stop"}
+{"q": "1883_B", "tag": "t3ref", "sec": 82.6, "wall": "", "pos": -1, "sha16": "04d378958073ffe9", "poison": false, "finish": "length"}
+{"q": "1883_C", "tag": "t3ref", "sec": 72.8, "wall": "", "pos": -1, "sha16": "e3a85919a549cdf0", "poison": false, "finish": "length"}
+{"q": "1899_A", "tag": "t3ref", "sec": 56.5, "wall": "", "pos": -1, "sha16": "0fadcbd8f468c82e", "poison": false, "finish": "stop"}
+{"q": "2727", "tag": "t3ref", "sec": 6.9, "wall": "", "pos": -1, "sha16": "6b91975cdf7f1365", "poison": false, "finish": "stop"}
+{"q": "2756", "tag": "t3ref", "sec": 10.1, "wall": "", "pos": -1, "sha16": "c9f0672dfb263597", "poison": false, "finish": "stop"}

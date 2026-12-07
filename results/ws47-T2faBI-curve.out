@@ -1,0 +1,26 @@
+== /home/caimlas/llm-benchmarks/results/ws47-T2faBI-server.log
+  task 0: verdict=FLAT slope=-0.0000/1000tok accept=0.494 steps=2822 [0-512=0.482 512-1024=0.555 1024-1536=0.498 1536-2048=0.425 2048+=0.496] | print_timing 0.41417 (1134/2738) vs per-call 4186/8466 MISMATCH
+  task 375: verdict=FLAT slope=+0.0002/1000tok accept=0.625 steps=454 [0-512=0.596 512-1024=0.551 1024-1536=0.879 1536-2048=None] | print_timing 0.62564 (854/1365) vs per-call 851/1362 MISMATCH
+  task 832: verdict=FLAT slope=-0.0000/1000tok accept=0.547 steps=1550 [0-512=0.513 512-1024=0.705 1024-1536=0.474 1536-2048=0.601 2048+=0.53] | print_timing 0.54710 (2544/4650) vs per-call 2544/4650 OK
+  task 915: verdict=FLAT slope=-0.0000/1000tok accept=0.464 steps=855 [0-512=0.533 512-1024=0.455 1024-1536=0.427 1536-2048=0.449] | print_timing 0.46415 (1191/2566) vs per-call 1190/2565 MISMATCH
+  task 1064: verdict=FLAT slope=+0.0000/1000tok accept=0.414 steps=912 [0-512=0.422 512-1024=0.393 1024-1536=0.409 1536-2048=0.433] | print_timing 0.41417 (1134/2738) vs per-call 1132/2736 MISMATCH
+  task 1979: verdict=DECAY slope=-0.0001/1000tok accept=0.479 steps=474 [0-512=0.533 512-1024=0.455 1024-1536=0.389 1536-2048=None]
+  task 2385: verdict=FLAT slope=+0.0000/1000tok accept=0.524 steps=1592 [0-512=0.467 512-1024=0.415 1024-1536=0.477 1536-2048=0.533 2048+=0.585] | print_timing 0.52409 (2502/4774) vs per-call 2502/4774 OK
+  task 3364: verdict=FLAT slope=+0.0001/1000tok accept=0.454 steps=435 [0-512=0.471 512-1024=0.44 1024-1536=None 1536-2048=None] | print_timing 0.45441 (593/1305) vs per-call 593/1305 OK
+  task 3980: verdict=FLAT slope=+0.0000/1000tok accept=0.521 steps=1265 [0-512=0.534 512-1024=0.495 1024-1536=0.46 1536-2048=0.463 2048+=0.586] | print_timing 0.52069 (1976/3795) vs per-call 1976/3795 OK
+  task 6101: verdict=FLAT slope=+0.0000/1000tok accept=0.586 steps=1247 [0-512=0.57 512-1024=0.508 1024-1536=0.539 1536-2048=0.642 2048+=0.623] | print_timing 0.58627 (2195/3744) vs per-call 2192/3741 MISMATCH
+  task 6868: verdict=FLAT slope=+0.0006/1000tok accept=0.562 steps=134 [0-512=0.562 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.56543 (229/405) vs per-call 226/402 MISMATCH
+  task 7005: verdict=FLAT slope=+0.0003/1000tok accept=0.564 steps=133 [0-512=0.564 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.56716 (228/402) vs per-call 225/399 MISMATCH
+  task 7141: verdict=FLAT slope=-0.0002/1000tok accept=0.497 steps=242 [0-512=0.508 512-1024=0.439 1024-1536=None 1536-2048=None] | print_timing 0.49725 (361/726) vs per-call 361/726 OK
+  task 7351: verdict=FLAT slope=-0.0000/1000tok accept=0.571 steps=209 [0-512=0.542 512-1024=0.976 1024-1536=None 1536-2048=None] | print_timing 0.57302 (361/630) vs per-call 358/627 MISMATCH
+  task 7563: verdict=FLAT slope=+0.0004/1000tok accept=0.593 steps=171 [0-512=0.593 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.59109 (305/516) vs per-call 304/513 MISMATCH
+  task 7737: verdict=FLAT slope=+0.0003/1000tok accept=0.629 steps=291 [0-512=0.619 512-1024=0.646 1024-1536=None 1536-2048=None] | print_timing 0.63014 (552/876) vs per-call 549/873 MISMATCH
+  task 8031: verdict=FLAT slope=+0.0000/1000tok accept=0.547 steps=835 [0-512=0.554 512-1024=0.511 1024-1536=0.552 1536-2048=0.52 2048+=0.766] | print_timing 0.54745 (1373/2508) vs per-call 1370/2505 MISMATCH
+  task 8869: verdict=FLAT slope=+0.0001/1000tok accept=0.563 steps=436 [0-512=0.57 512-1024=0.482 1024-1536=0.982 1536-2048=None] | print_timing 0.56140 (736/1311) vs per-call 736/1308 MISMATCH
+  task 9308: verdict=FLAT slope=-0.0000/1000tok accept=0.406 steps=1660 [0-512=0.42 512-1024=0.392 1024-1536=0.402 1536-2048=0.391 2048+=0.412] | print_timing 0.40582 (2021/4980) vs per-call 2021/4980 OK
+  task 10877: verdict=FLAT slope=-0.0003/1000tok accept=0.600 steps=95 [0-512=0.6 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.60000 (171/285) vs per-call 171/285 OK
+  task 11384: verdict=FLAT slope=-0.0017/1000tok accept=0.493 steps=113 [0-512=0.493 512-1024=None 1024-1536=None 1536-2048=None]
+  task 14803: verdict=FLAT slope=+0.0007/1000tok accept=0.615 steps=115 [0-512=0.614 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.60920 (212/348) vs per-call 212/345 MISMATCH
+  task 14921: verdict=FLAT slope=-0.0002/1000tok accept=0.474 steps=190 [0-512=0.474 512-1024=None 1024-1536=None 1536-2048=None]
+  FILE VERDICT: DECAY
+wrote /home/caimlas/llm-benchmarks/results/ws47-T2faBI-curve.json

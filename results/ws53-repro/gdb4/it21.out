@@ -1,0 +1,93 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+process 73556 is executing new program: /home/caimlas/git/posmask-eval/build/bin/llama-cli
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7fffa4fff000 (LWP 73560)]
+[New Thread 0x7fffa4fff000 (LWP 73561)]
+[Thread 0x7fffa4fff000 (LWP 73560) exited]
+[New Thread 0x7fff9ffff000 (LWP 73562)]
+[New Thread 0x7fff9ebff000 (LWP 73563)]
+[Detaching after fork from child process 73564]
+
+
+Loading model... |[Thread 0x7fffa4fff000 (LWP 73561) exited]
+[New Thread 0x7fffa4fff000 (LWP 73573)]
+[New Thread 0x7fff9d1dd000 (LWP 73574)]
+[New Thread 0x7fff9c9dc000 (LWP 73575)]
+[New Thread 0x7fff91fff000 (LWP 73576)]
+[New Thread 0x7fff917fe000 (LWP 73577)]
+[New Thread 0x7fff90ffd000 (LWP 73578)]
+[New Thread 0x7fff8bfff000 (LWP 73579)]
+[New Thread 0x7fff8b7fe000 (LWP 73580)]
+[New Thread 0x7fff8affd000 (LWP 73581)]
+[New Thread 0x7fff8a7fc000 (LWP 73582)]
+[New Thread 0x7fff89ffb000 (LWP 73583)]
+[New Thread 0x7fff897fa000 (LWP 73584)]
+[New Thread 0x7fff88ff9000 (LWP 73585)]
+[New Thread 0x7fff887f8000 (LWP 73586)]
+[New Thread 0x7fff87ff7000 (LWP 73587)]
+[New Thread 0x7fff87061000 (LWP 73589)]
+-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/[New Thread 0x7fff8563f000 (LWP 73614)]
+[New Thread 0x7fff84e3e000 (LWP 73615)]
+[New Thread 0x7fff7dfff000 (LWP 73616)]
+[New Thread 0x7fff7d7fe000 (LWP 73617)]
+[New Thread 0x7fff7cffd000 (LWP 73618)]
+-\|/[New Thread 0x7fff65fff000 (LWP 73619)]
+- [Thread 0x7fff9d1dd000 (LWP 73574) exited]
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12331-adf0a2c86
+model      : /home/caimlas/models/looped-omega0-vendorhead.gguf
+ftype      : PTQ1_0 - 1.75 bpw ternary (group 128)
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> def solve(n):
+
+[Start thinking]
+
+We need answer user: "def solve(n):" likely wants code? Very terse. Need infer. They provided only function signature. Maybe from coding problem? Need ask clarification? But likely they expect implement solve(n). We need respond
+Thread 8 "llama-cli" received signal SIGSEGV, Segmentation fault.
+[Switching to Thread 0x7fff9c9dc000 (LWP 73575)]
+0x00007ffff5ed28a4 in llama_kv_cache_context::get_n_kv() const () from /home/caimlas/git/posmask-eval/build/bin/libllama.so.0
+#0  0x00007ffff5ed28a4 in llama_kv_cache_context::get_n_kv() const () from /home/caimlas/git/posmask-eval/build/bin/libllama.so.0
+#1  0x00007ffff5eb2c40 in llm_graph_input_posmask::can_reuse(llm_graph_params const&) () from /home/caimlas/git/posmask-eval/build/bin/libllama.so.0
+#2  0x00007ffff5eb410c in llm_graph_result::can_reuse(llm_graph_params const&) () from /home/caimlas/git/posmask-eval/build/bin/libllama.so.0
+#3  0x00007ffff5e76f8a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from /home/caimlas/git/posmask-eval/build/bin/libllama.so.0
+#4  0x00007ffff5e7fa6f in llama_context::decode(llama_batch_ext const&) () from /home/caimlas/git/posmask-eval/build/bin/libllama.so.0
+#5  0x00007ffff69a49d2 in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#2}>::_M_invoke(std::_Any_data const&) () from /home/caimlas/git/posmask-eval/build/bin/libllama-server-impl.so
+#6  0x00007ffff6953f26 in server_queue::yield_to_queue(std::function<void ()>&&) () from /home/caimlas/git/posmask-eval/build/bin/libllama-server-impl.so
+#7  0x00007ffff69bb66e in server_context_impl::decode(int&, int) () from /home/caimlas/git/posmask-eval/build/bin/libllama-server-impl.so
+#8  0x00007ffff69bd60e in server_context_impl::update_slots() () from /home/caimlas/git/posmask-eval/build/bin/libllama-server-impl.so
+#9  0x00007ffff6954b75 in server_queue::start_loop(long) () from /home/caimlas/git/posmask-eval/build/bin/libllama-server-impl.so
+#10 0x00007ffff68f6297 in server_run(common_params&, int, char**, server_role&, server_run_opts const&) () from /home/caimlas/git/posmask-eval/build/bin/libllama-server-impl.so
+#11 0x00007ffff68f69f1 in llama_server(common_params&, int, char**) () from /home/caimlas/git/posmask-eval/build/bin/libllama-server-impl.so
+#12 0x00007ffff7fab7e5 in std::thread::_State_impl<std::thread::_Invoker<std::tuple<cli_server::start(common_params&)::{lambda()#1}> > >::_M_run() () from /home/caimlas/git/posmask-eval/build/bin/libllama-cli-impl.so
+#13 0x00007ffff74ecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#14 0x00007ffff709cb64 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#15 0x00007ffff7129e8c in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+No symbol "this" in current context.
+=> 0x7ffff5ed28a4 <_ZNK22llama_kv_cache_context8get_n_kvEv+4>:	mov    0x90(%rdi),%eax
+   0x7ffff5ed28aa <_ZNK22llama_kv_cache_context8get_n_kvEv+10>:	ret    
+rdi            0x7ffb77b0df80      140718021599104
+rsi            0x7fff9c9a0f10      140735820730128
+rax            0x7fff4cf8eb20      140734484769568
+rbx            0x7fff9c9a0f10      140735820730128
+rbp            0x7ffb76dd7b50      0x7ffb76dd7b50

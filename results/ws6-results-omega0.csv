@@ -1,0 +1,6 @@
+tag,T,budget,idx,qid,title,difficulty,result,total_tokens,reasoning_tokens,content_tokens,stop,fence,closed,code_len,out_len,err
+T2-n4096-om0,2,4096,0,1873_A,A. Short Sort,easy,PASS,1849,1633,213,EOS,closed,True,671,685,
+T2-n4096-om0,2,4096,1,1873_B,B. Good Kid,easy,PASS,1316,1133,180,EOS,closed,True,580,594,
+T2-n4096-om0,2,4096,2,1873_D,D. 1D Eraser,easy,PASS,3162,2979,180,EOS,closed,True,588,602,
+T2-n4096-om0,2,4096,3,1883_B,B. Chemistry,medium,FAIL,4096,4096,0,budget(4096),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+T2-n4096-om0,2,4096,4,1883_C,C. Raspberries,medium,FAIL,4096,4096,0,budget(4096),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"

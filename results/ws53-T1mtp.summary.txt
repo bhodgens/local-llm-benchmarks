@@ -1,0 +1,1 @@
+== posmask GPU parity: ws53-T1mtp (n=256, ctx=8192, looped T=1 mtp -fa on) ==

@@ -1,0 +1,16 @@
+tag,T,idx,qid,title,difficulty,result,tokens,stop,fence,closed,code_len,out_len,err
+T1,1,0,1873_A,A. Short Sort,easy,PASS,863,EOS,closed,True,453,467,
+T1,1,1,1873_B,B. Good Kid,easy,PASS,1278,EOS,closed,True,628,642,
+T1,1,2,1873_D,D. 1D Eraser,easy,FAIL,2048,budget(2048),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+T1,1,3,1883_B,B. Chemistry,medium,FAIL,2048,budget(2048),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+T1,1,4,1883_C,C. Raspberries,medium,FAIL,2048,budget(2048),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+T2,2,0,1873_A,A. Short Sort,easy,PASS,1080,EOS,closed,True,470,484,
+T2,2,1,1873_B,B. Good Kid,easy,FAIL,2048,budget(2048),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+T2,2,2,1873_D,D. 1D Eraser,easy,FAIL,2048,budget(2048),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+T2,2,3,1883_B,B. Chemistry,medium,FAIL,2048,budget(2048),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+T2,2,4,1883_C,C. Raspberries,medium,FAIL,2048,budget(2048),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+T3,3,0,1873_A,A. Short Sort,easy,PASS,848,EOS,closed,True,472,486,
+T3,3,1,1873_B,B. Good Kid,easy,PASS,1292,EOS,closed,True,628,642,
+T3,3,2,1873_D,D. 1D Eraser,easy,FAIL,2048,budget(2048),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+T3,3,3,1883_B,B. Chemistry,medium,FAIL,2048,budget(2048),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"
+T3,3,4,1883_C,C. Raspberries,medium,FAIL,2048,budget(2048),no-fence,False,0,0,"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)"

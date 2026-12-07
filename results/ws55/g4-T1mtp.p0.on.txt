@@ -1,0 +1,46 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12334-5e76c7e72
+model      : /home/caimlas/models/looped-omega0-vendorhead.gguf
+ftype      : PTQ1_0 - 1.75 bpw ternary (group 128)
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> The quick brown fox jumps
+
+[Start thinking]
+
+The user's message is "The quick brown fox jumps" which is the beginning of the famous pangram "The quick brown fox jumps over the lazy dog." This is a very short, incomplete sentence. The user might be:
+1. Testing if I'll complete the pangram
+2. Just typing something casually
+3. Starting a conversation
+
+I'll complete the pangram in a natural, friendly way.
+[End thinking]
+
+over the lazy dog. 🦊
+
+The classic pangram! It's a sentence that uses every letter of the English alphabet. Is there something specific you'd like to do with it, or were you just testing the waters?
+
+[ Prompt: 120.7 t/s | Generation: 87.2 t/s ]
+
+
+Exiting...

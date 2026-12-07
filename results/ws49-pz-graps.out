@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/ws49_run.py", line 6, in <module>
+    BIN, TAG, ORDER, CAPS, ENVJ = sys.argv[1:6]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 5, got 4)

@@ -1,0 +1,10 @@
+{"q": "1873_A", "tag": "bi-faoff", "sec": 17.8, "wall": "", "pos": -1, "sha16": "a0af0f3b6d49d30a", "poison": false, "finish": "stop"}
+{"q": "1873_B", "tag": "bi-faoff", "sec": 21.7, "wall": "", "pos": -1, "sha16": "1d7fe04d8055de67", "poison": false, "finish": "stop"}
+{"q": "1873_D", "tag": "bi-faoff", "sec": 88.6, "wall": "3", "pos": 5123, "sha16": "4563ed026ce0e291", "poison": false, "finish": "length"}
+{"q": "1883_B", "tag": "bi-faoff", "sec": 94.8, "wall": "3", "pos": 5064, "sha16": "1e8a9d22d9caf9fb", "poison": false, "finish": "length"}
+{"q": "1883_C", "tag": "bi-faoff", "sec": 95.0, "wall": "3", "pos": 3537, "sha16": "0b95de85b993eb2e", "poison": false, "finish": "length"}
+{"q": "1899_A", "tag": "bi-faoff", "sec": 90.5, "wall": "3", "pos": 5109, "sha16": "d68377be86bfca4e", "poison": false, "finish": "length"}
+{"q": "2727", "tag": "bi-faoff", "sec": 11.4, "wall": "", "pos": -1, "sha16": "2cfefe78ac0783e9", "poison": false, "finish": "stop"}
+{"q": "2756", "tag": "bi-faoff", "sec": 10.2, "wall": "", "pos": -1, "sha16": "1dd088223e7fb61c", "poison": false, "finish": "stop"}
+WS49 bi-faoff DONE poison=0/8
+server killed

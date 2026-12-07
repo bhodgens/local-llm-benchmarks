@@ -1,0 +1,19 @@
+== reuse-off rc=0 ==
+posmask-on build lines: 0
+0.15.324.461 I slot print_timing: id  0 | task 0 |    graphs reused =        119
+== reuse-on rc=0 ==
+posmask-on build lines: 278
+0.15.027.370 I slot print_timing: id  0 | task 0 |    graphs reused =        119
+REUSEDONE
+== on rc=0 ==
+0.11.925.320 I slot print_timing: id  0 | task 0 |    graphs reused =        119
+== chain rc=0 ==
+0.11.875.945 I slot print_timing: id  0 | task 0 |    graphs reused =        119
+== reuse-off ==
+0
+0.10.197.210 I slot print_timing: id  0 | task 0 |    graphs reused =        119
+0
+== reuse-on ==
+278
+0.10.187.918 I slot print_timing: id  0 | task 0 |    graphs reused =        119
+0

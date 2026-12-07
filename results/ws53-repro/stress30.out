@@ -1,0 +1,33 @@
+iter 1 rc=0
+iter 2 rc=0
+iter 3 rc=0
+iter 4 rc=0
+iter 5 rc=0
+iter 6 rc=0
+iter 7 rc=0
+iter 8 rc=0
+iter 9 rc=0
+iter 10 rc=0
+iter 11 rc=0
+iter 12 rc=0
+iter 13 rc=0
+/home/caimlas/ws53_stress30.sh: line 5: 64689 Segmentation fault      (core dumped) env -u LLAMA_ATTN_POS_MASK_DISABLE CUDA_VISIBLE_DEVICES=0 GGML_CUDA_BATCH_INVARIANT=1 LLAMA_LOOPED_PASSES=3 build/bin/llama-cli -m "$HOME/models/looped-omega0-vendorhead.gguf" -p 'def solve(n):' -ngl 999 -c 8192 -n 256 --temp 0 --seed 42 -fa on --single-turn --no-display-prompt --no-context-shift --spec-type draft-mtp > /dev/null 2> "$R/stress_$i.log"
+iter 14 rc=139
+iter 15 rc=0
+iter 16 rc=0
+iter 17 rc=0
+iter 18 rc=0
+iter 19 rc=0
+iter 20 rc=0
+iter 21 rc=0
+/home/caimlas/ws53_stress30.sh: line 5: 65129 Segmentation fault      (core dumped) env -u LLAMA_ATTN_POS_MASK_DISABLE CUDA_VISIBLE_DEVICES=0 GGML_CUDA_BATCH_INVARIANT=1 LLAMA_LOOPED_PASSES=3 build/bin/llama-cli -m "$HOME/models/looped-omega0-vendorhead.gguf" -p 'def solve(n):' -ngl 999 -c 8192 -n 256 --temp 0 --seed 42 -fa on --single-turn --no-display-prompt --no-context-shift --spec-type draft-mtp > /dev/null 2> "$R/stress_$i.log"
+iter 22 rc=139
+iter 23 rc=0
+iter 24 rc=0
+iter 25 rc=0
+iter 26 rc=0
+iter 27 rc=0
+iter 28 rc=0
+iter 29 rc=0
+iter 30 rc=0
+LOOP-DONE

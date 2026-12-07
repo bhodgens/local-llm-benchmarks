@@ -1,0 +1,8 @@
+      1 alloc sel=VEC Q=[256,1,24,1] Kp256=0 kt=1 vt=1 nb2=512
+      1 alloc sel=TILE Q=[256,4,24,1] Kp256=0 kt=1 vt=1 nb2=512
+      1 alloc sel=TILE Q=[256,2,24,1] Kp256=0 kt=1 vt=1 nb2=512
+      1 alloc sel=MMA_F16 Q=[256,448,24,1] Kp256=0 kt=1 vt=1 nb2=512
+      1 alloc sel=MMA_F16 Q=[256,42,24,1] Kp256=0 kt=1 vt=1 nb2=512
+      1 alloc sel=MMA_F16 Q=[256,338,24,1] Kp256=0 kt=1 vt=1 nb2=512
+      1 alloc sel=MMA_F16 Q=[256,256,24,1] Kp256=0 kt=1 vt=1 nb2=512
+      1 alloc sel=MMA_F16 Q=[256,210,24,1] Kp256=0 kt=1 vt=1 nb2=512

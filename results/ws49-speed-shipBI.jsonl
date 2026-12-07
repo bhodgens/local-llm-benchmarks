@@ -1,0 +1,4 @@
+{"tag": "shipBI", "b": 512, "ub": 512, "fa": "off", "env": {"GGML_CUDA_BATCH_INVARIANT": "1"}, "pp_med": 597.7, "tg_med": 81.3}
+{"tag": "shipBI", "b": 2048, "ub": 2048, "fa": "off", "env": {"GGML_CUDA_BATCH_INVARIANT": "1"}, "pp_med": 644.5, "tg_med": 68.0}
+{"tag": "shipBI", "b": 512, "ub": 512, "fa": "off", "env": {"GGML_CUDA_BATCH_INVARIANT": "1"}, "pp_med": 594.9, "tg_med": 81.2}
+{"tag": "shipBI", "b": 2048, "ub": 2048, "fa": "off", "env": {"GGML_CUDA_BATCH_INVARIANT": "1"}, "pp_med": 640.6, "tg_med": 68.3}

@@ -1,0 +1,107 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+process 72746 is executing new program: /home/caimlas/git/posmask-eval/build/bin/llama-cli
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7fffa4fff000 (LWP 72750)]
+[New Thread 0x7fffa4fff000 (LWP 72751)]
+[Thread 0x7fffa4fff000 (LWP 72750) exited]
+[New Thread 0x7fff9ffff000 (LWP 72752)]
+[New Thread 0x7fff9ebff000 (LWP 72753)]
+[Detaching after fork from child process 72754]
+
+
+Loading model... |[Thread 0x7fffa4fff000 (LWP 72751) exited]
+[New Thread 0x7fffa4fff000 (LWP 72762)]
+[New Thread 0x7fff9d1dd000 (LWP 72763)]
+[New Thread 0x7fff9c9dc000 (LWP 72764)]
+[New Thread 0x7fff91fff000 (LWP 72765)]
+[New Thread 0x7fff917fe000 (LWP 72766)]
+[New Thread 0x7fff90ffd000 (LWP 72767)]
+[New Thread 0x7fff8bfff000 (LWP 72768)]
+[New Thread 0x7fff8b7fe000 (LWP 72769)]
+[New Thread 0x7fff8affd000 (LWP 72770)]
+[New Thread 0x7fff8a7fc000 (LWP 72771)]
+[New Thread 0x7fff89ffb000 (LWP 72772)]
+[New Thread 0x7fff897fa000 (LWP 72773)]
+[New Thread 0x7fff88ff9000 (LWP 72774)]
+[New Thread 0x7fff887f8000 (LWP 72775)]
+[New Thread 0x7fff87ff7000 (LWP 72776)]
+[New Thread 0x7fff87061000 (LWP 72777)]
+-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-[New Thread 0x7fff8563f000 (LWP 72806)]
+[New Thread 0x7fff84e3e000 (LWP 72807)]
+[New Thread 0x7fff7dfff000 (LWP 72808)]
+[New Thread 0x7fff7d7fe000 (LWP 72809)]
+[New Thread 0x7fff7cffd000 (LWP 72810)]
+\|/[New Thread 0x7fff65fff000 (LWP 72811)]
+- [Thread 0x7fff9d1dd000 (LWP 72763) exited]
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12331-adf0a2c86
+model      : /home/caimlas/models/looped-omega0-vendorhead.gguf
+ftype      : PTQ1_0 - 1.75 bpw ternary (group 128)
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> def solve(n):
+
+[Start thinking]
+
+We need answer user: "def solve(n):" likely wants code? Very terse. Need infer. They provided only function signature. Maybe from coding problem? Need ask clarification? But likely they expect implement solve(n). We need respond with possible implementation? Need analyze context. User only says "def solve(n):". Could be asking to complete function? No problem statement. We need maybe provide generic? We must be helpful. Could say need more details. But maybe in competitive programming, solve(n) is common. We need maybe ask what should solve(n) do. However final should likely be concise: "Please provide the problem statement or expected behavior". But maybe they want a stub? Let's think.
+
+The prompt: "def solve(n):" only. Could be a request to generate code for a function named solve taking n. Without specification impossible. We can offer a template and ask for details. Need satisfy. Since desired oververbosity 9, but user minimal. We can saywarning: Cuda API error detected: cudaGraphExecUpdate returned (0x38e)
+
+warning: Cuda API error detected: cudaGetLastError returned (0x38e)
+
+: I need the problem description. If you just need a Python function skeleton: ... But maybe they expect answer to a known problem? "def solve(n):" maybe from Codeforces? There are many. Could be they want to solve "n" something. No.
+[Thread 0x7fff65fff000 (LWP 72811) exited]
+[Thread 0x7fff87ff7000 (LWP 72776) exited]
+[Thread 0x7fff917fe000 (LWP 72766) exited]
+[Thread 0x7fff91fff000 (LWP 72765) exited]
+[Thread 0x7fff887f8000 (LWP 72775) exited]
+[Thread 0x7fff88ff9000 (LWP 72774) exited]
+[Thread 0x7fff897fa000 (LWP 72773) exited]
+[Thread 0x7fff89ffb000 (LWP 72772) exited]
+[Thread 0x7fff8a7fc000 (LWP 72771) exited]
+[Thread 0x7fff8affd000 (LWP 72770) exited]
+[Thread 0x7fff8b7fe000 (LWP 72769) exited]
+[Thread 0x7fff8bfff000 (LWP 72768) exited]
+[Thread 0x7fff90ffd000 (LWP 72767) exited]
+[Thread 0x7fff9c9dc000 (LWP 72764) exited]
+[Thread 0x7fff8563f000 (LWP 72806) exited]
+[Thread 0x7fff7d7fe000 (LWP 72809) exited]
+[Thread 0x7fff7cffd000 (LWP 72810) exited]
+[Thread 0x7fff7dfff000 (LWP 72808) exited]
+[Thread 0x7fff84e3e000 (LWP 72807) exited]
+[Thread 0x7fff9ebff000 (LWP 72753) exited]
+
+[ Prompt: 22.8 t/s | Generation: 27.6 t/s ]
+
+
+Exiting...
+[Thread 0x7fffa4fff000 (LWP 72762) exited]
+[Thread 0x7fff9ffff000 (LWP 72752) exited]
+[Thread 0x7ffff7728000 (LWP 72746) exited]
+[Thread 0x7fff87061000 (LWP 72777) exited]
+[New process 72746]
+[Inferior 1 (process 72746) exited normally]
+No stack.
+No symbol table is loaded.  Use the "file" command.
+No registers.
+The program has no registers now.

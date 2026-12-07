@@ -1,0 +1,462 @@
+[
+    {
+        "question_title": "A. Short Sort",
+        "question_content": "There are three cards with letters $\\texttt{a}$, $\\texttt{b}$, $\\texttt{c}$ placed in a row in some order. You can do the following operation at most once: \n\n \n-  Pick two cards, and swap them.  Is it possible that the row becomes $\\texttt{abc}$ after the operation? Output \"YES\" if it is possible, and \"NO\" otherwise.\n\nInput\n\nThe first line contains a single integer $t$ ($1 \\leq t \\leq 6$)\u00a0\u2014 the number of test cases.\n\nThe only line of each test case contains a single string consisting of each of the three characters $\\texttt{a}$, $\\texttt{b}$, and $\\texttt{c}$ exactly once, representing the cards.\n\nOutput\n\nFor each test case, output \"YES\" if you can make the row $\\texttt{abc}$ with at most one operation, or \"NO\" otherwise.\n\nYou can output the answer in any case (for example, the strings \"yEs\", \"yes\", \"Yes\" and \"YES\" will be recognized as a positive answer).Sample Input 1:\n6\n\nabc\n\nacb\n\nbac\n\nbca\n\ncab\n\ncba\n\n\n\nSample Output 1:\n\nYES\nYES\nYES\nNO\nNO\nYES\n\n\nNote\n\nIn the first test case, we don't need to do any operations, since the row is already $\\texttt{abc}$.\n\nIn the second test case, we can swap $\\texttt{c}$ and $\\texttt{b}$: $\\texttt{acb} \\to \\texttt{abc}$.\n\nIn the third test case, we can swap $\\texttt{b}$ and $\\texttt{a}$: $\\texttt{bac} \\to \\texttt{abc}$.\n\nIn the fourth test case, it is impossible to make $\\texttt{abc}$ using at most one operation.",
+        "platform": "codeforces",
+        "question_id": "1873_A",
+        "contest_id": "1873",
+        "contest_date": "2023-08-21T00:00:00",
+        "starter_code": "",
+        "difficulty": "easy",
+        "output_list": [
+            "```python\nimport sys\n\ndef can_make_abc(s):\n    target = \"abc\"\n    if s == target:\n        return True\n\n    chars = list(s)\n    for i in range(3):\n        for j in range(i + 1, 3):\n            chars[i], chars[j] = chars[j], chars[i]\n            if \"\".join(chars) == target:\n                return True\n            chars[i], chars[j] = chars[j], chars[i]\n\n    return False\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n\n    t = int(data[0])\n    answers = []\n\n    for i in range(1, t + 1):\n        s = data[i]\n        answers.append(\"YES\" if can_make_abc(s) else \"NO\")\n\n    sys.stdout.write(\"\\n\".join(answers))\n\nif __name__ == \"__main__\":\n    main()\n```"
+        ],
+        "code_list": [
+            "import sys\n\ndef can_make_abc(s):\n    target = \"abc\"\n    if s == target:\n        return True\n\n    chars = list(s)\n    for i in range(3):\n        for j in range(i + 1, 3):\n            chars[i], chars[j] = chars[j], chars[i]\n            if \"\".join(chars) == target:\n                return True\n            chars[i], chars[j] = chars[j], chars[i]\n\n    return False\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n\n    t = int(data[0])\n    answers = []\n\n    for i in range(1, t + 1):\n        s = data[i]\n        answers.append(\"YES\" if can_make_abc(s) else \"NO\")\n\n    sys.stdout.write(\"\\n\".join(answers))\n\nif __name__ == \"__main__\":\n    main()"
+        ],
+        "graded_list": [
+            true
+        ],
+        "pass@1": 1.0,
+        "metadata": [
+            "{\"execution time\": 0.017500877380371094}"
+        ]
+    },
+    {
+        "question_title": "B. Good Kid",
+        "question_content": "Slavic is preparing a present for a friend's birthday. He has an array $a$ of $n$ digits and the present will be the product of all these digits. Because Slavic is a good kid who wants to make the biggest product possible, he wants to add $1$ to exactly one of his digits. \n\nWhat is the maximum product Slavic can make?\n\nInput\n\nThe first line contains a single integer $t$ ($1 \\leq t \\leq 10^4$)\u00a0\u2014 the number of test cases.\n\nThe first line of each test case contains a single integer $n$ ($1 \\leq n \\leq 9$)\u00a0\u2014 the number of digits.\n\nThe second line of each test case contains $n$ space-separated integers $a_i$ ($0 \\leq a_i \\leq 9$)\u00a0\u2014 the digits in the array.\n\nOutput\n\nFor each test case, output a single integer\u00a0\u2014 the maximum product Slavic can make, by adding $1$ to exactly one of his digits.Sample Input 1:\n4\n\n4\n\n2 2 1 2\n\n3\n\n0 1 2\n\n5\n\n4 3 2 3 4\n\n9\n\n9 9 9 9 9 9 9 9 9\n\n\n\nSample Output 1:\n\n16\n2\n432\n430467210\n",
+        "platform": "codeforces",
+        "question_id": "1873_B",
+        "contest_id": "1873",
+        "contest_date": "2023-08-21T00:00:00",
+        "starter_code": "",
+        "difficulty": "easy",
+        "output_list": [
+            "```python\nimport sys\n\ndef solve():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n\n    t = int(data[0])\n    idx = 1\n    ans = []\n\n    for _ in range(t):\n        n = int(data[idx])\n        idx += 1\n\n        a = list(map(int, data[idx:idx + n]))\n        idx += n\n\n        best = 0\n        for i in range(n):\n            product = 1\n            for j in range(n):\n                product *= a[j] + (1 if j == i else 0)\n            best = max(best, product)\n\n        ans.append(str(best))\n\n    sys.stdout.write(\"\\n\".join(ans))\n\nif __name__ == \"__main__\":\n    solve()\n```"
+        ],
+        "code_list": [
+            "import sys\n\ndef solve():\n    data = sys.stdin.buffer.read().split()\n    if not data:\n        return\n\n    t = int(data[0])\n    idx = 1\n    ans = []\n\n    for _ in range(t):\n        n = int(data[idx])\n        idx += 1\n\n        a = list(map(int, data[idx:idx + n]))\n        idx += n\n\n        best = 0\n        for i in range(n):\n            product = 1\n            for j in range(n):\n                product *= a[j] + (1 if j == i else 0)\n            best = max(best, product)\n\n        ans.append(str(best))\n\n    sys.stdout.write(\"\\n\".join(ans))\n\nif __name__ == \"__main__\":\n    solve()"
+        ],
+        "graded_list": [
+            true
+        ],
+        "pass@1": 1.0,
+        "metadata": [
+            "{\"execution time\": 0.3337061405181885}"
+        ]
+    },
+    {
+        "question_title": "D. 1D Eraser",
+        "question_content": "You are given a strip of paper $s$ that is $n$ cells long. Each cell is either black or white. In an operation you can take any $k$ consecutive cells and make them all white.\n\nFind the minimum number of operations needed to remove all black cells.\n\nInput\n\nThe first line contains a single integer $t$ ($1 \\leq t \\leq 1000$)\u00a0\u2014 the number of test cases.\n\nThe first line of each test case contains two integers $n$ and $k$ ($1 \\leq k \\leq n \\leq 2 \\cdot 10^5$)\u00a0\u2014 the length of the paper and the integer used in the operation.\n\nThe second line of each test case contains a string $s$ of length $n$ consisting of characters $\\texttt{B}$ (representing a black cell) or $\\texttt{W}$ (representing a white cell).\n\nThe sum of $n$ over all test cases does not exceed $2 \\cdot 10^5$.\n\nOutput\n\nFor each test case, output a single integer\u00a0\u2014 the minimum number of operations needed to remove all black cells.Sample Input 1:\n8\n\n6 3\n\nWBWWWB\n\n7 3\n\nWWBWBWW\n\n5 4\n\nBWBWB\n\n5 5\n\nBBBBB\n\n8 2\n\nBWBWBBBB\n\n10 2\n\nWBBWBBWBBW\n\n4 1\n\nBBBB\n\n3 2\n\nWWW\n\n\n\nSample Output 1:\n\n2\n1\n2\n1\n4\n3\n4\n0\n\n\nNote\n\nIn the first test case you can perform the following operations: $$\\color{red}{\\texttt{WBW}}\\texttt{WWB} \\to \\texttt{WWW}\\color{red}{\\texttt{WWB}} \\to \\texttt{WWWWWW}$$\n\nIn the second test case you can perform the following operations: $$\\texttt{WW}\\color{red}{\\texttt{BWB}}\\texttt{WW} \\to \\texttt{WWWWWWW}$$\n\nIn the third test case you can perform the following operations: $$\\texttt{B}\\color{red}{\\texttt{WBWB}} \\to \\color{red}{\\texttt{BWWW}}\\texttt{W} \\to \\texttt{WWWWW}$$",
+        "platform": "codeforces",
+        "question_id": "1873_D",
+        "contest_id": "1873",
+        "contest_date": "2023-08-21T00:00:00",
+        "starter_code": "",
+        "difficulty": "easy",
+        "output_list": [
+            "```python\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n\n    t = int(data[0])\n    idx = 1\n    ans = []\n\n    for _ in range(t):\n        n = int(data[idx])\n        k = int(data[idx + 1])\n        s = data[idx + 2]\n        idx += 3\n\n        operations = 0\n        covered_until = -1\n\n        for i, ch in enumerate(s):\n            if ch == 'B' and i > covered_until:\n                operations += 1\n                covered_until = i + k - 1\n\n        ans.append(str(operations))\n\n    sys.stdout.write(\"\\n\".join(ans))\n\nif __name__ == \"__main__\":\n    solve()\n```"
+        ],
+        "code_list": [
+            "import sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n\n    t = int(data[0])\n    idx = 1\n    ans = []\n\n    for _ in range(t):\n        n = int(data[idx])\n        k = int(data[idx + 1])\n        s = data[idx + 2]\n        idx += 3\n\n        operations = 0\n        covered_until = -1\n\n        for i, ch in enumerate(s):\n            if ch == 'B' and i > covered_until:\n                operations += 1\n                covered_until = i + k - 1\n\n        ans.append(str(operations))\n\n    sys.stdout.write(\"\\n\".join(ans))\n\nif __name__ == \"__main__\":\n    solve()"
+        ],
+        "graded_list": [
+            true
+        ],
+        "pass@1": 1.0,
+        "metadata": [
+            "{\"execution time\": 0.09783101081848145}"
+        ]
+    },
+    {
+        "question_title": "B. Chemistry",
+        "question_content": "You are given a string $s$ of length $n$, consisting of lowercase Latin letters, and an integer $k$.\n\nYou need to check if it is possible to remove exactly $k$ characters from the string $s$ in such a way that the remaining characters can be rearranged to form a palindrome. Note that you can reorder the remaining characters in any way.\n\nA palindrome is a string that reads the same forwards and backwards. For example, the strings \"z\", \"aaa\", \"aba\", \"abccba\" are palindromes, while the strings \"codeforces\", \"reality\", \"ab\" are not.\n\nInput\n\nEach test consists of multiple test cases. The first line contains a single integer $t$ ($1 \\leq t \\leq 10^4$) \u2014 the number of the test cases. This is followed by their description.\n\nThe first line of each test case contains two integers $n$ and $k$ ($0 \\leq k < n \\leq 10^5$) \u2014 the length of the string $s$ and the number of characters to be deleted.\n\nThe second line of each test case contains a string $s$ of length $n$, consisting of lowercase Latin letters.\n\nIt is guaranteed that the sum of $n$ over all test cases does not exceed $2 \\cdot 10^5$.\n\nOutput\n\nFor each test case, output \"YES\" if it is possible to remove exactly $k$ characters from the string $s$ in such a way that the remaining characters can be rearranged to form a palindrome, and \"NO\" otherwise.\n\nYou can output the answer in any case (uppercase or lowercase). For example, the strings \"yEs\", \"yes\", \"Yes\", and \"YES\" will be recognized as positive answers.Sample Input 1:\n14\n\n1 0\n\na\n\n2 0\n\nab\n\n2 1\n\nba\n\n3 1\n\nabb\n\n3 2\n\nabc\n\n6 2\n\nbacacd\n\n6 2\n\nfagbza\n\n6 2\n\nzwaafa\n\n7 2\n\ntaagaak\n\n14 3\n\nttrraakkttoorr\n\n5 3\n\ndebdb\n\n5 4\n\necadc\n\n5 3\n\ndebca\n\n5 3\n\nabaac\n\n\n\nSample Output 1:\n\nYES\nNO\nYES\nYES\nYES\nYES\nNO\nNO\nYES\nYES\nYES\nYES\nNO\nYES\n\n\nNote\n\nIn the first test case, nothing can be removed, and the string \"a\" is a palindrome.\n\nIn the second test case, nothing can be removed, but the strings \"ab\" and \"ba\" are not palindromes.\n\nIn the third test case, any character can be removed, and the resulting string will be a palindrome.\n\nIn the fourth test case, one occurrence of the character \"a\" can be removed, resulting in the string \"bb\", which is a palindrome.\n\nIn the sixth test case, one occurrence of the characters \"b\" and \"d\" can be removed, resulting in the string \"acac\", which can be rearranged to the string \"acca\".\n\nIn the ninth test case, one occurrence of the characters \"t\" and \"k\" can be removed, resulting in the string \"aagaa\", which is a palindrome.",
+        "platform": "codeforces",
+        "question_id": "1883_B",
+        "contest_id": "1883",
+        "contest_date": "2023-09-22T00:00:00",
+        "starter_code": "",
+        "difficulty": "medium",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)\"}"
+        ]
+    },
+    {
+        "question_title": "C. Raspberries",
+        "question_content": "You are given an array of integers $a_1, a_2, \\ldots, a_n$ and a number $k$ ($2 \\leq k \\leq 5$). In one operation, you can do the following:\n\n\n-  Choose an index $1 \\leq i \\leq n$,\n-  Set $a_i = a_i + 1$.Find the minimum number of operations needed to make the product of all the numbers in the array $a_1 \\cdot a_2 \\cdot \\ldots \\cdot a_n$ divisible by $k$.\n\nInput\n\nEach test consists of multiple test cases. The first line contains a single integer $t$ ($1 \\leq t \\leq 10^4$) \u2014 the number of test cases. Then follows the description of the test cases.\n\nThe first line of each test case contains two integers $n$ and $k$ ($2 \\leq n \\leq 10^5$, $2 \\leq k \\leq 5$) \u2014 the size of the array $a$ and the number $k$.\n\nThe second line of each test case contains $n$ integers $a_1, a_2, \\ldots, a_n$ ($1 \\leq a_i \\leq 10$).\n\nIt is guaranteed that the sum of $n$ over all test cases does not exceed $2 \\cdot 10^5$.\n\nOutput\n\nFor each test case, output the minimum number of operations needed to make the product of all the numbers in the array divisible by $k$.Sample Input 1:\n15\n\n2 5\n\n7 3\n\n3 3\n\n7 4 1\n\n5 2\n\n9 7 7 3 9\n\n5 5\n\n5 4 1 2 3\n\n7 4\n\n9 5 1 5 9 5 1\n\n3 4\n\n6 3 6\n\n3 4\n\n6 1 5\n\n3 4\n\n1 5 9\n\n4 4\n\n1 4 1 1\n\n3 4\n\n3 5 3\n\n4 5\n\n8 9 9 3\n\n2 5\n\n1 6\n\n2 5\n\n10 10\n\n4 5\n\n1 6 1 1\n\n2 5\n\n7 7\n\n\n\nSample Output 1:\n\n2\n2\n1\n0\n2\n0\n1\n2\n0\n1\n1\n4\n0\n4\n3\n\n\nNote\n\nIn the first test case, we need to choose the index $i = 2$ twice. After that, the array will be $a = [7, 5]$. The product of all the numbers in the array is $35$.\n\nIn the fourth test case, the product of the numbers in the array is $120$, which is already divisible by $5$, so no operations are needed.\n\nIn the eighth test case, we can perform two operations by choosing $i = 2$ and $i = 3$ in any order. After that, the array will be $a = [1, 6, 10]$. The product of the numbers in the array is $60$.",
+        "platform": "codeforces",
+        "question_id": "1883_C",
+        "contest_id": "1883",
+        "contest_date": "2023-09-22T00:00:00",
+        "starter_code": "",
+        "difficulty": "medium",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)\"}"
+        ]
+    },
+    {
+        "question_title": "A. Game with Integers",
+        "question_content": "Vanya and Vova are playing a game. Players are given an integer $n$. On their turn, the player can add $1$ to the current integer or subtract $1$. The players take turns; Vanya starts. If after Vanya's move the integer is divisible by $3$, then he wins. If $10$ moves have passed and Vanya has not won, then Vova wins.\n\nWrite a program that, based on the integer $n$, determines who will win if both players play optimally.\n\nInput\n\nThe first line contains the integer $t$ ($1 \\leq t \\leq 100$)\u00a0\u2014 the number of test cases.\n\nThe single line of each test case contains the integer $n$ ($1 \\leq n \\leq 1000$).\n\nOutput\n\nFor each test case, print \"First\" without quotes if Vanya wins, and \"Second\" without quotes if Vova wins.Sample Input 1:\n6\n\n1\n\n3\n\n5\n\n100\n\n999\n\n1000\n\n\n\nSample Output 1:\n\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\n",
+        "platform": "codeforces",
+        "question_id": "1899_A",
+        "contest_id": "1899",
+        "contest_date": "2023-10-17T00:00:00",
+        "starter_code": "",
+        "difficulty": "easy",
+        "output_list": [
+            "```python\nimport sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n\n    t = int(data[0])\n    ans = []\n\n    for i in range(1, t + 1):\n        n = int(data[i])\n        if n % 3 == 0:\n            ans.append(\"Second\")\n        else:\n            ans.append(\"First\")\n\n    sys.stdout.write(\"\\n\".join(ans))\n\nif __name__ == \"__main__\":\n    solve()\n```"
+        ],
+        "code_list": [
+            "import sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n\n    t = int(data[0])\n    ans = []\n\n    for i in range(1, t + 1):\n        n = int(data[i])\n        if n % 3 == 0:\n            ans.append(\"Second\")\n        else:\n            ans.append(\"First\")\n\n    sys.stdout.write(\"\\n\".join(ans))\n\nif __name__ == \"__main__\":\n    solve()"
+        ],
+        "graded_list": [
+            true
+        ],
+        "pass@1": 1.0,
+        "metadata": [
+            "{\"execution time\": 0.028324365615844727}"
+        ]
+    },
+    {
+        "question_title": "number-of-senior-citizens",
+        "question_content": "You are given a 0-indexed array of strings details. Each element of details provides information about a given passenger compressed into a string of length 15. The system is such that:\n\nThe first ten characters consist of the phone number of passengers.\nThe next character denotes the gender of the person.\nThe following two characters are used to indicate the age of the person.\nThe last two characters determine the seat allotted to that person.\n\nReturn the number of passengers who are strictly more than 60 years old.\n \nExample 1:\n\nInput: details = [\"7868190130M7522\",\"5303914400F9211\",\"9273338290F4010\"]\nOutput: 2\nExplanation: The passengers at indices 0, 1, and 2 have ages 75, 92, and 40. Thus, there are 2 people who are over 60 years old.\n\nExample 2:\n\nInput: details = [\"1313579440F2036\",\"2921522980M5644\"]\nOutput: 0\nExplanation: None of the passengers are older than 60.\n\n \nConstraints:\n\n1 <= details.length <= 100\ndetails[i].length == 15\ndetails[i] consists of digits from '0' to '9'.\ndetails[i][10] is either 'M' or 'F' or 'O'.\nThe phone numbers and seat numbers of the passengers are distinct.",
+        "platform": "leetcode",
+        "question_id": "2727",
+        "contest_id": "biweekly-contest-104",
+        "contest_date": "2023-05-13T00:00:00",
+        "starter_code": "class Solution:\n    def countSeniors(self, details: List[str]) -> int:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "buy-two-chocolates",
+        "question_content": "You are given an integer array prices representing the prices of various chocolates in a store. You are also given a single integer money, which represents your initial amount of money.\nYou must buy exactly two chocolates in such a way that you still have some non-negative leftover money. You would like to minimize the sum of the prices of the two chocolates you buy.\nReturn the amount of money you will have leftover after buying the two chocolates. If there is no way for you to buy two chocolates without ending up in debt, return money. Note that the leftover must be non-negative.\n \nExample 1:\n\nInput: prices = [1,2,2], money = 3\nOutput: 0\nExplanation: Purchase the chocolates priced at 1 and 2 units respectively. You will have 3 - 3 = 0 units of money afterwards. Thus, we return 0.\n\nExample 2:\n\nInput: prices = [3,2,3], money = 3\nOutput: 3\nExplanation: You cannot buy 2 chocolates without going in debt, so we return 3.\n\n \nConstraints:\n\n2 <= prices.length <= 50\n1 <= prices[i] <= 100\n1 <= money <= 100",
+        "platform": "leetcode",
+        "question_id": "2756",
+        "contest_id": "biweekly-contest-105",
+        "contest_date": "2023-05-27T00:00:00",
+        "starter_code": "class Solution:\n    def buyChoco(self, prices: List[int], money: int) -> int:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "find-the-distinct-difference-array",
+        "question_content": "You are given a 0-indexed array nums of length n.\nThe distinct difference array of nums is an array diff of length n such that diff[i] is equal to the number of distinct elements in the suffix nums[i + 1, ..., n - 1] subtracted from the number of distinct elements in the prefix nums[0, ..., i].\nReturn the distinct difference array of nums.\nNote that nums[i, ..., j] denotes the subarray of nums starting at index i and ending at index j inclusive. Particularly, if i > j then nums[i, ..., j] denotes an empty subarray.\n \nExample 1:\n\nInput: nums = [1,2,3,4,5]\nOutput: [-3,-1,1,3,5]\nExplanation: For index i = 0, there is 1 element in the prefix and 4 distinct elements in the suffix. Thus, diff[0] = 1 - 4 = -3.\nFor index i = 1, there are 2 distinct elements in the prefix and 3 distinct elements in the suffix. Thus, diff[1] = 2 - 3 = -1.\nFor index i = 2, there are 3 distinct elements in the prefix and 2 distinct elements in the suffix. Thus, diff[2] = 3 - 2 = 1.\nFor index i = 3, there are 4 distinct elements in the prefix and 1 distinct element in the suffix. Thus, diff[3] = 4 - 1 = 3.\nFor index i = 4, there are 5 distinct elements in the prefix and no elements in the suffix. Thus, diff[4] = 5 - 0 = 5.\n\nExample 2:\n\nInput: nums = [3,2,3,4,2]\nOutput: [-2,-1,0,2,3]\nExplanation: For index i = 0, there is 1 element in the prefix and 3 distinct elements in the suffix. Thus, diff[0] = 1 - 3 = -2.\nFor index i = 1, there are 2 distinct elements in the prefix and 3 distinct elements in the suffix. Thus, diff[1] = 2 - 3 = -1.\nFor index i = 2, there are 2 distinct elements in the prefix and 2 distinct elements in the suffix. Thus, diff[2] = 2 - 2 = 0.\nFor index i = 3, there are 3 distinct elements in the prefix and 1 distinct element in the suffix. Thus, diff[3] = 3 - 1 = 2.\nFor index i = 4, there are 3 distinct elements in the prefix and no elements in the suffix. Thus, diff[4] = 3 - 0 = 3.\n\n \nConstraints:\n\n1 <= n == nums.length <= 50\n1 <= nums[i] <= 50",
+        "platform": "leetcode",
+        "question_id": "2777",
+        "contest_id": "weekly-contest-344",
+        "contest_date": "2023-05-07T00:00:00",
+        "starter_code": "class Solution:\n    def distinctDifferenceArray(self, nums: List[int]) -> List[int]:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "semi-ordered-permutation",
+        "question_content": "You are given a 0-indexed permutation of n integers nums.\nA permutation is called semi-ordered if the first number equals 1 and the last number equals n. You can perform the below operation as many times as you want until you make nums a semi-ordered permutation:\n\nPick two adjacent elements in nums, then swap them.\n\nReturn the minimum number of operations to make nums a semi-ordered permutation.\nA permutation is a sequence of integers from 1 to n of length n containing each number exactly once.\n \nExample 1:\n\nInput: nums = [2,1,4,3]\nOutput: 2\nExplanation: We can make the permutation semi-ordered using these sequence of operations: \n1 - swap i = 0 and j = 1. The permutation becomes [1,2,4,3].\n2 - swap i = 2 and j = 3. The permutation becomes [1,2,3,4].\nIt can be proved that there is no sequence of less than two operations that make nums a semi-ordered permutation. \n\nExample 2:\n\nInput: nums = [2,4,1,3]\nOutput: 3\nExplanation: We can make the permutation semi-ordered using these sequence of operations:\n1 - swap i = 1 and j = 2. The permutation becomes [2,1,4,3].\n2 - swap i = 0 and j = 1. The permutation becomes [1,2,4,3].\n3 - swap i = 2 and j = 3. The permutation becomes [1,2,3,4].\nIt can be proved that there is no sequence of less than three operations that make nums a semi-ordered permutation.\n\nExample 3:\n\nInput: nums = [1,3,4,2,5]\nOutput: 0\nExplanation: The permutation is already a semi-ordered permutation.\n\n \nConstraints:\n\n2 <= nums.length == n <= 50\n1 <= nums[i] <= 50\nnums is a permutation.",
+        "platform": "leetcode",
+        "question_id": "2785",
+        "contest_id": "weekly-contest-348",
+        "contest_date": "2023-06-04T00:00:00",
+        "starter_code": "class Solution:\n    def semiOrderedPermutation(self, nums: List[int]) -> int:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "find-the-losers-of-the-circular-game",
+        "question_content": "There are n friends that are playing a game. The friends are sitting in a circle and are numbered from 1 to n in clockwise order. More formally, moving clockwise from the i^th friend brings you to the (i+1)^th friend for 1 <= i < n, and moving clockwise from the n^th friend brings you to the 1^st friend.\nThe rules of the game are as follows:\n1^st friend receives the ball.\n\nAfter that, 1^st friend passes it to the friend who is k steps away from them in the clockwise direction.\nAfter that, the friend who receives the ball should pass it to the friend who is 2 * k steps away from them in the clockwise direction.\nAfter that, the friend who receives the ball should pass it to the friend who is 3 * k steps away from them in the clockwise direction, and so on and so forth.\n\nIn other words, on the i^th turn, the friend holding the ball should pass it to the friend who is i * k steps away from them in the clockwise direction.\nThe game is finished when some friend receives the ball for the second time.\nThe losers of the game are friends who did not receive the ball in the entire game.\nGiven the number of friends, n, and an integer k, return the array answer, which contains the losers of the game in the ascending order.\n \nExample 1:\n\nInput: n = 5, k = 2\nOutput: [4,5]\nExplanation: The game goes as follows:\n1) Start at 1^st friend and pass the ball to the friend who is 2 steps away from them - 3^rd friend.\n2) 3^rd friend passes the ball to the friend who is 4 steps away from them - 2^nd friend.\n3) 2^nd friend passes the ball to the friend who is 6 steps away from them  - 3^rd friend.\n4) The game ends as 3^rd friend receives the ball for the second time.\n\nExample 2:\n\nInput: n = 4, k = 4\nOutput: [2,3,4]\nExplanation: The game goes as follows:\n1) Start at the 1^st friend and pass the ball to the friend who is 4 steps away from them - 1^st friend.\n2) The game ends as 1^st friend receives the ball for the second time.\n\n \nConstraints:\n\n1 <= k <= n <= 50",
+        "platform": "leetcode",
+        "question_id": "2791",
+        "contest_id": "weekly-contest-345",
+        "contest_date": "2023-05-14T00:00:00",
+        "starter_code": "class Solution:\n    def circularGameLosers(self, n: int, k: int) -> List[int]:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "minimum-string-length-after-removing-substrings",
+        "question_content": "You are given a string s consisting only of uppercase English letters.\nYou can apply some operations to this string where, in one operation, you can remove any occurrence of one of the substrings \"AB\" or \"CD\" from s.\nReturn the minimum possible length of the resulting string that you can obtain.\nNote that the string concatenates after removing the substring and could produce new \"AB\" or \"CD\" substrings.\n \nExample 1:\n\nInput: s = \"ABFCACDB\"\nOutput: 2\nExplanation: We can do the following operations:\n- Remove the substring \"ABFCACDB\", so s = \"FCACDB\".\n- Remove the substring \"FCACDB\", so s = \"FCAB\".\n- Remove the substring \"FCAB\", so s = \"FC\".\nSo the resulting length of the string is 2.\nIt can be shown that it is the minimum length that we can obtain.\nExample 2:\n\nInput: s = \"ACBBD\"\nOutput: 5\nExplanation: We cannot do any operations on the string so the length remains the same.\n\n \nConstraints:\n\n1 <= s.length <= 100\ns consists only of uppercase English letters.",
+        "platform": "leetcode",
+        "question_id": "2800",
+        "contest_id": "weekly-contest-346",
+        "contest_date": "2023-05-21T00:00:00",
+        "starter_code": "class Solution:\n    def minLength(self, s: str) -> int:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "find-the-maximum-achievable-number",
+        "question_content": "You are given two integers, num and t.\nAn integer x is called achievable if it can become equal to num after applying the following operation no more than t times:\n\nIncrease or decrease x by 1, and simultaneously increase or decrease num by 1.\n\nReturn the maximum possible achievable number. It can be proven that there exists at least one achievable number.\n \nExample 1:\n\nInput: num = 4, t = 1\nOutput: 6\nExplanation: The maximum achievable number is x = 6; it can become equal to num after performing this operation:\n1- Decrease x by 1, and increase num by 1. Now, x = 5 and num = 5. \nIt can be proven that there is no achievable number larger than 6.\n\n\nExample 2:\n\nInput: num = 3, t = 2\nOutput: 7\nExplanation: The maximum achievable number is x = 7; after performing these operations, x will equal num: \n1- Decrease x by 1, and increase num by 1. Now, x = 6 and num = 4.\n2- Decrease x by 1, and increase num by 1. Now, x = 5 and num = 5.\nIt can be proven that there is no achievable number larger than 7.\n\n \nConstraints:\n\n1 <= num, t <= 50",
+        "platform": "leetcode",
+        "question_id": "2812",
+        "contest_id": "weekly-contest-353",
+        "contest_date": "2023-07-09T00:00:00",
+        "starter_code": "class Solution:\n    def theMaximumAchievableX(self, num: int, t: int) -> int:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "lexicographically-smallest-palindrome",
+        "question_content": "You are given a string s consisting of lowercase English letters, and you are allowed to perform operations on it. In one operation, you can replace a character in s with another lowercase English letter.\nYour task is to make s a palindrome with the minimum number of operations possible. If there are multiple palindromes that can be made using the minimum number of operations, make the lexicographically smallest one.\nA string a is lexicographically smaller than a string b (of the same length) if in the first position where a and b differ, string a has a letter that appears earlier in the alphabet than the corresponding letter in b.\nReturn the resulting palindrome string.\n \nExample 1:\n\nInput: s = \"egcfe\"\nOutput: \"efcfe\"\nExplanation: The minimum number of operations to make \"egcfe\" a palindrome is 1, and the lexicographically smallest palindrome string we can get by modifying one character is \"efcfe\", by changing 'g'.\n\nExample 2:\n\nInput: s = \"abcd\"\nOutput: \"abba\"\nExplanation: The minimum number of operations to make \"abcd\" a palindrome is 2, and the lexicographically smallest palindrome string we can get by modifying two characters is \"abba\".\n\nExample 3:\n\nInput: s = \"seven\"\nOutput: \"neven\"\nExplanation: The minimum number of operations to make \"seven\" a palindrome is 1, and the lexicographically smallest palindrome string we can get by modifying one character is \"neven\".\n\n \nConstraints:\n\n1 <= s.length <= 1000\ns consists of only lowercase English letters.",
+        "platform": "leetcode",
+        "question_id": "2816",
+        "contest_id": "weekly-contest-346",
+        "contest_date": "2023-05-21T00:00:00",
+        "starter_code": "class Solution:\n    def makeSmallestPalindrome(self, s: str) -> str:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "remove-trailing-zeros-from-a-string",
+        "question_content": "Given a positive integer num represented as a string, return the integer num without trailing zeros as a string.\n \nExample 1:\n\nInput: num = \"51230100\"\nOutput: \"512301\"\nExplanation: Integer \"51230100\" has 2 trailing zeros, we remove them and return integer \"512301\".\n\nExample 2:\n\nInput: num = \"123\"\nOutput: \"123\"\nExplanation: Integer \"123\" has no trailing zeros, we return integer \"123\".\n\n \nConstraints:\n\n1 <= num.length <= 1000\nnum consists of only digits.\nnum doesn't have any leading zeros.",
+        "platform": "leetcode",
+        "question_id": "2819",
+        "contest_id": "weekly-contest-347",
+        "contest_date": "2023-05-28T00:00:00",
+        "starter_code": "class Solution:\n    def removeTrailingZeros(self, num: str) -> str:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "check-if-the-number-is-fascinating",
+        "question_content": "You are given an integer n that consists of exactly 3 digits.\nWe call the number n fascinating if, after the following modification, the resulting number contains all the digits from 1 to 9 exactly once and does not contain any 0's:\n\nConcatenate n with the numbers 2 * n and 3 * n.\n\nReturn true if n is fascinating, or false otherwise.\nConcatenating two numbers means joining them together. For example, the concatenation of 121 and 371 is 121371.\n \nExample 1:\n\nInput: n = 192\nOutput: true\nExplanation: We concatenate the numbers n = 192 and 2 * n = 384 and 3 * n = 576. The resulting number is 192384576. This number contains all the digits from 1 to 9 exactly once.\n\nExample 2:\n\nInput: n = 100\nOutput: false\nExplanation: We concatenate the numbers n = 100 and 2 * n = 200 and 3 * n = 300. The resulting number is 100200300. This number does not satisfy any of the conditions.\n\n \nConstraints:\n\n100 <= n <= 999",
+        "platform": "leetcode",
+        "question_id": "2824",
+        "contest_id": "biweekly-contest-106",
+        "contest_date": "2023-06-10T00:00:00",
+        "starter_code": "class Solution:\n    def isFascinating(self, n: int) -> bool:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "minimize-string-length",
+        "question_content": "Given a 0-indexed string s, repeatedly perform the following operation any number of times:\n\nChoose an index i in the string, and let c be the character in position i. Delete the closest occurrence of c to the left of i (if any) and the closest occurrence of c to the right of i (if any).\n\nYour task is to minimize the length of s by performing the above operation any number of times.\nReturn an integer denoting the length of the minimized string.\n \nExample 1:\n\nInput: s = \"aaabc\"\nOutput: 3\nExplanation: In this example, s is \"aaabc\". We can start by selecting the character 'a' at index 1. We then remove the closest 'a' to the left of index 1, which is at index 0, and the closest 'a' to the right of index 1, which is at index 2. After this operation, the string becomes \"abc\". Any further operation we perform on the string will leave it unchanged. Therefore, the length of the minimized string is 3.\nExample 2:\n\nInput: s = \"cbbd\"\nOutput: 3\nExplanation: For this we can start with character 'b' at index 1. There is no occurrence of 'b' to the left of index 1, but there is one to the right at index 2, so we delete the 'b' at index 2. The string becomes \"cbd\" and further operations will leave it unchanged. Hence, the minimized length is 3. \n\nExample 3:\n\nInput: s = \"dddaaa\"\nOutput: 2\nExplanation: For this, we can start with the character 'd' at index 1. The closest occurrence of a 'd' to its left is at index 0, and the closest occurrence of a 'd' to its right is at index 2. We delete both index 0 and 2, so the string becomes \"daaa\". In the new string, we can select the character 'a' at index 2. The closest occurrence of an 'a' to its left is at index 1, and the closest occurrence of an 'a' to its right is at index 3. We delete both of them, and the string becomes \"da\". We cannot minimize this further, so the minimized length is 2.\n\n \n \nConstraints:\n\n1 <= s.length <= 100\ns contains only lowercase English letters",
+        "platform": "leetcode",
+        "question_id": "2825",
+        "contest_id": "weekly-contest-348",
+        "contest_date": "2023-06-04T00:00:00",
+        "starter_code": "class Solution:\n    def minimizedStringLength(self, s: str) -> int:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "number-of-beautiful-pairs",
+        "question_content": "You are given a 0-indexed integer array nums. A pair of indices i, j where 0 <= i < j < nums.length is called beautiful if the first digit of nums[i] and the last digit of nums[j] are coprime.\nReturn the total number of beautiful pairs in nums.\nTwo integers x and y are coprime if there is no integer greater than 1 that divides both of them. In other words, x and y are coprime if gcd(x, y) == 1, where gcd(x, y) is the greatest common divisor of x and y.\n \nExample 1:\n\nInput: nums = [2,5,1,4]\nOutput: 5\nExplanation: There are 5 beautiful pairs in nums:\nWhen i = 0 and j = 1: the first digit of nums[0] is 2, and the last digit of nums[1] is 5. We can confirm that 2 and 5 are coprime, since gcd(2,5) == 1.\nWhen i = 0 and j = 2: the first digit of nums[0] is 2, and the last digit of nums[2] is 1. Indeed, gcd(2,1) == 1.\nWhen i = 1 and j = 2: the first digit of nums[1] is 5, and the last digit of nums[2] is 1. Indeed, gcd(5,1) == 1.\nWhen i = 1 and j = 3: the first digit of nums[1] is 5, and the last digit of nums[3] is 4. Indeed, gcd(5,4) == 1.\nWhen i = 2 and j = 3: the first digit of nums[2] is 1, and the last digit of nums[3] is 4. Indeed, gcd(1,4) == 1.\nThus, we return 5.\n\nExample 2:\n\nInput: nums = [11,21,12]\nOutput: 2\nExplanation: There are 2 beautiful pairs:\nWhen i = 0 and j = 1: the first digit of nums[0] is 1, and the last digit of nums[1] is 1. Indeed, gcd(1,1) == 1.\nWhen i = 0 and j = 2: the first digit of nums[0] is 1, and the last digit of nums[2] is 2. Indeed, gcd(1,2) == 1.\nThus, we return 2.\n\n \nConstraints:\n\n2 <= nums.length <= 100\n1 <= nums[i] <= 9999\nnums[i] % 10 != 0",
+        "platform": "leetcode",
+        "question_id": "2831",
+        "contest_id": "weekly-contest-351",
+        "contest_date": "2023-06-25T00:00:00",
+        "starter_code": "class Solution:\n    def countBeautifulPairs(self, nums: List[int]) -> int:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    },
+    {
+        "question_title": "sum-of-squares-of-special-elements",
+        "question_content": "You are given a 1-indexed integer array nums of length n.\nAn element nums[i] of nums is called special if i divides n, i.e. n % i == 0.\nReturn the sum of the squares of all special elements of nums.\n \nExample 1:\n\nInput: nums = [1,2,3,4]\nOutput: 21\nExplanation: There are exactly 3 special elements in nums: nums[1] since 1 divides 4, nums[2] since 2 divides 4, and nums[4] since 4 divides 4. \nHence, the sum of the squares of all special elements of nums is nums[1] * nums[1] + nums[2] * nums[2] + nums[4] * nums[4] = 1 * 1 + 2 * 2 + 4 * 4 = 21.  \n\nExample 2:\n\nInput: nums = [2,7,1,19,18,3]\nOutput: 63\nExplanation: There are exactly 4 special elements in nums: nums[1] since 1 divides 6, nums[2] since 2 divides 6, nums[3] since 3 divides 6, and nums[6] since 6 divides 6. \nHence, the sum of the squares of all special elements of nums is nums[1] * nums[1] + nums[2] * nums[2] + nums[3] * nums[3] + nums[6] * nums[6] = 2 * 2 + 7 * 7 + 1 * 1 + 3 * 3 = 63. \n\n \nConstraints:\n\n1 <= nums.length == n <= 50\n1 <= nums[i] <= 50",
+        "platform": "leetcode",
+        "question_id": "2844",
+        "contest_id": "weekly-contest-354",
+        "contest_date": "2023-07-16T00:00:00",
+        "starter_code": "class Solution:\n    def sumOfSquares(self, nums: List[int]) -> int:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            "```python\nfrom typing import List\n\nclass Solution:\n    def sumOfSquares(self, nums: List[int]) -> int:\n        n = len(nums)\n        return sum(nums[i - 1] ** 2 for i in range(1, n + 1) if n % i == 0)\n```"
+        ],
+        "code_list": [
+            "from typing import List\n\nclass Solution:\n    def sumOfSquares(self, nums: List[int]) -> int:\n        n = len(nums)\n        return sum(nums[i - 1] ** 2 for i in range(1, n + 1) if n % i == 0)"
+        ],
+        "graded_list": [
+            true
+        ],
+        "pass@1": 1.0,
+        "metadata": [
+            "{\"execution time\": 4.220008850097656e-05}"
+        ]
+    },
+    {
+        "question_title": "find-maximum-number-of-string-pairs",
+        "question_content": "You are given a 0-indexed array words consisting of distinct strings.\nThe string words[i] can be paired with the string words[j] if:\n\nThe string words[i] is equal to the reversed string of words[j].\n0 <= i < j < words.length.\n\nReturn the maximum number of pairs that can be formed from the array words.\nNote that each string can belong in at most one pair.\n \nExample 1:\n\nInput: words = [\"cd\",\"ac\",\"dc\",\"ca\",\"zz\"]\nOutput: 2\nExplanation: In this example, we can form 2 pair of strings in the following way:\n- We pair the 0^th string with the 2^nd string, as the reversed string of word[0] is \"dc\" and is equal to words[2].\n- We pair the 1^st string with the 3^rd string, as the reversed string of word[1] is \"ca\" and is equal to words[3].\nIt can be proven that 2 is the maximum number of pairs that can be formed.\nExample 2:\n\nInput: words = [\"ab\",\"ba\",\"cc\"]\nOutput: 1\nExplanation: In this example, we can form 1 pair of strings in the following way:\n- We pair the 0^th string with the 1^st string, as the reversed string of words[1] is \"ab\" and is equal to words[0].\nIt can be proven that 1 is the maximum number of pairs that can be formed.\n\nExample 3:\n\nInput: words = [\"aa\",\"ab\"]\nOutput: 0\nExplanation: In this example, we are unable to form any pair of strings.\n\n \nConstraints:\n\n1 <= words.length <= 50\nwords[i].length == 2\nwords consists of distinct strings.\nwords[i] contains only lowercase English letters.",
+        "platform": "leetcode",
+        "question_id": "2847",
+        "contest_id": "biweekly-contest-107",
+        "contest_date": "2023-06-24T00:00:00",
+        "starter_code": "class Solution:\n    def maximumNumberOfStringPairs(self, words: List[str]) -> int:\n        ",
+        "difficulty": "easy",
+        "output_list": [
+            ""
+        ],
+        "code_list": [
+            ""
+        ],
+        "graded_list": [
+            false
+        ],
+        "pass@1": 0.0,
+        "metadata": [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    }
+]

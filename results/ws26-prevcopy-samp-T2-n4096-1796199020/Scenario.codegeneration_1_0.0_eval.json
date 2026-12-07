@@ -1,0 +1,354 @@
+[
+    {
+        "pass@1": 0.65,
+        "detail": {
+            "pass@1": {
+                "0": 1.0,
+                "1": 1.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 1.0,
+                "6": 1.0,
+                "7": 1.0,
+                "8": 0.0,
+                "9": 1.0,
+                "10": 1.0,
+                "11": 0.0,
+                "12": 1.0,
+                "13": 1.0,
+                "14": 0.0,
+                "15": 1.0,
+                "16": 0.0,
+                "17": 1.0,
+                "18": 1.0,
+                "19": 1.0
+            }
+        }
+    },
+    {
+        "0": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "1": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "2": [
+            [
+                -4
+            ]
+        ],
+        "3": [
+            [
+                -4
+            ]
+        ],
+        "4": [
+            [
+                -4
+            ]
+        ],
+        "5": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "6": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "7": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "8": [
+            [
+                false
+            ]
+        ],
+        "9": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "10": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "11": [
+            [
+                -4
+            ]
+        ],
+        "12": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "13": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "14": [
+            [
+                -4
+            ]
+        ],
+        "15": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "16": [
+            [
+                -4
+            ]
+        ],
+        "17": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "18": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "19": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ]
+    },
+    [
+        [
+            "{\"execution time\": 0.012287616729736328}"
+        ],
+        [
+            "{\"execution time\": 0.305922269821167}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)\"}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)\"}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)\"}"
+        ],
+        [
+            "{\"execution time\": 0.031697988510131836}"
+        ],
+        [
+            "{\"execution time\": 9.989738464355469e-05}"
+        ],
+        [
+            "{\"execution time\": 1.9550323486328125e-05}"
+        ],
+        [
+            "{\"output\": \"[-2, 0, 2, 4, 5]\", \"inputs\": \"[[1, 2, 3, 4, 5]]\", \"expected\": \"[-3, -1, 1, 3, 5]\", \"error_code\": -2, \"error_message\": \"Wrong Answer\"}"
+        ],
+        [
+            "{\"execution time\": 1.6450881958007812e-05}"
+        ],
+        [
+            "{\"execution time\": 3.790855407714844e-05}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ],
+        [
+            "{\"execution time\": 7.3909759521484375e-06}"
+        ],
+        [
+            "{\"execution time\": 0.0004620552062988281}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ],
+        [
+            "{\"execution time\": 2.9802322387695312e-05}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ],
+        [
+            "{\"execution time\": 0.0015139579772949219}"
+        ],
+        [
+            "{\"execution time\": 3.0279159545898438e-05}"
+        ],
+        [
+            "{\"execution time\": 5.817413330078125e-05}"
+        ]
+    ]
+]

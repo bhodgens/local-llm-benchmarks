@@ -1,0 +1,16 @@
+ws53x-T3mtp-p3 side=off T=3 p3 rc=0 path=posmask off
+ws53x-T3mtp-p3 side=on T=3 p3 rc=0 path=posmask on
+T3mtp-p3 DIFFER bytes=
+ws53x-T1mtp-p1 side=off T=1 p1 rc=0 path=posmask off
+ws53x-T1mtp-p1 side=on T=1 p1 rc=0 path=posmask on
+T1mtp-p1 DIFFER bytes=
+ws53x-T1mtp-p2 side=off T=1 p2 rc=0 path=posmask off
+ws53x-T1mtp-p2 side=on T=1 p2 rc=0 path=posmask on
+T1mtp-p2 DIFFER bytes=
+ws53x-T1mtp-p3 side=off T=1 p3 rc=0 path=posmask off
+ws53x-T1mtp-p3 side=on T=1 p3 rc=0 path=posmask on
+T1mtp-p3 DIFFER bytes=
+ws53x-det-A side=on T=2 p1 rc=0 path=posmask on
+ws53x-det-B side=on T=2 p1 rc=0 path=posmask on
+det: DIFFER across repeats
+WS53-MATRIX-REST DONE

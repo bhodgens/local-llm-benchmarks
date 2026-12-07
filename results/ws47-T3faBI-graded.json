@@ -1,0 +1,27 @@
+{
+ "tag": "T3faBI",
+ "pass@1": 0.65,
+ "pass_count": 13,
+ "per_q": {
+  "1873_A": true,
+  "1873_B": true,
+  "1873_D": false,
+  "1883_B": false,
+  "1883_C": false,
+  "1899_A": false,
+  "2727": true,
+  "2756": true,
+  "2777": false,
+  "2785": false,
+  "2791": false,
+  "2800": true,
+  "2812": true,
+  "2816": true,
+  "2819": true,
+  "2824": true,
+  "2825": true,
+  "2831": true,
+  "2844": true,
+  "2847": true
+ }
+}

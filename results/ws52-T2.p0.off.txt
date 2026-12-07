@@ -1,0 +1,48 @@
+
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12325-5eb7abe69
+model      : /home/caimlas/models/looped-omega0-vendorhead.gguf
+ftype      : PTQ1_0 - 1.75 bpw ternary (group 128)
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> The quick brown fox jumps
+
+[Start thinking]
+
+The user has sent "The quick brown fox jumps" which is the beginning of the famous pangram "The quick brown fox jumps over the lazy dog." This is a very short, incomplete sentence. They might be:
+
+1. Testing if I'll complete the pangram
+2. Just typing something casually
+3. Wanting me to continue the sentence
+4. Starting a conversation
+
+The most natural and helpful response would be to complete the well-known pangram, since it's so iconic and the user clearly started it. I'll complete it and maybe add a brief note about what it is.
+[End thinking]
+
+over the lazy dog. 🐕
+
+That's the classic English pangram — it contains every letter of the alphabet, which makes it useful for testing fonts, keyboards, and typing practice.
+
+Were you going somewhere with that, or just testing the waters?
+
+
+
+Exiting...

@@ -1,0 +1,3 @@
+cell,label,model,passes,mtp,n,prefill_tps_med,prefill_tps_spread,decode_tps_med,decode_tps_spread,decode_wall_s_med,decode_wall_s_spread,ms_per_token_med,accept_med,accept_spread,meanlen_med,ms_per_step_derived
+c11,"DIAG looped T=3 + vendor head, MTP on",looped-plus-vendorhead2.gguf,3,True,9,85.6,42.6-152.6,15.84,14.13-17.52,16.158,14.61-18.11,63.1,0.6977,0.644-0.752,3.08,194.4
+c12,"DIAG looped T=1 + our head, n_max from WS9_NMAX",looped-omega0.gguf,1,True,9,112.7,54.4-203.3,13.82,13.16-14.12,18.521,18.13-19.45,72.3,0.8032,0.772-0.827,1.8,130.2

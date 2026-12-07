@@ -1,0 +1,116 @@
+posmaskOFF iter 1 rc=0 2026-12-04T23:04:48+00:00
+posmaskOFF iter 2 rc=0 2026-12-04T23:05:00+00:00
+posmaskOFF iter 3 rc=0 2026-12-04T23:05:12+00:00
+posmaskOFF iter 4 rc=0 2026-12-04T23:05:25+00:00
+posmaskOFF iter 5 rc=0 2026-12-04T23:05:38+00:00
+posmaskOFF iter 6 rc=0 2026-12-04T23:05:49+00:00
+posmaskOFF iter 7 rc=0 2026-12-04T23:06:01+00:00
+posmaskOFF iter 8 rc=0 2026-12-04T23:06:14+00:00
+posmaskOFF iter 9 rc=0 2026-12-04T23:06:27+00:00
+posmaskOFF iter 10 rc=0 2026-12-04T23:06:40+00:00
+posmaskOFF iter 11 rc=0 2026-12-04T23:06:53+00:00
+posmaskOFF iter 12 rc=0 2026-12-04T23:07:07+00:00
+posmaskOFF iter 13 rc=0 2026-12-04T23:07:20+00:00
+posmaskOFF iter 14 rc=0 2026-12-04T23:07:31+00:00
+posmaskOFF iter 15 rc=0 2026-12-04T23:07:42+00:00
+posmaskOFF iter 16 rc=0 2026-12-04T23:07:55+00:00
+posmaskOFF iter 17 rc=0 2026-12-04T23:08:08+00:00
+posmaskOFF iter 18 rc=0 2026-12-04T23:08:21+00:00
+posmaskOFF iter 19 rc=0 2026-12-04T23:08:34+00:00
+posmaskOFF iter 20 rc=0 2026-12-04T23:08:47+00:00
+posmaskOFF iter 21 rc=0 2026-12-04T23:08:59+00:00
+posmaskOFF iter 22 rc=0 2026-12-04T23:09:13+00:00
+posmaskOFF iter 23 rc=0 2026-12-04T23:09:26+00:00
+posmaskOFF iter 24 rc=0 2026-12-04T23:09:38+00:00
+posmaskOFF iter 25 rc=0 2026-12-04T23:09:53+00:00
+POFF-DONE
+noreuse iter 1 rc=0 2026-12-04T23:10:06+00:00
+noreuse iter 2 rc=0 2026-12-04T23:10:21+00:00
+noreuse iter 3 rc=0 2026-12-04T23:10:35+00:00
+noreuse iter 4 rc=0 2026-12-04T23:10:49+00:00
+noreuse iter 5 rc=0 2026-12-04T23:11:03+00:00
+noreuse iter 6 rc=0 2026-12-04T23:11:15+00:00
+noreuse iter 7 rc=0 2026-12-04T23:11:27+00:00
+noreuse iter 8 rc=0 2026-12-04T23:11:41+00:00
+noreuse iter 9 rc=0 2026-12-04T23:11:55+00:00
+noreuse iter 10 rc=0 2026-12-04T23:12:08+00:00
+noreuse iter 11 rc=0 2026-12-04T23:12:22+00:00
+noreuse iter 12 rc=0 2026-12-04T23:12:36+00:00
+noreuse iter 13 rc=0 2026-12-04T23:12:50+00:00
+noreuse iter 14 rc=0 2026-12-04T23:13:04+00:00
+noreuse iter 15 rc=0 2026-12-04T23:13:19+00:00
+noreuse iter 16 rc=0 2026-12-04T23:13:35+00:00
+noreuse iter 17 rc=0 2026-12-04T23:13:49+00:00
+noreuse iter 18 rc=0 2026-12-04T23:14:00+00:00
+noreuse iter 19 rc=0 2026-12-04T23:14:14+00:00
+noreuse iter 20 rc=0 2026-12-04T23:14:28+00:00
+noreuse iter 21 rc=0 2026-12-04T23:14:42+00:00
+noreuse iter 22 rc=0 2026-12-04T23:14:55+00:00
+noreuse iter 23 rc=0 2026-12-04T23:15:08+00:00
+noreuse iter 24 rc=0 2026-12-04T23:15:21+00:00
+noreuse iter 25 rc=0 2026-12-04T23:15:34+00:00
+NOREUSE-DONE
+nobi iter 1 rc=0 2026-12-04T23:15:47+00:00
+nobi iter 2 rc=0 2026-12-04T23:15:59+00:00
+nobi iter 3 rc=0 2026-12-04T23:16:12+00:00
+nobi iter 4 rc=0 2026-12-04T23:16:25+00:00
+nobi iter 5 rc=0 2026-12-04T23:16:38+00:00
+nobi iter 6 rc=0 2026-12-04T23:16:50+00:00
+nobi iter 7 rc=0 2026-12-04T23:17:02+00:00
+nobi iter 8 rc=0 2026-12-04T23:17:13+00:00
+nobi iter 9 rc=0 2026-12-04T23:17:27+00:00
+nobi iter 10 rc=0 2026-12-04T23:17:39+00:00
+nobi iter 11 rc=0 2026-12-04T23:17:51+00:00
+nobi iter 12 rc=0 2026-12-04T23:18:05+00:00
+nobi iter 13 rc=0 2026-12-04T23:18:17+00:00
+nobi iter 14 rc=0 2026-12-04T23:18:30+00:00
+nobi iter 15 rc=0 2026-12-04T23:18:43+00:00
+nobi iter 16 rc=0 2026-12-04T23:18:57+00:00
+nobi iter 17 rc=0 2026-12-04T23:19:12+00:00
+nobi iter 18 rc=0 2026-12-04T23:19:25+00:00
+nobi iter 19 rc=0 2026-12-04T23:19:38+00:00
+nobi iter 20 rc=0 2026-12-04T23:19:51+00:00
+NOBI-DONE
+vlog iter 1 rc=0 bytes=2297 2026-12-04T23:20:06+00:00
+vlog iter 2 rc=0 bytes=2297 2026-12-04T23:20:25+00:00
+vlog iter 3 rc=0 bytes=2291 2026-12-04T23:20:36+00:00
+vlog iter 4 rc=0 bytes=2289 2026-12-04T23:20:48+00:00
+vlog iter 5 rc=0 bytes=2289 2026-12-04T23:20:59+00:00
+vlog iter 6 rc=0 bytes=2293 2026-12-04T23:21:11+00:00
+vlog iter 7 rc=0 bytes=2309 2026-12-04T23:21:23+00:00
+vlog iter 8 rc=0 bytes=2289 2026-12-04T23:21:35+00:00
+vlog iter 9 rc=0 bytes=2317 2026-12-04T23:21:48+00:00
+vlog iter 10 rc=0 bytes=2287 2026-12-04T23:22:00+00:00
+vlog iter 11 rc=0 bytes=2319 2026-12-04T23:22:13+00:00
+vlog iter 12 rc=0 bytes=2289 2026-12-04T23:22:25+00:00
+vlog iter 13 rc=0 bytes=2289 2026-12-04T23:22:37+00:00
+vlog iter 14 rc=0 bytes=2325 2026-12-04T23:22:51+00:00
+vlog iter 15 rc=0 bytes=2313 2026-12-04T23:23:04+00:00
+vlog iter 16 rc=0 bytes=2317 2026-12-04T23:23:19+00:00
+vlog iter 17 rc=0 bytes=2295 2026-12-04T23:23:33+00:00
+vlog iter 18 rc=0 bytes=2293 2026-12-04T23:23:46+00:00
+/home/caimlas/q_vlog.sh: line 6: 80171 Segmentation fault      (core dumped) env -u LLAMA_ATTN_POS_MASK_DISABLE CUDA_VISIBLE_DEVICES=0 GGML_CUDA_BATCH_INVARIANT=1 LLAMA_LOOPED_PASSES=3 build/bin/llama-cli -m "$MODEL" -p 'def solve(n):' -ngl 999 -c 8192 -n 256 --temp 0 --seed 42 -fa on --single-turn --no-display-prompt --no-context-shift --spec-type draft-mtp -v > "$R/vlog_$i.out" 2> "$R/vlog_$i.log"
+vlog iter 19 rc=139 bytes=2075 2026-12-04T23:23:58+00:00
+CRASH-CAPTURED-ITER-19
+vlog iter 20 rc=0 bytes=2297 2026-12-04T23:24:11+00:00
+vlog iter 21 rc=0 bytes=2289 2026-12-04T23:24:25+00:00
+vlog iter 22 rc=0 bytes=2289 2026-12-04T23:24:37+00:00
+vlog iter 23 rc=0 bytes=2295 2026-12-04T23:24:50+00:00
+vlog iter 24 rc=0 bytes=2291 2026-12-04T23:25:04+00:00
+vlog iter 25 rc=0 bytes=2295 2026-12-04T23:25:17+00:00
+vlog iter 26 rc=0 bytes=2295 2026-12-04T23:25:30+00:00
+vlog iter 27 rc=0 bytes=2297 2026-12-04T23:25:44+00:00
+vlog iter 28 rc=0 bytes=2293 2026-12-04T23:25:56+00:00
+vlog iter 29 rc=0 bytes=2295 2026-12-04T23:26:10+00:00
+vlog iter 30 rc=0 bytes=2295 2026-12-04T23:26:23+00:00
+vlog iter 31 rc=0 bytes=2297 2026-12-04T23:26:37+00:00
+vlog iter 32 rc=0 bytes=2291 2026-12-04T23:26:50+00:00
+vlog iter 33 rc=0 bytes=2295 2026-12-04T23:27:04+00:00
+vlog iter 34 rc=0 bytes=2303 2026-12-04T23:27:17+00:00
+vlog iter 35 rc=0 bytes=2299 2026-12-04T23:27:31+00:00
+vlog iter 36 rc=0 bytes=2299 2026-12-04T23:27:43+00:00
+vlog iter 37 rc=0 bytes=2311 2026-12-04T23:27:57+00:00
+vlog iter 38 rc=0 bytes=2297 2026-12-04T23:28:11+00:00
+vlog iter 39 rc=0 bytes=2295 2026-12-04T23:28:25+00:00
+vlog iter 40 rc=0 bytes=2297 2026-12-04T23:28:39+00:00
+VLOG-DONE

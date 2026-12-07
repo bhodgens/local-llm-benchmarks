@@ -1,0 +1,8 @@
+{"q": "1873_A", "tag": "pz-nograp-hatch", "sec": 246.7, "wall": "", "pos": -1, "sha16": "edc4b33ea96b3698", "poison": false, "finish": "stop"}
+{"q": "1873_B", "tag": "pz-nograp-hatch", "sec": 194.4, "wall": "", "pos": -1, "sha16": "38ca3894026b1d96", "poison": false, "finish": "stop"}
+{"q": "1873_D", "tag": "pz-nograp-hatch", "sec": 166.8, "wall": "", "pos": -1, "sha16": "6b3d8cbff1887e9f", "poison": false, "finish": "stop"}
+{"q": "1883_B", "tag": "pz-nograp-hatch", "sec": 200.5, "wall": "", "pos": -1, "sha16": "7354ff73f407602f", "poison": false, "finish": "stop"}
+{"q": "1883_C", "tag": "pz-nograp-hatch", "sec": 132.7, "wall": "", "pos": -1, "sha16": "642728ed3ce74ec4", "poison": false, "finish": "stop"}
+{"q": "1899_A", "tag": "pz-nograp-hatch", "sec": 142.3, "wall": "", "pos": -1, "sha16": "3ce3f68b659327a0", "poison": false, "finish": "stop"}
+{"q": "2727", "tag": "pz-nograp-hatch", "sec": 81.6, "wall": "", "pos": -1, "sha16": "cd9fe49508af17aa", "poison": false, "finish": "stop"}
+{"q": "2756", "tag": "pz-nograp-hatch", "sec": 250.2, "wall": "", "pos": -1, "sha16": "99e1424f17495043", "poison": false, "finish": "length"}

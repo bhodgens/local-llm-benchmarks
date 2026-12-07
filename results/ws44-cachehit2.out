@@ -1,0 +1,6 @@
+REQ1 1873_A: {"finish": "stop", "prompt_n": 586, "wall": "", "pos": -1, "sha16": "6b99e3099edd7b65", "poison": false, "sec": 30.5}
+REQ2 1873_A+tail: {"finish": "length", "prompt_n": 601, "wall": "", "pos": -1, "sha16": "9812d22e8b06a7ba", "poison": false, "sec": 5.9}
+found-better-prompt: 0
+scrubbed: 0
+sanitized(ws40): 0
+CACHEHIT2 DONE

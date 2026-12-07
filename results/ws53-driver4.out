@@ -1,0 +1,10 @@
+ch-T3-p0 side=off T=3 p0 rc=0 path=posmask off
+ch-T3-p0 side=on T=3 p0 rc=0 path=posmask on
+chain-T3-p0 DIFFER byte 1534
+ch-T3-p1 side=off T=3 p1 rc=0 path=posmask off
+ch-T3-p1 side=on T=3 p1 rc=0 path=posmask on
+chain-T3-p1 DIFFER byte 2244
+ch-T3-p2 side=off T=3 p2 rc=0 path=posmask off
+ch-T3-p2 side=on T=3 p2 rc=0 path=posmask on
+chain-T3-p2 DIFFER byte 1209
+WS53-CHAIN DONE

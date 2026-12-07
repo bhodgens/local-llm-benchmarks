@@ -1,0 +1,7 @@
+{"q": "1873_A", "T": 3, "finish": "stop", "wall": "", "pos": -1, "pos0_poison": false, "sha16": "ce64b3004d5b00fd", "sec": 19.5}
+{"q": "1873_D", "T": 3, "finish": "stop", "wall": "", "pos": -1, "pos0_poison": false, "sha16": "adcfb79d5be6df5c", "sec": 42.9}
+{"q": "1883_B", "T": 3, "finish": "length", "wall": "3", "pos": 6944, "pos0_poison": false, "sha16": "bb56ba1966f419dd", "sec": 99.2}
+{"q": "2727", "T": 3, "finish": "stop", "wall": "", "pos": -1, "pos0_poison": false, "sha16": "6b91975cdf7f1365", "sec": 7.2}
+{"q": "2756", "T": 3, "finish": "stop", "wall": "", "pos": -1, "pos0_poison": false, "sha16": "c9f0672dfb263597", "sec": 10.1}
+T3CHECK DONE
+server killed

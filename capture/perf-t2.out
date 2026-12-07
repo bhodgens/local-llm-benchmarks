@@ -1,0 +1,36 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12275-dc850d71e
+model      : /home/caimlas/models/bonsai-looped-f32.gguf
+ftype      : PTQ1_0 - 1.75 bpw ternary (group 128)
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Explain in detail how a transformer neural network processes an input sequence, from tokenization through embedding, attention, feedforward layers, and final output logits. Include mathematical notation where helpful and discuss multi-head attention mechanics.
+
+[Start thinking]
+
+0 onze61ha on6 on on on66 on6bb on0 on6anana6 first0 on1ha666[ on on1ons4 on6 on
+
+[ Prompt: 34.9 t/s | Generation: 5.5 t/s ]
+
+
+Exiting...

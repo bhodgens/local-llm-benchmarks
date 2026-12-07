@@ -1,0 +1,8 @@
+{"tag": "r-fa-on-f32kv", "T": 2, "fa": "on", "ctk": "f32", "q": "2727", "sec": 12.0, "tok": 473, "finish": "stop", "wall": "", "wall_pos": -1, "sha16": "0dbcdb4a2a1fdcca", "chars": 1816}
+{"tag": "r-fa-on-f32kv", "T": 2, "fa": "on", "ctk": "f32", "q": "2756", "sec": 14.1, "tok": 547, "finish": "stop", "wall": "", "wall_pos": -1, "sha16": "20119084d0163b33", "chars": 2245}
+{"tag": "r-fa-on-f32kv", "T": 2, "fa": "on", "ctk": "f32", "q": "2777", "sec": 26.9, "tok": 1047, "finish": "stop", "wall": "", "wall_pos": -1, "sha16": "390a0b57f23a488b", "chars": 3827}
+{"tag": "r-fa-on-f32kv", "T": 2, "fa": "on", "ctk": "f32", "q": "2785", "sec": 104.9, "tok": 4096, "finish": "length", "wall": "3", "wall_pos": 5922, "sha16": "b225e5b704aaad3e", "chars": 8407}
+{"tag": "r-fa-on-f32kv", "T": 2, "fa": "on", "ctk": "f32", "q": "2791", "sec": 106.3, "tok": 4096, "finish": "length", "wall": "3", "wall_pos": 0, "sha16": "29067356b968f9e2", "chars": 4098}
+{"tag": "r-fa-on-f32kv", "T": 2, "fa": "on", "ctk": "f32", "q": "2800", "sec": 104.1, "tok": 4096, "finish": "length", "wall": "3", "wall_pos": 0, "sha16": "29067356b968f9e2", "chars": 4098}
+{"tag": "r-fa-on-f32kv", "T": 2, "fa": "on", "ctk": "f32", "q": "2812", "sec": 104.8, "tok": 4096, "finish": "length", "wall": "3", "wall_pos": 0, "sha16": "29067356b968f9e2", "chars": 4098}
+{"tag": "r-fa-on-f32kv", "T": 2, "fa": "on", "ctk": "f32", "q": "2844", "sec": 106.6, "tok": 4096, "finish": "length", "wall": "3", "wall_pos": 0, "sha16": "29067356b968f9e2", "chars": 4098}

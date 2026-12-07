@@ -1,0 +1,10 @@
+> The capital of France is
+
+[Start thinking]
+
+The user is asking a simple factual question: "The capital of France is".
+
+[ Prompt: 87.4 t/s | Generation: 60.9 t/s ]
+
+
+Exiting...

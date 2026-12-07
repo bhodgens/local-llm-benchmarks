@@ -1,0 +1,9 @@
+=== probe stock_mtpon Bonsai-PTQ1_0-stock.gguf T=None
+RESULT {"tag": "stock_mtpon", "model": "Bonsai-PTQ1_0-stock.gguf", "passes": null, "gpu0_before": 6514, "peak": 12238, "health": false, "bufs": {"KV": ["512.00"], "RS": ["598.50"], "compute": ["160.02", "48.02"]}, "mtp_loaded": false, "passes_marker": [], "req": {"error": "URLError(ConnectionRefusedError(111, 'Connection refused'))"}, "ckpt": 0, "gpu0_after": 6514}
+=== probe t1_mtpon looped-omega0-vendorhead.gguf T=1
+RESULT {"tag": "t1_mtpon", "model": "looped-omega0-vendorhead.gguf", "passes": 1, "gpu0_before": 6514, "peak": 15242, "health": true, "bufs": {"KV": ["928.00", "32.00"], "RS": ["1047.38"], "compute": ["160.02", "48.02", "130.02", "28.02", "160.02", "48.02", "130.02", "28.02"]}, "mtp_loaded": true, "passes_marker": ["1", "1", "1", "1"], "req": {"completion": 256, "wall_s": 3.9}, "ckpt": 0, "gpu0_after": 15242}
+=== probe t2_mtpon looped-omega0-vendorhead.gguf T=2
+RESULT {"tag": "t2_mtpon", "model": "looped-omega0-vendorhead.gguf", "passes": 2, "gpu0_before": 6514, "peak": 15248, "health": true, "bufs": {"KV": ["928.00", "32.00"], "RS": ["1047.38"], "compute": ["160.02", "48.02", "130.02", "28.02", "160.02", "48.02", "130.02", "28.02"]}, "mtp_loaded": true, "passes_marker": ["2", "2", "2", "2"], "req": {"completion": 256, "wall_s": 4.6}, "ckpt": 0, "gpu0_after": 15248}
+=== probe t3_mtpon looped-omega0-vendorhead.gguf T=3
+RESULT {"tag": "t3_mtpon", "model": "looped-omega0-vendorhead.gguf", "passes": 3, "gpu0_before": 6514, "peak": 15274, "health": true, "bufs": {"KV": ["928.00", "32.00"], "RS": ["1047.38"], "compute": ["180.06", "48.02", "130.02", "28.02", "180.06", "48.02", "130.02", "28.02"]}, "mtp_loaded": true, "passes_marker": ["3", "3", "3", "3"], "req": {"completion": 256, "wall_s": 5.4}, "ckpt": 0, "gpu0_after": 15274}
+WS25 MEM DONE

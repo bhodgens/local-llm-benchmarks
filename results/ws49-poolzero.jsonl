@@ -1,0 +1,8 @@
+{"q": "1873_A", "tag": "poolzero", "err": "Remote end closed connection without response"}
+{"q": "1873_B", "tag": "poolzero", "err": "<urlopen error [Errno 111] Connection refused>"}
+{"q": "1873_D", "tag": "poolzero", "err": "<urlopen error [Errno 111] Connection refused>"}
+{"q": "1883_B", "tag": "poolzero", "err": "<urlopen error [Errno 111] Connection refused>"}
+{"q": "1883_C", "tag": "poolzero", "err": "<urlopen error [Errno 111] Connection refused>"}
+{"q": "1899_A", "tag": "poolzero", "err": "<urlopen error [Errno 111] Connection refused>"}
+{"q": "2727", "tag": "poolzero", "err": "<urlopen error [Errno 111] Connection refused>"}
+{"q": "2756", "tag": "poolzero", "err": "<urlopen error [Errno 111] Connection refused>"}

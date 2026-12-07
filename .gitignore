@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# raw engine/server logs stay local; distilled evidence in results/ is .md/.json
+*.log

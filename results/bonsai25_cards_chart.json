@@ -1,0 +1,89 @@
+{
+ "model": "prism-ml/Ternary-Bonsai-2.5-27B PTQ1_0 (sha 929560ec...)",
+ "bare_llama_bench": {
+  "V100 32GB (PrismML b12218)": {
+   "tg128": 63.79,
+   "pp512": 884.97,
+   "pp2048": 873.19,
+   "pp8192": 821.65
+  },
+  "R9700 32GB (PrismML b12232)": {
+   "tg128": 56.61,
+   "pp512": 952.1,
+   "pp8192": 907.9
+  },
+  "Strix iGPU (PrismML b12232)": {
+   "tg128": 26.74,
+   "pp512": 246.58,
+   "pp2048": 257.1,
+   "pp8192": 281.0
+  }
+ },
+ "served_shallow_bare": {
+  "V100": 61.8,
+  "R9700": 56.89,
+  "iGPU": 25.65
+ },
+ "drafter_lora": {
+  "V100 +DFlash2": {
+   "shallow": 52.0,
+   "at_33k": 112.6,
+   "prefill_8k": 723.5,
+   "accept": 0.47
+  },
+  "V100 +DFlash2 +LoRA": {
+   "shallow": 56.95,
+   "at_33k": 112.45,
+   "prefill_8k": 705.9,
+   "accept": 0.533
+  },
+  "R9700 +DFlash2 n7": {
+   "shallow": 32.54,
+   "accept": 0.276
+  },
+  "R9700 +DFlash2 n4 pmin0": {
+   "shallow": 16.16,
+   "accept": 0.433
+  },
+  "iGPU +DFlash2 +LoRA": {
+   "shallow": 16.0,
+   "at_33k": 36.4,
+   "prefill_8k": 267.5,
+   "accept": 0.445
+  }
+ },
+ "depth_33k": {
+  "note": "V100/iGPU bare rows = prod probes 2026-11-30 (q4_0 KV, 4 slots); R9700 = dedicated window 2026-11-30, all three configs f16 KV -c 65536 -np 1; drafter rows elsewhere f16 KV single-slot",
+  "V100 32GB": {
+   "bare_shallow": 59.1,
+   "bare_33k": 41.0,
+   "dflash2_n7_33k": 112.5,
+   "gain": 2.74
+  },
+  "Strix iGPU": {
+   "bare_shallow": 27.6,
+   "bare_33k": 13.1,
+   "dflash2_n7_33k": 36.4,
+   "gain": 2.78
+  },
+  "R9700 32GB": {
+   "bare_shallow": 57.05,
+   "bare_33k": 47.1,
+   "dflash2_n7_33k": 74.3,
+   "dflash2_n4_33k": 27.2,
+   "gain": 1.58
+  }
+ },
+ "quality_V100": {
+  "plain": {
+   "lcb75": 85.3,
+   "humaneval60": 70.0,
+   "tau2": 0.4667
+  },
+  "+DFlash2 +LoRA": {
+   "lcb75": 78.67,
+   "humaneval60": 96.67,
+   "tau2": 0.2667
+  }
+ }
+}

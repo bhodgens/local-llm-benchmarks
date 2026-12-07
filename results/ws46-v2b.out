@@ -1,0 +1,10 @@
+{"q": "1873_A", "tag": "v2b", "sec": 121.2, "wall": "", "pos": -1, "sha16": "6b99e3099edd7b65", "poison": false, "finish": "stop"}
+{"q": "1873_B", "tag": "v2b", "sec": 79.0, "wall": "", "pos": -1, "sha16": "691cead8d1a78d4f", "poison": false, "finish": "stop"}
+{"q": "1873_D", "tag": "v2b", "sec": 200.3, "wall": "3", "pos": 4588, "sha16": "28dac0c39cf0a81f", "poison": false, "finish": "length"}
+{"q": "1883_B", "tag": "v2b", "sec": 194.1, "wall": "3", "pos": 650, "sha16": "30241da56952b94b", "poison": false, "finish": "length"}
+{"q": "1883_C", "tag": "v2b", "sec": 192.5, "wall": "3", "pos": 504, "sha16": "1b1c2ae8662e7d23", "poison": false, "finish": "length"}
+{"q": "1899_A", "tag": "v2b", "sec": 157.3, "wall": "3", "pos": 1173, "sha16": "e3b8452e4f870b58", "poison": false, "finish": "length"}
+{"q": "2727", "tag": "v2b", "sec": 166.9, "wall": "3", "pos": 2, "sha16": "494aa63fd96e41b2", "poison": false, "finish": "length"}
+{"q": "2756", "tag": "v2b", "sec": 136.4, "wall": "3", "pos": 0, "sha16": "29067356b968f9e2", "poison": true, "finish": "length"}
+WS46 v2b DONE poison=1/8
+server killed

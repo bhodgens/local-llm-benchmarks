@@ -1,0 +1,1 @@
+== posmask GPU parity: ws52-looped-T2 (n=256, ctx=8192, looped T=2 mtp -fa on) ==

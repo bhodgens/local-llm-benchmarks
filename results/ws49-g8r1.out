@@ -1,0 +1,10 @@
+{"q": "1873_A", "tag": "g8r1", "sec": 33.0, "wall": "", "pos": -1, "sha16": "3665e2fc3a5ac7ad", "poison": false, "finish": "stop"}
+{"q": "1873_B", "tag": "g8r1", "sec": 23.6, "wall": "", "pos": -1, "sha16": "98e20f128aae5451", "poison": false, "finish": "stop"}
+{"q": "1873_D", "tag": "g8r1", "sec": 66.0, "wall": "", "pos": -1, "sha16": "aeb2af47c2cd9f63", "poison": false, "finish": "stop"}
+{"q": "1883_B", "tag": "g8r1", "sec": 66.7, "wall": "", "pos": -1, "sha16": "a458a29202ac7146", "poison": false, "finish": "length"}
+{"q": "1883_C", "tag": "g8r1", "sec": 67.3, "wall": "", "pos": -1, "sha16": "348a90950e5a6343", "poison": false, "finish": "length"}
+{"q": "1899_A", "tag": "g8r1", "sec": 42.6, "wall": "", "pos": -1, "sha16": "2799de0eb44179ba", "poison": false, "finish": "stop"}
+{"q": "2727", "tag": "g8r1", "sec": 11.3, "wall": "", "pos": -1, "sha16": "6bf79f0a1b1a05cf", "poison": false, "finish": "stop"}
+{"q": "2756", "tag": "g8r1", "sec": 8.3, "wall": "", "pos": -1, "sha16": "a2eb1acf93c5075a", "poison": false, "finish": "stop"}
+WS49 g8r1 DONE poison=0/8
+server killed

@@ -1,0 +1,10 @@
+{"q": "1873_A", "tag": "f-T3p8", "sec": 16.4, "wall": "", "pos": -1, "sha16": "50f1e811a79533b3", "poison": false, "finish": "stop"}
+{"q": "1873_B", "tag": "f-T3p8", "sec": 28.5, "wall": "", "pos": -1, "sha16": "c1592dc8e27a1d2b", "poison": false, "finish": "stop"}
+{"q": "1873_D", "tag": "f-T3p8", "sec": 76.0, "wall": "", "pos": -1, "sha16": "b6e0f65900e14968", "poison": false, "finish": "length"}
+{"q": "1883_B", "tag": "f-T3p8", "sec": 75.8, "wall": "", "pos": -1, "sha16": "4d6c985cbc96e7df", "poison": false, "finish": "length"}
+{"q": "1883_C", "tag": "f-T3p8", "sec": 73.4, "wall": "", "pos": -1, "sha16": "7e5ef5c7b5baa26a", "poison": false, "finish": "length"}
+{"q": "1899_A", "tag": "f-T3p8", "sec": 52.3, "wall": "", "pos": -1, "sha16": "fd647b212c9a2358", "poison": false, "finish": "stop"}
+{"q": "2727", "tag": "f-T3p8", "sec": 7.0, "wall": "", "pos": -1, "sha16": "6b91975cdf7f1365", "poison": false, "finish": "stop"}
+{"q": "2756", "tag": "f-T3p8", "sec": 8.5, "wall": "", "pos": -1, "sha16": "85ba89f0030366d3", "poison": false, "finish": "stop"}
+WS49 f-T3p8 DONE poison=0/8
+server killed

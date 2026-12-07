@@ -1,0 +1,37 @@
+[
+ {
+  "tag": "stock1c_mtpon",
+  "model": "stock-ws1c.gguf",
+  "passes": null,
+  "gpu0_before": 6514,
+  "peak": 15556,
+  "health": true,
+  "bufs": {
+   "KV": [
+    "512.00",
+    "32.00"
+   ],
+   "RS": [
+    "598.50"
+   ],
+   "compute": [
+    "160.02",
+    "48.02",
+    "130.02",
+    "28.02",
+    "160.02",
+    "48.02",
+    "130.02",
+    "28.02"
+   ]
+  },
+  "mtp_loaded": true,
+  "passes_marker": [],
+  "req": {
+   "completion": 256,
+   "wall_s": 4.6
+  },
+  "ckpt": 0,
+  "gpu0_after": 15556
+ }
+]

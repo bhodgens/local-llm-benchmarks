@@ -1,0 +1,41 @@
+== posmask GPU parity: ws53-stock (n=256, ctx=8192, mtp -fa on) ==
+  ok: p0 identical (posmask ON path active)
+  ok: p1 identical (posmask ON path active)
+  ok: p2 identical (posmask ON path active)
+/home/caimlas/git/posmask-eval/scripts/posmask-parity-gpu.sh: line 51: 52810 Killed                  env "${envargs[@]}" "$CLI" -m "$MODEL" -p "$prompt" -ngl "$NGL" -c "$CTX" -n "$N_PREDICT" --temp 0 --seed 42 -fa on --single-turn -v --no-display-prompt --no-context-shift "${EXTRA[@]}" 2> "$out.log"
+     52811 Done                    | tr -d '\r\b'
+     52812 Done                    | sed -e 's/\x1b\[[0-9;]*[a-zA-Z]//g' -e '/Loading model\.\.\./d' -e '/\[ Prompt:.*t\/s/d' > "$out"
+== posmask GPU parity: ws53-T1 (n=256, ctx=8192, looped T=1 mtp -fa on) ==
+  ok: p0 identical (posmask ON path active)
+  ok: p1 identical (posmask ON path active)
+  ok: p2 identical (posmask ON path active)
+  ok: p3 identical (posmask ON path active)
+parity ws53-T1: 4/4 identical
+== posmask GPU parity: ws53-T2 (n=256, ctx=8192, looped T=2 mtp -fa on) ==
+  ok: p0 identical (posmask ON path active)
+  ok: p1 identical (posmask ON path active)
+  ok: p2 identical (posmask ON path active)
+  ok: p3 identical (posmask ON path active)
+parity ws53-T2: 4/4 identical
+== posmask GPU parity: ws53-T3 (n=256, ctx=8192, looped T=3 mtp -fa on) ==
+  ok: p0 identical (posmask ON path active)
+  ok: p1 identical (posmask ON path active)
+  ok: p2 identical (posmask ON path active)
+  ok: p3 identical (posmask ON path active)
+parity ws53-T3: 4/4 identical
+== posmask GPU parity: ws53-T3mtp (n=256, ctx=8192, looped T=3 mtp -fa on) ==
+  ok: p0 identical (posmask ON path active)
+  ok: p1 identical (posmask ON path active)
+/home/caimlas/git/posmask-eval/scripts/posmask-parity-gpu.sh: line 51: 54572 Segmentation fault      (core dumped) env "${envargs[@]}" "$CLI" -m "$MODEL" -p "$prompt" -ngl "$NGL" -c "$CTX" -n "$N_PREDICT" --temp 0 --seed 42 -fa on --single-turn -v --no-display-prompt --no-context-shift "${EXTRA[@]}" 2> "$out.log"
+     54573 Done                    | tr -d '\r\b'
+     54574 Done                    | sed -e 's/\x1b\[[0-9;]*[a-zA-Z]//g' -e '/Loading model\.\.\./d' -e '/\[ Prompt:.*t\/s/d' > "$out"
+== posmask GPU parity: ws53-T1mtp (n=256, ctx=8192, looped T=1 mtp -fa on) ==
+/home/caimlas/git/posmask-eval/scripts/posmask-parity-gpu.sh: line 51: 54673 Segmentation fault      (core dumped) env "${envargs[@]}" "$CLI" -m "$MODEL" -p "$prompt" -ngl "$NGL" -c "$CTX" -n "$N_PREDICT" --temp 0 --seed 42 -fa on --single-turn -v --no-display-prompt --no-context-shift "${EXTRA[@]}" 2> "$out.log"
+     54674 Done                    | tr -d '\r\b'
+     54675 Done                    | sed -e 's/\x1b\[[0-9;]*[a-zA-Z]//g' -e '/Loading model\.\.\./d' -e '/\[ Prompt:.*t\/s/d' > "$out"
+== posmask GPU parity: ws53-T2mtp (n=256, ctx=8192, looped T=2 mtp -fa on) ==
+  ok: p0 identical (posmask ON path active)
+  ok: p1 identical (posmask ON path active)
+  ok: p2 identical (posmask ON path active)
+  ok: p3 identical (posmask ON path active)
+parity ws53-T2mtp: 4/4 identical

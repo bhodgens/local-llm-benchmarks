@@ -1,0 +1,27 @@
+{"q": "SESSION", "tag": "T2faBI", "T": 2, "start": "2026-12-03T20:44:42"}
+{"q": "1873_A", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "2ea17f60c17ec530", "sec": 22.3, "tok": 1024, "pp_tps": 357.69483381229446, "tg_tps": 49.440945183282366}
+{"q": "1873_B", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "2a3d8beb13a022ab", "sec": 25.2, "tok": 1309, "pp_tps": 547.7009736015006, "tg_tps": 54.9017181593435}
+{"q": "1873_D", "T": 2, "tag": "T2faBI", "finish": "length", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "7f550387798d4a0f", "sec": 81.3, "tok": 4096, "pp_tps": 480.3320677184921, "tg_tps": 51.53311975088927}
+{"q": "1883_B", "T": 2, "tag": "T2faBI", "finish": "length", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "25388c5ce1a87d33", "sec": 82.3, "tok": 4096, "pp_tps": 614.0034411944275, "tg_tps": 51.12099988631039}
+{"q": "1883_C", "T": 2, "tag": "T2faBI", "finish": "length", "wall": "3", "pos": 9886, "poison_sha": false, "pos0_poison": false, "sha16": "8d4a3c5f25c33087", "sec": 95.4, "tok": 4096, "pp_tps": 518.954227528662, "tg_tps": 44.14271690715105}
+{"q": "1899_A", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "04d6c7eaf1bd1fc7", "sec": 87.3, "tok": 3443, "pp_tps": 566.0529933421386, "tg_tps": 40.13651873630882}
+{"q": "2727", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "2cfefe78ac0783e9", "sec": 22.3, "tok": 572, "pp_tps": 614.3811045823898, "tg_tps": 27.7580260436398}
+{"q": "2756", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "69eec5bfff590fd1", "sec": 18.8, "tok": 478, "pp_tps": 522.8226974430005, "tg_tps": 27.31311445202735}
+{"q": "2777", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "a0c86452c730ed64", "sec": 31.4, "tok": 845, "pp_tps": 541.7900499138493, "tg_tps": 28.60396873287977}
+{"q": "2785", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "4f22e2cc68f4d8bc", "sec": 84.6, "tok": 2210, "pp_tps": 454.88405036085436, "tg_tps": 26.69991912547358}
+{"q": "2791", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "efcdda332ce9a354", "sec": 43.3, "tok": 1174, "pp_tps": 511.3976388662205, "tg_tps": 28.57588322135225}
+{"q": "2800", "T": 2, "tag": "T2faBI", "finish": "length", "wall": "3", "pos": 14499, "poison_sha": false, "pos0_poison": false, "sha16": "0e6f8fc57b618474", "sec": 184.7, "tok": 4096, "pp_tps": 545.0660333016914, "tg_tps": 22.33246796065258}
+{"q": "SESSION", "tag": "T2faBI", "T": 2, "start": "2026-12-03T20:58:59"}
+{"q": "2812", "T": 2, "tag": "T2faBI", "finish": "length", "wall": "3", "pos": 4515, "poison_sha": false, "pos0_poison": false, "sha16": "5f691fe5d49cd66c", "sec": 197.1, "tok": 4096, "pp_tps": 401.6354665897664, "tg_tps": 20.89983768864515}
+{"q": "2816", "T": 2, "tag": "T2faBI", "finish": "length", "wall": "3", "pos": 4058, "poison_sha": false, "pos0_poison": false, "sha16": "9c98d79653f8ce88", "sec": 133.0, "tok": 4096, "pp_tps": 608.0361511671416, "tg_tps": 31.198648177430968}
+{"q": "2819", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "8fe66c86d3dcb214", "sec": 7.6, "tok": 365, "pp_tps": 540.6574394463668, "tg_tps": 58.101903396008375}
+{"q": "2824", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "b74b16563c31210b", "sec": 7.3, "tok": 362, "pp_tps": 602.1651061450411, "tg_tps": 57.58586954423735}
+{"q": "2825", "T": 2, "tag": "T2faBI", "finish": "length", "wall": "3", "pos": 2203, "poison_sha": false, "pos0_poison": false, "sha16": "44f328511e63ae97", "sec": 98.9, "tok": 4096, "pp_tps": 530.396747735629, "tg_tps": 42.09784402496922}
+{"q": "2831", "T": 2, "tag": "T2faBI", "finish": "length", "wall": "3", "pos": 1025, "poison_sha": false, "pos0_poison": false, "sha16": "229a103066fa3d10", "sec": 100.4, "tok": 4096, "pp_tps": 578.4703840692762, "tg_tps": 41.64129589787272}
+{"q": "2844", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "11fcec3881c80841", "sec": 7.7, "tok": 329, "pp_tps": 343.68483788492233, "tg_tps": 60.72091648596949}
+{"q": "SESSION", "tag": "T2faBI", "T": 2, "start": "2026-12-03T21:22:38"}
+{"q": "2847", "T": 2, "tag": "T2faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "3d3ef81f89ad2673", "sec": 86.9, "tok": 2738, "pp_tps": 412.3222089338432, "tg_tps": 31.998848462339005}
+{"q": "curve-long_1", "T": 2, "tag": "T2faBI", "wall": "", "pos": -1, "sec": 125.8, "tok": 2048}
+{"q": "SESSION", "tag": "T2faBI", "T": 2, "start": "2026-12-03T21:59:20"}
+{"q": "curve-long_1", "T": 2, "tag": "T2faBI", "wall": "", "pos": -1, "sec": 45.8, "tok": 2048}
+{"q": "curve-long_2", "T": 2, "tag": "T2faBI", "wall": "", "pos": -1, "sec": 43.8, "tok": 2048}

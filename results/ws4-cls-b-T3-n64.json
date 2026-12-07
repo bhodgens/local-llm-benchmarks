@@ -1,0 +1,1174 @@
+{
+ "tag": "cls-b-T3-n64",
+ "T": 3,
+ "prompt_class": "b",
+ "nmax": 64,
+ "finish_reason": "length",
+ "usage": {
+  "completion_tokens": 64,
+  "prompt_tokens": 76,
+  "total_tokens": 140,
+  "prompt_tokens_details": {
+   "cached_tokens": 72
+  }
+ },
+ "content": "",
+ "reasoning": "0.000,,8000.0000,000000310,,000,00001103000300..00.,000000000000",
+ "reasoning_tokens": [],
+ "content_tokens": [
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.6326804161071777,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.6326804161071777
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "token": ".",
+   "bytes": [
+    46
+   ],
+   "logprob": -0.5797557830810547,
+   "top_logprobs": [
+    {
+     "id": 13,
+     "token": ".",
+     "bytes": [
+      46
+     ],
+     "logprob": -0.5797557830810547
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.27811163663864136,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.27811163663864136
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.3923400938510895,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.3923400938510895
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.9689429998397827,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.9689429998397827
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "token": ",",
+   "bytes": [
+    44
+   ],
+   "logprob": -0.6629170179367065,
+   "top_logprobs": [
+    {
+     "id": 11,
+     "token": ",",
+     "bytes": [
+      44
+     ],
+     "logprob": -0.6629170179367065
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "token": ",",
+   "bytes": [
+    44
+   ],
+   "logprob": -0.8152573108673096,
+   "top_logprobs": [
+    {
+     "id": 11,
+     "token": ",",
+     "bytes": [
+      44
+     ],
+     "logprob": -0.8152573108673096
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "token": "8",
+   "bytes": [
+    56
+   ],
+   "logprob": -0.711040735244751,
+   "top_logprobs": [
+    {
+     "id": 23,
+     "token": "8",
+     "bytes": [
+      56
+     ],
+     "logprob": -0.711040735244751
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.4879935085773468,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.4879935085773468
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.40546005964279175,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.40546005964279175
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.08175066113471985,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.08175066113471985
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "token": ".",
+   "bytes": [
+    46
+   ],
+   "logprob": -1.4512205123901367,
+   "top_logprobs": [
+    {
+     "id": 13,
+     "token": ".",
+     "bytes": [
+      46
+     ],
+     "logprob": -1.4512205123901367
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.42987555265426636,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.42987555265426636
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.16017253696918488,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.16017253696918488
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.403349369764328,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.403349369764328
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.44956058263778687,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.44956058263778687
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "token": ",",
+   "bytes": [
+    44
+   ],
+   "logprob": -1.174928069114685,
+   "top_logprobs": [
+    {
+     "id": 11,
+     "token": ",",
+     "bytes": [
+      44
+     ],
+     "logprob": -1.174928069114685
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.5248443484306335,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.5248443484306335
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.022482730448246002,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.022482730448246002
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.3814576268196106,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.3814576268196106
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.6671878099441528,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.6671878099441528
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.4347085952758789,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.4347085952758789
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.4159116744995117,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.4159116744995117
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "token": "3",
+   "bytes": [
+    51
+   ],
+   "logprob": -0.5780913233757019,
+   "top_logprobs": [
+    {
+     "id": 18,
+     "token": "3",
+     "bytes": [
+      51
+     ],
+     "logprob": -0.5780913233757019
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "token": "1",
+   "bytes": [
+    49
+   ],
+   "logprob": -0.1419648379087448,
+   "top_logprobs": [
+    {
+     "id": 16,
+     "token": "1",
+     "bytes": [
+      49
+     ],
+     "logprob": -0.1419648379087448
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.45053598284721375,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.45053598284721375
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "token": ",",
+   "bytes": [
+    44
+   ],
+   "logprob": -0.9302747249603271,
+   "top_logprobs": [
+    {
+     "id": 11,
+     "token": ",",
+     "bytes": [
+      44
+     ],
+     "logprob": -0.9302747249603271
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "token": ",",
+   "bytes": [
+    44
+   ],
+   "logprob": -0.9795814156532288,
+   "top_logprobs": [
+    {
+     "id": 11,
+     "token": ",",
+     "bytes": [
+      44
+     ],
+     "logprob": -0.9795814156532288
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.13138480484485626,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.13138480484485626
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -1.2490934133529663,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -1.2490934133529663
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -1.0031591653823853,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -1.0031591653823853
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "token": ",",
+   "bytes": [
+    44
+   ],
+   "logprob": -0.5249207019805908,
+   "top_logprobs": [
+    {
+     "id": 11,
+     "token": ",",
+     "bytes": [
+      44
+     ],
+     "logprob": -0.5249207019805908
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.2466055154800415,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.2466055154800415
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.19581937789916992,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.19581937789916992
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.2290698140859604,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.2290698140859604
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.9590104818344116,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.9590104818344116
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "token": "1",
+   "bytes": [
+    49
+   ],
+   "logprob": -0.9132061004638672,
+   "top_logprobs": [
+    {
+     "id": 16,
+     "token": "1",
+     "bytes": [
+      49
+     ],
+     "logprob": -0.9132061004638672
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "token": "1",
+   "bytes": [
+    49
+   ],
+   "logprob": -0.26415568590164185,
+   "top_logprobs": [
+    {
+     "id": 16,
+     "token": "1",
+     "bytes": [
+      49
+     ],
+     "logprob": -0.26415568590164185
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.347615510225296,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.347615510225296
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "token": "3",
+   "bytes": [
+    51
+   ],
+   "logprob": -0.6468536853790283,
+   "top_logprobs": [
+    {
+     "id": 18,
+     "token": "3",
+     "bytes": [
+      51
+     ],
+     "logprob": -0.6468536853790283
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.8366601467132568,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.8366601467132568
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.20784522593021393,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.20784522593021393
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.591558575630188,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.591558575630188
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "token": "3",
+   "bytes": [
+    51
+   ],
+   "logprob": -0.7033228278160095,
+   "top_logprobs": [
+    {
+     "id": 18,
+     "token": "3",
+     "bytes": [
+      51
+     ],
+     "logprob": -0.7033228278160095
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.09987575560808182,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.09987575560808182
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.2011248767375946,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.2011248767375946
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "token": ".",
+   "bytes": [
+    46
+   ],
+   "logprob": -0.5237048864364624,
+   "top_logprobs": [
+    {
+     "id": 13,
+     "token": ".",
+     "bytes": [
+      46
+     ],
+     "logprob": -0.5237048864364624
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "token": ".",
+   "bytes": [
+    46
+   ],
+   "logprob": -1.0713433027267456,
+   "top_logprobs": [
+    {
+     "id": 13,
+     "token": ".",
+     "bytes": [
+      46
+     ],
+     "logprob": -1.0713433027267456
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.6656993627548218,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.6656993627548218
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.47325465083122253,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.47325465083122253
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "token": ".",
+   "bytes": [
+    46
+   ],
+   "logprob": -0.3902182877063751,
+   "top_logprobs": [
+    {
+     "id": 13,
+     "token": ".",
+     "bytes": [
+      46
+     ],
+     "logprob": -0.3902182877063751
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "token": ",",
+   "bytes": [
+    44
+   ],
+   "logprob": -0.3576474189758301,
+   "top_logprobs": [
+    {
+     "id": 11,
+     "token": ",",
+     "bytes": [
+      44
+     ],
+     "logprob": -0.3576474189758301
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.8218979835510254,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.8218979835510254
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.9938482642173767,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.9938482642173767
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.35287022590637207,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.35287022590637207
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.4593192934989929,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.4593192934989929
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.6417442560195923,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.6417442560195923
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.537466824054718,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.537466824054718
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.09766440838575363,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.09766440838575363
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.02111237682402134,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.02111237682402134
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.21757330000400543,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.21757330000400543
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.08316768705844879,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.08316768705844879
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.01649080403149128,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.01649080403149128
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "token": "0",
+   "bytes": [
+    48
+   ],
+   "logprob": -0.21674448251724243,
+   "top_logprobs": [
+    {
+     "id": 15,
+     "token": "0",
+     "bytes": [
+      48
+     ],
+     "logprob": -0.21674448251724243
+    }
+   ]
+  }
+ ],
+ "content_len": 0,
+ "reasoning_len": 64
+}

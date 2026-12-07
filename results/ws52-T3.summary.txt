@@ -1,0 +1,6 @@
+== posmask GPU parity: ws52-T3 (n=256, ctx=8192, looped T=3 mtp -fa on) ==
+  WARN: p0 identical BUT dense-fallback hit (path=posmask off) - investigate C3/C3b gate
+  WARN: p1 identical BUT dense-fallback hit (path=posmask off) - investigate C3/C3b gate
+  WARN: p2 identical BUT dense-fallback hit (path=posmask off) - investigate C3/C3b gate
+  WARN: p3 identical BUT dense-fallback hit (path=posmask off) - investigate C3/C3b gate
+parity ws52-T3: 4/4 identical

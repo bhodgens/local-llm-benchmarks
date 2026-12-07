@@ -1,0 +1,38 @@
+foreign compute procs on box: 1 (none on GPU0 expected)
+=== RUN r1_T3mtp_p2_on : env -u LLAMA_ATTN_POS_MASK_DISABLE CUDA_VISIBLE_DEVICES=0 GGML_CUDA_BATCH_INVARIANT=1 LLAMA_LOOPED_PASSES=3 build/bin/llama-cli -m /home/caimlas/models/looped-omega0-vendorhead.gguf -p def solve(n): -ngl 999 -c 8192 -n 256 --temp 0 --seed 42 -fa on --single-turn --no-display-prompt --no-context-shift --spec-type draft-mtp -v ===
+=== r1_T3mtp_p2_on exit code: 0 (139=SIGSEGV) ===
+=== r1_T3mtp_p2_on last 4 log lines ===
+0.10.803.917 D ~llama_context:      CUDA0 compute buffer size is 122.0490 MiB, matches expectation of 122.0490 MiB
+0.10.803.920 D ~llama_context:  CUDA_Host compute buffer size is  20.0508 MiB, matches expectation of  20.0508 MiB
+0.10.811.620 D ~llama_context:      CUDA0 compute buffer size is 172.0922 MiB, matches expectation of 172.0922 MiB
+0.10.811.625 D ~llama_context:  CUDA_Host compute buffer size is  40.0567 MiB, matches expectation of  40.0567 MiB
+foreign compute procs on box: 1 (none on GPU0 expected)
+=== RUN r2_T3mtp_p2_on : env -u LLAMA_ATTN_POS_MASK_DISABLE CUDA_VISIBLE_DEVICES=0 GGML_CUDA_BATCH_INVARIANT=1 LLAMA_LOOPED_PASSES=3 build/bin/llama-cli -m /home/caimlas/models/looped-omega0-vendorhead.gguf -p def solve(n): -ngl 999 -c 8192 -n 256 --temp 0 --seed 42 -fa on --single-turn --no-display-prompt --no-context-shift --spec-type draft-mtp -v ===
+=== r2_T3mtp_p2_on exit code: 0 (139=SIGSEGV) ===
+=== r2_T3mtp_p2_on last 4 log lines ===
+0.10.833.318 D ~llama_context:      CUDA0 compute buffer size is 122.0490 MiB, matches expectation of 122.0490 MiB
+0.10.833.320 D ~llama_context:  CUDA_Host compute buffer size is  20.0508 MiB, matches expectation of  20.0508 MiB
+0.10.840.476 D ~llama_context:      CUDA0 compute buffer size is 172.0922 MiB, matches expectation of 172.0922 MiB
+0.10.840.479 D ~llama_context:  CUDA_Host compute buffer size is  40.0567 MiB, matches expectation of  40.0567 MiB
+foreign compute procs on box: 1 (none on GPU0 expected)
+=== RUN r3_T3mtp_p2_noverb : env -u LLAMA_ATTN_POS_MASK_DISABLE CUDA_VISIBLE_DEVICES=0 GGML_CUDA_BATCH_INVARIANT=1 LLAMA_LOOPED_PASSES=3 build/bin/llama-cli -m /home/caimlas/models/looped-omega0-vendorhead.gguf -p def solve(n): -ngl 999 -c 8192 -n 256 --temp 0 --seed 42 -fa on --single-turn --no-display-prompt --no-context-shift --spec-type draft-mtp ===
+=== r3_T3mtp_p2_noverb exit code: 0 (139=SIGSEGV) ===
+=== r3_T3mtp_p2_noverb last 4 log lines ===
+foreign compute procs on box: 1 (none on GPU0 expected)
+=== RUN r4_T3mtp_p2_noBI : env -u LLAMA_ATTN_POS_MASK_DISABLE CUDA_VISIBLE_DEVICES=0 LLAMA_LOOPED_PASSES=3 build/bin/llama-cli -m /home/caimlas/models/looped-omega0-vendorhead.gguf -p def solve(n): -ngl 999 -c 8192 -n 256 --temp 0 --seed 42 -fa on --single-turn --no-display-prompt --no-context-shift --spec-type draft-mtp -v ===
+=== r4_T3mtp_p2_noBI exit code: 0 (139=SIGSEGV) ===
+=== r4_T3mtp_p2_noBI last 4 log lines ===
+0.10.219.339 D ~llama_context:      CUDA0 compute buffer size is 122.0490 MiB, matches expectation of 122.0490 MiB
+0.10.219.342 D ~llama_context:  CUDA_Host compute buffer size is  20.0508 MiB, matches expectation of  20.0508 MiB
+0.10.226.552 D ~llama_context:      CUDA0 compute buffer size is 172.0922 MiB, matches expectation of 172.0922 MiB
+0.10.226.554 D ~llama_context:  CUDA_Host compute buffer size is  40.0567 MiB, matches expectation of  40.0567 MiB
+foreign compute procs on box: 1 (none on GPU0 expected)
+=== RUN r5_T1mtp_p0_on : env -u LLAMA_ATTN_POS_MASK_DISABLE CUDA_VISIBLE_DEVICES=0 GGML_CUDA_BATCH_INVARIANT=1 LLAMA_LOOPED_PASSES=1 build/bin/llama-cli -m /home/caimlas/models/looped-omega0-vendorhead.gguf -p The quick brown fox jumps -ngl 999 -c 8192 -n 256 --temp 0 --seed 42 -fa on --single-turn --no-display-prompt --no-context-shift --spec-type draft-mtp -v ===
+=== r5_T1mtp_p0_on exit code: 0 (139=SIGSEGV) ===
+=== r5_T1mtp_p0_on last 4 log lines ===
+grep: /home/caimlas/llm-benchmarks/results/ws53-repro/r5_T1mtp_p0_on.log: binary file matches
+0.06.270.533 D ~llama_context:      CUDA0 compute buffer size is 122.0490 MiB, matches expectation of 122.0490 MiB
+0.06.270.537 D ~llama_context:  CUDA_Host compute buffer size is  20.0508 MiB, matches expectation of  20.0508 MiB
+0.06.277.623 D ~llama_context:      CUDA0 compute buffer size is 152.0530 MiB, matches expectation of 152.0530 MiB
+0.06.277.627 D ~llama_context:  CUDA_Host compute buffer size is  40.0567 MiB, matches expectation of  40.0567 MiB
+ALL-DONE

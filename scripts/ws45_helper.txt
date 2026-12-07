@@ -1,0 +1,48 @@
+// WS45 probe (temporary): node-level NaN bisection, op-type filtered, partial D2H.
+// Samples 4x128KB windows per watched node (start, 1/4, 1/2, 3/4) + exact logits.
+static uint64_t ws45_fnv(const unsigned char * b, size_t n) {
+    uint64_t h = 1469598103934665603ull;
+    for (size_t i = 0; i < n; ++i) { h ^= b[i]; h *= 1099511628211ull; }
+    return h;
+}
+static void ws45_probe_graph(ggml_cgraph * gf, bool prefill) {
+    static const bool on = getenv("LLAMA_WS45_PROBE") != nullptr;
+    if (!on || !gf) { return; }
+    static int decode_window = 0;
+    if (prefill) { decode_window = 2; }
+    else if (decode_window > 0) { --decode_window; }
+    else { return; }
+    static std::vector<float> buf;
+    const size_t WIN = 32768;  // 128 KB window of floats
+    buf.resize(WIN);
+    int shown = 0;
+    for (int i = 0; i < ggml_graph_n_nodes(gf) && shown < 16; ++i) {
+        ggml_tensor * n = ggml_graph_node(gf, i);
+        if (!n || n->data == nullptr || n->type != GGML_TYPE_F32) { continue; }
+        const bool is_gdn    = n->op == GGML_OP_GATED_DELTA_NET;
+        const bool is_output = (n->flags & GGML_TENSOR_FLAG_OUTPUT) != 0;
+        const bool is_conv   = n->op == GGML_OP_SSM_CONV;
+        if (!is_gdn && !is_output && !is_conv) { continue; }
+        const size_t tot = ggml_nelements(n);
+        size_t nf = 0, first = 0;
+        uint64_t hh = 1469598103934665603ull;
+        const size_t nwin = is_output ? (tot + WIN - 1) / WIN : 4;
+        for (size_t w = 0; w < nwin; ++w) {
+            const size_t off = is_output ? w*WIN : std::min(tot - WIN, (tot * w) / 4);
+            if (tot < WIN && w > 0) { break; }
+            const size_t cnt = std::min(WIN, tot - off);
+            ggml_backend_tensor_get(n, buf.data(), off*sizeof(float), cnt*sizeof(float));
+            const float * d = buf.data();
+            for (size_t j = 0; j < cnt; ++j) { if (!std::isfinite(d[j])) { if (!nf) first = off + j; ++nf; } }
+            for (size_t j = 0; j < cnt * 4; j += 16) { hh ^= ((const unsigned char *) d)[j]; hh *= 1099511628211ull; }
+        }
+        if (nf) {
+            LLAMA_LOG_ERROR("WS45PROBE node %d op=%d '%s' ne=[%lld,%lld,%lld,%lld] nf=%zu samp first=%zu hash=%016llx\n",
+                i, (int) n->op, n->name,
+                (long long)n->ne[0], (long long)n->ne[1], (long long)n->ne[2], (long long)n->ne[3],
+                nf, first, (unsigned long long) hh);
+            ++shown;
+        }
+    }
+}
+

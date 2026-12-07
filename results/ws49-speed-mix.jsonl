@@ -1,0 +1,2 @@
+{"tag": "mix", "b": 512, "ub": 512, "fa": "off", "env": {"WS49_MIXCLAMP": "1"}, "pp_med": 592.2, "tg_med": 92.5}
+{"tag": "mix", "b": 2048, "ub": 2048, "fa": "off", "env": {"WS49_MIXCLAMP": "1"}, "pp_med": 638.1, "tg_med": 95.6}

@@ -1,0 +1,23 @@
+gdb4 iter 1 rc=1 segv-hits=0 2026-12-04T22:53:57+00:00
+gdb4 iter 2 rc=1 segv-hits=0 2026-12-04T22:54:18+00:00
+gdb4 iter 3 rc=1 segv-hits=0 2026-12-04T22:54:38+00:00
+gdb4 iter 4 rc=1 segv-hits=0 2026-12-04T22:54:56+00:00
+gdb4 iter 5 rc=1 segv-hits=0 2026-12-04T22:55:15+00:00
+gdb4 iter 6 rc=1 segv-hits=0 2026-12-04T22:55:35+00:00
+gdb4 iter 7 rc=1 segv-hits=0 2026-12-04T22:55:56+00:00
+gdb4 iter 8 rc=1 segv-hits=0 2026-12-04T22:56:13+00:00
+gdb4 iter 9 rc=1 segv-hits=0 2026-12-04T22:56:31+00:00
+gdb4 iter 10 rc=1 segv-hits=0 2026-12-04T22:56:49+00:00
+gdb4 iter 11 rc=1 segv-hits=0 2026-12-04T22:57:07+00:00
+gdb4 iter 12 rc=1 segv-hits=0 2026-12-04T22:57:26+00:00
+gdb4 iter 13 rc=1 segv-hits=0 2026-12-04T22:57:44+00:00
+gdb4 iter 14 rc=1 segv-hits=0 2026-12-04T22:58:02+00:00
+gdb4 iter 15 rc=1 segv-hits=0 2026-12-04T22:58:21+00:00
+gdb4 iter 16 rc=1 segv-hits=0 2026-12-04T22:58:39+00:00
+gdb4 iter 17 rc=1 segv-hits=0 2026-12-04T22:58:57+00:00
+gdb4 iter 18 rc=1 segv-hits=0 2026-12-04T22:59:16+00:00
+gdb4 iter 19 rc=1 segv-hits=0 2026-12-04T22:59:34+00:00
+gdb4 iter 20 rc=1 segv-hits=0 2026-12-04T22:59:52+00:00
+gdb4 iter 21 rc=0 segv-hits=1 2026-12-04T23:00:04+00:00
+CRATCHED-ITER-21
+GDB3-DONE

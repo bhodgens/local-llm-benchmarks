@@ -1,0 +1,4 @@
+stock-plain p3 off rc=0 path=posmask off
+stock-plain p3 on rc=0 path=posmask on
+stock-p3 DIFFER byte 1157
+WS53-STOCKFIX2 DONE

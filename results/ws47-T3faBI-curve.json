@@ -1,0 +1,464 @@
+[
+  {
+    "file": "/home/caimlas/llm-benchmarks/results/ws47-T3faBI-server.log",
+    "tasks": [
+      {
+        "steps": 3721,
+        "windows": {
+          "0-512": 0.483,
+          "512-1024": 0.45,
+          "1024-1536": 0.544,
+          "1536-2048": 0.474,
+          "2048+": 0.506
+        },
+        "slope_per_1000tok": 0.0,
+        "overall_acceptance": 0.4946,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 0,
+        "crosscheck_print_timing": {
+          "reported": "0.43750 (2324/5312)",
+          "per_call_sum": "5520/11161",
+          "match": false
+        }
+      },
+      {
+        "steps": 412,
+        "windows": {
+          "0-512": 0.526,
+          "512-1024": 0.705,
+          "1024-1536": 0.958,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.0003,
+        "overall_acceptance": 0.6481,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 377,
+        "crosscheck_print_timing": {
+          "reported": "0.64891 (804/1239)",
+          "per_call_sum": "801/1236",
+          "match": false
+        }
+      },
+      {
+        "steps": 639,
+        "windows": {
+          "0-512": 0.498,
+          "512-1024": 0.615,
+          "1024-1536": 0.613,
+          "1536-2048": 0.557
+        },
+        "slope_per_1000tok": 0.0001,
+        "overall_acceptance": 0.5702,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 792
+      },
+      {
+        "steps": 1614,
+        "windows": {
+          "0-512": 0.49,
+          "512-1024": 0.437,
+          "1024-1536": 0.546,
+          "1536-2048": 0.464,
+          "2048+": 0.544
+        },
+        "slope_per_1000tok": 0.0,
+        "overall_acceptance": 0.512,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 1580,
+        "crosscheck_print_timing": {
+          "reported": "0.51208 (2480/4843)",
+          "per_call_sum": "2479/4842",
+          "match": false
+        }
+      },
+      {
+        "steps": 480,
+        "windows": {
+          "0-512": 0.532,
+          "512-1024": 0.527,
+          "1024-1536": 0.504,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": -0.0001,
+        "overall_acceptance": 0.525,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 1773,
+        "crosscheck_print_timing": {
+          "reported": "0.52599 (759/1443)",
+          "per_call_sum": "756/1440",
+          "match": false
+        }
+      },
+      {
+        "steps": 314,
+        "windows": {
+          "0-512": 0.507,
+          "512-1024": 0.589,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.0003,
+        "overall_acceptance": 0.5361,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 2256,
+        "crosscheck_print_timing": {
+          "reported": "0.53757 (508/945)",
+          "per_call_sum": "505/942",
+          "match": false
+        }
+      },
+      {
+        "steps": 152,
+        "windows": {
+          "0-512": 0.566,
+          "512-1024": null,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.0012,
+        "overall_acceptance": 0.5658,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 2573,
+        "crosscheck_print_timing": {
+          "reported": "0.56863 (261/459)",
+          "per_call_sum": "258/456",
+          "match": false
+        }
+      },
+      {
+        "steps": 120,
+        "windows": {
+          "0-512": 0.594,
+          "512-1024": null,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.0005,
+        "overall_acceptance": 0.5944,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 2728,
+        "crosscheck_print_timing": {
+          "reported": "0.59780 (217/363)",
+          "per_call_sum": "214/360",
+          "match": false
+        }
+      },
+      {
+        "steps": 1041,
+        "windows": {
+          "0-512": 0.391,
+          "512-1024": 0.525,
+          "1024-1536": 0.541,
+          "1536-2048": 0.483,
+          "2048+": 0.458
+        },
+        "slope_per_1000tok": 0.0,
+        "overall_acceptance": 0.4761,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 2851,
+        "crosscheck_print_timing": {
+          "reported": "0.47601 (1488/3126)",
+          "per_call_sum": "1487/3123",
+          "match": false
+        }
+      },
+      {
+        "steps": 362,
+        "windows": {
+          "0-512": 0.529,
+          "512-1024": 0.706,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.0003,
+        "overall_acceptance": 0.6087,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 3197,
+        "crosscheck_print_timing": {
+          "reported": "0.60866 (661/1086)",
+          "per_call_sum": "661/1086",
+          "match": true
+        }
+      },
+      {
+        "steps": 990,
+        "windows": {
+          "0-512": 0.565,
+          "512-1024": 0.605,
+          "1024-1536": 0.511,
+          "1536-2048": 0.512,
+          "2048+": 0.784
+        },
+        "slope_per_1000tok": 0.0001,
+        "overall_acceptance": 0.5976,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 3895,
+        "crosscheck_print_timing": {
+          "reported": "0.59738 (1776/2973)",
+          "per_call_sum": "1775/2970",
+          "match": false
+        }
+      },
+      {
+        "steps": 98,
+        "windows": {
+          "0-512": 0.745,
+          "512-1024": null,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.0014,
+        "overall_acceptance": 0.7449,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 4888,
+        "crosscheck_print_timing": {
+          "reported": "0.74074 (220/297)",
+          "per_call_sum": "219/294",
+          "match": false
+        }
+      },
+      {
+        "steps": 456,
+        "windows": {
+          "0-512": 0.53,
+          "512-1024": 0.518,
+          "1024-1536": 0.684,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.0001,
+        "overall_acceptance": 0.5446,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 4989,
+        "crosscheck_print_timing": {
+          "reported": "0.54559 (748/1371)",
+          "per_call_sum": "745/1368",
+          "match": false
+        }
+      },
+      {
+        "steps": 795,
+        "windows": {
+          "0-512": 0.506,
+          "512-1024": 0.44,
+          "1024-1536": 0.648,
+          "1536-2048": 0.526
+        },
+        "slope_per_1000tok": 0.0001,
+        "overall_acceptance": 0.5233,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 5448,
+        "crosscheck_print_timing": {
+          "reported": "0.52387 (1251/2388)",
+          "per_call_sum": "1248/2385",
+          "match": false
+        }
+      },
+      {
+        "steps": 847,
+        "windows": {
+          "0-512": 0.498,
+          "512-1024": 0.477,
+          "1024-1536": 0.456,
+          "1536-2048": 0.459
+        },
+        "slope_per_1000tok": -0.0,
+        "overall_acceptance": 0.472,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 6246,
+        "crosscheck_print_timing": {
+          "reported": "0.47205 (1199/2540)",
+          "per_call_sum": "1199/2540",
+          "match": true
+        }
+      },
+      {
+        "steps": 515,
+        "windows": {
+          "0-512": 0.573,
+          "512-1024": 0.469,
+          "1024-1536": 0.678,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.0001,
+        "overall_acceptance": 0.5534,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 6633,
+        "crosscheck_print_timing": {
+          "reported": "0.55340 (855/1545)",
+          "per_call_sum": "855/1545",
+          "match": true
+        }
+      },
+      {
+        "steps": 111,
+        "windows": {
+          "0-512": 0.622,
+          "512-1024": null,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.001,
+        "overall_acceptance": 0.6216,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 9875,
+        "crosscheck_print_timing": {
+          "reported": "0.62500 (210/336)",
+          "per_call_sum": "207/333",
+          "match": false
+        }
+      },
+      {
+        "steps": 197,
+        "windows": {
+          "0-512": 0.624,
+          "512-1024": 0.944,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.0005,
+        "overall_acceptance": 0.6531,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 9989,
+        "crosscheck_print_timing": {
+          "reported": "0.65488 (389/594)",
+          "per_call_sum": "386/591",
+          "match": false
+        }
+      },
+      {
+        "steps": 242,
+        "windows": {
+          "0-512": 0.661,
+          "512-1024": 0.729,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.0001,
+        "overall_acceptance": 0.6804,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 10189,
+        "crosscheck_print_timing": {
+          "reported": "0.68044 (494/726)",
+          "per_call_sum": "494/726",
+          "match": true
+        }
+      },
+      {
+        "steps": 262,
+        "windows": {
+          "0-512": 0.531,
+          "512-1024": 0.554,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": 0.0001,
+        "overall_acceptance": 0.5369,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 13792,
+        "crosscheck_print_timing": {
+          "reported": "0.53690 (422/786)",
+          "per_call_sum": "422/786",
+          "match": true
+        }
+      },
+      {
+        "steps": 65,
+        "windows": {
+          "0-512": 0.523,
+          "512-1024": null,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": -0.0003,
+        "overall_acceptance": 0.5231,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 17467,
+        "crosscheck_print_timing": {
+          "reported": "0.52308 (102/195)",
+          "per_call_sum": "102/195",
+          "match": true
+        }
+      },
+      {
+        "steps": 153,
+        "windows": {
+          "0-512": 0.44,
+          "512-1024": null,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": -0.0003,
+        "overall_acceptance": 0.4401,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 21462
+      }
+    ],
+    "file_verdict": "FLAT"
+  }
+]

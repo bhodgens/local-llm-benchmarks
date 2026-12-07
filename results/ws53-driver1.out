@@ -1,0 +1,20 @@
+== GATE1 buffer+path ==
+--- off ---
+0.33.359.006 I sched_reserve:      CUDA0 compute buffer size =   180.06 MiB
+0.33.359.015 I sched_reserve:  CUDA_Host compute buffer size =    48.02 MiB
+0.33.904.781 I sched_reserve:      CUDA0 compute buffer size =   130.02 MiB
+0.33.904.787 I sched_reserve:  CUDA_Host compute buffer size =    28.02 MiB
+0.34.091.369 I sched_reserve:      CUDA0 compute buffer size =   180.06 MiB
+0.34.091.376 I sched_reserve:  CUDA_Host compute buffer size =    48.02 MiB
+0.34.710.982 I sched_reserve:      CUDA0 compute buffer size =   130.02 MiB
+0.34.710.987 I sched_reserve:  CUDA_Host compute buffer size =    28.02 MiB
+--- on ---
+0.03.777.228 I sched_reserve:      CUDA0 compute buffer size =   172.09 MiB
+0.03.777.234 I sched_reserve:  CUDA_Host compute buffer size =    40.06 MiB
+0.03.932.657 I sched_reserve:      CUDA0 compute buffer size =   122.05 MiB
+0.03.932.663 I sched_reserve:  CUDA_Host compute buffer size =    20.05 MiB
+0.04.148.575 I sched_reserve:      CUDA0 compute buffer size =   172.09 MiB
+0.04.148.582 I sched_reserve:  CUDA_Host compute buffer size =    40.06 MiB
+0.04.836.274 I sched_reserve:      CUDA0 compute buffer size =   122.05 MiB
+0.04.836.280 I sched_reserve:  CUDA_Host compute buffer size =    20.05 MiB
+WS53-DRIVER1 DONE

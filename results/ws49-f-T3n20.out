@@ -1,0 +1,22 @@
+{"q": "1873_A", "tag": "f-T3n20", "sec": 16.4, "wall": "", "pos": -1, "sha16": "50f1e811a79533b3", "poison": false, "finish": "stop"}
+{"q": "1873_B", "tag": "f-T3n20", "sec": 28.5, "wall": "", "pos": -1, "sha16": "c1592dc8e27a1d2b", "poison": false, "finish": "stop"}
+{"q": "1873_D", "tag": "f-T3n20", "sec": 75.9, "wall": "", "pos": -1, "sha16": "b6e0f65900e14968", "poison": false, "finish": "length"}
+{"q": "1883_B", "tag": "f-T3n20", "sec": 76.5, "wall": "", "pos": -1, "sha16": "4d6c985cbc96e7df", "poison": false, "finish": "length"}
+{"q": "1883_C", "tag": "f-T3n20", "sec": 73.6, "wall": "", "pos": -1, "sha16": "7e5ef5c7b5baa26a", "poison": false, "finish": "length"}
+{"q": "1899_A", "tag": "f-T3n20", "sec": 52.3, "wall": "", "pos": -1, "sha16": "fd647b212c9a2358", "poison": false, "finish": "stop"}
+{"q": "2727", "tag": "f-T3n20", "sec": 7.0, "wall": "", "pos": -1, "sha16": "6b91975cdf7f1365", "poison": false, "finish": "stop"}
+{"q": "2756", "tag": "f-T3n20", "sec": 8.5, "wall": "", "pos": -1, "sha16": "85ba89f0030366d3", "poison": false, "finish": "stop"}
+{"q": "2777", "tag": "f-T3n20", "sec": 16.0, "wall": "", "pos": -1, "sha16": "5e2ee3bfb4295837", "poison": false, "finish": "stop"}
+{"q": "2785", "tag": "f-T3n20", "sec": 35.2, "wall": "", "pos": -1, "sha16": "0936121e68aefb56", "poison": false, "finish": "stop"}
+{"q": "2791", "tag": "f-T3n20", "sec": 17.2, "wall": "", "pos": -1, "sha16": "eeaaf4c930b1b519", "poison": false, "finish": "stop"}
+{"q": "2800", "tag": "f-T3n20", "sec": 76.6, "wall": "", "pos": -1, "sha16": "91bd302b4d021481", "poison": false, "finish": "length"}
+{"q": "2812", "tag": "f-T3n20", "sec": 16.2, "wall": "", "pos": -1, "sha16": "ca5626498688c918", "poison": false, "finish": "stop"}
+{"q": "2816", "tag": "f-T3n20", "sec": 16.2, "wall": "", "pos": -1, "sha16": "724587dd8b9c3437", "poison": false, "finish": "stop"}
+{"q": "2819", "tag": "f-T3n20", "sec": 7.4, "wall": "", "pos": -1, "sha16": "f9e8b68963658780", "poison": false, "finish": "stop"}
+{"q": "2824", "tag": "f-T3n20", "sec": 13.1, "wall": "", "pos": -1, "sha16": "0913ca81e1a5e737", "poison": false, "finish": "stop"}
+{"q": "2825", "tag": "f-T3n20", "sec": 65.0, "wall": "", "pos": -1, "sha16": "02702f726e1dc1ee", "poison": false, "finish": "stop"}
+{"q": "2831", "tag": "f-T3n20", "sec": 70.5, "wall": "", "pos": -1, "sha16": "fd654fae07e433ef", "poison": false, "finish": "length"}
+{"q": "2844", "tag": "f-T3n20", "sec": 7.1, "wall": "", "pos": -1, "sha16": "957ad095384b2311", "poison": false, "finish": "stop"}
+{"q": "2847", "tag": "f-T3n20", "sec": 26.2, "wall": "", "pos": -1, "sha16": "8929023005fe67fb", "poison": false, "finish": "stop"}
+WS49 f-T3n20 DONE poison=0/20
+server killed

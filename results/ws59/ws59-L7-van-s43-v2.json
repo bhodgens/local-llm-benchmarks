@@ -1,0 +1,776 @@
+{
+ "grader_version": "lcb-harness-v2/2026-12-06",
+ "dataset": "LiveCodeBench@381aa0b release_latest",
+ "dataset_commit": "381aa0b93cc71119741f5ece970fc19e27c5b076",
+ "qid_file": "easy75.json",
+ "qid_file_sha256": "79acc6c9652c60cf2e0827a70c252ec4c76af914cc1d7bc47b2b79a8f47f85e0",
+ "raw_recovery": "raw-jsonl",
+ "tag": "ws59-L7-van-s43",
+ "n": 75,
+ "pass_count": 69,
+ "pass@1_compat": 0.92,
+ "aggregates": {
+  "pass": 69,
+  "fail_exec": 3,
+  "fail_extract": 2,
+  "wall": 1
+ },
+ "extraction_strategy_tally": {
+  "last_fence": 72,
+  "none": 3
+ },
+ "per_q": {
+  "2777": "pass",
+  "2791": "pass",
+  "2756": "pass",
+  "abc304_a": "pass",
+  "abc305_a": "pass",
+  "2857": "pass",
+  "2831": "pass",
+  "abc309_a": "pass",
+  "abc310_b": "wall",
+  "abc311_b": "pass",
+  "2876": "pass",
+  "abc314_b": "pass",
+  "abc315_b": "pass",
+  "1873_D": "pass",
+  "2998": "pass",
+  "abc320_a": "pass",
+  "abc321_b": "pass",
+  "abc322_b": "pass",
+  "3164": "pass",
+  "abc325_a": "pass",
+  "abc326_b": "fail_extract",
+  "3199": "pass",
+  "3207": "pass",
+  "abc330_a": "pass",
+  "3206": "pass",
+  "3227": "pass",
+  "3252": "fail_exec",
+  "3251": "pass",
+  "abc336_b": "pass",
+  "3312": "pass",
+  "abc339_a": "pass",
+  "abc341_a": "pass",
+  "abc342_b": "pass",
+  "abc343_b": "pass",
+  "3353": "pass",
+  "abc346_b": "fail_exec",
+  "abc347_b": "pass",
+  "3361": "pass",
+  "abc350_a": "pass",
+  "abc351_a": "pass",
+  "abc352_b": "pass",
+  "abc354_a": "pass",
+  "abc355_a": "pass",
+  "abc356_b": "pass",
+  "abc357_b": "pass",
+  "3476": "pass",
+  "abc360_a": "pass",
+  "abc361_a": "pass",
+  "3511": "pass",
+  "abc364_a": "pass",
+  "abc365_b": "pass",
+  "3543": "pass",
+  "abc368_b": "pass",
+  "abc369_b": "fail_exec",
+  "abc371_a": "pass",
+  "abc373_a": "pass",
+  "3605": "fail_extract",
+  "abc376_a": "pass",
+  "abc378_a": "pass",
+  "abc379_a": "pass",
+  "abc380_b": "pass",
+  "3644": "pass",
+  "3651": "pass",
+  "abc384_b": "pass",
+  "abc385_b": "pass",
+  "abc387_a": "pass",
+  "abc388_b": "pass",
+  "abc389_b": "pass",
+  "3736": "pass",
+  "abc392_b": "pass",
+  "abc393_b": "pass",
+  "3705": "pass",
+  "abc396_b": "pass",
+  "3817": "pass",
+  "abc399_a": "pass"
+ },
+ "cells": {
+  "2777": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "a0ea7e1cd4b66803",
+   "code_chars": 509
+  },
+  "2791": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "e26ccc420a56aef9",
+   "code_chars": 437
+  },
+  "2756": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "b968dc8a74299aa7",
+   "code_chars": 220
+  },
+  "abc304_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "84e3189220b90e11",
+   "code_chars": 414
+  },
+  "abc305_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "53188ffe57013d29",
+   "code_chars": 67
+  },
+  "2857": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "14bb109fdd9ab5e3",
+   "code_chars": 354
+  },
+  "2831": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "45357506e9d8984b",
+   "code_chars": 512
+  },
+  "abc309_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "cd92e46fc3201fb4",
+   "code_chars": 123
+  },
+  "abc310_b": {
+   "outcome": "wall",
+   "strategy": "none",
+   "wall": true,
+   "wall_char": "1",
+   "finish": "length",
+   "sha16": "9672ccd8c64d8fcf",
+   "code_chars": 0
+  },
+  "abc311_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "7c5f29658dff9370",
+   "code_chars": 427
+  },
+  "2876": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "4aa7aa6519570729",
+   "code_chars": 175
+  },
+  "abc314_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "38bac3c9cbde04f9",
+   "code_chars": 686
+  },
+  "abc315_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "dfd433791ab61172",
+   "code_chars": 404
+  },
+  "1873_D": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "2c6896fdbc8b0717",
+   "code_chars": 575
+  },
+  "2998": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "9c0588b25e199580",
+   "code_chars": 391
+  },
+  "abc320_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "db00fae33591a5f9",
+   "code_chars": 135
+  },
+  "abc321_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "8d59e9bab343995d",
+   "code_chars": 376
+  },
+  "abc322_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "2cc84b6192a64c99",
+   "code_chars": 412
+  },
+  "3164": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "c11e749952cd5cbc",
+   "code_chars": 526
+  },
+  "abc325_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "b17e79a946130527",
+   "code_chars": 73
+  },
+  "abc326_b": {
+   "outcome": "fail_extract",
+   "strategy": "none",
+   "wall": false,
+   "wall_char": "",
+   "finish": "length",
+   "sha16": "e96690cf48b72b2d",
+   "code_chars": 0
+  },
+  "3199": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "ca406ec62afb75cb",
+   "code_chars": 373
+  },
+  "3207": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "6cdfa4c0675951db",
+   "code_chars": 402
+  },
+  "abc330_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "993ce7b032d78e7d",
+   "code_chars": 211
+  },
+  "3206": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "8c9fee7b4a99e433",
+   "code_chars": 333
+  },
+  "3227": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "6c95f5a0c863f1ba",
+   "code_chars": 594
+  },
+  "3252": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "length",
+   "sha16": "dfe8b03f6866ef13",
+   "code_chars": 117
+  },
+  "3251": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "5592fd3a2daa932c",
+   "code_chars": 537
+  },
+  "abc336_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "f88ff6daf50cbc05",
+   "code_chars": 78
+  },
+  "3312": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "0416382bbac0158e",
+   "code_chars": 217
+  },
+  "abc339_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "f4d51328a2d925d5",
+   "code_chars": 68
+  },
+  "abc341_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "21abd83b78c0ac37",
+   "code_chars": 63
+  },
+  "abc342_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "7d9c0e9e7cdcd7ae",
+   "code_chars": 541
+  },
+  "abc343_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "3f60df50d75322a4",
+   "code_chars": 372
+  },
+  "3353": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "95043f110e545be6",
+   "code_chars": 338
+  },
+  "abc346_b": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "length",
+   "sha16": "3109752641ca29a0",
+   "code_chars": 16
+  },
+  "abc347_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "1b4074e48b55219b",
+   "code_chars": 260
+  },
+  "3361": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "c359acc43b4c12eb",
+   "code_chars": 333
+  },
+  "abc350_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "f5ef32e5af661933",
+   "code_chars": 130
+  },
+  "abc351_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "76fed3fef3c1dd98",
+   "code_chars": 138
+  },
+  "abc352_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "80df5f3e94a1f5bc",
+   "code_chars": 350
+  },
+  "abc354_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "a9905e5dea1dc57e",
+   "code_chars": 73
+  },
+  "abc355_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "a7cdce233c2082f7",
+   "code_chars": 262
+  },
+  "abc356_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "9b9bfe00c183b2fc",
+   "code_chars": 493
+  },
+  "abc357_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "3461dca966cb15d7",
+   "code_chars": 218
+  },
+  "3476": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "7ed82bf83bf777b6",
+   "code_chars": 151
+  },
+  "abc360_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "ca9c4514667db181",
+   "code_chars": 116
+  },
+  "abc361_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "99f136ec73c616b4",
+   "code_chars": 234
+  },
+  "3511": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "447af80632138dff",
+   "code_chars": 149
+  },
+  "abc364_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "611a15a60977e4d2",
+   "code_chars": 315
+  },
+  "abc365_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "cb53e643f3d6a021",
+   "code_chars": 442
+  },
+  "3543": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "c12894f71f9f28db",
+   "code_chars": 484
+  },
+  "abc368_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "d54b1e17fae8805b",
+   "code_chars": 343
+  },
+  "abc369_b": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "length",
+   "sha16": "f58ed1a6ebe1e487",
+   "code_chars": 3785
+  },
+  "abc371_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "7b4d76c541933b82",
+   "code_chars": 355
+  },
+  "abc373_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "c98e97a5a142b6e4",
+   "code_chars": 134
+  },
+  "3605": {
+   "outcome": "fail_extract",
+   "strategy": "none",
+   "wall": false,
+   "wall_char": "",
+   "finish": "length",
+   "sha16": "21be8cba08eae78a",
+   "code_chars": 0
+  },
+  "abc376_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "53dc3722fe9aa855",
+   "code_chars": 370
+  },
+  "abc378_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "e24a116f70774a5b",
+   "code_chars": 162
+  },
+  "abc379_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "79250dac2ee2babc",
+   "code_chars": 65
+  },
+  "abc380_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "cb039840c9c6dedc",
+   "code_chars": 189
+  },
+  "3644": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "d73ff8f2aa41ea53",
+   "code_chars": 621
+  },
+  "3651": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "2809703b8550c2c4",
+   "code_chars": 376
+  },
+  "abc384_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "54583c17978afa40",
+   "code_chars": 433
+  },
+  "abc385_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "ce6c9ffbf5e5b7fe",
+   "code_chars": 825
+  },
+  "abc387_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "835d29187efddb14",
+   "code_chars": 73
+  },
+  "abc388_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "f0b6fa63f887077f",
+   "code_chars": 588
+  },
+  "abc389_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "36eaffa4809f2ff7",
+   "code_chars": 195
+  },
+  "3736": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "30cc87c3cb8fcbab",
+   "code_chars": 337
+  },
+  "abc392_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "9c833c40690aabd1",
+   "code_chars": 345
+  },
+  "abc393_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "3dc725a2f95eac6e",
+   "code_chars": 408
+  },
+  "3705": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "e517f6d14c94f3d4",
+   "code_chars": 403
+  },
+  "abc396_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "32cce40e301b1ec1",
+   "code_chars": 460
+  },
+  "3817": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "d65c826b9f480d30",
+   "code_chars": 125
+  },
+  "abc399_a": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": "stop",
+   "sha16": "00ffae8ad799610e",
+   "code_chars": 201
+  }
+ }
+}

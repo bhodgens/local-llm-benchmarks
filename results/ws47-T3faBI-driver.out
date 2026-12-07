@@ -1,0 +1,12 @@
+{"q": "2800", "T": 3, "tag": "T3faBI", "finish": "length", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "1806f7e5f0a9c5af", "sec": 100.0, "tok": 4096, "pp_tps": 378.0542261257387, "tg_tps": 41.40875936323339}
+{"q": "2812", "T": 3, "tag": "T3faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "29ec54077a8492f7", "sec": 28.3, "tok": 1240, "pp_tps": 507.2003749542035, "tg_tps": 46.48819053629512}
+{"q": "2816", "T": 3, "tag": "T3faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "386e90b898dfe2ba", "sec": 18.8, "tok": 823, "pp_tps": 532.0639358249038, "tg_tps": 47.1946620196192}
+{"q": "2819", "T": 3, "tag": "T3faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "bab07e266464a625", "sec": 9.5, "tok": 414, "pp_tps": 456.11334416602523, "tg_tps": 48.78401991427478}
+{"q": "2824", "T": 3, "tag": "T3faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "deaeabab758ea00f", "sec": 7.9, "tok": 338, "pp_tps": 503.8111967540164, "tg_tps": 49.99350232818405}
+{"q": "2825", "T": 3, "tag": "T3faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "47799d95d4f1d522", "sec": 59.9, "tok": 2531, "pp_tps": 450.99298396143706, "tg_tps": 43.532853117211246}
+{"q": "2831", "T": 3, "tag": "T3faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "f31d4871c0a4f105", "sec": 57.4, "tok": 2768, "pp_tps": 492.51717807772945, "tg_tps": 50.037205112323136}
+{"q": "2844", "T": 3, "tag": "T3faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "957ad095384b2311", "sec": 7.4, "tok": 320, "pp_tps": 408.54731400531335, "tg_tps": 58.374765997705275}
+{"q": "2847", "T": 3, "tag": "T3faBI", "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "f00129bf363f6309", "sec": 27.1, "tok": 1205, "pp_tps": 385.91909408405905, "tg_tps": 47.614318954481305}
+{"q": "curve-long_1", "T": 3, "tag": "T3faBI", "wall": "", "pos": -1, "sec": 47.9, "tok": 2048}
+{"q": "curve-long_2", "T": 3, "tag": "T3faBI", "wall": "", "pos": -1, "sec": 51.6, "tok": 2048}
+WS47-DONE T3faBI

@@ -1,0 +1,10 @@
+{"q": "1873_A", "tag": "p8", "cap": 0, "sec": 30.4, "wall": "", "pos": -1, "sha16": "6b99e3099edd7b65", "poison": false, "finish": "stop"}
+{"q": "1873_B", "tag": "p8", "cap": 0, "sec": 19.6, "wall": "", "pos": -1, "sha16": "691cead8d1a78d4f", "poison": false, "finish": "stop"}
+{"q": "1873_D", "tag": "p8", "cap": 0, "sec": 87.1, "wall": "3", "pos": 4588, "sha16": "28dac0c39cf0a81f", "poison": false, "finish": "length"}
+{"q": "1883_B", "tag": "p8", "cap": 0, "sec": 96.7, "wall": "3", "pos": 650, "sha16": "30241da56952b94b", "poison": false, "finish": "length"}
+{"q": "1883_C", "tag": "p8", "cap": 0, "sec": 96.6, "wall": "3", "pos": 504, "sha16": "1b1c2ae8662e7d23", "poison": false, "finish": "length"}
+{"q": "1899_A", "tag": "p8", "cap": 0, "sec": 93.3, "wall": "3", "pos": 1173, "sha16": "e3b8452e4f870b58", "poison": false, "finish": "length"}
+{"q": "2727", "tag": "p8", "cap": 0, "sec": 96.6, "wall": "3", "pos": 2, "sha16": "494aa63fd96e41b2", "poison": false, "finish": "length"}
+{"q": "2756", "tag": "p8", "cap": 0, "sec": 96.7, "wall": "3", "pos": 0, "sha16": "29067356b968f9e2", "poison": true, "finish": "length"}
+WS46 p8 DONE poison=1/8
+server killed

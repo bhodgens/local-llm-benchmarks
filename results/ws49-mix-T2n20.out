@@ -1,0 +1,22 @@
+{"q": "1873_A", "tag": "mix-T2n20", "T": "2", "sec": 17.1, "wall": "", "pos": -1, "sha16": "3665e2fc3a5ac7ad", "poison": null, "finish": "stop", "tok": 1018}
+{"q": "1873_B", "tag": "mix-T2n20", "T": "2", "sec": 17.2, "wall": "", "pos": -1, "sha16": "98e20f128aae5451", "poison": null, "finish": "stop", "tok": 1125}
+{"q": "1873_D", "tag": "mix-T2n20", "T": "2", "sec": 60.5, "wall": "", "pos": -1, "sha16": "aeb2af47c2cd9f63", "poison": null, "finish": "stop", "tok": 3978}
+{"q": "1883_B", "tag": "mix-T2n20", "T": "2", "sec": 63.9, "wall": "", "pos": -1, "sha16": "a458a29202ac7146", "poison": null, "finish": "length", "tok": 4096}
+{"q": "1883_C", "tag": "mix-T2n20", "T": "2", "sec": 65.7, "wall": "", "pos": -1, "sha16": "348a90950e5a6343", "poison": null, "finish": "length", "tok": 4096}
+{"q": "1899_A", "tag": "mix-T2n20", "T": "2", "sec": 41.3, "wall": "", "pos": -1, "sha16": "2799de0eb44179ba", "poison": null, "finish": "stop", "tok": 2800}
+{"q": "2727", "tag": "mix-T2n20", "T": "2", "sec": 11.0, "wall": "", "pos": -1, "sha16": "6bf79f0a1b1a05cf", "poison": null, "finish": "stop", "tok": 621}
+{"q": "2756", "tag": "mix-T2n20", "T": "2", "sec": 8.0, "wall": "", "pos": -1, "sha16": "a2eb1acf93c5075a", "poison": null, "finish": "stop", "tok": 476}
+{"q": "2777", "tag": "mix-T2n20", "T": "2", "sec": 19.1, "wall": "", "pos": -1, "sha16": "9d695cc2bf9b7774", "poison": null, "finish": "stop", "tok": 1268}
+{"q": "2785", "tag": "mix-T2n20", "T": "2", "sec": 32.2, "wall": "", "pos": -1, "sha16": "727999f39e09bab5", "poison": null, "finish": "stop", "tok": 2011}
+{"q": "2791", "tag": "mix-T2n20", "T": "2", "sec": 19.5, "wall": "", "pos": -1, "sha16": "cc963af14eb53d85", "poison": null, "finish": "stop", "tok": 1086}
+{"q": "2800", "tag": "mix-T2n20", "T": "2", "sec": 74.5, "wall": "", "pos": -1, "sha16": "56cdbfaf91f46235", "poison": null, "finish": "length", "tok": 4096}
+{"q": "2812", "tag": "mix-T2n20", "T": "2", "sec": 23.0, "wall": "", "pos": -1, "sha16": "a5fc79f2ea9afada", "poison": null, "finish": "stop", "tok": 1369}
+{"q": "2816", "tag": "mix-T2n20", "T": "2", "sec": 20.5, "wall": "", "pos": -1, "sha16": "0813235d8f28e992", "poison": null, "finish": "stop", "tok": 1227}
+{"q": "2819", "tag": "mix-T2n20", "T": "2", "sec": 6.3, "wall": "", "pos": -1, "sha16": "eeb285616129f097", "poison": null, "finish": "stop", "tok": 337}
+{"q": "2824", "tag": "mix-T2n20", "T": "2", "sec": 8.7, "wall": "", "pos": -1, "sha16": "3f509b825cec7974", "poison": null, "finish": "stop", "tok": 487}
+{"q": "2825", "tag": "mix-T2n20", "T": "2", "sec": 67.8, "wall": "", "pos": -1, "sha16": "a13edfab7a7648b2", "poison": null, "finish": "length", "tok": 4096}
+{"q": "2831", "tag": "mix-T2n20", "T": "2", "sec": 58.6, "wall": "", "pos": -1, "sha16": "12ee8fc84a427a8b", "poison": null, "finish": "stop", "tok": 3908}
+{"q": "2844", "tag": "mix-T2n20", "T": "2", "sec": 6.9, "wall": "", "pos": -1, "sha16": "11fcec3881c80841", "poison": null, "finish": "stop", "tok": 329}
+{"q": "2847", "tag": "mix-T2n20", "T": "2", "sec": 44.7, "wall": "", "pos": -1, "sha16": "f00ca59ea73a52c3", "poison": null, "finish": "stop", "tok": 1670}
+WS49 mix-T2n20 DONE poison=0 walls=0/20
+server killed

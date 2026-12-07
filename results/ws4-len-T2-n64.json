@@ -1,0 +1,36 @@
+{
+ "tag": "len-T2-n64",
+ "T": 2,
+ "prompt_class": "b",
+ "nmax": 64,
+ "finish_reason": "stop",
+ "usage": {
+  "completion_tokens": 1,
+  "prompt_tokens": 76,
+  "total_tokens": 77,
+  "prompt_tokens_details": {
+   "cached_tokens": 72
+  }
+ },
+ "content": "",
+ "reasoning": "",
+ "reasoning_tokens": [],
+ "content_tokens": [
+  {
+   "id": 248046,
+   "token": "",
+   "bytes": [],
+   "logprob": -1.5108236074447632,
+   "top_logprobs": [
+    {
+     "id": 248046,
+     "token": "",
+     "bytes": [],
+     "logprob": -1.5108236074447632
+    }
+   ]
+  }
+ ],
+ "content_len": 0,
+ "reasoning_len": 0
+}

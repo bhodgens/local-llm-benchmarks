@@ -1,0 +1,74 @@
+[
+    {
+        "pass@1": 0.4,
+        "detail": {
+            "pass@1": {
+                "0": 1.0,
+                "1": 1.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0
+            }
+        }
+    },
+    {
+        "0": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "1": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "2": [
+            [
+                -4
+            ]
+        ],
+        "3": [
+            [
+                -4
+            ]
+        ],
+        "4": [
+            [
+                -4
+            ]
+        ]
+    },
+    [
+        [
+            "{\"execution time\": 0.011696815490722656}"
+        ],
+        [
+            "{\"execution time\": 0.23393726348876953}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)\"}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)\"}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)\"}"
+        ]
+    ]
+]

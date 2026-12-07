@@ -1,0 +1,14 @@
+{"q": "1873_A", "variant": "base", "T": 2, "sec": 30.4, "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "6b99e3099edd7b65", "finish": "stop", "tok": 2008}
+{"q": "1873_B", "variant": "base", "T": 2, "sec": 19.6, "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "691cead8d1a78d4f", "finish": "stop", "tok": 1338}
+{"q": "1873_D", "variant": "base", "T": 2, "sec": 87.0, "wall": "3", "pos": 4588, "poison_sha": false, "pos0_poison": false, "sha16": "28dac0c39cf0a81f", "finish": "length", "tok": 4096}
+{"q": "1883_B", "variant": "base", "T": 2, "sec": 96.6, "wall": "3", "pos": 650, "poison_sha": false, "pos0_poison": false, "sha16": "30241da56952b94b", "finish": "length", "tok": 4096}
+{"q": "1883_C", "variant": "base", "T": 2, "sec": 96.8, "wall": "3", "pos": 504, "poison_sha": false, "pos0_poison": false, "sha16": "1b1c2ae8662e7d23", "finish": "length", "tok": 4096}
+{"q": "1899_A", "variant": "base", "T": 2, "sec": 93.6, "wall": "3", "pos": 1173, "poison_sha": false, "pos0_poison": false, "sha16": "e3b8452e4f870b58", "finish": "length", "tok": 4096}
+{"q": "2727", "variant": "base", "T": 2, "sec": 97.1, "wall": "3", "pos": 2, "poison_sha": false, "pos0_poison": false, "sha16": "494aa63fd96e41b2", "finish": "length", "tok": 4096}
+{"q": "2756", "variant": "base", "T": 2, "sec": 96.9, "wall": "3", "pos": 0, "poison_sha": true, "pos0_poison": true, "sha16": "29067356b968f9e2", "finish": "length", "tok": 4096}
+{"q": "2777", "variant": "base", "T": 2, "sec": 97.7, "wall": "3", "pos": 0, "poison_sha": true, "pos0_poison": true, "sha16": "29067356b968f9e2", "finish": "length", "tok": 4096}
+{"q": "2785", "variant": "base", "T": 2, "sec": 97.3, "wall": "3", "pos": 0, "poison_sha": true, "pos0_poison": true, "sha16": "29067356b968f9e2", "finish": "length", "tok": 4096}
+{"q": "2791", "variant": "base", "T": 2, "sec": 97.9, "wall": "3", "pos": 0, "poison_sha": true, "pos0_poison": true, "sha16": "29067356b968f9e2", "finish": "length", "tok": 4096}
+{"q": "2800", "variant": "base", "T": 2, "sec": 96.1, "wall": "3", "pos": 425, "poison_sha": false, "pos0_poison": false, "sha16": "08f6dab5afdf19fd", "finish": "length", "tok": 4096}
+{"q": "2812", "variant": "base", "T": 2, "sec": 97.1, "wall": "3", "pos": 0, "poison_sha": true, "pos0_poison": true, "sha16": "29067356b968f9e2", "finish": "length", "tok": 4096}
+{"q": "2816", "variant": "base", "T": 2, "sec": 97.5, "wall": "3", "pos": 0, "poison_sha": true, "pos0_poison": true, "sha16": "29067356b968f9e2", "finish": "length", "tok": 4096}

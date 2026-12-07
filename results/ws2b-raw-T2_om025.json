@@ -1,0 +1,21 @@
+Loaded 1055 problems
+{
+ "tag": "T2_om025",
+ "qid": "1873_A",
+ "title": "A. Short Sort",
+ "finish_reason": "stop",
+ "usage": {
+  "completion_tokens": 42,
+  "prompt_tokens": 586,
+  "total_tokens": 628,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "content_len": 0,
+ "content_fences": 0,
+ "content_head": "",
+ "reasoning_len": 43,
+ "reasoning_head": "10000[00000[0300[[0 [00100001[100010000aa [",
+ "reasoning_tail": "10000[00000[0300[[0 [00100001[100010000aa ["
+}

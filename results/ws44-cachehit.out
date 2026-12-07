@@ -1,0 +1,7 @@
+{"iter": 0, "prompt_n": 586, "predicted": null, "sec": 3.4}
+{"iter": 1, "prompt_n": 586, "predicted": null, "sec": 3.1}
+{"iter": 2, "q": "1873_B", "prompt_n": 478}
+found-better-prompt count: 0
+saving-prompt count: 1
+scrubbed count: 0
+CACHEHIT DONE

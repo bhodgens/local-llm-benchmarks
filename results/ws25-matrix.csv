@@ -1,0 +1,61 @@
+T,qid,title,pass,total_tokens,reasoning_tokens,content_tokens,finish,fence,closed,code_len
+1,1873_A,A. Short Sort,1,938,776,159,stop,closed,1,453
+1,1873_B,B. Good Kid,1,1260,1068,189,stop,closed,1,656
+1,1873_D,D. 1D Eraser,0,4096,3936,158,length,unterminated,0,0
+1,1883_B,B. Chemistry,0,4096,4096,0,length,no-fence,0,0
+1,1883_C,C. Raspberries,0,4096,4096,0,length,no-fence,0,0
+1,1899_A,A. Game with Integers,1,3741,3618,120,stop,closed,1,361
+1,2727,number-of-senior-citizens,1,303,246,54,stop,closed,1,166
+1,2756,buy-two-chocolates,1,526,460,63,stop,closed,1,220
+1,2777,find-the-distinct-difference-array,1,1402,1252,147,stop,closed,1,509
+1,2785,semi-ordered-permutation,1,2774,2680,91,stop,closed,1,285
+1,2791,find-the-losers-of-the-circular-game,1,1162,1037,122,stop,closed,1,437
+1,2800,minimum-string-length-after-removing-substrings,0,4096,4089,5,length,unterminated,0,0
+1,2812,find-the-maximum-achievable-number,1,905,864,38,stop,closed,1,104
+1,2816,lexicographically-smallest-palindrome,1,1083,978,102,stop,closed,1,360
+1,2819,remove-trailing-zeros-from-a-string,0,4096,4096,0,length,no-fence,0,0
+1,2824,check-if-the-number-is-fascinating,1,736,667,66,stop,closed,1,151
+1,2825,minimize-string-length,1,3748,3716,29,stop,closed,1,94
+1,2831,number-of-beautiful-pairs,1,862,717,142,stop,closed,1,512
+1,2844,sum-of-squares-of-special-elements,1,335,243,89,stop,closed,1,283
+1,2847,find-maximum-number-of-string-pairs,1,793,707,83,stop,closed,1,343
+2,1873_A,A. Short Sort,1,955,788,164,stop,closed,1,470
+2,1873_B,B. Good Kid,1,1009,824,182,stop,closed,1,587
+2,1873_D,D. 1D Eraser,0,4096,4096,0,length,no-fence,0,0
+2,1883_B,B. Chemistry,0,4096,4096,0,length,no-fence,0,0
+2,1883_C,C. Raspberries,0,4096,4096,0,length,no-fence,0,0
+2,1899_A,A. Game with Integers,0,4096,4096,0,length,no-fence,0,0
+2,2727,number-of-senior-citizens,1,530,473,54,stop,closed,1,166
+2,2756,buy-two-chocolates,1,534,459,72,stop,closed,1,270
+2,2777,find-the-distinct-difference-array,0,4096,4096,0,length,no-fence,0,0
+2,2785,semi-ordered-permutation,0,4096,4096,0,length,no-fence,0,0
+2,2791,find-the-losers-of-the-circular-game,0,4096,4096,0,length,no-fence,0,0
+2,2800,minimum-string-length-after-removing-substrings,0,4096,4096,0,length,no-fence,0,0
+2,2812,find-the-maximum-achievable-number,0,4096,4096,0,length,no-fence,0,0
+2,2816,lexicographically-smallest-palindrome,0,4096,4096,0,length,no-fence,0,0
+2,2819,remove-trailing-zeros-from-a-string,0,4096,4096,0,length,no-fence,0,0
+2,2824,check-if-the-number-is-fascinating,0,4096,4096,0,length,no-fence,0,0
+2,2825,minimize-string-length,0,4096,4096,0,length,no-fence,0,0
+2,2831,number-of-beautiful-pairs,0,4096,4096,0,length,no-fence,0,0
+2,2844,sum-of-squares-of-special-elements,0,4096,4096,0,length,no-fence,0,0
+2,2847,find-maximum-number-of-string-pairs,0,4096,4096,0,length,no-fence,0,0
+3,1873_A,A. Short Sort,1,1059,896,160,stop,closed,1,465
+3,1873_B,B. Good Kid,0,4096,4096,0,length,no-fence,0,0
+3,1873_D,D. 1D Eraser,1,2577,2383,191,stop,closed,1,625
+3,1883_B,B. Chemistry,0,4096,4096,0,length,no-fence,0,0
+3,1883_C,C. Raspberries,0,4096,4096,0,length,no-fence,0,0
+3,1899_A,A. Game with Integers,0,4096,4096,0,length,no-fence,0,0
+3,2727,number-of-senior-citizens,1,323,266,54,stop,closed,1,166
+3,2756,buy-two-chocolates,1,578,512,63,stop,closed,1,220
+3,2777,find-the-distinct-difference-array,1,926,740,183,stop,closed,1,667
+3,2785,semi-ordered-permutation,0,4096,4096,0,length,no-fence,0,0
+3,2791,find-the-losers-of-the-circular-game,1,790,651,136,stop,closed,1,457
+3,2800,minimum-string-length-after-removing-substrings,0,4096,4096,0,length,no-fence,0,0
+3,2812,find-the-maximum-achievable-number,0,4096,4096,0,length,no-fence,0,0
+3,2816,lexicographically-smallest-palindrome,0,4096,749,3345,length,unterminated,0,0
+3,2819,remove-trailing-zeros-from-a-string,1,442,402,37,stop,closed,1,105
+3,2824,check-if-the-number-is-fascinating,0,4096,4096,0,length,no-fence,0,0
+3,2825,minimize-string-length,0,4096,4096,0,length,no-fence,0,0
+3,2831,number-of-beautiful-pairs,0,4096,4096,0,length,no-fence,0,0
+3,2844,sum-of-squares-of-special-elements,0,4096,4096,0,length,no-fence,0,0
+3,2847,find-maximum-number-of-string-pairs,0,4096,4096,0,length,no-fence,0,0

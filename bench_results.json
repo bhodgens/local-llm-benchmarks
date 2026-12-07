@@ -890,5 +890,96 @@
    "timeouts": 0,
    "source": "tau2_r9700_Qwen4-35B-A3B-UD-IQ4_XS_R9700"
   }
+ },
+ "Gemini-4-Neon-5.4B-ApexLM [V100]": {
+  "decode_tps_1": null,
+  "decode_tps_2": 16.6,
+  "decode_tps_avg": 16.6,
+  "prompt_eval_tps": null,
+  "gpu": "socrates V100 (sm_70, 32GB)",
+  "note": "PreTrainBench gemini-4-neon seed2 checkpoint, custom ApexLM arch, transformers-only (trust_remote_code, no GGUF). rumble-v100-venv torch 2.9 cu126 (sm_70 kernels; bench-venv torch cu130 lacks them), fp16 forced (V100 has no bf16), math-SDPA forced. 8K ctx, ~16.6 t/s warm decode, co-resident with qwen3-tts. Base pretrain model (no chat template): LCB 0.0133 = 1/75 - scores as raw continuation model.",
+  "livecodebench": {
+   "pass_at_1": 0.0133,
+   "problems": 75,
+   "empty_outputs": 0,
+   "source": "LiveCodeBench output/Gemini-4-Neon 5.4B ApexLM (V100)"
+  }
+ },
+ "Inkling-2-Mini-IQ4_NL.gguf [R9700 Lucebox]": {
+  "decode_tps_1": 77.5,
+  "decode_tps_2": 78.3,
+  "decode_tps_avg": 77.9,
+  "prompt_eval_tps": 3214,
+  "gpu": "borg R9700 (gfx1201, 34GB)",
+  "note": "Lucebox native HIP build (gfx1201) - no container, works on host ROCm 7.2.1 (sidesteps hipInit 100). IQ4_NL 16.4GiB + DSpark speculator (mtp.safetensors 636MB; first launch had dspark=0.0MiB - fixed by rsyncing side file). max_ctx auto 352K (262K resident profile), Q8_0 KV, disk KV cache 118GB budget. reasoning_effort=none. LCB 0.7067 (53/75). tau2 0.1333 (8/15 empty_response - Inkling2 template/tool-call behavior, NOT engine speed: same card Strata Qwen4 got 0.400). Prefill 3.2K t/s @23K. tau2 rerun 0.2667 (4/15): 9 empty_response persist = agent-side template behavior at reasoning_effort=none, not sim/harness.",
+  "livecodebench": {
+   "pass_at_1": 0.7067,
+   "problems": 75,
+   "empty_outputs": 0,
+   "source": "LiveCodeBench output/Inkling-2-Mini IQ4_NL (R9700 Lucebox)"
+  },
+  "tau2": {
+   "reward": 0.2667,
+   "tasks": 15,
+   "timeouts": 0,
+   "terms": {
+    "user_stop": 4,
+    "empty_response": 9,
+    "max_steps": 2
+   },
+   "source": "tau2_borg_Inkling-2-Mini-IQ4_NL-R9700-Lucebox-rerun2 (clean sim; initial 0.1333 had 2 harness timeouts + sim truncation artifact)"
+  }
+ },
+ "LuceLoop-26B-Fast-IQ4_NL.gguf [R9700 Lucebox]": {
+  "decode_tps_1": 68.2,
+  "decode_tps_2": 80.8,
+  "decode_tps_avg": 74.5,
+  "prompt_eval_tps": null,
+  "gpu": "borg R9700 (gfx1201, 34GB)",
+  "note": "Lucebox native HIP build (gfx1201), LuceLoop-26B-Fast weights + shared DSpark speculator. LCB 0.8533 (64/75) = +15pp over base Inkling, best AMD coding row on the leaderboard. tau2 0.3333 on clean rerun (10->4 empty_response after fixing sim launch). Decode 68-81 t/s. Blog claim 125 t/s used temp 0.7 + their harness; our greedy numbers stand.",
+  "livecodebench": {
+   "pass_at_1": 0.8533,
+   "problems": 75,
+   "empty_outputs": 0,
+   "source": "LiveCodeBench output/LuceLoop-26B-Fast IQ4_NL (R9700 Lucebox)"
+  },
+  "tau2": {
+   "reward": 0.3333,
+   "tasks": 15,
+   "timeouts": 0,
+   "terms": {
+    "empty_response": 4,
+    "user_stop": 6,
+    "max_steps": 5
+   },
+   "source": "tau2_borg_LuceLoop-26B-Fast-IQ4_NL-R9700-Lucebox rerun (sim shape fixed; initial 0.1333 was sim-thinking truncation artifact)"
+  }
+ },
+ "Inkling-2-Mini-Q4_0.gguf [R9700 ZINC]": {
+  "decode_tps": 80.9,
+  "decode_note": "ZINC 0.2.0 ROCm gfx1201, Q4_0 fully resident 14.9GB, 131K ctx, single slot; DSpark mainline Q8_0 drafter measured LOSS (59.4 t/s) - run plain",
+  "prefill_tps": null,
+  "lcb_pass_at_1": 0.72,
+  "lcb_note": "54/75, thinking-on (ZINC template), temp 0",
+  "tau2": 0.0667,
+  "tau2_note": "terms max_steps 10, empty 4: ZINC 0.2.0 DROPS tools param (engine gap, not model behavior); not comparable to Lucebox rows",
+  "context": "131072 (tested; -c flag)",
+  "vram_gb": 20.8,
+  "hardware": "borg R9700 32GB",
+  "engine": "zinc 0.2.0 rocm",
+  "quant": "Q4_0 unsloth/zinc-managed",
+  "date": "2026-12-07"
+ },
+ "Inkling-2-Mini-IQ4_NL.gguf [R9700 llama.cpp-HIP]": {
+  "decode_tps": 50.3,
+  "decode_note": "upstream llama.cpp master (inkling2_loop native), -ngl 99 -fa on, 65K ctx; engine-floor baseline vs Lucebox 77.9 / ZINC 80.9",
+  "lcb_pass_at_1": null,
+  "tau2": null,
+  "context": "65536",
+  "vram_gb": 19.5,
+  "hardware": "borg R9700 32GB",
+  "engine": "llama.cpp master HIP",
+  "quant": "IQ4_NL",
+  "date": "2026-12-07"
  }
 }

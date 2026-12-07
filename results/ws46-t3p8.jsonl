@@ -1,0 +1,8 @@
+{"q": "1873_A", "tag": "t3p8", "cap": 0, "sec": 19.5, "wall": "", "pos": -1, "sha16": "ce64b3004d5b00fd", "poison": false, "finish": "stop"}
+{"q": "1873_B", "tag": "t3p8", "cap": 0, "sec": 30.9, "wall": "", "pos": -1, "sha16": "0d61d0f619e3610c", "poison": false, "finish": "stop"}
+{"q": "1873_D", "tag": "t3p8", "cap": 0, "sec": 43.2, "wall": "", "pos": -1, "sha16": "adcfb79d5be6df5c", "poison": false, "finish": "stop"}
+{"q": "1883_B", "tag": "t3p8", "cap": 0, "sec": 99.0, "wall": "3", "pos": 6944, "sha16": "bb56ba1966f419dd", "poison": false, "finish": "length"}
+{"q": "1883_C", "tag": "t3p8", "cap": 0, "sec": 98.1, "wall": "3", "pos": 5847, "sha16": "ee3704c70e40ff35", "poison": false, "finish": "length"}
+{"q": "1899_A", "tag": "t3p8", "cap": 0, "sec": 37.6, "wall": "", "pos": -1, "sha16": "6225401af9ebdcaa", "poison": false, "finish": "stop"}
+{"q": "2727", "tag": "t3p8", "cap": 0, "sec": 7.5, "wall": "", "pos": -1, "sha16": "6b91975cdf7f1365", "poison": false, "finish": "stop"}
+{"q": "2756", "tag": "t3p8", "cap": 0, "sec": 11.0, "wall": "", "pos": -1, "sha16": "c9f0672dfb263597", "poison": false, "finish": "stop"}

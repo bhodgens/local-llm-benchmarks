@@ -1,0 +1,338 @@
+[
+    {
+        "pass@1": 0.6,
+        "detail": {
+            "pass@1": {
+                "0": 1.0,
+                "1": 1.0,
+                "2": 1.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 1.0,
+                "6": 1.0,
+                "7": 1.0,
+                "8": 0.0,
+                "9": 0.0,
+                "10": 1.0,
+                "11": 0.0,
+                "12": 1.0,
+                "13": 1.0,
+                "14": 1.0,
+                "15": 1.0,
+                "16": 0.0,
+                "17": 0.0,
+                "18": 1.0,
+                "19": 0.0
+            }
+        }
+    },
+    {
+        "0": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "1": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "2": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "3": [
+            [
+                -4
+            ]
+        ],
+        "4": [
+            [
+                -4
+            ]
+        ],
+        "5": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "6": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "7": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "8": [
+            [
+                -4
+            ]
+        ],
+        "9": [
+            [
+                -4
+            ]
+        ],
+        "10": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "11": [
+            [
+                -4
+            ]
+        ],
+        "12": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "13": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "14": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "15": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "16": [
+            [
+                -4
+            ]
+        ],
+        "17": [
+            [
+                -4
+            ]
+        ],
+        "18": [
+            [
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true,
+                true
+            ]
+        ],
+        "19": [
+            [
+                -4
+            ]
+        ]
+    },
+    [
+        [
+            "{\"execution time\": 0.011974334716796875}"
+        ],
+        [
+            "{\"execution time\": 0.33185672760009766}"
+        ],
+        [
+            "{\"execution time\": 0.0952460765838623}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)\"}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: expected an indented block after function definition on line 38 (<string>, line 38)\"}"
+        ],
+        [
+            "{\"execution time\": 0.02573561668395996}"
+        ],
+        [
+            "{\"execution time\": 9.989738464355469e-05}"
+        ],
+        [
+            "{\"execution time\": 1.8358230590820312e-05}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ],
+        [
+            "{\"execution time\": 3.457069396972656e-05}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ],
+        [
+            "{\"execution time\": 8.106231689453125e-06}"
+        ],
+        [
+            "{\"execution time\": 0.0003914833068847656}"
+        ],
+        [
+            "{\"execution time\": 2.7179718017578125e-05}"
+        ],
+        [
+            "{\"execution time\": 2.8371810913085938e-05}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ],
+        [
+            "{\"execution time\": 3.7670135498046875e-05}"
+        ],
+        [
+            "{\"error_code\": -4, \"error_message\": \"Error during testing: cannot unpack non-iterable NoneType object\"}"
+        ]
+    ]
+]

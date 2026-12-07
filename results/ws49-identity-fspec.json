@@ -1,0 +1,8 @@
+{
+ "tag": "fspec",
+ "identical_tokens": 1058,
+ "of": 1256,
+ "prompts_fully_identical": 5,
+ "of_prompts": 6,
+ "gate": "FAIL"
+}

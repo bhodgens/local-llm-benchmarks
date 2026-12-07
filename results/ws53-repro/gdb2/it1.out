@@ -1,0 +1,38 @@
+Undefined catch command: "SIGSEGV".  Try "help catch".
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7fffa4fff000 (LWP 71333)]
+[Thread 0x7fffa4fff000 (LWP 71333) exited]
+[New Thread 0x7fffa4fff000 (LWP 71334)]
+[New Thread 0x7fff9ffff000 (LWP 71335)]
+[New Thread 0x7fff9ebff000 (LWP 71336)]
+[Detaching after fork from child process 71337]
+[Thread 0x7fffa4fff000 (LWP 71334) exited]
+
+
+Loading model... |[New Thread 0x7fffa4fff000 (LWP 71345)]
+[New Thread 0x7fff9d1dd000 (LWP 71346)]
+[New Thread 0x7fff9c9dc000 (LWP 71347)]
+[New Thread 0x7fff90dde000 (LWP 71348)]
+[New Thread 0x7fff8bfff000 (LWP 71349)]
+[New Thread 0x7fff8b7fe000 (LWP 71350)]
+[New Thread 0x7fff8affd000 (LWP 71351)]
+[New Thread 0x7fff8a7fc000 (LWP 71352)]
+[New Thread 0x7fff89ffb000 (LWP 71353)]
+[New Thread 0x7fff897fa000 (LWP 71354)]
+[New Thread 0x7fff88ff9000 (LWP 71355)]
+[New Thread 0x7fff887f8000 (LWP 71356)]
+[New Thread 0x7fff87ff7000 (LWP 71357)]
+[New Thread 0x7fff877f6000 (LWP 71358)]
+[New Thread 0x7fff86ff5000 (LWP 71359)]
+-\[New Thread 0x7fff858ca000 (LWP 71360)]
+|/-\[New Thread 0x7fff850c9000 (LWP 71361)]
+[New Thread 0x7fff848c8000 (LWP 71362)]
+|/CUDA ELF Image contains unknown ABI version: 8
+This might happen while debugging JITed codeusing latest driver with older tools.
+Further debugging might not be reliable.Are you sure you want to continue? (y or [n]) [answered N; input not from terminal]
+CUDA ELF Image contains unknown ABI version
+Selected thread is running.
+No stack.
+Selected thread is running.
+Selected thread is running.

@@ -1,0 +1,4 @@
+[lfm-off] 0.00.727.423 I sched_reserve:      CUDA0 compute buffer size =    72.01 MiB
+[lfm-off] 0.00.727.428 I sched_reserve:  CUDA_Host compute buffer size =    24.02 MiB
+[lfm-on] 0.00.714.979 I sched_reserve:      CUDA0 compute buffer size =    64.05 MiB
+[lfm-on] 0.00.714.986 I sched_reserve:  CUDA_Host compute buffer size =    16.05 MiB

@@ -1,0 +1,6 @@
+== posmask GPU parity: ws52-posmask-on (n=256, ctx=8192, mtp -fa on) ==
+  ok: p0 identical (posmask ON path active)
+  FAIL: p1 streams differ (byte 1459) off-path=posmask off on-path=posmask on
+  FAIL: p2 streams differ (byte 1317) off-path=posmask off on-path=posmask on
+  ok: p3 identical (posmask ON path active)
+parity ws52-posmask-on: 2/4 identical

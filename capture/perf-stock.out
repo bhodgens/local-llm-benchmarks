@@ -1,0 +1,38 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12275-dc850d71e
+model      : /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf
+ftype      : PTQ1_0 - 1.75 bpw ternary (group 128)
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Explain in detail how a transformer neural network processes an input sequence, from tokenization through embedding, attention, feedforward layers, and final output logits. Include mathematical notation where helpful and discuss multi-head attention mechanics.
+
+[Start thinking]
+
+We need answer user: "Explain in detail how a transformer neural network processes an input sequence, from tokenization through embedding, attention, feedforward layers, and final output logits. Include mathematical notation where helpful and discuss multi-head attention mechanics."
+
+Need produce detailed explanation. Need include tokenization, embedding, positional encoding, self-attention, multi-head, feedforward, residual + layer norm, stack, output logits. Could discuss encoder/decoder? User says transformer neural network processes input sequence, from tokenization through embedding, attention, feedforward layers, final output logits. Could be generic transformer (maybe encoder or decoder). Need include
+
+[ Prompt: 132.2 t/s | Generation: 63.1 t/s ]
+
+
+Exiting...

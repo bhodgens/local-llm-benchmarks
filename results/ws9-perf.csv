@@ -1,0 +1,11 @@
+cell,label,model,passes,mtp,n,prefill_tps_med,prefill_tps_spread,decode_tps_med,decode_tps_spread,decode_wall_s_med,decode_wall_s_spread,ms_per_token_med,accept_med,accept_spread,meanlen_med,ms_per_step_derived
+c01,"vanilla stock, no MTP",Bonsai-PTQ1_0-stock.gguf,None,False,9,166.0,87.1-305.9,57.47,39.81-63.10,4.455,4.06-6.43,17.4,,,,
+c02,"vendor trunk+vendor head, MTP on",Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf,None,True,9,110.4,69.7-253.3,81.58,69.04-105.80,3.138,2.42-3.71,12.3,0.7322,0.712-0.735,3.19,39.1
+c03,"stock trunk+our head, MTP on",stock-ws1c.gguf,None,True,9,139.3,46.9-247.3,76.66,53.79-82.31,3.34,3.11-4.76,13.0,0.5729,0.558-0.616,2.71,35.4
+c04,"looped T=1, no MTP",looped-omega0.gguf,1,False,9,137.2,63.3-268.8,61.05,44.14-63.03,4.193,4.06-5.80,16.4,,,,
+c05,"looped T=1 + our head, MTP on",looped-omega0.gguf,1,True,9,113.7,64.6-182.0,16.07,13.68-16.44,15.931,15.57-18.72,62.2,0.6116,0.506-0.621,2.83,176.1
+c06,"looped T=1 + vendor head, MTP on",looped-plus-vendorhead2.gguf,1,True,9,109.2,40.1-209.9,19.57,18.03-21.37,13.078,11.98-14.19,51.1,0.7621,0.725-0.784,3.28,167.6
+c07,"looped T=2, no MTP",looped-omega0.gguf,2,False,9,112.6,39.1-215.3,42.64,32.21-47.58,6.004,5.38-7.95,23.5,,,,
+c08,"looped T=2 + our head, MTP on",looped-omega0.gguf,2,True,8,91.4,55.6-177.8,14.26,13.51-15.91,17.955,16.09-18.95,70.1,0.5733,0.566-0.656,2.72,190.8
+c09,"looped T=3, no MTP",looped-omega0.gguf,3,False,9,103.2,37.1-168.1,33.89,26.85-38.64,7.553,6.63-9.54,29.5,,,,
+c10,"looped T=3 + our head, MTP on",looped-omega0.gguf,3,True,9,86.9,43.1-155.0,6.49,6.45-6.60,39.453,38.78-39.69,154.1,0.0,0.000-0.000,1.0,154.1

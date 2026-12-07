@@ -1,0 +1,46 @@
+
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12331-adf0a2c86
+model      : /home/caimlas/models/looped-omega0-vendorhead.gguf
+ftype      : PTQ1_0 - 1.75 bpw ternary (group 128)
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> The quick brown fox jumps
+
+[Start thinking]
+
+The user has sent "The quick brown fox jumps" which is the beginning of the famous pangram "The quick brown fox jumps over the lazy dog." This is a very short, incomplete sentence. They might be:
+
+1. Testing if I'll complete the pangram
+2. Just typing something casually
+3. Wanting me to continue the sentence
+4. Testing my response to incomplete input
+
+The most natural and helpful response would be to gently complete the well-known pangram, since it's so iconic and the user clearly started it. I'll keep it light and brief.
+[End thinking]
+
+…over the lazy dog. 🦊
+
+The classic pangram! Did you want to continue it, or were you just testing the waters?
+
+
+
+Exiting...

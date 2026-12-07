@@ -1,0 +1,103 @@
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+total tensors: 1548; zeroing 96 mixer tensors
+--- zeroed tensor manifest (name, shape, offset, bytes) ---
+loop_core.0.mixer.delta_kappa	(5120,)	6062897440	20480
+loop_core.0.mixer.dkappa_pass	(5120, 3)	6062917920	61440
+loop_core.0.mixer.dkappa_rem	(5120, 3)	6062979360	61440
+loop_core.0.mixer.gamma	(5120,)	6063040800	20480
+loop_core.0.mixer.gamma_pass	(5120, 3)	6063061280	61440
+loop_core.0.mixer.gamma_rem	(5120, 3)	6063122720	61440
+loop_core.1.mixer.delta_kappa	(5120,)	6073698848	20480
+loop_core.1.mixer.dkappa_pass	(5120, 3)	6073719328	61440
+loop_core.1.mixer.dkappa_rem	(5120, 3)	6073780768	61440
+loop_core.1.mixer.gamma	(5120,)	6073842208	20480
+loop_core.1.mixer.gamma_pass	(5120, 3)	6073862688	61440
+loop_core.1.mixer.gamma_rem	(5120, 3)	6073924128	61440
+loop_core.10.mixer.delta_kappa	(5120,)	6084500256	20480
+loop_core.10.mixer.dkappa_pass	(5120, 3)	6084520736	61440
+loop_core.10.mixer.dkappa_rem	(5120, 3)	6084582176	61440
+loop_core.10.mixer.gamma	(5120,)	6084643616	20480
+loop_core.10.mixer.gamma_pass	(5120, 3)	6084664096	61440
+loop_core.10.mixer.gamma_rem	(5120, 3)	6084725536	61440
+loop_core.11.mixer.delta_kappa	(5120,)	6095557664	20480
+loop_core.11.mixer.dkappa_pass	(5120, 3)	6095578144	61440
+loop_core.11.mixer.dkappa_rem	(5120, 3)	6095639584	61440
+loop_core.11.mixer.gamma	(5120,)	6095701024	20480
+loop_core.11.mixer.gamma_pass	(5120, 3)	6095721504	61440
+loop_core.11.mixer.gamma_rem	(5120, 3)	6095782944	61440
+loop_core.12.mixer.delta_kappa	(5120,)	6106359072	20480
+loop_core.12.mixer.dkappa_pass	(5120, 3)	6106379552	61440
+loop_core.12.mixer.dkappa_rem	(5120, 3)	6106440992	61440
+loop_core.12.mixer.gamma	(5120,)	6106502432	20480
+loop_core.12.mixer.gamma_pass	(5120, 3)	6106522912	61440
+loop_core.12.mixer.gamma_rem	(5120, 3)	6106584352	61440
+loop_core.13.mixer.delta_kappa	(5120,)	6117160480	20480
+loop_core.13.mixer.dkappa_pass	(5120, 3)	6117180960	61440
+loop_core.13.mixer.dkappa_rem	(5120, 3)	6117242400	61440
+loop_core.13.mixer.gamma	(5120,)	6117303840	20480
+loop_core.13.mixer.gamma_pass	(5120, 3)	6117324320	61440
+loop_core.13.mixer.gamma_rem	(5120, 3)	6117385760	61440
+loop_core.14.mixer.delta_kappa	(5120,)	6127961888	20480
+loop_core.14.mixer.dkappa_pass	(5120, 3)	6127982368	61440
+loop_core.14.mixer.dkappa_rem	(5120, 3)	6128043808	61440
+loop_core.14.mixer.gamma	(5120,)	6128105248	20480
+loop_core.14.mixer.gamma_pass	(5120, 3)	6128125728	61440
+loop_core.14.mixer.gamma_rem	(5120, 3)	6128187168	61440
+loop_core.15.mixer.delta_kappa	(5120,)	6139019296	20480
+loop_core.15.mixer.dkappa_pass	(5120, 3)	6139039776	61440
+loop_core.15.mixer.dkappa_rem	(5120, 3)	6139101216	61440
+loop_core.15.mixer.gamma	(5120,)	6139162656	20480
+loop_core.15.mixer.gamma_pass	(5120, 3)	6139183136	61440
+loop_core.15.mixer.gamma_rem	(5120, 3)	6139244576	61440
+loop_core.2.mixer.delta_kappa	(5120,)	6149820704	20480
+loop_core.2.mixer.dkappa_pass	(5120, 3)	6149841184	61440
+loop_core.2.mixer.dkappa_rem	(5120, 3)	6149902624	61440
+loop_core.2.mixer.gamma	(5120,)	6149964064	20480
+loop_core.2.mixer.gamma_pass	(5120, 3)	6149984544	61440
+loop_core.2.mixer.gamma_rem	(5120, 3)	6150045984	61440
+loop_core.3.mixer.delta_kappa	(5120,)	6160878112	20480
+loop_core.3.mixer.dkappa_pass	(5120, 3)	6160898592	61440
+loop_core.3.mixer.dkappa_rem	(5120, 3)	6160960032	61440
+loop_core.3.mixer.gamma	(5120,)	6161021472	20480
+loop_core.3.mixer.gamma_pass	(5120, 3)	6161041952	61440
+loop_core.3.mixer.gamma_rem	(5120, 3)	6161103392	61440
+loop_core.4.mixer.delta_kappa	(5120,)	6171679520	20480
+loop_core.4.mixer.dkappa_pass	(5120, 3)	6171700000	61440
+loop_core.4.mixer.dkappa_rem	(5120, 3)	6171761440	61440
+loop_core.4.mixer.gamma	(5120,)	6171822880	20480
+loop_core.4.mixer.gamma_pass	(5120, 3)	6171843360	61440
+loop_core.4.mixer.gamma_rem	(5120, 3)	6171904800	61440
+loop_core.5.mixer.delta_kappa	(5120,)	6182480928	20480
+loop_core.5.mixer.dkappa_pass	(5120, 3)	6182501408	61440
+loop_core.5.mixer.dkappa_rem	(5120, 3)	6182562848	61440
+loop_core.5.mixer.gamma	(5120,)	6182624288	20480
+loop_core.5.mixer.gamma_pass	(5120, 3)	6182644768	61440
+loop_core.5.mixer.gamma_rem	(5120, 3)	6182706208	61440
+loop_core.6.mixer.delta_kappa	(5120,)	6193282336	20480
+loop_core.6.mixer.dkappa_pass	(5120, 3)	6193302816	61440
+loop_core.6.mixer.dkappa_rem	(5120, 3)	6193364256	61440
+loop_core.6.mixer.gamma	(5120,)	6193425696	20480
+loop_core.6.mixer.gamma_pass	(5120, 3)	6193446176	61440
+loop_core.6.mixer.gamma_rem	(5120, 3)	6193507616	61440
+loop_core.7.mixer.delta_kappa	(5120,)	6204339744	20480
+loop_core.7.mixer.dkappa_pass	(5120, 3)	6204360224	61440
+loop_core.7.mixer.dkappa_rem	(5120, 3)	6204421664	61440
+loop_core.7.mixer.gamma	(5120,)	6204483104	20480
+loop_core.7.mixer.gamma_pass	(5120, 3)	6204503584	61440
+loop_core.7.mixer.gamma_rem	(5120, 3)	6204565024	61440
+loop_core.8.mixer.delta_kappa	(5120,)	6215141152	20480
+loop_core.8.mixer.dkappa_pass	(5120, 3)	6215161632	61440
+loop_core.8.mixer.dkappa_rem	(5120, 3)	6215223072	61440
+loop_core.8.mixer.gamma	(5120,)	6215284512	20480
+loop_core.8.mixer.gamma_pass	(5120, 3)	6215304992	61440
+loop_core.8.mixer.gamma_rem	(5120, 3)	6215366432	61440
+loop_core.9.mixer.delta_kappa	(5120,)	6225942560	20480
+loop_core.9.mixer.dkappa_pass	(5120, 3)	6225963040	61440
+loop_core.9.mixer.dkappa_rem	(5120, 3)	6226024480	61440
+loop_core.9.mixer.gamma	(5120,)	6226085920	20480
+loop_core.9.mixer.gamma_pass	(5120, 3)	6226106400	61440
+loop_core.9.mixer.gamma_rem	(5120, 3)	6226167840	61440
+count=96 bytes_zeroed=4587520
+verification: reloaded 1548 tensors, nonzero-after-zeroing count=0
+size src=6478667808 dst=6478667808 identical_size=True
