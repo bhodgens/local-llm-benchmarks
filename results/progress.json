@@ -3544,6 +3544,32 @@
    "gpu": "borg R9700 (gfx1201 34GB)",
    "status": "speed-only",
    "decode_tps": 50.3
+  },
+  {
+   "name": "Inkling-2-Mini UD-IQ1_M (3060 llama.cpp)",
+   "file": "Inkling-2-Mini-UD-IQ1_M.gguf",
+   "gpu": "RTX 3060",
+   "status": "completed",
+   "decode_tps": 51.3,
+   "livecodebench": {
+    "pass_at_1": 0.68,
+    "pass_count": "51/75",
+    "exit_code": 0
+   },
+   "note": "cliff probe: 96.2% retention vs IQ4_NL anchor 0.7067"
+  },
+  {
+   "name": "Inkling-2-Mini UD-IQ2_XXS (3060 llama.cpp)",
+   "file": "Inkling-2-Mini-UD-IQ2_XXS.gguf",
+   "gpu": "RTX 3060",
+   "status": "completed",
+   "decode_tps": 49.9,
+   "livecodebench": {
+    "pass_at_1": 0.6,
+    "pass_count": "45/75",
+    "exit_code": 0
+   },
+   "note": "non-monotonic vs IQ1_M (0.849 retention) - UD expert-bit mixing anomaly"
   }
  ],
  "last_updated": "2026-12-07T09:30:00",
