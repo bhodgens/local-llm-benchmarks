@@ -3570,8 +3570,33 @@
     "exit_code": 0
    },
    "note": "non-monotonic vs IQ1_M (0.849 retention) - UD expert-bit mixing anomaly"
+  },
+  {
+   "name": "MiniCPM5-15B-A2.5B Q4_K_M (V100)",
+   "file": "MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+   "category": "15B-A2.5B-moe",
+   "gpu": "V100",
+   "engine": "llama.cpp qwen4-master build",
+   "thinking": false,
+   "template": "stock",
+   "decode_tps": 133.4,
+   "livecodebench": {
+    "pass_at_1": 0.64,
+    "empty": 27,
+    "of": 75
+   },
+   "tau2": {
+    "reward": 0.0,
+    "wall_time_s": 336
+   },
+   "dspark_draft": {
+    "dspark_decode_tps": 156.4,
+    "plain_baseline": 133.4,
+    "delta_pct": 17.3
+   },
+   "note": "128K ctx q8_0 KV, parallel 2, 10 threads; plain 131.5/135.2, DSpark 145.8/167.0 (+17.3%); LCB 48/75 with 27 empty generations (error -4, no code block extracted) - matches eval aggregate 0.64; tau2 0.0 NOT infra: sim server healthy (62-64 t/s, standalone gen OK), user-sim mirror-looped off agent's replies -> 14/15 empty_response terminations, 1 user_stop; external kvq-eval wave07 cell held 10.2GB on GPU0 21:16-21:40 delaying lane start"
   }
  ],
- "last_updated": "2026-12-07T09:30:00",
- "updated": "2026-11-29"
+ "last_updated": "2026-12-08T22:45:00Z",
+ "updated": true
 }
