@@ -3708,8 +3708,53 @@
    "decode_tps": 62.16,
    "note": "no-spec probe: pp512 1701 / tg128 62.16.",
    "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "RavenX-OpenFable-Holo3 Q4_K_M no-spec (V100)",
+   "file": "RavenX-OpenFable-Qwopus-Coder-Holo3-Qwen3.6-35B-A3B-MTP-Q4_K_M.gguf",
+   "gpu": "socrates V100",
+   "status": "completed",
+   "decode_tps": 25.7,
+   "prompt_tps": 113.6,
+   "note": "no-spec baseline for the MTP variant axis (n1 26.8 / Sharp 24.6 rows); code-continuation prompts to avoid early EOS on raw completion API.",
+   "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "Ternary-Bonsai-2-27B PTQ1_0 no-spec MTP-off (V100)",
+   "file": "Ternary-Bonsai-2-27B-PTQ1_0.gguf",
+   "gpu": "socrates V100",
+   "status": "completed",
+   "note": "no-spec variant key; main V100 row exists ('Bonsai-2-27B PTQ1_0').",
+   "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "Ternary-Bonsai-2-27B PTQ1_0 3060 (prism 73bfe6c)",
+   "file": "Ternary-Bonsai-2-27B-PTQ1_0.gguf",
+   "gpu": "socrates GPU1 RTX 3060",
+   "status": "completed",
+   "decode_tps": 45.12,
+   "prompt_tps": 591.15,
+   "engine": "prism-73bfe6c",
+   "note": "tg128 45.2 / pp512 591; +68% vs prebuilt 26.7. Complements 'Ternary-Bonsai-2-27B PQ2_0 (3060 64K)' row.",
+   "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "Ternary-Bonsai-2-27B PTQ1_0 +MTP 3060",
+   "file": "Ternary-Bonsai-2-27B-PTQ1_0-mtp.gguf",
+   "gpu": "socrates GPU1 RTX 3060",
+   "status": "completed",
+   "note": "MTP-on 3060 variant; see main Bonsai +MTP n1 V100 row for the V100 axis.",
+   "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "Ternary-Bonsai-2-27B PTQ1_0 +MTP 3060 64K",
+   "file": "Ternary-Bonsai-2-27B-PTQ1_0-mtp.gguf",
+   "gpu": "socrates GPU1 RTX 3060",
+   "status": "completed",
+   "note": "64K-ctx MTP variant; complements 'Ternary-Bonsai-2-27B PQ2_0 (3060 64K)'.",
+   "end_time": "2026-12-09T00:00:00Z"
   }
  ],
- "last_updated": "2026-12-09T00:00:00Z",
+ "last_updated": "2026-12-09T00:05:00Z",
  "updated": true
 }
