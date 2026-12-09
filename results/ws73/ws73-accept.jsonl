@@ -1,0 +1,8 @@
+{"file": "ws73-G1-T2-staged-server.log", "steps": 1186, "token_acceptance": 0.0603, "mean_accepted_len": 1.18, "p_pos0": 0.173, "p_pos1": 0.008, "p_pos2": 0.0}
+{"file": "ws73-G1-T2-legacy-server.log", "steps": 592, "token_acceptance": 0.4565, "mean_accepted_len": 2.365, "p_pos0": 0.715, "p_pos1": 0.431, "p_pos2": 0.222}
+{"file": "ws73-G1-T3-staged-server.log", "steps": 1157, "token_acceptance": 0.07, "mean_accepted_len": 1.21, "p_pos0": 0.193, "p_pos1": 0.017, "p_pos2": 0.0}
+{"file": "ws73-G1-T3-legacy-server.log", "steps": 593, "token_acceptance": 0.4536, "mean_accepted_len": 2.361, "p_pos0": 0.671, "p_pos1": 0.432, "p_pos2": 0.258}
+{"file": "ws73-G2-T3-legacy-n2-server.log", "steps": 644, "token_acceptance": 0.587, "mean_accepted_len": 2.174, "p_pos0": 0.71, "p_pos1": 0.464}
+{"file": "ws73-G2-T3-legacy-n5-server.log", "steps": 528, "token_acceptance": 0.3312, "mean_accepted_len": 2.65, "p_pos0": 0.71, "p_pos1": 0.445, "p_pos2": 0.253, "p_pos3": 0.16, "p_pos4": 0.084}
+{"file": "ws73-G2-T3-staged-n2-server.log", "steps": 1153, "token_acceptance": 0.1068, "mean_accepted_len": 1.213, "p_pos0": 0.196, "p_pos1": 0.017}
+{"file": "ws73-G2-T3-staged-n5-server.log", "steps": 1234, "token_acceptance": 0.0271, "mean_accepted_len": 1.135, "p_pos0": 0.13, "p_pos1": 0.005, "p_pos2": 0.0, "p_pos3": 0.0, "p_pos4": 0.0}

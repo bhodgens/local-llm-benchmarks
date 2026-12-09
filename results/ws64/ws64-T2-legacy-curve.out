@@ -1,0 +1,7 @@
+== /home/caimlas/llm-benchmarks/results/ws64/ws64-T2-legacy-server.log
+  task 0: verdict=FLAT slope=-0.0011/1000tok accept=0.431 steps=111 [0-512=0.431 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.43072 (143/332) vs per-call 143/332 OK
+  task 114: verdict=FLAT slope=-0.0011/1000tok accept=0.431 steps=111 [0-512=0.431 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.43072 (143/332) vs per-call 143/332 OK
+  task 228: verdict=FLAT slope=-0.0011/1000tok accept=0.431 steps=111 [0-512=0.431 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.43072 (143/332) vs per-call 143/332 OK
+  task 342: verdict=FLAT slope=+0.0001/1000tok accept=0.460 steps=429 [0-512=0.415 512-1024=0.511 1024-1536=None 1536-2048=None] | print_timing 0.46040 (593/1288) vs per-call 592/1287 MISMATCH
+  FILE VERDICT: FLAT
+wrote /home/caimlas/llm-benchmarks/results/ws64/ws64-T2-legacy-curve.json

@@ -1,0 +1,13 @@
+2026-12-08 03:53:29 launcher up; waiting for build
+2026-12-08 03:53:29 BUILD OK: 17888 bytes
+build tail: 2026-12-08 03:50:38 BUILD_EXIT rc=0
+2026-12-08 03:53:29 test-looped-mtp rc=0
+
+Label Time Summary:
+behavior    =   0.47 sec*proc (1 test)
+
+Total Test time (real) =   0.47 sec
+2026-12-08 03:53:34 SMOKE: staged_proof=1 lora_proof=3 tg=[]
+0.00.677.835 I loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-08 03:53:34 smoke rc=0
+2026-12-08 03:53:34 CHAIN QUEUED pid=1520614 (waits for ws63)

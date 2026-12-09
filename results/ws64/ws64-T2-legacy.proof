@@ -1,0 +1,4 @@
+staged=off mtp=True T=2 staged_lines=0 lora_lines=3
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0

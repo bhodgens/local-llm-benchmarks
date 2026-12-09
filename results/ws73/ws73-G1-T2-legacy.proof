@@ -1,0 +1,4 @@
+staged=off mtp=True T=2 nmax=3 mode=speed think=na staged_lines=0 lora_lines=3 faon_lines=4
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0

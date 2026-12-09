@@ -1,0 +1,425 @@
+{
+ "grader_version": "lcb-harness-v2/2026-12-06",
+ "dataset": "LiveCodeBench@381aa0b release_latest",
+ "dataset_commit": "5d1f9a1ea33831ba24a5dc54b52973429431fd59",
+ "qid_file": "medium40.json",
+ "qid_file_sha256": "41330eeee48d979724b9d53acbe0f88ae175d36188e2750e0b27cf838f56dc6d",
+ "raw_recovery": "raw-jsonl",
+ "tag": "ws72-B4-T3-b4096",
+ "n": 40,
+ "pass_count": 32,
+ "pass@1_compat": 0.8,
+ "aggregates": {
+  "pass": 32,
+  "fail_exec": 8,
+  "fail_extract": 0,
+  "wall": 0
+ },
+ "extraction_strategy_tally": {
+  "last_fence": 40
+ },
+ "per_q": {
+  "2779": "pass",
+  "2802": "pass",
+  "2810": "pass",
+  "abc307_c": "pass",
+  "abc309_c": "pass",
+  "2882": "pass",
+  "2920": "pass",
+  "2811": "pass",
+  "abc319_c": "fail_exec",
+  "abc321_d": "pass",
+  "3151": "pass",
+  "3171": "pass",
+  "abc329_d": "pass",
+  "3230": "fail_exec",
+  "abc334_d": "pass",
+  "abc336_c": "pass",
+  "3297": "pass",
+  "abc341_c": "pass",
+  "3306": "pass",
+  "3374": "pass",
+  "3394": "fail_exec",
+  "3416": "pass",
+  "3413": "pass",
+  "3464": "pass",
+  "abc361_b": "pass",
+  "3479": "fail_exec",
+  "abc366_d": "fail_exec",
+  "abc369_c": "pass",
+  "abc371_d": "pass",
+  "abc373_c": "pass",
+  "abc376_b": "pass",
+  "abc378_c": "pass",
+  "3654": "pass",
+  "abc383_d": "pass",
+  "3683": "fail_exec",
+  "abc388_d": "pass",
+  "3743": "fail_exec",
+  "3779": "fail_exec",
+  "3759": "pass",
+  "3809": "pass"
+ },
+ "cells": {
+  "2779": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 641
+  },
+  "2802": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 982
+  },
+  "2810": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 543
+  },
+  "abc307_c": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1566
+  },
+  "abc309_c": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 618
+  },
+  "2882": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 404
+  },
+  "2920": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 694
+  },
+  "2811": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 465
+  },
+  "abc319_c": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1698
+  },
+  "abc321_d": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 540
+  },
+  "3151": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 339
+  },
+  "3171": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 524
+  },
+  "abc329_d": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 561
+  },
+  "3230": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 824
+  },
+  "abc334_d": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 510
+  },
+  "abc336_c": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 340
+  },
+  "3297": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 735
+  },
+  "abc341_c": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1117
+  },
+  "3306": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 730
+  },
+  "3374": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 383
+  },
+  "3394": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1514
+  },
+  "3416": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 589
+  },
+  "3413": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 416
+  },
+  "3464": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 754
+  },
+  "abc361_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 314
+  },
+  "3479": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 2207
+  },
+  "abc366_d": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1643
+  },
+  "abc369_c": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 553
+  },
+  "abc371_d": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 626
+  },
+  "abc373_c": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 216
+  },
+  "abc376_b": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 768
+  },
+  "abc378_c": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 459
+  },
+  "3654": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1911
+  },
+  "abc383_d": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 938
+  },
+  "3683": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1116
+  },
+  "abc388_d": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 738
+  },
+  "3743": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1658
+  },
+  "3779": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 713
+  },
+  "3759": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1203
+  },
+  "3809": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1039
+  }
+ }
+}

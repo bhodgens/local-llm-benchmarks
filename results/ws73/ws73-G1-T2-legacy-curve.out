@@ -1,0 +1,7 @@
+== /home/caimlas/llm-benchmarks/results/ws73/ws73-G1-T2-legacy-server.log
+  task 0: verdict=FLAT slope=-0.0010/1000tok accept=0.513 steps=50 [0-512=0.514 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.51351 (76/148) vs per-call 76/148 OK
+  task 53: verdict=FLAT slope=-0.0010/1000tok accept=0.513 steps=50 [0-512=0.514 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.51351 (76/148) vs per-call 76/148 OK
+  task 106: verdict=FLAT slope=-0.0010/1000tok accept=0.513 steps=50 [0-512=0.514 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.51351 (76/148) vs per-call 76/148 OK
+  task 159: verdict=FLAT slope=+0.0001/1000tok accept=0.437 steps=442 [0-512=0.432 512-1024=0.443 1024-1536=None 1536-2048=None] | print_timing 0.43741 (580/1326) vs per-call 580/1326 OK
+  FILE VERDICT: FLAT
+wrote /home/caimlas/llm-benchmarks/results/ws73/ws73-G1-T2-legacy-curve.json

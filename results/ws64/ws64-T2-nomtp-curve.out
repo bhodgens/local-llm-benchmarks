@@ -1,0 +1,4 @@
+== /home/caimlas/llm-benchmarks/results/ws64/ws64-T2-nomtp-server.log
+  NO-DATA: no per-call 'accepted N/M draft tokens' lines — was the server run with -lv 5 or 6 and MTP on?
+  FILE VERDICT: NO-DATA
+wrote /home/caimlas/llm-benchmarks/results/ws64/ws64-T2-nomtp-curve.json

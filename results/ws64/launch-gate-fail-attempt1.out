@@ -1,0 +1,10 @@
+2026-12-08 03:23:54 launcher up; waiting for build
+2026-12-08 03:50:39 BUILD OK: 17888 bytes
+build tail: 2026-12-08 03:50:38 BUILD_EXIT rc=0
+2026-12-08 03:50:46 test-looped-mtp rc=8
+Total Test time (real) =   6.92 sec
+
+The following tests FAILED:
+	 76 - test-looped-mtp (Subprocess aborted)
+Errors while running CTest
+2026-12-08 03:50:46 FATAL: gate suite failed - chain NOT queued

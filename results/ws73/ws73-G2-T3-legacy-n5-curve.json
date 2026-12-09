@@ -1,0 +1,62 @@
+[
+  {
+    "file": "/home/caimlas/llm-benchmarks/results/ws73/ws73-G2-T3-legacy-n5-server.log",
+    "tasks": [
+      {
+        "steps": 45,
+        "verdict": "NO-DATA",
+        "reason": "only 45 steps (< min-steps 50)",
+        "task": 0,
+        "crosscheck_print_timing": {
+          "reported": "0.36652 (81/221)",
+          "per_call_sum": "81/221",
+          "match": true
+        }
+      },
+      {
+        "steps": 40,
+        "verdict": "NO-DATA",
+        "reason": "only 40 steps (< min-steps 50)",
+        "task": 48,
+        "crosscheck_print_timing": {
+          "reported": "0.43655 (86/197)",
+          "per_call_sum": "86/197",
+          "match": true
+        }
+      },
+      {
+        "steps": 40,
+        "verdict": "NO-DATA",
+        "reason": "only 40 steps (< min-steps 50)",
+        "task": 91,
+        "crosscheck_print_timing": {
+          "reported": "0.43655 (86/197)",
+          "per_call_sum": "86/197",
+          "match": true
+        }
+      },
+      {
+        "steps": 403,
+        "windows": {
+          "0-512": 0.323,
+          "512-1024": 0.291,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": -0.0001,
+        "overall_acceptance": 0.3067,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 134,
+        "crosscheck_print_timing": {
+          "reported": "0.30704 (619/2016)",
+          "per_call_sum": "618/2015",
+          "match": false
+        }
+      }
+    ],
+    "file_verdict": "FLAT"
+  }
+]

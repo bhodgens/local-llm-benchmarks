@@ -1,0 +1,7 @@
+== /home/caimlas/llm-benchmarks/results/ws73/ws73-G1-T3-legacy-server.log
+  task 0: NO-DATA (only 48 steps (< min-steps 50), 48 steps)
+  task 51: NO-DATA (only 48 steps (< min-steps 50), 48 steps)
+  task 102: NO-DATA (only 48 steps (< min-steps 50), 48 steps)
+  task 153: verdict=FLAT slope=-0.0001/1000tok accept=0.425 steps=449 [0-512=0.435 512-1024=0.416 1024-1536=None 1536-2048=None] | print_timing 0.42539 (573/1347) vs per-call 573/1347 OK
+  FILE VERDICT: FLAT
+wrote /home/caimlas/llm-benchmarks/results/ws73/ws73-G1-T3-legacy-curve.json

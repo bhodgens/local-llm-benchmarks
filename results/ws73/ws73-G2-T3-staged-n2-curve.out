@@ -1,0 +1,7 @@
+== /home/caimlas/llm-benchmarks/results/ws73/ws73-G2-T3-staged-n2-server.log
+  task 0: verdict=FLAT slope=-0.0013/1000tok accept=0.150 steps=97 [0-512=0.15 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.15026 (29/193) vs per-call 29/193 OK
+  task 100: verdict=FLAT slope=-0.0013/1000tok accept=0.150 steps=97 [0-512=0.15 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.15026 (29/193) vs per-call 29/193 OK
+  task 200: verdict=FLAT slope=-0.0013/1000tok accept=0.150 steps=97 [0-512=0.15 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.15026 (29/193) vs per-call 29/193 OK
+  task 300: verdict=FLAT slope=-0.0000/1000tok accept=0.092 steps=862 [0-512=0.1 512-1024=0.085 1024-1536=None 1536-2048=None] | print_timing 0.09275 (160/1725) vs per-call 159/1724 MISMATCH
+  FILE VERDICT: FLAT
+wrote /home/caimlas/llm-benchmarks/results/ws73/ws73-G2-T3-staged-n2-curve.json

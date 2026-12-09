@@ -1,0 +1,4 @@
+python3: can't open file '/home/caimlas/llm-benchmarks/scripts/ws79h_cell.py': [Errno 2] No such file or directory
+2026-12-09 19:09:55 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46811 --reasoning-budget 6144 (env LLAMA_LOOPED_PASSES=1)
+2026-12-09 19:10:04 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-09 19:10:34 BUDGET-PROOF first cell ok q=2779 tok=1664 finish=stop

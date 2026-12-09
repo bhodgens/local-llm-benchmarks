@@ -1,0 +1,92 @@
+[
+  {
+    "file": "/home/caimlas/llm-benchmarks/results/ws73/ws73-G1-T2-staged-server.log",
+    "tasks": [
+      {
+        "steps": 103,
+        "windows": {
+          "0-512": 0.075,
+          "512-1024": null,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": -0.0001,
+        "overall_acceptance": 0.0752,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 0,
+        "crosscheck_print_timing": {
+          "reported": "0.07516 (23/306)",
+          "per_call_sum": "23/306",
+          "match": true
+        }
+      },
+      {
+        "steps": 103,
+        "windows": {
+          "0-512": 0.075,
+          "512-1024": null,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": -0.0001,
+        "overall_acceptance": 0.0752,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 106,
+        "crosscheck_print_timing": {
+          "reported": "0.07516 (23/306)",
+          "per_call_sum": "23/306",
+          "match": true
+        }
+      },
+      {
+        "steps": 103,
+        "windows": {
+          "0-512": 0.075,
+          "512-1024": null,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": -0.0001,
+        "overall_acceptance": 0.0752,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 212,
+        "crosscheck_print_timing": {
+          "reported": "0.07516 (23/306)",
+          "per_call_sum": "23/306",
+          "match": true
+        }
+      },
+      {
+        "steps": 877,
+        "windows": {
+          "0-512": 0.059,
+          "512-1024": 0.051,
+          "1024-1536": null,
+          "1536-2048": null
+        },
+        "slope_per_1000tok": -0.0,
+        "overall_acceptance": 0.0552,
+        "trigger_slope": false,
+        "trigger_window_drop": false,
+        "trigger_cliff": false,
+        "verdict": "FLAT",
+        "task": 318,
+        "crosscheck_print_timing": {
+          "reported": "0.05515 (145/2629)",
+          "per_call_sum": "145/2629",
+          "match": true
+        }
+      }
+    ],
+    "file_verdict": "FLAT"
+  }
+]

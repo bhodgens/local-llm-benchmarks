@@ -1,0 +1,55 @@
+2026-12-07 22:53:57 launch probe: GPU0=6164MiB GPU1=10681MiB load=3.52
+2026-12-07 22:53:57 SERIAL GPU0 (GPU1 busy 10681MiB)
+2026-12-07 22:53:57 ARM START X1-T1-loraoff ship T=1 lora=off port=46401 gpu=0
+DONE X1-T1-loraoff lora=off passes=1 mtp=False seed=42
+2026-12-07 23:52:26 ARM DONE X1-T1-loraoff
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 33...
+  0%|          | 0/33 [00:00<?, ?it/s]  3%|▎         | 1/33 [00:04<02:34,  4.81s/it]  6%|▌         | 2/33 [00:05<01:10,  2.28s/it] 12%|█▏        | 4/33 [00:05<00:26,  1.11it/s] 15%|█▌        | 5/33 [00:05<00:19,  1.45it/s] 18%|█▊        | 6/33 [00:05<00:14,  1.85it/s] 24%|██▍       | 8/33 [00:06<00:09,  2.75it/s] 27%|██▋       | 9/33 [00:06<00:10,  2.33it/s] 36%|███▋      | 12/33 [00:07<00:06,  3.23it/s] 39%|███▉      | 13/33 [00:07<00:07,  2.81it/s] 42%|████▏     | 14/33 [00:08<00:08,  2.16it/s] 45%|████▌     | 15/33 [00:08<00:06,  2.64it/s] 52%|█████▏    | 17/33 [00:09<00:04,  4.00it/s] 55%|█████▍    | 18/33 [00:10<00:06,  2.39it/s] 58%|█████▊    | 19/33 [00:10<00:07,  1.87it/s] 61%|██████    | 20/33 [00:11<00:05,  2.35it/s] 64%|██████▎   | 21/33 [00:11<00:04,  2.82it/s] 67%|██████▋   | 22/33 [00:11<00:04,  2.71it/s] 73%|███████▎  | 24/33 [00:11<00:02,  4.21it/s] 79%|███████▉  | 26/33 [00:11<00:01,  5.68it/s] 82%|████████▏ | 27/33 [00:12<00:01,  3.65it/s] 85%|████████▍ | 28/33 [00:13<00:01,  3.15it/s] 88%|████████▊ | 29/33 [00:13<00:01,  2.82it/s] 91%|█████████ | 30/33 [00:15<00:02,  1.18it/s] 94%|█████████▍| 31/33 [00:16<00:01,  1.22it/s] 97%|█████████▋| 32/33 [00:17<00:00,  1.30it/s]100%|██████████| 33/33 [00:21<00:00,  1.90s/it]100%|██████████| 33/33 [00:22<00:00,  1.47it/s]
+TAG ws63-X1-T1-loraoff PASS 28 / 40 fail_exec 5 fail_extract 7 wall 0
+strategy tally: {'last_fence': 33, 'none': 7}
+non-pass: {'abc307_c': 'fail_exec', 'abc319_c': 'fail_extract', '3297': 'fail_exec', '3394': 'fail_extract', '3479': 'fail_extract', 'abc366_d': 'fail_extract', 'abc376_b': 'fail_exec', '3654': 'fail_exec', '3683': 'fail_extract', 'abc388_d': 'fail_exec', '3743': 'fail_extract', '3779': 'fail_extract'}
+wrote /home/caimlas/llm-benchmarks/results/ws63/ws63-X1-T1-loraoff-v2.json
+2026-12-07 23:54:47 GRADED X1-T1-loraoff
+2026-12-07 23:54:47 ARM START X2-T3-lora ship T=3 lora=on port=46402 gpu=0
+DONE X2-T3-lora lora=on passes=3 mtp=False seed=42
+2026-12-08 02:10:34 ARM DONE X2-T3-lora
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 31...
+  0%|          | 0/31 [00:00<?, ?it/s]  3%|▎         | 1/31 [00:05<02:32,  5.08s/it] 10%|▉         | 3/31 [00:05<00:40,  1.45s/it] 16%|█▌        | 5/31 [00:05<00:19,  1.30it/s] 19%|█▉        | 6/31 [00:06<00:16,  1.49it/s] 26%|██▌       | 8/31 [00:06<00:09,  2.46it/s] 29%|██▉       | 9/31 [00:07<00:12,  1.77it/s] 32%|███▏      | 10/31 [00:07<00:09,  2.20it/s] 35%|███▌      | 11/31 [00:07<00:08,  2.27it/s] 42%|████▏     | 13/31 [00:08<00:08,  2.06it/s] 52%|█████▏    | 16/31 [00:09<00:04,  3.66it/s] 58%|█████▊    | 18/31 [00:09<00:02,  4.62it/s] 65%|██████▍   | 20/31 [00:11<00:06,  1.78it/s] 68%|██████▊   | 21/31 [00:12<00:04,  2.05it/s] 77%|███████▋  | 24/31 [00:12<00:02,  2.87it/s] 81%|████████  | 25/31 [00:13<00:02,  2.28it/s] 87%|████████▋ | 27/31 [00:13<00:01,  3.17it/s] 90%|█████████ | 28/31 [00:13<00:00,  3.15it/s] 94%|█████████▎| 29/31 [00:17<00:01,  1.00it/s] 97%|█████████▋| 30/31 [00:17<00:00,  1.19it/s]100%|██████████| 31/31 [00:22<00:00,  1.85s/it]100%|██████████| 31/31 [00:23<00:00,  1.34it/s]
+TAG ws63-X2-T3-lora PASS 29 / 40 fail_exec 2 fail_extract 9 wall 0
+strategy tally: {'last_fence': 31, 'none': 9}
+non-pass: {'abc319_c': 'fail_extract', '3394': 'fail_extract', '3479': 'fail_extract', 'abc366_d': 'fail_extract', 'abc376_b': 'fail_extract', '3654': 'fail_exec', '3683': 'fail_extract', 'abc388_d': 'fail_extract', '3743': 'fail_extract', '3779': 'fail_extract', '3759': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws63/ws63-X2-T3-lora-v2.json
+2026-12-08 02:12:23 GRADED X2-T3-lora
+2026-12-08 02:12:23 ARM START X3-T2-lora ship T=2 lora=on port=46403 gpu=0
+DONE X3-T2-lora lora=on passes=2 mtp=False seed=42
+2026-12-08 04:34:46 ARM DONE X3-T2-lora
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 36...
+  0%|          | 0/36 [00:00<?, ?it/s]  3%|▎         | 1/36 [00:05<02:59,  5.12s/it]  8%|▊         | 3/36 [00:05<00:47,  1.44s/it] 11%|█         | 4/36 [00:05<00:32,  1.02s/it] 17%|█▋        | 6/36 [00:05<00:17,  1.68it/s] 19%|█▉        | 7/36 [00:06<00:13,  2.11it/s] 22%|██▏       | 8/36 [00:06<00:13,  2.05it/s] 28%|██▊       | 10/36 [00:08<00:18,  1.44it/s] 42%|████▏     | 15/36 [00:08<00:06,  3.24it/s] 44%|████▍     | 16/36 [00:08<00:05,  3.55it/s] 47%|████▋     | 17/36 [00:09<00:05,  3.42it/s] 50%|█████     | 18/36 [00:10<00:09,  1.82it/s] 56%|█████▌    | 20/36 [00:11<00:06,  2.55it/s] 58%|█████▊    | 21/36 [00:12<00:08,  1.76it/s] 61%|██████    | 22/36 [00:12<00:07,  1.94it/s] 64%|██████▍   | 23/36 [00:14<00:11,  1.17it/s] 67%|██████▋   | 24/36 [00:14<00:08,  1.41it/s] 69%|██████▉   | 25/36 [00:15<00:06,  1.61it/s] 72%|███████▏  | 26/36 [00:15<00:04,  2.00it/s] 78%|███████▊  | 28/36 [00:15<00:02,  2.82it/s] 81%|████████  | 29/36 [00:16<00:02,  2.50it/s] 89%|████████▉ | 32/36 [00:17<00:01,  3.02it/s] 92%|█████████▏| 33/36 [00:20<00:02,  1.13it/s] 94%|█████████▍| 34/36 [00:22<00:02,  1.12s/it] 97%|█████████▋| 35/36 [00:22<00:00,  1.12it/s]100%|██████████| 36/36 [00:25<00:00,  1.49s/it]100%|██████████| 36/36 [00:26<00:00,  1.36it/s]
+TAG ws63-X3-T2-lora PASS 30 / 40 fail_exec 6 fail_extract 4 wall 0
+strategy tally: {'last_fence': 36, 'none': 4}
+non-pass: {'2802': 'fail_exec', 'abc319_c': 'fail_extract', 'abc341_c': 'fail_exec', '3394': 'fail_exec', 'abc366_d': 'fail_exec', 'abc376_b': 'fail_exec', '3683': 'fail_extract', 'abc388_d': 'fail_exec', '3743': 'fail_extract', '3779': 'fail_extract'}
+wrote /home/caimlas/llm-benchmarks/results/ws63/ws63-X3-T2-lora-v2.json
+2026-12-08 04:37:09 GRADED X3-T2-lora
+2026-12-08 04:37:09 ARM START X4-T3-loraoff ship T=3 lora=off port=46404 gpu=0
+DONE X4-T3-loraoff lora=off passes=3 mtp=False seed=42
+2026-12-08 10:41:27 ARM DONE X4-T3-loraoff
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 31...
+  0%|          | 0/31 [00:00<?, ?it/s]  3%|▎         | 1/31 [00:05<02:55,  5.85s/it]  6%|▋         | 2/31 [00:05<01:11,  2.47s/it] 10%|▉         | 3/31 [00:06<00:41,  1.50s/it] 13%|█▎        | 4/31 [00:06<00:26,  1.02it/s] 19%|█▉        | 6/31 [00:07<00:16,  1.55it/s] 23%|██▎       | 7/31 [00:07<00:12,  1.92it/s] 26%|██▌       | 8/31 [00:07<00:10,  2.28it/s] 29%|██▉       | 9/31 [00:08<00:13,  1.61it/s] 35%|███▌      | 11/31 [00:08<00:07,  2.73it/s] 39%|███▊      | 12/31 [00:09<00:07,  2.70it/s] 42%|████▏     | 13/31 [00:09<00:05,  3.23it/s] 45%|████▌     | 14/31 [00:10<00:10,  1.59it/s] 48%|████▊     | 15/31 [00:11<00:08,  1.88it/s] 52%|█████▏    | 16/31 [00:11<00:06,  2.40it/s] 55%|█████▍    | 17/31 [00:11<00:04,  3.05it/s] 58%|█████▊    | 18/31 [00:12<00:06,  1.92it/s] 61%|██████▏   | 19/31 [00:13<00:09,  1.30it/s] 65%|██████▍   | 20/31 [00:15<00:10,  1.05it/s] 68%|██████▊   | 21/31 [00:15<00:07,  1.28it/s] 71%|███████   | 22/31 [00:15<00:05,  1.68it/s] 81%|████████  | 25/31 [00:16<00:02,  2.82it/s] 84%|████████▍ | 26/31 [00:16<00:01,  2.82it/s] 87%|████████▋ | 27/31 [00:17<00:01,  2.21it/s] 90%|█████████ | 28/31 [00:17<00:01,  2.36it/s] 94%|█████████▎| 29/31 [00:21<00:02,  1.29s/it]100%|██████████| 31/31 [00:27<00:00,  2.12s/it]100%|██████████| 31/31 [00:28<00:00,  1.08it/s]
+TAG ws63-X4-T3-loraoff PASS 24 / 40 fail_exec 7 fail_extract 9 wall 0
+strategy tally: {'last_fence': 31, 'none': 9}
+non-pass: {'2810': 'fail_exec', 'abc309_c': 'fail_exec', 'abc319_c': 'fail_exec', '3171': 'fail_extract', 'abc341_c': 'fail_extract', '3394': 'fail_extract', '3413': 'fail_exec', '3479': 'fail_extract', 'abc366_d': 'fail_extract', 'abc376_b': 'fail_extract', '3654': 'fail_exec', '3683': 'fail_extract', 'abc388_d': 'fail_exec', '3743': 'fail_extract', '3779': 'fail_extract', '3759': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws63/ws63-X4-T3-loraoff-v2.json
+2026-12-08 10:44:15 GRADED X4-T3-loraoff
+2026-12-08 10:44:15 CHAIN DONE

@@ -1,0 +1,7 @@
+== /home/caimlas/llm-benchmarks/results/ws64/ws64-T3-staged-server.log
+  task 0: verdict=FLAT slope=-0.0002/1000tok accept=0.082 steps=203 [0-512=0.082 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.08374 (51/609) vs per-call 50/608 MISMATCH
+  task 206: verdict=FLAT slope=-0.0002/1000tok accept=0.082 steps=203 [0-512=0.082 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.08374 (51/609) vs per-call 50/608 MISMATCH
+  task 412: verdict=FLAT slope=-0.0002/1000tok accept=0.082 steps=203 [0-512=0.082 512-1024=None 1024-1536=None 1536-2048=None] | print_timing 0.08374 (51/609) vs per-call 50/608 MISMATCH
+  task 618: verdict=FLAT slope=-0.0000/1000tok accept=0.058 steps=870 [0-512=0.068 512-1024=0.049 1024-1536=None 1536-2048=None] | print_timing 0.05830 (152/2607) vs per-call 152/2607 OK
+  FILE VERDICT: FLAT
+wrote /home/caimlas/llm-benchmarks/results/ws64/ws64-T3-staged-curve.json

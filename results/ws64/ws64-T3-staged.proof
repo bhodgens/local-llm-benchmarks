@@ -1,0 +1,5 @@
+staged=on mtp=True T=3 staged_lines=1 lora_lines=3
+mtp draft: staged looped hidden (issue #21)
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0

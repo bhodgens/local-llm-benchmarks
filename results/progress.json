@@ -3595,8 +3595,121 @@
     "delta_pct": 17.3
    },
    "note": "128K ctx q8_0 KV, parallel 2, 10 threads; plain 131.5/135.2, DSpark 145.8/167.0 (+17.3%); LCB 48/75 with 27 empty generations (error -4, no code block extracted) - matches eval aggregate 0.64; tau2 0.0 NOT infra: sim server healthy (62-64 t/s, standalone gen OK), user-sim mirror-looped off agent's replies -> 14/15 empty_response terminations, 1 user_stop; external kvq-eval wave07 cell held 10.2GB on GPU0 21:16-21:40 delaying lane start"
+  },
+  {
+   "name": "Paiton-Qwen4-35B-A3B W4A8 (R9700)",
+   "file": "paiton-w4a8/fnq-container-1",
+   "gpu": "borg R9700 (gfx1201 34GB)",
+   "status": "completed",
+   "engine": "Paiton plugin + vLLM 0.29 (rootful podman; rootless = KFD SET_MEMORY_POLICY ESRCH, ROCm#3144)",
+   "decode_tps": 173.6,
+   "decode_tps_long": 200.4,
+   "prompt_tps": 7103,
+   "draft": "DFlash2 drafter, accept 2.5-3.7",
+   "kv": "fp8",
+   "ctx": "128K",
+   "livecodebench": {
+    "pass_at_1": 0.8133,
+    "pass_count": "61/75",
+    "empty_outputs": 0
+   },
+   "note": "Vendor claim 230 decode / 9000 prefill. LCB easy-75 thinking-off; beats Strata UD-IQ4_XS (77.3% same card) at 2.3x decode. Lane record: borg:~/llm-benchmarks/results/paiton-w4a8-r9700-retest.json",
+   "end_time": "2026-12-09T03:30:00Z"
+  },
+  {
+   "name": "Qwen3.8-Flash-Next GSQ-RCO Q2_0 (V100 prefill probe)",
+   "file": "Qwen3.8-Flash-Next-GSQ-RCO-Q2_0",
+   "gpu": "socrates GPU0 V100",
+   "status": "completed",
+   "engine": "XING4.0 llama-server",
+   "prompt_tps": 179.35,
+   "ctx": "32K q4_0 KV",
+   "note": "pp512 best-of-3, partial offload 66GB Q2_0. Speed-probe only, no decode/LCB row.",
+   "end_time": "2026-10-15T05:57:14Z"
+  },
+  {
+   "name": "Qwopus3.5-27B-v3 Q4_K_M no-spec (V100)",
+   "file": "Qwopus3.5-27B-v3-Q4_K_M.gguf",
+   "gpu": "socrates V100",
+   "status": "completed",
+   "decode_tps": 31.2,
+   "note": "no-spec baseline probe (llama-bench tg128-style); variant axis: MTP vs no-spec.",
+   "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "Qwen3.6-35B-A3B UD-Q4_K_M no-spec (V100)",
+   "file": "unsloth-qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+   "gpu": "socrates V100",
+   "status": "completed",
+   "decode_tps": 24.1,
+   "note": "no-spec baseline probe.",
+   "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "BTL-4 Q4_K_M ecc-off (V100)",
+   "file": "badtheorylabs_BTL-4-Q4_K_M.gguf",
+   "gpu": "socrates GPU0 V100",
+   "status": "completed",
+   "prompt_tps": 753.9,
+   "decode_tps": 88.81,
+   "note": "ecc-off variant: pp512 753.9 / tg128 93.69 / decode probe 88.81, vs prior speed-norm (ecc on) 150.88/88.85.ecc-off raises prefill 5x but decode ~flat.",
+   "end_time": "2026-09-07T16:32:06Z"
+  },
+  {
+   "name": "RavenX-OpenFable-Holo3 MTP-n3 (server fail)",
+   "file": "RavenX-OpenFable-Qwopus-Coder-Holo3-Qwen3.6-35B-A3B-MTP-Q4_K_M.gguf",
+   "gpu": "socrates V100",
+   "status": "failed",
+   "note": "server failed at n=3 draft count.",
+   "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "RavenX-OpenFable-Holo3 MTP-n5 (server fail)",
+   "file": "RavenX-OpenFable-Qwopus-Coder-Holo3-Qwen3.6-35B-A3B-MTP-Q4_K_M.gguf",
+   "gpu": "socrates V100",
+   "status": "failed",
+   "note": "server failed at n=5 draft count.",
+   "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "Qwopus3.8-27B-Coder-Flash Q4_K_M no-spec (V100)",
+   "file": "qwopus-coder-flash/Qwopus3.8-27B-Coder-Flash-Q4_K_M.gguf",
+   "gpu": "socrates V100",
+   "status": "completed",
+   "prompt_tps": 792.94,
+   "decode_tps": 34.03,
+   "note": "no-spec probe: pp512 792.94 / tg128 34.03.",
+   "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "LFM3-1.7B Q4_K_M no-spec (probe)",
+   "file": "lfm3-base/LFM3-1.7B-Q4_K_M.gguf",
+   "gpu": "socrates V100",
+   "status": "completed",
+   "prompt_tps": 8391.07,
+   "decode_tps": 176.99,
+   "note": "no-spec probe; complements existing LFM3-1.7B 3060 row.",
+   "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "LFM3-1.7B Uncensored AD-Q6_K no-spec (probe)",
+   "file": "lfm3-uncensored/LFM3-1.7B-Uncensored-AD-Q6_K.gguf",
+   "gpu": "socrates V100",
+   "status": "completed",
+   "note": "no-spec probe; complements existing 3060 row.",
+   "end_time": "2026-12-09T00:00:00Z"
+  },
+  {
+   "name": "Gemma4-coding Q4_K_M no-spec (probe)",
+   "file": "coding-monkey-gemma/gemma-coder-Q4_K_M.gguf",
+   "gpu": "socrates V100",
+   "status": "completed",
+   "prompt_tps": 1701.03,
+   "decode_tps": 62.16,
+   "note": "no-spec probe: pp512 1701 / tg128 62.16.",
+   "end_time": "2026-12-09T00:00:00Z"
   }
  ],
- "last_updated": "2026-12-08T22:45:00Z",
+ "last_updated": "2026-12-09T00:00:00Z",
  "updated": true
 }

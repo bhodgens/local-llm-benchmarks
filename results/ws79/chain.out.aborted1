@@ -1,0 +1,3 @@
+2026-12-09 19:11:22 CHAIN START pid=1858218 owner=looping-ws79 binary-commit-target=cb8e20715
+2026-12-09 19:11:22 BUILD OK version line: version: 0.7.0-dev (build 12357, commit cb8e20715)
+2026-12-09 19:11:22 GPU gate wait 1: used=16748MiB load=8.95

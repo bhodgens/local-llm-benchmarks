@@ -1,0 +1,95 @@
+2026-12-09 05:04:54 ws73 chain launched; GPU0=6164MiB
+2026-12-09 05:04:54 CELL START G1-T2-staged T=2 staged=on nmax=3 mode=speed think=na
+{"tag": "G1-T2-staged", "T": 2, "fa": "on", "mtp": "on", "staged": "on", "nmax": 3, "mode": "speed", "think": "na", "commit": "121ee65a3", "timings_tps": [14.3, 17.6, 15.0], "median_tps": 15.01, "tokens_out": [128, 128, 128], "mean_tokens_out": 128, "median_tokens_out": 128, "print_timing_last4": [14.2, 17.5, 14.9, 15.6], "curve_tokens": 1024, "walls": 0, "draft_acceptance_last": [["0.07516", "23", "306", "1.22"], ["0.05515", "145", "2629", "1.17"]], "mean_len_last": "1.17", "reasoning_lens_med": null, "think_on_generations": 0, "n_generations": 3, "proof_staged_lines": 1, "proof_lora_lines": 3, "proof_faon_lines": 4}
+DONE G1-T2-staged
+2026-12-09 05:07:16 CURVE OK G1-T2-staged
+2026-12-09 05:07:16 ACCEPT OK G1-T2-staged
+2026-12-09 05:07:16 CELL DONE G1-T2-staged
+2026-12-09 05:07:22 CELL START G1-T2-legacy T=2 staged=off nmax=3 mode=speed think=na
+{"tag": "G1-T2-legacy", "T": 2, "fa": "on", "mtp": "on", "staged": "off", "nmax": 3, "mode": "speed", "think": "na", "commit": "121ee65a3", "timings_tps": [38.8, 46.9, 37.0], "median_tps": 38.84, "tokens_out": [128, 128, 128], "mean_tokens_out": 128, "median_tokens_out": 128, "print_timing_last4": [38.5, 46.5, 36.7, 30.0], "curve_tokens": 1024, "walls": 0, "draft_acceptance_last": [["0.51351", "76", "148", "2.52"], ["0.43741", "580", "1326", "2.31"]], "mean_len_last": "2.31", "reasoning_lens_med": null, "think_on_generations": 0, "n_generations": 3, "proof_staged_lines": 0, "proof_lora_lines": 3, "proof_faon_lines": 4}
+DONE G1-T2-legacy
+2026-12-09 05:08:24 CURVE OK G1-T2-legacy
+2026-12-09 05:08:24 ACCEPT OK G1-T2-legacy
+2026-12-09 05:08:24 CELL DONE G1-T2-legacy
+2026-12-09 05:08:30 CELL START G1-T3-staged T=3 staged=on nmax=3 mode=speed think=na
+{"tag": "G1-T3-staged", "T": 3, "fa": "on", "mtp": "on", "staged": "on", "nmax": 3, "mode": "speed", "think": "na", "commit": "121ee65a3", "timings_tps": [12.8, 13.4, 13.7], "median_tps": 13.44, "tokens_out": [128, 128, 128], "mean_tokens_out": 128, "median_tokens_out": 128, "print_timing_last4": [12.7, 13.3, 13.6, 11.7], "curve_tokens": 1024, "walls": 0, "draft_acceptance_last": [["0.10417", "30", "288", "1.31"], ["0.05871", "153", "2606", "1.18"]], "mean_len_last": "1.18", "reasoning_lens_med": null, "think_on_generations": 0, "n_generations": 3, "proof_staged_lines": 1, "proof_lora_lines": 3, "proof_faon_lines": 4}
+DONE G1-T3-staged
+2026-12-09 05:10:48 CURVE OK G1-T3-staged
+2026-12-09 05:10:49 ACCEPT OK G1-T3-staged
+2026-12-09 05:10:49 CELL DONE G1-T3-staged
+2026-12-09 05:10:55 CELL START G1-T3-legacy T=3 staged=off nmax=3 mode=speed think=na
+{"tag": "G1-T3-legacy", "T": 3, "fa": "on", "mtp": "on", "staged": "off", "nmax": 3, "mode": "speed", "think": "na", "commit": "121ee65a3", "timings_tps": [25.8, 29.2, 25.4], "median_tps": 25.79, "tokens_out": [128, 128, 128], "mean_tokens_out": 128, "median_tokens_out": 128, "print_timing_last4": [25.6, 29.0, 25.2, 25.2], "curve_tokens": 1024, "walls": 0, "draft_acceptance_last": [["0.54167", "78", "144", "2.62"], ["0.42539", "573", "1347", "2.28"]], "mean_len_last": "2.28", "reasoning_lens_med": null, "think_on_generations": 0, "n_generations": 3, "proof_staged_lines": 0, "proof_lora_lines": 3, "proof_faon_lines": 4}
+DONE G1-T3-legacy
+2026-12-09 05:12:11 CURVE OK G1-T3-legacy
+2026-12-09 05:12:11 ACCEPT OK G1-T3-legacy
+2026-12-09 05:12:11 CELL DONE G1-T3-legacy
+2026-12-09 05:12:17 CELL START G2-T3-legacy-n2 T=3 staged=off nmax=2 mode=speed think=na
+{"tag": "G2-T3-legacy-n2", "T": 3, "fa": "on", "mtp": "on", "staged": "off", "nmax": 2, "mode": "speed", "think": "na", "commit": "121ee65a3", "timings_tps": [35.5, 25.2, 27.4], "median_tps": 27.41, "tokens_out": [128, 128, 128], "mean_tokens_out": 128, "median_tokens_out": 128, "print_timing_last4": [35.3, 25.0, 27.2, 25.7], "curve_tokens": 1024, "walls": 0, "draft_acceptance_last": [["0.64545", "71", "110", "2.29"], ["0.56681", "543", "958", "2.13"]], "mean_len_last": "2.13", "reasoning_lens_med": null, "think_on_generations": 0, "n_generations": 3, "proof_staged_lines": 0, "proof_lora_lines": 3, "proof_faon_lines": 4}
+DONE G2-T3-legacy-n2
+2026-12-09 05:13:32 CURVE OK G2-T3-legacy-n2
+2026-12-09 05:13:32 ACCEPT OK G2-T3-legacy-n2
+2026-12-09 05:13:32 CELL DONE G2-T3-legacy-n2
+2026-12-09 05:13:38 CELL START G2-T3-legacy-n5 T=3 staged=off nmax=5 mode=speed think=na
+{"tag": "G2-T3-legacy-n5", "T": 3, "fa": "on", "mtp": "on", "staged": "off", "nmax": 5, "mode": "speed", "think": "na", "commit": "121ee65a3", "timings_tps": [14.9, 21.7, 20.0], "median_tps": 19.96, "tokens_out": [128, 128, 128], "mean_tokens_out": 128, "median_tokens_out": 128, "print_timing_last4": [14.8, 21.5, 19.8, 17.0], "curve_tokens": 1024, "walls": 0, "draft_acceptance_last": [["0.43655", "86", "197", "3.15"], ["0.30704", "619", "2016", "2.53"]], "mean_len_last": "2.53", "reasoning_lens_med": null, "think_on_generations": 0, "n_generations": 3, "proof_staged_lines": 0, "proof_lora_lines": 3, "proof_faon_lines": 4}
+DONE G2-T3-legacy-n5
+2026-12-09 05:15:21 CURVE OK G2-T3-legacy-n5
+2026-12-09 05:15:21 ACCEPT OK G2-T3-legacy-n5
+2026-12-09 05:15:21 CELL DONE G2-T3-legacy-n5
+2026-12-09 05:15:27 CELL START G2-T3-staged-n2 T=3 staged=on nmax=2 mode=speed think=na
+{"tag": "G2-T3-staged-n2", "T": 3, "fa": "on", "mtp": "on", "staged": "on", "nmax": 2, "mode": "speed", "think": "na", "commit": "121ee65a3", "timings_tps": [13.8, 16.1, 15.1], "median_tps": 15.06, "tokens_out": [128, 128, 128], "mean_tokens_out": 128, "median_tokens_out": 128, "print_timing_last4": [13.7, 15.9, 14.9, 12.7], "curve_tokens": 1024, "walls": 0, "draft_acceptance_last": [["0.15026", "29", "193", "1.30"], ["0.09275", "160", "1725", "1.19"]], "mean_len_last": "1.19", "reasoning_lens_med": null, "think_on_generations": 0, "n_generations": 3, "proof_staged_lines": 1, "proof_lora_lines": 3, "proof_faon_lines": 4}
+DONE G2-T3-staged-n2
+2026-12-09 05:17:35 CURVE OK G2-T3-staged-n2
+2026-12-09 05:17:35 ACCEPT OK G2-T3-staged-n2
+2026-12-09 05:17:35 CELL DONE G2-T3-staged-n2
+2026-12-09 05:17:41 CELL START G2-T3-staged-n5 T=3 staged=on nmax=5 mode=speed think=na
+{"tag": "G2-T3-staged-n5", "T": 3, "fa": "on", "mtp": "on", "staged": "on", "nmax": 5, "mode": "speed", "think": "na", "commit": "121ee65a3", "timings_tps": [7.8, 8.7, 7.4], "median_tps": 7.78, "tokens_out": [128, 128, 128], "mean_tokens_out": 128, "median_tokens_out": 128, "print_timing_last4": [7.7, 8.7, 7.3, 8.6], "curve_tokens": 1024, "walls": 0, "draft_acceptance_last": [["0.02139", "12", "561", "1.11"], ["0.02894", "129", "4458", "1.14"]], "mean_len_last": "1.14", "reasoning_lens_med": null, "think_on_generations": 0, "n_generations": 3, "proof_staged_lines": 1, "proof_lora_lines": 3, "proof_faon_lines": 4}
+DONE G2-T3-staged-n5
+2026-12-09 05:20:51 CURVE OK G2-T3-staged-n5
+2026-12-09 05:20:51 ACCEPT OK G2-T3-staged-n5
+2026-12-09 05:20:51 CELL DONE G2-T3-staged-n5
+2026-12-09 05:20:57 CELL START G3-T1-thinkon T=1 staged=na nmax=- mode=medium think=on
+Traceback (most recent call last):
+  File "/home/caimlas/llm-benchmarks/scripts/ws73/ws73_cell.py", line 112, in <module>
+    body = {"messages": msgs[i], "max_tokens": TG, "temperature": 0,
+                        ~~~~^^^
+KeyError: 0
+2026-12-09 05:21:04 CELL FAILED G3-T1-thinkon rc=1 - continuing
+2026-12-09 05:21:04 CELL START G3-T1-thinkoff T=1 staged=na nmax=- mode=medium think=off
+Traceback (most recent call last):
+  File "/home/caimlas/llm-benchmarks/scripts/ws73/ws73_cell.py", line 112, in <module>
+    body = {"messages": msgs[i], "max_tokens": TG, "temperature": 0,
+                        ~~~~^^^
+KeyError: 0
+2026-12-09 05:21:11 CELL FAILED G3-T1-thinkoff rc=1 - continuing
+2026-12-09 05:21:11 CELL START G3-T3-thinkon T=3 staged=na nmax=- mode=medium think=on
+Traceback (most recent call last):
+  File "/home/caimlas/llm-benchmarks/scripts/ws73/ws73_cell.py", line 112, in <module>
+    body = {"messages": msgs[i], "max_tokens": TG, "temperature": 0,
+                        ~~~~^^^
+KeyError: 0
+2026-12-09 05:21:18 CELL FAILED G3-T3-thinkon rc=1 - continuing
+2026-12-09 05:21:18 CELL START G3-T3-thinkoff T=3 staged=na nmax=- mode=medium think=off
+Traceback (most recent call last):
+  File "/home/caimlas/llm-benchmarks/scripts/ws73/ws73_cell.py", line 112, in <module>
+    body = {"messages": msgs[i], "max_tokens": TG, "temperature": 0,
+                        ~~~~^^^
+KeyError: 0
+2026-12-09 05:21:24 CELL FAILED G3-T3-thinkoff rc=1 - continuing
+2026-12-09 05:21:25 WS73 CHAIN DONE
+2026-12-09 05:22:56 CELL START G3-T1-thinkon (g3retry)
+{"tag": "G3-T1-thinkon", "T": 1, "fa": "on", "mtp": "off", "staged": "na", "nmax": 0, "mode": "medium", "think": "on", "commit": "121ee65a3", "timings_tps": [59.0, 59.1, 59.0, 59.0, 58.9, 59.2, 59.2, 59.4, 58.8, 59.2, 59.1, 59.5, 58.9, 59.2, 59.1, 59.2, 59.1, 59.0, 59.3, 59.2, 59.1, 59.3, 58.9, 59.0, 59.1, 59.2, 58.5, 59.2, 59.0, 59.2, 58.8, 59.1, 59.3, 59.5, 59.4, 59.3, 59.4, 59.4, 59.3, 59.4], "median_tps": 59.16, "tokens_out": [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], "mean_tokens_out": 256, "median_tokens_out": 256.0, "print_timing_last4": [59.2, 59.2, 59.1, 59.2], "curve_tokens": 0, "walls": 0, "draft_acceptance_last": [], "mean_len_last": null, "reasoning_lens_med": 976.5, "think_on_generations": 40, "n_generations": 40, "proof_staged_lines": 0, "proof_lora_lines": 2, "proof_faon_lines": 2}
+DONE G3-T1-thinkon
+2026-12-09 05:26:52 CELL DONE G3-T1-thinkon
+2026-12-09 05:26:58 CELL START G3-T1-thinkoff (g3retry)
+{"tag": "G3-T1-thinkoff", "T": 1, "fa": "on", "mtp": "off", "staged": "na", "nmax": 0, "mode": "medium", "think": "off", "commit": "121ee65a3", "timings_tps": [58.5, 59.1, 59.3, 58.7, 59.2, 59.1, 59.3, 59.4, 59.0, 59.0, 59.0, 59.3, 59.0, 59.3, 59.1, 59.2, 59.2, 58.8, 58.9, 59.6, 59.3, 59.2, 58.9, 58.9, 59.5, 59.5, 58.9, 58.9, 59.1, 59.3, 58.8, 59.4, 59.4, 59.3, 59.1, 59.0, 59.1, 59.1, 59.1, 59.2], "median_tps": 59.13, "tokens_out": [254, 256, 256, 256, 256, 202, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 125, 256, 256, 256, 256, 213, 256, 256, 256, 248, 105, 256, 142, 256, 256, 256, 256, 256, 256, 256, 253], "mean_tokens_out": 243.3, "median_tokens_out": 256.0, "print_timing_last4": [58.9, 58.9, 58.8, 59.0], "curve_tokens": 0, "walls": 0, "draft_acceptance_last": [], "mean_len_last": null, "reasoning_lens_med": 0.0, "think_on_generations": 0, "n_generations": 40, "proof_staged_lines": 0, "proof_lora_lines": 2, "proof_faon_lines": 2}
+DONE G3-T1-thinkoff
+2026-12-09 05:30:45 CELL DONE G3-T1-thinkoff
+2026-12-09 05:30:51 CELL START G3-T3-thinkon (g3retry)
+{"tag": "G3-T3-thinkon", "T": 3, "fa": "on", "mtp": "off", "staged": "na", "nmax": 0, "mode": "medium", "think": "on", "commit": "121ee65a3", "timings_tps": [19.2, 16.0, 15.5, 17.3, 16.3, 15.9, 15.3, 15.5, 18.2, 16.0, 15.5, 15.8, 16.3, 16.2, 28.1, 27.7, 17.2, 17.6, 18.9, 16.0, 15.5, 18.4, 15.1, 17.9, 17.4, 18.1, 17.3, 15.6, 18.1, 19.6, 17.7, 19.7, 16.3, 19.3, 15.6, 15.7, 15.4, 18.9, 18.0, 15.2], "median_tps": 16.76, "tokens_out": [256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256, 205, 256, 256, 256, 256, 256, 256, 256, 256, 256, 256], "mean_tokens_out": 254.7, "median_tokens_out": 256.0, "print_timing_last4": [15.4, 18.8, 17.9, 15.2], "curve_tokens": 0, "walls": 0, "draft_acceptance_last": [], "mean_len_last": null, "reasoning_lens_med": 989.0, "think_on_generations": 40, "n_generations": 40, "proof_staged_lines": 0, "proof_lora_lines": 2, "proof_faon_lines": 2}
+DONE G3-T3-thinkon
+2026-12-09 05:42:09 CELL DONE G3-T3-thinkon
+2026-12-09 05:42:15 CELL START G3-T3-thinkoff (g3retry)
+{"tag": "G3-T3-thinkoff", "T": 3, "fa": "on", "mtp": "off", "staged": "na", "nmax": 0, "mode": "medium", "think": "off", "commit": "121ee65a3", "timings_tps": [18.8, 15.3, 15.5, 16.5, 15.5, 22.5, 19.3, 17.5, 22.1, 19.1, 16.0, 15.5, 16.1, 15.9, 16.2, 16.7, 15.0, 18.0, 17.4, 15.8, 15.5, 16.3, 16.3, 16.5, 16.3, 17.5, 17.1, 15.7, 15.3, 18.2, 17.3, 14.6, 17.5, 14.8, 17.7, 14.3, 19.7, 15.2, 15.9, 18.2], "median_tps": 16.32, "tokens_out": [230, 256, 256, 256, 256, 198, 256, 256, 256, 256, 247, 256, 256, 256, 256, 256, 256, 256, 256, 126, 256, 256, 256, 256, 210, 256, 256, 256, 243, 105, 256, 135, 256, 256, 256, 256, 256, 256, 256, 256], "mean_tokens_out": 242.2, "median_tokens_out": 256.0, "print_timing_last4": [19.6, 15.2, 15.8, 18.1], "curve_tokens": 0, "walls": 0, "draft_acceptance_last": [], "mean_len_last": null, "reasoning_lens_med": 0.0, "think_on_generations": 0, "n_generations": 40, "proof_staged_lines": 0, "proof_lora_lines": 2, "proof_faon_lines": 2}
+DONE G3-T3-thinkoff
+2026-12-09 05:53:18 CELL DONE G3-T3-thinkoff
+2026-12-09 05:53:24 WS73 G3RETRY DONE
