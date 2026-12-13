@@ -1,0 +1,32 @@
+[
+ {
+  "date": "2026-12-13",
+  "model": "MiniCPM5-15B-A2.5B Q4_K_M",
+  "gpu": "V100",
+  "speed_tps": 63.4,
+  "lcb": 0.7733,
+  "tau2": 0.2,
+  "engine": "b13171/Betelgeuse-v0.10.0",
+  "notes": "rerun; 0/75 empty (fix confirmed); run0 speed leg 0.1 t/s = probe hiccup, run1 valid"
+ },
+ {
+  "date": "2026-12-13",
+  "model": "Nanbeige4.3-3B Q4_K_M+DFlash2",
+  "gpu": "3060",
+  "speed_tps": 90.4,
+  "lcb": 0.52,
+  "tau2": 0.2,
+  "engine": "b13171/Betelgeuse-v0.10.0",
+  "notes": "0/75 empty; LCB first, tau2 second"
+ },
+ {
+  "date": "2026-12-13",
+  "model": "Qwen4-35B-A3B UD-IQ4_XS Betelgeuse",
+  "gpu": "3060",
+  "speed_tps": 41.4,
+  "lcb": 0.7867,
+  "tau2": 0.4,
+  "engine": "b13171/Betelgeuse-v0.10.0",
+  "notes": "41.4 = DFlash2 arm (plain 9.5); tau2 = full 50-task set, not 15-task comparable"
+ }
+]

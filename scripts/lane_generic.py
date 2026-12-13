@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Generic house benchmark lane for llama.cpp-family engines (jobd-dispatched).
+
+Usage: lane_generic.py <lane.json>
+lane.json keys:
+  name, display, alias       - ids
+  bin, lib                   - engine binary + LD_LIBRARY_PATH dir
+  model                      - primary GGUF
+  ctx, dev                   - context size, llama --device (CUDA0/CUDA1)
+  cva                        - visible devices env (e.g. "1" for 3060, "0" for V100)
+  extra                      - extra server flags (list)
+  speed_extra                - optional (list) extra flags for the speed arm
+  sim_bin, sim_lib, sim_model, sim_dev, sim_cva - user-sim config (port 18095)
+  port                       - agent port (default 18096)
+Legs: speed -> LCB 75 (LCB_DISABLE_THINKING=1) -> tau2 airline/15/seed42/conc2.
+"""
+import subprocess, json, os, sys, time, shutil, urllib.request as ur
+
+CFG = json.load(open(sys.argv[1]))
+PORT = CFG.get("port", 18096)
+SIM_PORT = 18095
+LOGS = "/tmp/coding-bench/logs"
+LCB_DIR = "/home/caimlas/git/LiveCodeBench"
+TAU2_DIR = "/home/caimlas/git/tau2-bench"
+BASE = f"http://127.0.0.1:{PORT}/v1"
+BENCH_PY = "/home/caimlas/bench-venv/bin/python"
+LANE = CFG["name"]; DISPLAY = CFG["display"]
+
+def env_for(lib, cva):
+    e = dict(os.environ)
+    e["LD_LIBRARY_PATH"] = lib + ":" + e.get("LD_LIBRARY_PATH", "")
+    e["CUDA_VISIBLE_DEVICES"] = str(cva)
+    return e
+
+srv = None; sim = None
+
+def serve(binp, lib, cva, model, ctx, extra, port, log):
+    cmd = [binp, "--model", model, "--port", str(port), "--host", "127.0.0.1",
+           "--ctx-size", str(ctx), "--flash-attn", "on", "--temp", "0.0",
+           "--gpu-layers", "99"] + extra
+    lf = open(log, "w")
+    p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, env=env_for(lib, cva))
+    for _ in range(400):
+        try:
+            if json.load(ur.urlopen(f"http://127.0.0.1:{port}/health", timeout=3))["status"] == "ok":
+                return p, lf
+        except Exception:
+            if p.poll() is not None:
+                raise SystemExit(f"server died on port {port}; log {log}")
+        time.sleep(2)
+    raise SystemExit(f"server {port} did not come up; log {log}")
+
+def up_agent(extra=None, ctx=None):
+    global srv
+    srv, _ = serve(CFG["bin"], CFG["lib"], CFG["cva"], CFG["model"],
+                   ctx or CFG["ctx"], extra if extra is not None else CFG.get("extra", []),
+                   PORT, f"{LOGS}/{LANE}_server.log")
+
+def down(proc):
+    if proc:
+        proc.terminate()
+        try: proc.wait(timeout=30)
+        except Exception: proc.kill()
+
+def sim_up():
+    global sim
+    sim, _ = serve(CFG["sim_bin"], CFG["sim_lib"], CFG["sim_cva"], CFG["sim_model"],
+                   8192, ["--parallel", "2", "--n-gpu-layers", "99"],
+                   SIM_PORT, f"{LOGS}/{LANE}_sim.log")
+
+def speed():
+    up_agent(CFG.get("speed_extra", CFG.get("extra")))
+    for rep in range(2):
+        body = json.dumps({"model": "x", "temperature": 0.0, "max_tokens": 512,
+                           "messages": [{"role": "user",
+                                         "content": "Write a haiku about GPUs. Be concise."}]}).encode()
+        req = ur.Request(BASE + "/chat/completions", body, {"Content-Type": "application/json"})
+        t0 = time.time()
+        d = json.load(ur.urlopen(req, timeout=600))
+        el = time.time() - t0
+        print(f"SPEED run{rep}: {d['usage']['completion_tokens']/el:.1f} t/s", flush=True)
+    down(srv)
+
+def lcb():
+    up_agent()
+    try:
+        outdir = os.path.join(LCB_DIR, "output", DISPLAY)
+        if os.path.exists(outdir): shutil.rmtree(outdir)
+        env = dict(os.environ, OPENAI_KEY="none", OPENAI_BASE_URL=BASE,
+                   HF_ALLOW_CODE_EVAL="1", LCB_DISABLE_THINKING="1")
+        cmd = [BENCH_PY, "-m", "lcb_runner.runner.main",
+               "--model", CFG["alias"], "--scenario", "codegeneration",
+               "--release_version", "release_latest", "--n", "1",
+               "--temperature", "0.0", "--max_tokens", "4096",
+               "--num_problems", "75", "--openai_timeout", "900", "--evaluate"]
+        lf = open(f"{LOGS}/{LANE}_lcb.log", "w")
+        r = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, cwd=LCB_DIR, env=env)
+        lf.close()
+        print("LCB exit:", r.returncode, flush=True)
+        p = os.path.join(outdir, "Scenario.codegeneration_1_0.0_eval.json")
+        if os.path.exists(p):
+            ev = json.load(open(p))
+            row = [e for e in ev if isinstance(e, dict) and e.get("pass@1") is not None]
+            if row: print(f"LCB pass@1: {row[0]['pass@1']:.4f}", flush=True)
+        o = os.path.join(outdir, "Scenario.codegeneration_1_0.0.json")
+        if os.path.exists(o):
+            outs = json.load(open(o))
+            empt = sum(1 for x in outs for g in (x.get("output_list") or []) if not (g or "").strip())
+            print(f"LCB empty outputs: {empt}/75", flush=True)
+    finally:
+        down(srv)
+
+def tau2():
+    up_agent()
+    sim_up()
+    try:
+        safe = DISPLAY.replace(" ", "-").replace("(", "").replace(")", "").replace(",", "")
+        cmd = ["uv", "run", "tau2", "run", "--domain", "airline",
+               "--agent-llm", f"openai/{safe}",
+               "--agent-llm-args", json.dumps({"api_key": "none", "api_base": BASE, "temperature": 0.0}),
+               "--user-llm", "openai/LFM2.5-8B-A1B-Clean-RealWorld-v2",
+               "--user-llm-args", json.dumps({"api_key": "none",
+                                              "api_base": f"http://127.0.0.1:{SIM_PORT}/v1"}),
+               "--num-tasks", "15", "--num-trials", "1", "--max-concurrency", "2",
+               "--max-steps", "30", "--max-errors", "5", "--timeout", "300",
+               "--seed", str(CFG.get("seed", 42)),
+               "--save-to", f"tau2_{safe}_s{CFG.get('seed', 42)}"]
+        env2 = dict(os.environ, PATH=os.path.expanduser("~/.local/bin") + ":" + os.environ.get("PATH", ""))
+        lf = open(f"{LOGS}/{LANE}_tau2_s{CFG.get('seed',42)}.log", "w")
+        t0 = time.time()
+        r = subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT,
+                           timeout=14400, cwd=TAU2_DIR, env=env2)
+        lf.close()
+        print(f"tau2 seed{CFG.get('seed',42)} exit: {r.returncode} in {time.time()-t0:.0f}s", flush=True)
+    finally:
+        down(srv); down(sim)
+
+if __name__ == "__main__":
+    os.makedirs(LOGS, exist_ok=True)
+    legs = sys.argv[2] if len(sys.argv) > 2 else "all"
+    if legs == "all": legs = "speed,lcb,tau2"
+    for leg in legs.split(","):
+        {"speed": speed, "lcb": lcb, "tau2": tau2}[leg]()

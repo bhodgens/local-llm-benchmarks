@@ -164,6 +164,184 @@ purge). /home sits near capacity; prune before adding >30 GB models.
 - **MiniCPM5-2B tau2 variance check**: GPU lanes scored 0.571 (3060) vs 0.333
   (V100); traced to 3 bistable agent-loop tasks, McNemar p=0.42 on LCB (noise).
   Optional: 3-seed tau2 average for a defensible single number (~45 min).
+  Blocked until Haru-4B releases the 3060 (holding 10.6/12.3 GB) AND the
+  MiniCPM5-2B-Q8_0.gguf is re-downloaded (~2.7 GB, pruned in a disk purge;
+  openbmb/MiniCPM5-2B-GGUF).
+
+## QUEUED (2026-12-10): MiniCPM5-15B-A2.5B Q4_K_M rerun — root cause fixed
+- Dec-8 row invalid on both legs. VERIFIED root cause of the 25/75 LCB empties
+  AND tau2 0.0 (14/15 empty_response): thinking was never suppressed —
+  `lane_minicpm5_q4_v100.py` did not export `LCB_DISABLE_THINKING=1` (the
+  oai_runner 'minicpm' allowlist entry is gated behind that env var, so the
+  kwarg never fired), and the tau2 launch had no `--chat-template-kwargs`.
+  Model thought through the 4096 budget -> content="". Same bug class as the
+  2026-09-06 LCB empty-content audit.
+- FIX APPLIED to scripts/lane_minicpm5_q4_v100.py (2026-12-10): LCB leg now
+  sets LCB_DISABLE_THINKING=1; tau2 leg launches with
+  --chat-template-kwargs '{"enable_thinking": false}' (server flag verified
+  present in llama-qwen4-master build; deprecated-warning only).
+- Files on disk: /home/files/llms/minicpm5-15b/ (Q4_K_M 9.1 GB + DSpark 0.86 GB).
+- Lane: V100 full residency, fits beside current load (~26 GB free). Legs:
+  LCB 75 (empty-rate gate: rerun if empties >2%) + tau2 airline/15/seed42/conc2
+  + dspark speed arm. Alias `local/minicpm5-15b-q4km-v100` already registered.
+- Status: QUEUED, awaiting go. Prior 0.64 LCB is a floor (27 empty); 133.4 t/s
+  speed row stands.
+
+## ACTIVE (2026-12-12): Betelgeuse v0.10.0 engine lane — Qwen4-35B-A3B UD-IQ4_XS on 3060
+- Source: https://x.com/TeksEdge/status/2131766026056372301 — new llama.cpp-based
+  engine (github.com/Betelgeuse-AI/Betelgeuse, MIT, SM86-only prebuilt). Claims:
+  63.3 t/s ordinary -> 104.7 t/s DFlash2 -> 195.3 peak batched coding, Qwen4-35B
+  UD-IQ4_XS on 3060 12GB + 16GB DDR4. Competitor to Strata/Basalt/llama.cpp.
+- INTAKE: engine v0.10.0 cuda13 installed to ~/.local/opt/betelgeuse (matches
+  our driver 580.178). Model shards ALREADY ON DISK (/home/files/llms/
+  qwen4-35b/UD-IQ4_XS/, same files as Dec-5 llama.cpp lane -> direct
+  engine-vs-engine comparison row). Sagittarius-A DFlash2 draft (221 MB)
+  fetched to /home/files/llms/betelgeuse/sagittarius-a.gguf.
+- SMOKE PASS 2026-12-12 (vendor FAST profile from their betelgeuse.py, hand-
+  transcribed): bel-server up on 3060 12s, 10560 MiB, greedy code gen coherent,
+  reasoning_content present, /health ok. LCB alias
+  local/betelgeuse-qwen4-iq4xs-3060 registered; 'qwen4' allowlist token active.
+- ENGINE CAVEATS found during intake (record, worth upstream issues):
+  1) BasinKV host-backed path FAILS on v0.10.0 prebuilt: "BEL_QSA_HOST_MIB
+     requires a CUDA backend with tiled QSA support" even with exact vendor
+     flags + bundled libs, despite build-info sm_86. Only the legacy FAST
+     profile (no --kv-host-mib) works -> lane ctx capped 16K.
+  2) --moe-cache-mib 4096 OOMs our card at -c 16K (their 3060 ref had more
+     free); 2048 fits. 3) --fit off + -ngl 99 required; fit pass aborts.
+  4) sim-binary note: gh80-pinned b12543 llama-server ABORTS in CUDA init on
+     this V100; PrismML prebuilt b10685 is the working user-sim binary now.
+- DISPATCH: jobd job 124 (host socrates, devices 3060+V100 via gpus=2 fit,
+  wrapper scripts/job_betelgeuse_3060.sh: unpack -> LFM sim :18095 on V100 ->
+  lane LCB 75 + tau2 airline/15 + speed arms draft on/off). Queued behind
+  kvq-eval jobs; job_move to position 1 hit persistent SQLITE_BUSY from the
+  scheduler tick loop -> retry reorder or let queue drain. Prior attempts:
+  122 failed (pruned sim path, fixed), 123 failed (sim bin CUDA abort, fixed).
+- Lane: scripts/lane_betelgeuse_qwen4_3060.py. tau2 at 16K ctx is tight for
+  airline sims but allocated-cell count ok; watch empty_response rows.
+
+## QUEUED (2026-12-12): Apprentice-19B-A3B (TokenBender) — expert-pruned Qwen4-35B
+- Source: https://huggingface.co/TokenBender/Apprentice-19B-A3B-GGUF
+  (created 2026-12-05, apache-2.0, ~7.5k dl). "Chantless" capability-preserving
+  pruning + Robinhood mixed-precision of frozen Qwen/Qwen4-35B-A3B, trained
+  signal from agentic/MLE sessions. Claims: TB2.1 pass@3 73.33 (base 70.11),
+  DeepSWE 62.2 (base 52.2-class), NL2Repo 48.2.
+- HEADER VERIFIED (ranged read, 2026-12-12): arch=qwen4exp, 41 blocks, 1M ctx,
+  128 experts (8 used) — pruning is PHYSICAL, not a runtime mask. 882 tensors,
+  PLE n-gram head_vocab_sizes present (same family as Flash Next Q2_0 row).
+  File 22.72 GB = 11.2 GB GPU core (~2.5 bpw mixed) + 11.52 GB IQ4_NL PLE
+  table. Drafters shipped SEPARATELY: dflash2-bf16.gguf 0.8 GB / -q8_0 0.43 GB.
+- ENGINE: qwen4exp already runs here — llama-qwen4-master build-v100 served
+  Flash Next (same arch). CAVEAT: card says "requires Chantless Qwen4 patch
+  (59b71652)" — must smoke-test stock build-v100 first; if it refuses, check
+  whether that patch commit is in xing4/our fork or needs applying
+  (vendor-fork scan rule). --spec-type draft-dflash2 VERIFIED present in
+  speculative.cpp (shared prerequisite with the Nanbeige4.3 lane).
+- FIT: V100 32 GB: core 11.2 GB full offload + PLE on RAM (--lazy-mode on per
+  card) = comfortable; KV 196K f16 needs 24 GB-class, so lane ctx likely 64-128K
+  with q8_0/f16 KV split — measure at load. 3060 12 GB: core alone ~11.2 GB,
+  no KV room -> 3060 effectively no (record blocker), unless PLE+core both
+  offloaded which kills speed. Disk: 22.7 GB vs /home 49 GB free: fits.
+- COMPARATOR TRIANGLE: same parent as the Dec-4 "Qwen4-35B-A3B UD-Q4_K_M
+  (V100)" row and the just-queued Swift-Qwen4 entry -> base vs
+  token-efficiency-tune vs pruning gives a clean qwen4exp family block in the
+  report. Run order suggestion: Apprentice BEFORE Swift (smaller download,
+  drafters bundled, tests dflash2 path we'll reuse).
+- Lane: house 4-legs (lease via jobd per standing rule): speed probe (plain +
+  dflash2-q8_0 arm, --spec-draft-n-max 7 per family guidance) -> sanity:25 ->
+  LCB 75 (check 'apprentice' allowlist token / verify thinking toggle live) ->
+  tau2 airline/15/seed42/conc2 w/ LFM sim; record completion-token totals
+  (efficiency claims are the thing to test).
+- Status: QUEUED, not downloaded, not run.
+
+## QUEUED (2026-12-11): Swift-Qwen4-35B-A3B (jovan_kis / UkisAI)
+- Source: https://x.com/jovan_kis/status/2131473449088393430 — open-sourcing
+  Swift Qwen4-35B-A3B: reasoning-efficiency finetune of Qwen4-35B-A3B.
+  Claims: -54.2% thinking tokens (median, TB2.1), +7.1pp LCB, +7.0pp
+  Terminal-Bench 2.1, +1.2pp DeepSWE v1.1, +1.3pp AIME. Apache-2.0.
+- Official GGUFs: ukisai/Swift-Qwen4-35B-A3B-GGUF (arch qwen4, MoE,
+  reasoning/efficient-thinking tags, image-text-to-text, engram dir present).
+  Q4_K_M = 35.2 GB (23.66+11.52, 2 shards) — mirrors unsloth UD-Q4_K_M sizing
+  of the base. IQ3_XXS 28.7 GB, Q4_K_S 34.2 GB also exist.
+- BASE COMPARATOR ON FILE: "Qwen4-35B-A3B UD-Q4_K_M (V100)" benched 2026-12-04
+  (scripts/lane_qwen4_35b_v100.py: n-cpu-moe 12, --fit on, same build-v100
+  engine). Swift should reuse that lane verbatim, same n-cpu-moe 12 config for
+  comparability. Engine support: qwen4 arch already works in llama-qwen4-master.
+- Fit: 35.2 GB > 32 GB V100 -> partial residency (n-cpu-moe 12 proven on base;
+  expect lower tok/s than full offload). 3060: no. Disk: /home has 49 GB free —
+  35 GB download fits but leaves ~14 GB; stage to /var/tmp/llms if tighter.
+- Lane: house 4-legs; token-efficiency is the headline claim, so record
+  completion-token totals on tau2 (TB-style token-per-task proxy) alongside
+  rewards — that is the row that validates the -54% claim on our harness.
+  'swift' may need LCB allowlist token check (4.3 family naming; verify
+  template thinking toggle live first).
+- Status: QUEUED, not downloaded, not run.
+
+## CARD BROKERAGE RULE (2026-12-11, standing): all GPU lanes go through jobd
+- Going forward, no benchmark lane may grab V100/3060/borg cards directly.
+  Broker via jobd (github.com/bhodgens/gpu-jobd):
+  - MCP client already configured in Hermes (config.yaml mcp_servers.jobd,
+    command ~/bin/jobd mcp, JOBD_URL http://10.9.8.72:7677).
+  - Pattern: `lease_acquire` (or job_submit with device requirements) BEFORE
+    launching any llama-server/bench process; hold the lease for the lane;
+    `lease_release` in teardown (finally-block). Check `devices` for foreign
+    PIDs before assuming the card is free.
+  - Lane scripts must be updated to wrap launch/teardown in lease calls when
+    rerun. Fences (fence_set) block admission during maintenance windows.
+  - If jobd daemon is unreachable: do NOT fall back to direct GPU use —
+    surface the outage; jobs queue server-side once it returns.
+- STATUS (install incomplete this session): ~/bin/jobd client exists and MCP
+  is enabled, but daemon reachability at 10.9.8.72:7677 UNVERIFIED (probe
+  commands timed out awaiting approval) and repo clone (bhodgens/gpu-jobd)
+  not yet performed. TODO next session: clone repo (ssh remote failed
+  non-interactively; use https), verify/restart daemon ON socrates per its
+  README, then convert the three queued lanes to lease-wrapped.
+
+## QUEUED (2026-12-10): Nanbeige4.3-3B + DFlash2 draft (aj9o9)
+- Source: https://x.com/ItsmeAjayKV/status/2130626096731435062 (Nanbeige4.3-3B,
+  AA Intelligence Index 15, "strongest under 20B" claim; replies to official
+  @nanbeige post).
+- Target: Nanbeige/Nanbeige4.3-3B-GGUF — official Q4_K_M/Q6_K/Q8_0/BF16.
+  Dense **Looped Transformer** (num_loops=2: 22 layers run twice, ~6.5B
+  effective active/token, 166K vocab, 44 KV layers — decode heavier than a
+  typical 3B; 512K ctx native).
+- Draft: aj9o9/Nanbeige4.3-3B-Dflash2-GGUF (DFlash2 block-diffusion drafter,
+  872M params, block size 8, Q4_K_M 0.51 GB / Q8_0 0.93 GB). Claimed 2.5-3.4x
+  decode speedup. Engine: `--spec-type draft-dflash2` — VERIFIED present in
+  llama-qwen4-master build (common/speculative.cpp). Card says pass
+  `--spec-draft-n-max 7` (llama-server default 3 caps acceptance at 4.0).
+- Lane: house full-4-legs (speed probe w/ DFlash2 on/off arm -> sanity:25 ->
+  LCB 75 thinking-off -> tau2 airline/15/seed42/conc2). 'nanbeige' already in
+  the LCB_DISABLE_THINKING allowlist; 4.3 is the successor to the
+  Nanbeige4-3B-Thinking rows (LCB 0.16-ish, tau2 0.133) — direct family
+  comparator. 3060-hosted agent + V100 sim OR V100 lane (9-ish GB Q4_K_M,
+  KV at 44 layers is the catch — measure KV at load, 128K may need q8_0 KV
+  split). Disk: /home 49 GB free; ~7 GB target+draft OK.
+- Status: QUEUED, not downloaded, not run.
+
+## Nefon v0.1.0 (catonooka) — FITNESS ASSESSMENT (2026-12-10): fleet-hard-blocked
+- What: standalone C++20 CUDA/HIP inference engine (nefon-serve, zero-Python)
+  for **Qwen4-35B-A3B EXL3 4.0bpw only** — single-GPU, 24 GB+ VRAM, ~30 GB
+  weights+ngram tables. PHOTON v3 prefill adapter + DFly2 spec decoding.
+  OpenAI + Anthropic APIs. MIT. Repo: github.com/catonooka/nefon.
+- Fleet fit:
+  - socrates V100 (sm_70, 32 GB): NO — EXL3-class kernels are Ampere+
+    (same hard-block as 27B EXL3 / Escha-W2); weights alone ~30 GB exceeds
+    the 26 GB currently free.
+  - 3060 (sm_86, 12 GB): NO — 24 GB+ VRAM minimum, ~30 GB weights.
+    (The tweet's own bench chart is a 3060 running the Nanbeige model, not this.)
+  - borg (Ryzen AI Max+ 395, gfx1151, 124 GB shared): **arch-fit** — HIP
+    backend exists (tested by the author on gfx1150-class APU, --vram-arena-mib
+    20480, ~200K KV) and matches this exact CPU generation. BUT blocker:
+    borg root disk is 100% full (6.7 GB free vs ~30 GB download), and
+    /root user-models are no-go for cleanup per standing rule. Also ROCm
+    7.2.1 DKMS stack is production-sensitive (flashnext serves :8080).
+- Verdict: only runnable anywhere in the fleet = borg HIP, gated on (a) disk
+  decision and (b) gfx1151 arch flag (README examples gfx1150/gfx1201;
+  offload-arch on borg reports gfx1201+gfx1151 — HIP build should target
+  gfx1151). Not benchmarkable on the V100/3060 as a class — record as
+  BLOCKED unless borg disk is freed. Bonus angle if borg ever runs it:
+  first in-house Qwen4-35B-A3B data point vs the flash-next Q2_0 V100 row.
+
 
 ## Blocked / parked (was: MiniMax-H3, Escha-W2)
 - MiniMax-H3 GGUF repo = multimodal video/VL models, not text-benchmarkable
@@ -357,6 +535,19 @@ replaced caimlas-qwythos, now disabled) and caimlas-nail (3060, :8080, enabled a
 ## 2. MiniCPM5-2B tau2 3-seed average — optional, decided-against for now
 - 0.571 (3060) vs 0.333 (V100) traced to bistable agent loops; a 3-seed mean
   would give one defensible number (~45 min). Parked unless requested.
+  Now also disk-blocked: 2B Q8_0 GGUF pruned; re-download + 3060 free of Haru.
+
+## 3. MiniCPM5-15B-A2.5B Q4_K_M rerun — READY (fix applied, awaiting go)
+- Dec-8 row invalid (LCB 27/75 empty, tau2 0.0 from unsuppressed thinking).
+  Root cause fixed in scripts/lane_minicpm5_q4_v100.py; details in OPEN ITEMS
+  block above.
+
+## 4. Nanbeige4.3-3B + DFlash2 draft — QUEUED (see OPEN ITEMS block)
+## 5. Nefon v0.1.0 — BLOCKED fleet-wide except borg HIP (disk-gated; see assessment)
+## 6. Swift-Qwen4-35B-A3B Q4_K_M — QUEUED (see OPEN ITEMS block; base Qwen4-35B comparator on file)
+## 6b. Apprentice-19B-A3B (TokenBender, qwen4exp pruned) — QUEUED (see OPEN ITEMS; run before Swift)
+## 7. Card brokerage: ALL lanes must lease V100/3060/borg via jobd before serving
+(standing rule 2026-12-11; jobd daemon state unverified this session — see STATUS)
 
 ## Blocked / parked
 - MiniMax-H3: video/VL models, not text-benchmarkable as staged.

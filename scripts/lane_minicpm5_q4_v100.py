@@ -18,7 +18,7 @@ TAU2_DIR = "/home/caimlas/git/tau2-bench"
 BASE = f"http://127.0.0.1:{PORT}/v1"
 
 srv = None
-def launch(dspark=False, ctx=131072):
+def launch(dspark=False, ctx=131072, no_think=False):
     global srv
     cmd = [BIN, "--model", MODEL, "--device", "CUDA0", "--gpu-layers", "99",
            "--flash-attn", "on", "--ctx-size", str(ctx),
@@ -27,6 +27,13 @@ def launch(dspark=False, ctx=131072):
            "--threads", "10", "--threads-batch", "10",
            "--parallel", "2", "--temp", "0.0",
            "--host", "0.0.0.0", "--port", str(PORT)]
+    if no_think:
+        # 2026-12-10 fix: original run had 25/75 LCB empties + tau2 0.0
+        # (14/15 empty_response). Cause: thinking never suppressed -> model
+        # burned the 4096-token budget mid-<think> and returned content="".
+        # oai_runner allowlist has 'minicpm' but only fires with
+        # LCB_DISABLE_THINKING=1; tau2 leg needs the server-level default.
+        cmd += ["--chat-template-kwargs", json.dumps({"enable_thinking": False})]
     if dspark:
         cmd += ["--spec-type", "draft-dspark", "--spec-draft-model", DSPARK]
     log = open(f"{LOGS}/{LANE_NAME}_server{'_dspark' if dspark else ''}.log", "w")
@@ -78,7 +85,11 @@ def lcb():
         if os.path.exists(outdir):
             import shutil; shutil.rmtree(outdir)
         env = dict(os.environ)
-        env.update({"OPENAI_KEY": "none", "OPENAI_BASE_URL": BASE, "HF_ALLOW_CODE_EVAL": "1"})
+        # 'minicpm' is in oai_runner.py's allowlist, but the enable_thinking:false
+        # kwarg only fires when LCB_DISABLE_THINKING=1 — the original Dec-8 run
+        # omitted it -> 25/75 empty outputs (score 0.64 is a floor).
+        env.update({"OPENAI_KEY": "none", "OPENAI_BASE_URL": BASE, "HF_ALLOW_CODE_EVAL": "1",
+                    "LCB_DISABLE_THINKING": "1"})
         cmd = ["/home/caimlas/bench-venv/bin/python", "-m", "lcb_runner.runner.main",
                "--model", f"local/{LANE_NAME}", "--scenario", "codegeneration",
                "--release_version", "release_latest", "--n", "1", "--temperature", "0.0",
@@ -97,7 +108,7 @@ def lcb():
         stop()
 
 def tau2():
-    launch(ctx=32768)
+    launch(ctx=32768, no_think=True)
     try:
         safe = DISPLAY.replace(" ", "-").replace("(", "").replace(")", "")
         save_dir = f"tau2_v100_{safe}"
