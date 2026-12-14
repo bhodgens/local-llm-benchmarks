@@ -1,0 +1,6 @@
+2026-12-11T05:47:24Z | socrates | GPU0 | looping-ws87 (lane) | dspark cap3-tg256 leg | IN
+2026-12-11T05:47:25Z | socrates | GPU0 | looping-ws87 (lane) | dspark cap3-tg256 rc=1 | OUT
+2026-12-11T05:47:25Z | socrates | GPU0 | looping-ws87 (lane) | dspark native4-tg256 leg | IN
+2026-12-11T05:47:25Z | socrates | GPU0 | looping-ws87 (lane) | dspark native4-tg256 rc=1 | OUT
+2026-12-11T05:47:25Z | socrates | GPU0 | looping-ws87 (lane) | dspark cap3-tg128 leg | IN
+2026-12-11T05:47:26Z | socrates | GPU0 | looping-ws87 (lane) | dspark cap3-tg128 rc=1 | OUT

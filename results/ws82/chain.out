@@ -1,0 +1,107 @@
+2026-12-10 05:50:59 CHAIN START pid=1942986 owner=looping-ws82 binary-commit-target=cb8e20715 tier=hard40
+2026-12-10 05:51:01 build wait 1: commit=
+2026-12-10 05:51:12 build wait 2: commit=
+2026-12-10 05:51:23 build wait 3: commit=
+2026-12-10 05:51:35 build wait 4: commit=
+2026-12-10 05:51:46 build wait 5: commit=
+2026-12-10 05:51:57 build wait 6: commit=
+2026-12-10 05:52:08 build wait 7: commit=
+2026-12-10 05:52:20 build wait 8: commit=
+2026-12-10 05:52:31 build wait 9: commit=
+2026-12-10 05:53:37 CHAIN START pid=1944454 owner=looping-ws82 binary-commit-target=c09e31ea2 tier=hard40
+2026-12-10 05:53:37 BUILD OK version line: version: 0.7.0-dev (build 12372, commit c09e31ea2)
+2026-12-10 05:53:38 gate wait 1: used=16980MiB load=10.80 ws79busy=none foreignllama=none board_ok=0
+2026-12-10 05:58:39 gate wait 2: used=6170MiB load=10.93 ws79busy=none foreignllama=none board_ok=0
+2026-12-10 06:03:41 GATE OK used=6170MiB load=7.33 board=OUT-pair procs=clear foreign=none
+2026-12-10 06:03:42 ARM START F1-T1-thinkon passes=1 think=on budget=-1 port=46820
+2026-12-10 06:03:42 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46820 (env LLAMA_LOOPED_PASSES=1 MAXTOK=24576 SEED=42)
+2026-12-10 06:03:51 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-10 06:14:25 FOREIGN llama-server [1951642] on host - pausing 15min x4
+2026-12-10 06:44:25 FOREIGN cleared after 2 x15min
+2026-12-10 06:49:09 CHAIN START pid=1957333 owner=looping-ws82 binary-commit-target=c09e31ea2 tier=hard40
+2026-12-10 06:49:09 build wait 1: commit=e9db1049b
+2026-12-10 06:49:19 build wait 2: commit=e9db1049b
+2026-12-10 06:49:29 build wait 3: commit=e9db1049b
+2026-12-10 06:49:39 build wait 4: commit=e9db1049b
+2026-12-10 06:49:50 build wait 5: commit=e9db1049b
+2026-12-10 06:50:00 build wait 6: commit=e9db1049b
+2026-12-10 06:50:10 build wait 7: commit=e9db1049b
+2026-12-10 06:50:20 build wait 8: commit=e9db1049b
+2026-12-10 06:50:30 build wait 9: commit=e9db1049b
+2026-12-10 06:50:40 build wait 10: commit=e9db1049b
+2026-12-10 06:50:50 build wait 11: commit=e9db1049b
+2026-12-10 06:51:01 build wait 12: commit=e9db1049b
+2026-12-10 06:51:11 build wait 13: commit=e9db1049b
+2026-12-10 06:51:21 build wait 14: commit=e9db1049b
+2026-12-10 06:52:50 CHAIN START pid=1958062 owner=looping-ws82 binary-commit-target=e9db1049b tier=hard40
+2026-12-10 06:52:50 BUILD OK version line: version: 0.7.0-dev (build 12373, commit e9db1049b)
+2026-12-10 06:52:52 GATE OK used=6170MiB load=7.86 board=OUT-pair procs=clear foreign=none
+2026-12-10 06:52:53 ARM START F1-T1-thinkon passes=1 think=on budget=-1 port=46820
+2026-12-10 06:52:53 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46820 (env LLAMA_LOOPED_PASSES=1 MAXTOK=24576 SEED=42)
+2026-12-10 06:53:02 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+resume: 5 cells done
+DONE F1-T1-thinkon passes=1 think=on budget=-1 seed=42 dataset=hard40
+2026-12-10 10:30:16 ARM DONE F1-T1-thinkon
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 30...
+  0%|          | 0/30 [00:00<?, ?it/s]  3%|▎         | 1/30 [00:05<02:36,  5.41s/it]  7%|▋         | 2/30 [00:05<01:08,  2.45s/it] 10%|█         | 3/30 [00:06<00:40,  1.52s/it] 13%|█▎        | 4/30 [00:06<00:28,  1.11s/it] 17%|█▋        | 5/30 [00:07<00:21,  1.14it/s] 20%|██        | 6/30 [00:07<00:18,  1.28it/s] 27%|██▋       | 8/30 [00:07<00:09,  2.27it/s] 30%|███       | 9/30 [00:08<00:07,  2.68it/s] 37%|███▋      | 11/30 [00:08<00:06,  2.89it/s] 40%|████      | 12/30 [00:09<00:07,  2.55it/s] 43%|████▎     | 13/30 [00:09<00:05,  3.08it/s] 47%|████▋     | 14/30 [00:09<00:05,  2.96it/s] 50%|█████     | 15/30 [00:10<00:05,  2.57it/s] 57%|█████▋    | 17/30 [00:10<00:03,  3.88it/s] 60%|██████    | 18/30 [00:10<00:03,  3.22it/s] 67%|██████▋   | 20/30 [00:11<00:02,  3.93it/s] 73%|███████▎  | 22/30 [00:11<00:01,  4.81it/s] 80%|████████  | 24/30 [00:11<00:00,  6.00it/s] 83%|████████▎ | 25/30 [00:13<00:01,  2.56it/s] 87%|████████▋ | 26/30 [00:13<00:02,  1.96it/s] 90%|█████████ | 27/30 [00:16<00:02,  1.12it/s] 93%|█████████▎| 28/30 [00:16<00:01,  1.13it/s] 97%|█████████▋| 29/30 [00:23<00:02,  2.45s/it]100%|██████████| 30/30 [00:24<00:00,  1.93s/it]100%|██████████| 30/30 [00:25<00:00,  1.20it/s]
+TAG ws82-F1-T1-thinkon PASS 19 / 40 fail_exec 11 fail_extract 10 wall 0
+strategy tally: {'last_fence': 30, 'none': 10}
+non-pass: {'abc325_d': 'fail_exec', 'abc328_e': 'fail_exec', 'abc337_e': 'fail_exec', 'abc341_f': 'fail_exec', '3402': 'fail_extract', 'abc355_e': 'fail_extract', 'arc182_a': 'fail_exec', 'arc184_d': 'fail_extract', 'abc374_g': 'fail_extract', 'abc377_g': 'fail_exec', 'abc380_f': 'fail_extract', 'arc188_c': 'fail_exec', 'arc189_c': 'fail_extract', 'abc385_e': 'fail_exec', '3674': 'fail_exec', 'arc191_d': 'fail_extract', 'abc392_g': 'fail_exec', '3781': 'fail_extract', 'arc194_d': 'fail_exec', 'abc398_d': 'fail_extract', 'abc399_e': 'fail_extract'}
+wrote /home/caimlas/llm-benchmarks/results/ws82/ws82-F1-T1-thinkon-v2.json
+2026-12-10 10:32:46 GRADED F1-T1-thinkon pass="pass": 19
+2026-12-10 10:32:46 TIER OK (low side): F1 pass=19/40 - below the 25-60% expected band, ladder still valid
+2026-12-10 10:32:46 ARM START F2-T1-b4096 passes=1 think=on budget=4096 port=46821
+2026-12-10 10:32:47 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46821 --reasoning-budget 4096 (env LLAMA_LOOPED_PASSES=1 MAXTOK=24576 SEED=42)
+2026-12-10 10:32:56 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-10 10:34:26 BUDGET-PROOF first cell ok q=2784 tok=4286 finish=stop
+DONE F2-T1-b4096 passes=1 think=on budget=4096 seed=42 dataset=hard40
+2026-12-10 13:02:43 ARM DONE F2-T1-b4096
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 32...
+  0%|          | 0/32 [00:00<?, ?it/s]  3%|▎         | 1/32 [00:04<02:19,  4.52s/it]  6%|▋         | 2/32 [00:04<00:58,  1.94s/it]  9%|▉         | 3/32 [00:04<00:34,  1.19s/it] 12%|█▎        | 4/32 [00:05<00:22,  1.23it/s] 16%|█▌        | 5/32 [00:05<00:17,  1.57it/s] 19%|█▉        | 6/32 [00:05<00:12,  2.01it/s] 22%|██▏       | 7/32 [00:06<00:15,  1.58it/s] 25%|██▌       | 8/32 [00:06<00:11,  2.06it/s] 31%|███▏      | 10/32 [00:07<00:06,  3.24it/s] 38%|███▊      | 12/32 [00:08<00:08,  2.29it/s] 41%|████      | 13/32 [00:09<00:10,  1.82it/s] 44%|████▍     | 14/32 [00:09<00:09,  1.92it/s] 47%|████▋     | 15/32 [00:09<00:07,  2.26it/s] 50%|█████     | 16/32 [00:10<00:06,  2.53it/s] 53%|█████▎    | 17/32 [00:10<00:05,  2.65it/s] 59%|█████▉    | 19/32 [00:10<00:03,  3.45it/s] 62%|██████▎   | 20/32 [00:11<00:03,  3.61it/s] 66%|██████▌   | 21/32 [00:11<00:03,  2.91it/s] 69%|██████▉   | 22/32 [00:11<00:03,  2.91it/s] 72%|███████▏  | 23/32 [00:12<00:04,  2.09it/s] 75%|███████▌  | 24/32 [00:13<00:03,  2.02it/s] 78%|███████▊  | 25/32 [00:14<00:04,  1.56it/s] 81%|████████▏ | 26/32 [00:14<00:03,  1.65it/s] 84%|████████▍ | 27/32 [00:16<00:04,  1.24it/s] 88%|████████▊ | 28/32 [00:18<00:04,  1.14s/it] 91%|█████████ | 29/32 [00:18<00:02,  1.08it/s] 94%|█████████▍| 30/32 [00:22<00:03,  1.74s/it] 97%|█████████▋| 31/32 [00:25<00:02,  2.09s/it]100%|██████████| 32/32 [00:26<00:00,  1.94s/it]100%|██████████| 32/32 [00:27<00:00,  1.17it/s]
+TAG ws82-F2-T1-b4096 PASS 19 / 40 fail_exec 13 fail_extract 8 wall 0
+strategy tally: {'last_fence': 32, 'none': 8}
+non-pass: {'2849': 'fail_exec', 'abc325_d': 'fail_exec', 'abc328_e': 'fail_exec', 'abc337_e': 'fail_exec', 'abc341_f': 'fail_exec', '3402': 'fail_exec', 'abc355_e': 'fail_extract', '3454': 'fail_exec', 'arc182_a': 'fail_exec', 'arc184_d': 'fail_extract', 'abc374_g': 'fail_extract', 'abc377_g': 'fail_exec', 'abc380_f': 'fail_exec', 'arc188_c': 'fail_exec', 'arc189_c': 'fail_extract', '3674': 'fail_exec', 'arc191_d': 'fail_extract', 'abc392_g': 'fail_exec', '3781': 'fail_extract', 'abc398_d': 'fail_extract', 'abc399_e': 'fail_extract'}
+wrote /home/caimlas/llm-benchmarks/results/ws82/ws82-F2-T1-b4096-v2.json
+2026-12-10 13:05:14 GRADED F2-T1-b4096 pass="pass": 19
+2026-12-10 13:05:14 ARM START F3-T1-thinkoff passes=1 think=off budget=-1 port=46822
+2026-12-10 13:05:14 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46822 (env LLAMA_LOOPED_PASSES=1 MAXTOK=24576 SEED=42)
+2026-12-10 13:05:43 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+DONE F3-T1-thinkoff passes=1 think=off budget=-1 seed=42 dataset=hard40
+2026-12-10 14:29:53 ARM DONE F3-T1-thinkoff
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 36...
+  0%|          | 0/36 [00:00<?, ?it/s]  3%|▎         | 1/36 [00:04<02:42,  4.65s/it]  6%|▌         | 2/36 [00:05<01:26,  2.55s/it]  8%|▊         | 3/36 [00:06<01:04,  1.94s/it] 11%|█         | 4/36 [00:07<00:42,  1.33s/it] 14%|█▍        | 5/36 [00:07<00:28,  1.09it/s] 17%|█▋        | 6/36 [00:07<00:22,  1.33it/s] 19%|█▉        | 7/36 [00:08<00:15,  1.83it/s] 22%|██▏       | 8/36 [00:08<00:11,  2.42it/s] 25%|██▌       | 9/36 [00:08<00:12,  2.22it/s] 28%|██▊       | 10/36 [00:09<00:13,  1.95it/s] 31%|███       | 11/36 [00:11<00:22,  1.10it/s]timeout occured: alarm went off
+ 33%|███▎      | 12/36 [00:13<00:33,  1.40s/it] 39%|███▉      | 14/36 [00:13<00:17,  1.27it/s] 42%|████▏     | 15/36 [00:14<00:16,  1.25it/s] 47%|████▋     | 17/36 [00:14<00:09,  2.02it/s] 50%|█████     | 18/36 [00:15<00:09,  1.95it/s] 53%|█████▎    | 19/36 [00:16<00:09,  1.78it/s] 58%|█████▊    | 21/36 [00:16<00:05,  2.67it/s] 61%|██████    | 22/36 [00:16<00:05,  2.39it/s] 64%|██████▍   | 23/36 [00:17<00:05,  2.37it/s] 67%|██████▋   | 24/36 [00:17<00:04,  2.92it/s] 69%|██████▉   | 25/36 [00:17<00:03,  3.41it/s] 72%|███████▏  | 26/36 [00:18<00:03,  2.90it/s] 75%|███████▌  | 27/36 [00:18<00:03,  2.34it/s] 78%|███████▊  | 28/36 [00:19<00:04,  1.72it/s] 81%|████████  | 29/36 [00:20<00:04,  1.58it/s] 83%|████████▎ | 30/36 [00:22<00:06,  1.02s/it] 86%|████████▌ | 31/36 [00:22<00:04,  1.15it/s]timeout occured: alarm went off
+ 89%|████████▉ | 32/36 [00:23<00:03,  1.09it/s] 92%|█████████▏| 33/36 [00:26<00:04,  1.44s/it] 94%|█████████▍| 34/36 [00:32<00:05,  2.63s/it] 97%|█████████▋| 35/36 [00:36<00:03,  3.32s/it]100%|██████████| 36/36 [00:39<00:00,  3.05s/it]100%|██████████| 36/36 [00:40<00:00,  1.12s/it]
+TAG ws82-F3-T1-thinkoff PASS 15 / 40 fail_exec 21 fail_extract 4 wall 0
+strategy tally: {'last_fence': 36, 'none': 4}
+non-pass: {'2849': 'fail_exec', '2921': 'fail_exec', 'abc323_e': 'fail_exec', 'abc325_d': 'fail_exec', 'abc328_e': 'fail_exec', 'abc337_e': 'fail_exec', '3376': 'fail_exec', '3402': 'fail_exec', 'abc355_e': 'fail_exec', '3439': 'fail_exec', '3454': 'fail_exec', 'arc182_a': 'fail_extract', '3551': 'fail_exec', '3571': 'fail_exec', 'arc184_d': 'fail_extract', 'abc374_g': 'fail_extract', 'abc380_f': 'fail_exec', 'arc188_c': 'fail_exec', '3674': 'fail_extract', '3739': 'fail_exec', 'arc191_d': 'fail_exec', 'abc392_g': 'fail_exec', '3781': 'fail_exec', 'arc194_d': 'fail_exec', 'abc399_e': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws82/ws82-F3-T1-thinkoff-v2.json
+2026-12-10 14:33:18 GRADED F3-T1-thinkoff pass="pass": 15
+2026-12-10 14:33:18 ARM START F5-T3-thinkoff passes=3 think=off budget=-1 port=46824
+2026-12-10 14:33:18 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46824 (env LLAMA_LOOPED_PASSES=3 MAXTOK=24576 SEED=42)
+2026-12-10 14:33:59 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+DONE F5-T3-thinkoff passes=3 think=off budget=-1 seed=42 dataset=hard40
+2026-12-10 20:33:25 ARM DONE F5-T3-thinkoff
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 34...
+  0%|          | 0/34 [00:00<?, ?it/s]  3%|▎         | 1/34 [00:04<02:43,  4.96s/it]  6%|▌         | 2/34 [00:05<01:08,  2.13s/it]  9%|▉         | 3/34 [00:05<00:45,  1.46s/it] 12%|█▏        | 4/34 [00:06<00:35,  1.19s/it] 15%|█▍        | 5/34 [00:07<00:35,  1.21s/it] 21%|██        | 7/34 [00:08<00:20,  1.31it/s] 24%|██▎       | 8/34 [00:08<00:15,  1.69it/s] 29%|██▉       | 10/34 [00:11<00:22,  1.05it/s] 32%|███▏      | 11/34 [00:12<00:20,  1.10it/s] 35%|███▌      | 12/34 [00:12<00:16,  1.36it/s] 38%|███▊      | 13/34 [00:15<00:25,  1.23s/it] 41%|████      | 14/34 [00:15<00:19,  1.04it/s] 44%|████▍     | 15/34 [00:15<00:13,  1.39it/s] 47%|████▋     | 16/34 [00:15<00:12,  1.45it/s]timeout occured: alarm went off
+ 50%|█████     | 17/34 [00:16<00:09,  1.72it/s] 56%|█████▌    | 19/34 [00:16<00:07,  2.13it/s] 59%|█████▉    | 20/34 [00:17<00:08,  1.73it/s] 62%|██████▏   | 21/34 [00:18<00:06,  2.16it/s] 65%|██████▍   | 22/34 [00:18<00:05,  2.13it/s] 68%|██████▊   | 23/34 [00:18<00:04,  2.28it/s] 71%|███████   | 24/34 [00:19<00:03,  2.53it/s] 74%|███████▎  | 25/34 [00:19<00:02,  3.06it/s] 76%|███████▋  | 26/34 [00:19<00:02,  3.68it/s] 79%|███████▉  | 27/34 [00:19<00:02,  2.92it/s] 82%|████████▏ | 28/34 [00:20<00:02,  2.13it/s] 85%|████████▌ | 29/34 [00:22<00:04,  1.09it/s] 88%|████████▊ | 30/34 [00:23<00:02,  1.35it/s]timeout occured: alarm went off
+ 91%|█████████ | 31/34 [00:25<00:03,  1.25s/it] 94%|█████████▍| 32/34 [00:25<00:01,  1.02it/s] 97%|█████████▋| 33/34 [00:25<00:00,  1.37it/s]100%|██████████| 34/34 [00:31<00:00,  2.22s/it]100%|██████████| 34/34 [00:32<00:00,  1.04it/s]
+TAG ws82-F5-T3-thinkoff PASS 17 / 40 fail_exec 17 fail_extract 6 wall 0
+strategy tally: {'last_fence': 34, 'none': 6}
+non-pass: {'2849': 'fail_exec', '2921': 'fail_exec', 'abc325_d': 'fail_exec', 'abc337_e': 'fail_exec', '3376': 'fail_exec', '3402': 'fail_exec', 'abc355_e': 'fail_exec', '3439': 'fail_exec', '3454': 'fail_exec', 'arc182_a': 'fail_extract', 'abc368_d': 'fail_exec', '3551': 'fail_exec', 'arc184_d': 'fail_extract', 'abc374_g': 'fail_extract', 'abc377_g': 'fail_exec', 'abc380_f': 'fail_exec', 'arc188_c': 'fail_exec', '3674': 'fail_extract', 'arc191_d': 'fail_extract', 'abc392_g': 'fail_exec', '3781': 'fail_exec', 'arc194_d': 'fail_extract', 'abc399_e': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws82/ws82-F5-T3-thinkoff-v2.json
+2026-12-10 20:36:16 GRADED F5-T3-thinkoff pass="pass": 17
+2026-12-10 20:36:16 CHAIN DONE
+1796934976 CHAIN_EXIT_OK

@@ -30,3 +30,11 @@
 {"q": "abc373_c", "tag": "H1-T1-b6144", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "48d35013d648b3b7", "sec": 27.2, "tok": 1532}
 {"q": "abc376_b", "tag": "H1-T1-b6144", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "a035cfe83eb4b6f2", "sec": 115.3, "tok": 6400}
 {"q": "abc378_c", "tag": "H1-T1-b6144", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "9d0af23dcb2412e0", "sec": 12.7, "tok": 612}
+{"q": "3654", "tag": "H1-T1-b6144", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "9f74bf82f5cadc64", "sec": 120.3, "tok": 6716}
+{"q": "abc383_d", "tag": "H1-T1-b6144", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "de68ed5b122e8577", "sec": 116.1, "tok": 6508}
+{"q": "3683", "tag": "H1-T1-b6144", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "37effb23616bc525", "sec": 112.9, "tok": 6314}
+{"q": "abc388_d", "tag": "H1-T1-b6144", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "11026122b5c0606e", "sec": 115.5, "tok": 6417}
+{"q": "3743", "tag": "H1-T1-b6144", "seed": 42, "finish": "length", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "59ae1a5a375951c9", "sec": 480.0, "tok": 24576}
+{"q": "3779", "tag": "H1-T1-b6144", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "fe7b2deb65064b38", "sec": 345.1, "tok": 18136}
+{"q": "3759", "tag": "H1-T1-b6144", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "b1b1b75e029ca1a8", "sec": 74.1, "tok": 4053}
+{"q": "3809", "tag": "H1-T1-b6144", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "a0dd75c68280bc0c", "sec": 23.7, "tok": 1294}

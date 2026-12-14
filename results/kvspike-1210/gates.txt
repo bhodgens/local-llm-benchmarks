@@ -1,0 +1,15 @@
+G1-VOID T2on.1: no bound line (run is vacuous)
+G1-VOID T2on.1: bound line pass index != T-1
+G1-VOID T3on.1: no bound line (run is vacuous)
+G1-VOID T3on.1: bound line pass index != T-1
+G2 PASS T1ctl.1: T=1 KVCOND identical to plain T=1
+G1-VOID T2on.2: no bound line (run is vacuous)
+G1-VOID T2on.2: bound line pass index != T-1
+G1-VOID T3on.2: no bound line (run is vacuous)
+G1-VOID T3on.2: bound line pass index != T-1
+G2 PASS T1ctl.2: T=1 KVCOND identical to plain T=1
+G1-VOID T2on.3: no bound line (run is vacuous)
+G1-VOID T2on.3: bound line pass index != T-1
+G1-VOID T3on.3: no bound line (run is vacuous)
+G1-VOID T3on.3: bound line pass index != T-1
+G2 PASS T1ctl.3: T=1 KVCOND identical to plain T=1

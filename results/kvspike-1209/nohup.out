@@ -1,0 +1,15 @@
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 0s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 240s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 480s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 720s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 960s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1200s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1440s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1680s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1920s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2160s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2400s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2640s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2880s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 3120s total), never killing
+kvspike: chat call failed T2on.1 p1

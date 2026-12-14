@@ -1,0 +1,7 @@
+host=socrates date=2026-12-11T08:06:49Z
+build_dir=/home/caimlas/git/loopmax-eval/build-kvspike
+server_sha256=153d307db7f4a52e8fca8fa3154ec8b457c07b9294d7a260e2246ac897020422
+git_head=0a47e7318 git_branch=
+model=looped-omega0-vendorhead.gguf bytes=6478667808
+0, 0 MiB, 32768 MiB
+1, 9 MiB, 12288 MiB

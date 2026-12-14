@@ -1,0 +1,54 @@
+2026-12-09 22:49:11 WS83 CHAIN START pid=1883516 owner=looping-ws83 (subagent lane)
+2026-12-10 02:09:13 ws79 chain gone (poll 41)
+2026-12-10 02:09:13 BUILD OK version: 0.7.0-dev (build 12372, commit c09e31ea2)
+2026-12-10 02:09:13 GPU GATE OK used=6170MiB
+2026-12-10 02:09:13 ARM START A51-adapt05 adaptive=0.5 port=46831
+2026-12-10 02:09:13 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46831 --reasoning-budget 8192 --reasoning-budget-adaptive 0.5 (env LLAMA_LOOPED_PASSES=1 MAXTOK=24576 SEED=42 DATASET=medium40)
+2026-12-10 02:09:22 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-10 02:09:52 ADAPTIVE-PROOF first cell q=2779 tok=1664 finish=stop
+DONE A51-adapt05 adaptive=0.5 budget=8192 seed=42
+2026-12-10 03:20:11 ARM DONE A51-adapt05 early_fire_cells_lt256tok=0
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 40...
+  0%|          | 0/40 [00:00<?, ?it/s]  2%|▎         | 1/40 [00:05<03:37,  5.57s/it]  5%|▌         | 2/40 [00:05<01:30,  2.38s/it] 12%|█▎        | 5/40 [00:06<00:26,  1.33it/s] 15%|█▌        | 6/40 [00:06<00:20,  1.66it/s] 20%|██        | 8/40 [00:06<00:11,  2.69it/s] 25%|██▌       | 10/40 [00:06<00:10,  2.84it/s] 28%|██▊       | 11/40 [00:07<00:10,  2.69it/s] 30%|███       | 12/40 [00:08<00:17,  1.57it/s] 35%|███▌      | 14/40 [00:09<00:15,  1.72it/s] 38%|███▊      | 15/40 [00:10<00:12,  1.97it/s] 42%|████▎     | 17/40 [00:10<00:10,  2.24it/s] 52%|█████▎    | 21/40 [00:11<00:04,  4.18it/s] 55%|█████▌    | 22/40 [00:11<00:06,  2.86it/s] 57%|█████▊    | 23/40 [00:12<00:06,  2.63it/s] 60%|██████    | 24/40 [00:12<00:06,  2.66it/s] 62%|██████▎   | 25/40 [00:14<00:10,  1.47it/s] 65%|██████▌   | 26/40 [00:15<00:09,  1.45it/s] 70%|███████   | 28/40 [00:15<00:05,  2.08it/s] 72%|███████▎  | 29/40 [00:15<00:04,  2.36it/s] 75%|███████▌  | 30/40 [00:16<00:03,  2.73it/s] 78%|███████▊  | 31/40 [00:16<00:03,  2.33it/s] 80%|████████  | 32/40 [00:16<00:02,  2.90it/s] 82%|████████▎ | 33/40 [00:17<00:02,  3.25it/s] 85%|████████▌ | 34/40 [00:17<00:02,  2.78it/s] 88%|████████▊ | 35/40 [00:17<00:01,  3.40it/s] 92%|█████████▎| 37/40 [00:18<00:00,  3.86it/s] 95%|█████████▌| 38/40 [00:21<00:02,  1.06s/it] 98%|█████████▊| 39/40 [00:22<00:00,  1.12it/s]100%|██████████| 40/40 [00:27<00:00,  2.11s/it]100%|██████████| 40/40 [00:28<00:00,  1.41it/s]
+TAG ws83-A51-adapt05 PASS 36 / 40 fail_exec 4 fail_extract 0 wall 0
+strategy tally: {'last_fence': 40}
+non-pass: {'abc319_c': 'fail_exec', '3479': 'fail_exec', 'abc366_d': 'fail_exec', '3743': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws83/ws83-A51-adapt05-v2.json
+2026-12-10 03:22:26 GRADED A51-adapt05 pass="pass": 36
+2026-12-10 03:22:26 ARM START A52-adapt07 adaptive=0.7 port=46832
+2026-12-10 03:22:26 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46832 --reasoning-budget 8192 --reasoning-budget-adaptive 0.7 (env LLAMA_LOOPED_PASSES=1 MAXTOK=24576 SEED=42 DATASET=medium40)
+2026-12-10 03:22:36 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-10 03:23:05 ADAPTIVE-PROOF first cell q=2779 tok=1664 finish=stop
+DONE A52-adapt07 adaptive=0.7 budget=8192 seed=42
+2026-12-10 04:33:25 ARM DONE A52-adapt07 early_fire_cells_lt256tok=0
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 40...
+  0%|          | 0/40 [00:00<?, ?it/s]  2%|▎         | 1/40 [00:04<03:00,  4.64s/it]  5%|▌         | 2/40 [00:05<01:25,  2.26s/it] 10%|█         | 4/40 [00:05<00:34,  1.04it/s] 18%|█▊        | 7/40 [00:05<00:15,  2.14it/s] 22%|██▎       | 9/40 [00:06<00:12,  2.58it/s] 25%|██▌       | 10/40 [00:07<00:14,  2.03it/s] 32%|███▎      | 13/40 [00:08<00:13,  2.06it/s] 38%|███▊      | 15/40 [00:08<00:08,  2.78it/s] 40%|████      | 16/40 [00:09<00:08,  2.92it/s] 42%|████▎     | 17/40 [00:09<00:06,  3.33it/s] 45%|████▌     | 18/40 [00:10<00:09,  2.39it/s] 55%|█████▌    | 22/40 [00:10<00:05,  3.36it/s] 57%|█████▊    | 23/40 [00:12<00:07,  2.32it/s] 60%|██████    | 24/40 [00:12<00:06,  2.38it/s] 62%|██████▎   | 25/40 [00:13<00:09,  1.62it/s] 65%|██████▌   | 26/40 [00:13<00:07,  1.92it/s] 70%|███████   | 28/40 [00:14<00:04,  2.67it/s] 72%|███████▎  | 29/40 [00:14<00:04,  2.51it/s] 78%|███████▊  | 31/40 [00:14<00:02,  3.68it/s] 80%|████████  | 32/40 [00:15<00:01,  4.04it/s] 82%|████████▎ | 33/40 [00:15<00:01,  4.09it/s] 85%|████████▌ | 34/40 [00:15<00:01,  3.40it/s] 88%|████████▊ | 35/40 [00:15<00:01,  3.51it/s] 90%|█████████ | 36/40 [00:16<00:01,  3.70it/s] 92%|█████████▎| 37/40 [00:16<00:01,  2.89it/s] 95%|█████████▌| 38/40 [00:18<00:01,  1.20it/s] 98%|█████████▊| 39/40 [00:20<00:01,  1.13s/it]100%|██████████| 40/40 [00:24<00:00,  1.90s/it]100%|██████████| 40/40 [00:24<00:00,  1.61it/s]
+TAG ws83-A52-adapt07 PASS 36 / 40 fail_exec 4 fail_extract 0 wall 0
+strategy tally: {'last_fence': 40}
+non-pass: {'abc319_c': 'fail_exec', '3479': 'fail_exec', 'abc366_d': 'fail_exec', '3743': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws83/ws83-A52-adapt07-v2.json
+2026-12-10 04:36:09 GRADED A52-adapt07 pass="pass": 36
+2026-12-10 04:36:09 ARM START A53-adapt03 adaptive=0.3 port=46833
+2026-12-10 04:36:09 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46833 --reasoning-budget 8192 --reasoning-budget-adaptive 0.3 (env LLAMA_LOOPED_PASSES=1 MAXTOK=24576 SEED=42 DATASET=medium40)
+2026-12-10 04:36:18 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-10 04:36:55 ADAPTIVE-PROOF first cell q=2779 tok=1664 finish=stop
+DONE A53-adapt03 adaptive=0.3 budget=8192 seed=42
+2026-12-10 05:47:11 ARM DONE A53-adapt03 early_fire_cells_lt256tok=0
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 40...
+  0%|          | 0/40 [00:00<?, ?it/s]  2%|▎         | 1/40 [00:04<03:13,  4.97s/it]  8%|▊         | 3/40 [00:05<00:52,  1.41s/it] 10%|█         | 4/40 [00:05<00:37,  1.04s/it] 12%|█▎        | 5/40 [00:05<00:25,  1.37it/s] 15%|█▌        | 6/40 [00:06<00:22,  1.51it/s] 22%|██▎       | 9/40 [00:06<00:10,  3.00it/s] 25%|██▌       | 10/40 [00:07<00:11,  2.63it/s] 28%|██▊       | 11/40 [00:08<00:18,  1.61it/s] 40%|████      | 16/40 [00:09<00:09,  2.65it/s] 42%|████▎     | 17/40 [00:10<00:09,  2.46it/s] 45%|████▌     | 18/40 [00:10<00:07,  2.84it/s] 48%|████▊     | 19/40 [00:10<00:08,  2.46it/s] 50%|█████     | 20/40 [00:11<00:07,  2.63it/s] 52%|█████▎    | 21/40 [00:11<00:06,  3.00it/s] 55%|█████▌    | 22/40 [00:12<00:07,  2.47it/s] 57%|█████▊    | 23/40 [00:12<00:06,  2.44it/s] 60%|██████    | 24/40 [00:13<00:11,  1.41it/s] 62%|██████▎   | 25/40 [00:14<00:08,  1.76it/s] 65%|██████▌   | 26/40 [00:14<00:07,  1.95it/s] 68%|██████▊   | 27/40 [00:14<00:05,  2.40it/s] 70%|███████   | 28/40 [00:14<00:04,  2.88it/s] 72%|███████▎  | 29/40 [00:15<00:04,  2.30it/s] 75%|███████▌  | 30/40 [00:16<00:05,  1.96it/s] 80%|████████  | 32/40 [00:16<00:02,  3.22it/s] 82%|████████▎ | 33/40 [00:16<00:02,  3.46it/s] 88%|████████▊ | 35/40 [00:16<00:01,  4.53it/s] 90%|█████████ | 36/40 [00:17<00:00,  4.25it/s] 95%|█████████▌| 38/40 [00:20<00:01,  1.13it/s] 98%|█████████▊| 39/40 [00:21<00:00,  1.19it/s]100%|██████████| 40/40 [00:27<00:00,  1.94s/it]100%|██████████| 40/40 [00:27<00:00,  1.43it/s]
+TAG ws83-A53-adapt03 PASS 36 / 40 fail_exec 4 fail_extract 0 wall 0
+strategy tally: {'last_fence': 40}
+non-pass: {'abc319_c': 'fail_exec', '3479': 'fail_exec', 'abc366_d': 'fail_exec', '3743': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws83/ws83-A53-adapt03-v2.json
+2026-12-10 05:49:33 GRADED A53-adapt03 pass="pass": 36
+2026-12-10 05:49:33 CHAIN DONE
+1796881773 WS83_CHAIN_EXIT_OK

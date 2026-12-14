@@ -1,0 +1,426 @@
+{
+ "grader_version": "lcb-harness-v2/2026-12-06",
+ "dataset": "LiveCodeBench@381aa0b release_latest",
+ "dataset_commit": "5d1f9a1ea33831ba24a5dc54b52973429431fd59",
+ "qid_file": "hard40.json",
+ "qid_file_sha256": "887232a5003aeb684e6a41a3c8a11afdfbcf04a6fd897d4b9c0a09673f76918f",
+ "raw_recovery": "raw-jsonl",
+ "tag": "ws82-F2-T1-b4096",
+ "n": 40,
+ "pass_count": 19,
+ "pass@1_compat": 0.475,
+ "aggregates": {
+  "pass": 19,
+  "fail_exec": 13,
+  "fail_extract": 8,
+  "wall": 0
+ },
+ "extraction_strategy_tally": {
+  "last_fence": 32,
+  "none": 8
+ },
+ "per_q": {
+  "2784": "pass",
+  "2757": "pass",
+  "2849": "fail_exec",
+  "2921": "pass",
+  "abc318_e": "pass",
+  "abc323_e": "pass",
+  "abc325_d": "fail_exec",
+  "abc328_e": "fail_exec",
+  "3212": "pass",
+  "abc337_e": "fail_exec",
+  "abc341_f": "fail_exec",
+  "3376": "pass",
+  "3382": "pass",
+  "3402": "fail_exec",
+  "abc355_e": "fail_extract",
+  "3439": "pass",
+  "3454": "fail_exec",
+  "3532": "pass",
+  "arc182_a": "fail_exec",
+  "abc368_d": "pass",
+  "3551": "pass",
+  "3571": "pass",
+  "arc184_d": "fail_extract",
+  "abc374_g": "fail_extract",
+  "arc185_e": "pass",
+  "abc377_g": "fail_exec",
+  "abc378_f": "pass",
+  "abc380_f": "fail_exec",
+  "arc188_c": "fail_exec",
+  "arc189_c": "fail_extract",
+  "abc385_e": "pass",
+  "3674": "fail_exec",
+  "3739": "pass",
+  "arc191_d": "fail_extract",
+  "abc392_g": "fail_exec",
+  "3781": "fail_extract",
+  "abc395_e": "pass",
+  "arc194_d": "pass",
+  "abc398_d": "fail_extract",
+  "abc399_e": "fail_extract"
+ },
+ "cells": {
+  "2784": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 699
+  },
+  "2757": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 2153
+  },
+  "2849": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 2263
+  },
+  "2921": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 2302
+  },
+  "abc318_e": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 467
+  },
+  "abc323_e": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 963
+  },
+  "abc325_d": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 16
+  },
+  "abc328_e": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1572
+  },
+  "3212": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 496
+  },
+  "abc337_e": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1088
+  },
+  "abc341_f": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 2835
+  },
+  "3376": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1510
+  },
+  "3382": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1053
+  },
+  "3402": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 692
+  },
+  "abc355_e": {
+   "outcome": "fail_extract",
+   "strategy": "none",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 0
+  },
+  "3439": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1199
+  },
+  "3454": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 319
+  },
+  "3532": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 2098
+  },
+  "arc182_a": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1384
+  },
+  "abc368_d": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 932
+  },
+  "3551": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1743
+  },
+  "3571": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 2682
+  },
+  "arc184_d": {
+   "outcome": "fail_extract",
+   "strategy": "none",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 0
+  },
+  "abc374_g": {
+   "outcome": "fail_extract",
+   "strategy": "none",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 0
+  },
+  "arc185_e": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1219
+  },
+  "abc377_g": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1800
+  },
+  "abc378_f": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 984
+  },
+  "abc380_f": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1347
+  },
+  "arc188_c": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1261
+  },
+  "arc189_c": {
+   "outcome": "fail_extract",
+   "strategy": "none",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 0
+  },
+  "abc385_e": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 913
+  },
+  "3674": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 561
+  },
+  "3739": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1268
+  },
+  "arc191_d": {
+   "outcome": "fail_extract",
+   "strategy": "none",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 0
+  },
+  "abc392_g": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1158
+  },
+  "3781": {
+   "outcome": "fail_extract",
+   "strategy": "none",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 0
+  },
+  "abc395_e": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1979
+  },
+  "arc194_d": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1787
+  },
+  "abc398_d": {
+   "outcome": "fail_extract",
+   "strategy": "none",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 0
+  },
+  "abc399_e": {
+   "outcome": "fail_extract",
+   "strategy": "none",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 0
+  }
+ }
+}

@@ -18,7 +18,7 @@ import subprocess, json, os, sys, time, shutil, urllib.request as ur
 
 CFG = json.load(open(sys.argv[1]))
 PORT = CFG.get("port", 18096)
-SIM_PORT = 18095
+SIM_PORT = CFG.get("sim_port", 18095)
 LOGS = "/tmp/coding-bench/logs"
 LCB_DIR = "/home/caimlas/git/LiveCodeBench"
 TAU2_DIR = "/home/caimlas/git/tau2-bench"

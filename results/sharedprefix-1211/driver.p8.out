@@ -1,0 +1,10 @@
+07:15:32 p8: prefix1: 3800 tokens, 10962 chars
+07:15:32 p8: prefix2: 3800 tokens, 10865 chars
+07:15:32 p8: prefix3: 3800 tokens, 10745 chars
+07:15:32 p8: prefix4: 3800 tokens, 10566 chars
+07:15:32 p8: prefix5: 3800 tokens, 10283 chars
+07:15:32 p8: prefix6: 3800 tokens, 10694 chars
+07:15:33 p8: prefix7: 3800 tokens, 10783 chars
+07:15:33 p8: prefix8: 3800 tokens, 10694 chars
+07:15:33 p8: cells: ['C3'] target_tokens=3800
+07:17:12 p8: driver done

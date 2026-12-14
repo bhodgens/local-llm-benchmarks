@@ -1,0 +1,19 @@
+FAIL boot p1_131k_ub2k 2026-12-10T22:17:55+00:00
+deep cell failed; continue 2026-12-10T22:17:55+00:00
+CELL p8_16k wall=20990s done=/home/caimlas/llm-benchmarks/results/gh26-parallel-1210/p8_16k.resp.0.json:1
+/home/caimlas/llm-benchmarks/results/gh26-parallel-1210/p8_16k.resp.1.json:1
+/home/caimlas/llm-benchmarks/results/gh26-parallel-1210/p8_16k.resp.2.json:1
+/home/caimlas/llm-benchmarks/results/gh26-parallel-1210/p8_16k.resp.3.json:1
+/home/caimlas/llm-benchmarks/results/gh26-parallel-1210/p8_16k.resp.4.json:1
+/home/caimlas/llm-benchmarks/results/gh26-parallel-1210/p8_16k.resp.5.json:1
+/home/caimlas/llm-benchmarks/results/gh26-parallel-1210/p8_16k.resp.6.json:1
+/home/caimlas/llm-benchmarks/results/gh26-parallel-1210/p8_16k.resp.7.json:1/12 meanlat=203.5s p95=355.2s load0=7.93 2026-12-11T04:07:50+00:00
+waiting load=18.18 0s
+waiting load=18.17 120s
+waiting load=16.47 240s
+waiting load=16.83 360s
+waiting load=18.95 480s
+waiting load=13.88 600s
+waiting load=12.22 720s
+waiting load=12.00 840s
+waiting load=11.67 960s

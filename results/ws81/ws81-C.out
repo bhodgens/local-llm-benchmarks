@@ -1,0 +1,2 @@
+{"tag": "C-staged2", "staged": "2", "T": 3, "nmax": 3, "commit": "e9db1049b", "timings_tps": [25.0, 22.1, 30.9, 24.5, 24.9, 35.6, 19.5, 20.2, 34.5], "median_tps": 24.89, "tokens_out": [256, 256, 256, 256, 256, 256, 256, 256, 256], "n_accept_lines": 12, "tau_mean": 2.598, "tau_median": 2.425, "tau_last": 2.82, "acceptances_last": [["0.54286", "19", "35", "2.58"], ["0.54545", "18", "33", "2.50"], ["0.64516", "20", "31", "2.82"]], "walls": 0, "proof_s1_lines": 0, "proof_s2_lines": 1}
+DONE C-staged2

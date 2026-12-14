@@ -1,0 +1,2 @@
+{"tag": "B-staged1", "staged": "1", "T": 3, "nmax": 3, "commit": "e9db1049b", "timings_tps": [12.9, 11.8, 14.4, 12.7, 12.8, 13.7, 11.9, 14.7, 16.2], "median_tps": 12.91, "tokens_out": [256, 256, 256, 256, 256, 256, 256, 256, 256], "n_accept_lines": 12, "tau_mean": 1.282, "tau_median": 1.25, "tau_last": 1.35, "acceptances_last": [["0.06944", "5", "72", "1.20"], ["0.08571", "6", "70", "1.25"], ["0.11940", "8", "67", "1.35"]], "walls": 0, "proof_s1_lines": 1, "proof_s2_lines": 0}
+DONE B-staged1

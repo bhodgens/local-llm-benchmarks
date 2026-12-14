@@ -1,0 +1,5 @@
+staged=1 lines_s1=1 lines_s2=0 lora=3 faon=4
+mtp draft: staged looped hidden (issue #21)
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0

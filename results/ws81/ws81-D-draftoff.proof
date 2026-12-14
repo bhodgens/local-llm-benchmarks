@@ -1,0 +1,3 @@
+staged=off lines_s1=0 lines_s2=0 lora=2 faon=2
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0

@@ -1,0 +1,2 @@
+harness=chat /v1/chat/completions ctx=4096 n_predict=96 prompts=6 reps=3 paired-interleaved fa=off
+ef03c1b1e81ebc184b6dd5293839515cf70d74c0

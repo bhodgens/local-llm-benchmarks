@@ -1,0 +1,83 @@
+2026-12-11 23:42:08 CHAIN START (pid 2512155)
+2026-12-11 23:42:08 BINARY OK 
+2026-12-11 23:43:07 CHAIN START (pid 2512471)
+2026-12-11 23:43:07 BINARY OK 
+2026-12-11 23:43:07 ARM START medium40 port=46911 gpu=0
+2026-12-11 23:43:08 SRV CMD: /home/caimlas/git/gh86-eval/build/bin/llama-server -m /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf -ngl 999 -fa on -c 16384 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46911 (MAXTOK=8192 SEED=42 TIER=medium40)
+Traceback (most recent call last):
+  File "/home/caimlas/llm-benchmarks/scripts/gh86_van_cell.py", line 124, in <module>
+    raise RuntimeError("ARM VOID: expected vanilla qwen35 arch, got %r" % arch)
+RuntimeError: ARM VOID: expected vanilla qwen35 arch, got ['qwen35', 'qwen35']
+2026-12-11 23:43:17 ARM FAILED medium40 rc=1
+2026-12-11 23:43:17 ARM START easy75 port=46913 gpu=0
+2026-12-11 23:43:17 SRV CMD: /home/caimlas/git/gh86-eval/build/bin/llama-server -m /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf -ngl 999 -fa on -c 8192 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46913 (MAXTOK=4096 SEED=42 TIER=easy75)
+Traceback (most recent call last):
+  File "/home/caimlas/llm-benchmarks/scripts/gh86_van_cell.py", line 124, in <module>
+    raise RuntimeError("ARM VOID: expected vanilla qwen35 arch, got %r" % arch)
+RuntimeError: ARM VOID: expected vanilla qwen35 arch, got ['qwen35', 'qwen35']
+2026-12-11 23:43:24 ARM FAILED easy75 rc=1
+2026-12-11 23:43:24 ARM START hard40 port=46912 gpu=0
+2026-12-11 23:43:24 SRV CMD: /home/caimlas/git/gh86-eval/build/bin/llama-server -m /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46912 (MAXTOK=24576 SEED=42 TIER=hard40)
+Traceback (most recent call last):
+  File "/home/caimlas/llm-benchmarks/scripts/gh86_van_cell.py", line 124, in <module>
+    raise RuntimeError("ARM VOID: expected vanilla qwen35 arch, got %r" % arch)
+RuntimeError: ARM VOID: expected vanilla qwen35 arch, got ['qwen35', 'qwen35']
+2026-12-11 23:43:31 ARM FAILED hard40 rc=1
+2026-12-11 23:43:31 CHAIN DONE
+2026-12-11 23:46:36 CHAIN START (pid 2513521)
+2026-12-11 23:46:36 BINARY OK 
+2026-12-11 23:46:36 ARM START medium40 port=46911 gpu=0
+2026-12-11 23:46:36 SRV CMD: /home/caimlas/git/gh86-eval/build/bin/llama-server -m /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf -ngl 999 -fa on -c 16384 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46911 (MAXTOK=8192 SEED=42 TIER=medium40)
+2026-12-11 23:46:43 VANILLA-PROOF OK: /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf ['build 12409 (3e3141308)']
+2026-12-12 00:20:29 FOREIGN llama-server ['2872601'] on host - pausing 15min x4 (never kill)
+2026-12-12 00:50:29 FOREIGN cleared after 2 x15min
+DONE gh86-van-medium40 tier=medium40 seed=42 think=on free greedy
+2026-12-12 01:20:29 ARM END medium40
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 31...
+  0%|          | 0/31 [00:00<?, ?it/s]  3%|▎         | 1/31 [00:06<03:00,  6.02s/it]  6%|▋         | 2/31 [00:06<01:13,  2.54s/it] 13%|█▎        | 4/31 [00:06<00:32,  1.21s/it] 16%|█▌        | 5/31 [00:07<00:26,  1.00s/it] 23%|██▎       | 7/31 [00:07<00:13,  1.79it/s] 26%|██▌       | 8/31 [00:09<00:18,  1.24it/s] 39%|███▊      | 12/31 [00:09<00:06,  2.72it/s] 42%|████▏     | 13/31 [00:11<00:11,  1.58it/s] 58%|█████▊    | 18/31 [00:14<00:08,  1.58it/s] 61%|██████▏   | 19/31 [00:16<00:09,  1.31it/s] 65%|██████▍   | 20/31 [00:16<00:08,  1.34it/s] 71%|███████   | 22/31 [00:17<00:05,  1.75it/s] 74%|███████▍  | 23/31 [00:17<00:04,  1.96it/s] 81%|████████  | 25/31 [00:17<00:02,  2.81it/s] 84%|████████▍ | 26/31 [00:18<00:02,  1.71it/s] 87%|████████▋ | 27/31 [00:20<00:03,  1.23it/s] 90%|█████████ | 28/31 [00:21<00:02,  1.39it/s] 94%|█████████▎| 29/31 [00:24<00:02,  1.41s/it] 97%|█████████▋| 30/31 [00:24<00:01,  1.17s/it]100%|██████████| 31/31 [00:30<00:00,  2.39s/it]100%|██████████| 31/31 [00:31<00:00,  1.02s/it]
+TAG gh86-van-medium40 PASS 26 / 40 fail_exec 5 fail_extract 9 wall 0
+strategy tally: {'last_fence': 31, 'none': 9}
+non-pass: {'2802': 'fail_exec', '2810': 'fail_extract', 'abc309_c': 'fail_exec', 'abc319_c': 'fail_extract', 'abc341_c': 'fail_exec', '3394': 'fail_extract', '3464': 'fail_extract', '3479': 'fail_extract', 'abc366_d': 'fail_extract', 'abc376_b': 'fail_exec', '3683': 'fail_extract', 'abc388_d': 'fail_exec', '3743': 'fail_extract', '3779': 'fail_extract'}
+wrote /home/caimlas/llm-benchmarks/results/gh86/gh86-van-medium40-v2.json
+2026-12-12 01:23:41 GRADED medium40
+2026-12-12 01:23:41 GATE easy75 GPU0=24698MiB >=9000 - sleeping 15min x8
+2026-12-12 01:38:41 ARM START easy75 port=46913 gpu=0
+2026-12-12 01:38:41 SRV CMD: /home/caimlas/git/gh86-eval/build/bin/llama-server -m /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf -ngl 999 -fa on -c 8192 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46913 (MAXTOK=4096 SEED=42 TIER=easy75)
+2026-12-12 01:39:41 VANILLA-PROOF OK: /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf ['build 12409 (3e3141308)']
+DONE gh86-van-easy75 tier=easy75 seed=42 think=on free greedy
+2026-12-12 02:05:34 ARM END easy75
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 71...
+  0%|          | 0/71 [00:00<?, ?it/s]  1%|▏         | 1/71 [00:05<06:23,  5.48s/it]  3%|▎         | 2/71 [00:05<02:49,  2.45s/it]  6%|▌         | 4/71 [00:06<01:13,  1.10s/it]  7%|▋         | 5/71 [00:06<00:57,  1.14it/s] 10%|▉         | 7/71 [00:07<00:35,  1.80it/s] 11%|█▏        | 8/71 [00:07<00:30,  2.04it/s] 13%|█▎        | 9/71 [00:07<00:26,  2.34it/s] 15%|█▌        | 11/71 [00:07<00:17,  3.50it/s] 17%|█▋        | 12/71 [00:08<00:14,  4.08it/s] 20%|█▉        | 14/71 [00:08<00:10,  5.40it/s] 21%|██        | 15/71 [00:08<00:09,  5.96it/s] 24%|██▍       | 17/71 [00:09<00:14,  3.68it/s] 27%|██▋       | 19/71 [00:10<00:17,  2.92it/s] 32%|███▏      | 23/71 [00:10<00:09,  5.05it/s] 35%|███▌      | 25/71 [00:10<00:09,  4.67it/s] 37%|███▋      | 26/71 [00:11<00:09,  4.79it/s] 38%|███▊      | 27/71 [00:11<00:09,  4.78it/s] 39%|███▉      | 28/71 [00:11<00:08,  4.93it/s] 41%|████      | 29/71 [00:11<00:09,  4.44it/s] 44%|████▎     | 31/71 [00:12<00:10,  4.00it/s] 46%|████▋     | 33/71 [00:12<00:07,  5.42it/s] 48%|████▊     | 34/71 [00:12<00:07,  5.10it/s] 51%|█████     | 36/71 [00:13<00:06,  5.43it/s] 52%|█████▏    | 37/71 [00:13<00:09,  3.67it/s] 54%|█████▎    | 38/71 [00:14<00:14,  2.28it/s] 56%|█████▋    | 40/71 [00:14<00:08,  3.45it/s] 58%|█████▊    | 41/71 [00:15<00:10,  2.91it/s] 59%|█████▉    | 42/71 [00:15<00:09,  3.18it/s] 61%|██████    | 43/71 [00:15<00:07,  3.84it/s] 63%|██████▎   | 45/71 [00:15<00:04,  5.21it/s] 65%|██████▍   | 46/71 [00:16<00:07,  3.24it/s] 66%|██████▌   | 47/71 [00:16<00:06,  3.79it/s] 68%|██████▊   | 48/71 [00:16<00:05,  4.39it/s] 69%|██████▉   | 49/71 [00:17<00:07,  3.00it/s] 70%|███████   | 50/71 [00:17<00:06,  3.40it/s] 72%|███████▏  | 51/71 [00:18<00:09,  2.10it/s] 73%|███████▎  | 52/71 [00:19<00:10,  1.74it/s] 76%|███████▌  | 54/71 [00:19<00:06,  2.82it/s] 79%|███████▉  | 56/71 [00:19<00:03,  4.21it/s] 82%|████████▏ | 58/71 [00:20<00:02,  4.37it/s] 85%|████████▍ | 60/71 [00:20<00:02,  5.35it/s] 86%|████████▌ | 61/71 [00:20<00:01,  5.87it/s] 87%|████████▋ | 62/71 [00:20<00:02,  4.22it/s] 90%|█████████ | 64/71 [00:20<00:01,  5.94it/s] 93%|█████████▎| 66/71 [00:21<00:00,  5.06it/s] 96%|█████████▌| 68/71 [00:21<00:00,  6.37it/s] 99%|█████████▊| 70/71 [00:21<00:00,  7.71it/s]100%|██████████| 71/71 [00:22<00:00,  3.13it/s]
+TAG gh86-van-easy75 PASS 70 / 75 fail_exec 1 fail_extract 3 wall 1
+strategy tally: {'last_fence': 71, 'none': 4}
+non-pass: {'abc310_b': 'wall', 'abc326_b': 'fail_extract', '3252': 'fail_exec', 'abc346_b': 'fail_extract', '3605': 'fail_extract'}
+wrote /home/caimlas/llm-benchmarks/results/gh86/gh86-van-easy75-v2.json
+2026-12-12 02:07:53 GRADED easy75
+2026-12-12 02:07:53 ARM START hard40 port=46912 gpu=0
+2026-12-12 02:07:53 SRV CMD: /home/caimlas/git/gh86-eval/build/bin/llama-server -m /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46912 (MAXTOK=24576 SEED=42 TIER=hard40)
+2026-12-12 02:07:59 VANILLA-PROOF OK: /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf ['build 12409 (3e3141308)']
+2026-12-12 02:07:59 FOREIGN llama-server ['2912931', '2912949', '2912950'] on host - pausing 15min x4 (never kill)
+2026-12-12 02:22:59 FOREIGN cleared after 1 x15min
+2026-12-12 02:28:49 FOREIGN llama-server ['2929739', '2929845', '2929846', '2929847', '2929893', '2929894', '2929896'] on host - pausing 15min x4 (never kill)
+2026-12-12 02:43:49 FOREIGN cleared after 1 x15min
+2026-12-12 05:37:57 FOREIGN llama-server ['2992967'] on host - pausing 15min x4 (never kill)
+2026-12-12 06:07:57 FOREIGN cleared after 2 x15min
+DONE gh86-van-hard40 tier=hard40 seed=42 think=on free greedy
+2026-12-12 06:55:17 ARM END hard40
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 30...
+  0%|          | 0/30 [00:00<?, ?it/s]  3%|▎         | 1/30 [00:05<02:43,  5.65s/it]  7%|▋         | 2/30 [00:06<01:15,  2.69s/it] 10%|█         | 3/30 [00:06<00:44,  1.66s/it] 20%|██        | 6/30 [00:07<00:15,  1.51it/s] 30%|███       | 9/30 [00:07<00:07,  2.64it/s] 33%|███▎      | 10/30 [00:07<00:06,  2.99it/s] 37%|███▋      | 11/30 [00:08<00:09,  1.97it/s] 40%|████      | 12/30 [00:09<00:08,  2.09it/s] 43%|████▎     | 13/30 [00:09<00:08,  1.99it/s] 47%|████▋     | 14/30 [00:09<00:06,  2.41it/s] 50%|█████     | 15/30 [00:10<00:06,  2.30it/s] 53%|█████▎    | 16/30 [00:10<00:04,  2.87it/s] 57%|█████▋    | 17/30 [00:10<00:05,  2.53it/s] 60%|██████    | 18/30 [00:11<00:04,  2.62it/s] 63%|██████▎   | 19/30 [00:11<00:05,  2.14it/s] 67%|██████▋   | 20/30 [00:12<00:04,  2.24it/s] 73%|███████▎  | 22/30 [00:12<00:02,  3.26it/s] 80%|████████  | 24/30 [00:13<00:01,  3.69it/s] 83%|████████▎ | 25/30 [00:13<00:01,  3.97it/s] 87%|████████▋ | 26/30 [00:13<00:01,  3.47it/s] 90%|█████████ | 27/30 [00:14<00:00,  3.28it/s] 93%|█████████▎| 28/30 [00:15<00:01,  1.45it/s] 97%|█████████▋| 29/30 [00:17<00:00,  1.11it/s]100%|██████████| 30/30 [00:18<00:00,  1.66it/s]
+TAG gh86-van-hard40 PASS 20 / 40 fail_exec 10 fail_extract 10 wall 0
+strategy tally: {'last_fence': 30, 'none': 10}
+non-pass: {'abc328_e': 'fail_exec', 'abc337_e': 'fail_exec', 'abc341_f': 'fail_exec', '3376': 'fail_exec', '3402': 'fail_exec', 'abc355_e': 'fail_exec', 'arc182_a': 'fail_extract', 'abc368_d': 'fail_exec', 'arc184_d': 'fail_extract', 'abc374_g': 'fail_extract', 'arc185_e': 'fail_extract', 'abc377_g': 'fail_exec', 'abc380_f': 'fail_exec', 'arc188_c': 'fail_exec', 'arc189_c': 'fail_extract', '3674': 'fail_extract', 'arc191_d': 'fail_extract', 'abc392_g': 'fail_extract', 'arc194_d': 'fail_extract', 'abc399_e': 'fail_extract'}
+wrote /home/caimlas/llm-benchmarks/results/gh86/gh86-van-hard40-v2.json
+2026-12-12 06:59:16 GRADED hard40
+2026-12-12 06:59:16 CHAIN DONE

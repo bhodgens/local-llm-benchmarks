@@ -1,0 +1,2 @@
+{"tag": "A-legacy", "staged": "legacy", "T": 3, "nmax": 3, "commit": "e9db1049b", "timings_tps": [11.0, 13.1, 22.3, 24.9, 25.9, 31.7, 28.9, 26.1, 31.3], "median_tps": 25.86, "tokens_out": [256, 256, 256, 256, 256, 256, 256, 256, 256], "n_accept_lines": 12, "tau_mean": 2.896, "tau_median": 2.7, "tau_last": 3.44, "acceptances_last": [["0.52778", "19", "36", "2.58"], ["0.84000", "21", "25", "3.33"], ["0.81481", "22", "27", "3.44"]], "walls": 0, "proof_s1_lines": 0, "proof_s2_lines": 0}
+DONE A-legacy

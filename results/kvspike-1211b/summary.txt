@@ -1,0 +1,9 @@
+== loopmax kvspike kvspike-1211b ==
+  arm T2off  median tau = 2.24
+  arm T2on   median tau = 1.62
+  arm T3off  median tau = 1.96
+  arm T3on   median tau = 1.54
+  arm T1off  median tau = 2.21
+  arm T1ctl  median tau = 2.21
+  bar: >= 2.38 ; G6 off-arm band [2.13,2.43] (ws73 legacy 2.28-2.31)
+  VERDICT: NOT-COMPARABLE (G6: off-arm tau drifted off the ws73 band; re-check host/build)

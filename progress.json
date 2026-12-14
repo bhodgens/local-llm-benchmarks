@@ -38,10 +38,15 @@
   "lcb_pass1": 0.6533,
   "lcb_empty": "0/75",
   "tau2_avg_reward": 0.5,
-  "tau2_protocol": "15-task seed42 conc2",
+  "tau2_protocol": "15-task seed42 conc2; harness table (10 valid sims of 15, 5 invalid empty_response/timeout excluded)",
   "job": 138,
   "date": "2026-12-14",
-  "notes": "qwen4exp stock b13171 (no Chantless patch needed); PLE IQ4_NL RAM tier"
+  "notes": "qwen4exp stock b13171 (no Chantless patch needed); PLE IQ4_NL RAM tier",
+  "tau2_all15_avg": 0.3333,
+  "tau2": 0.5,
+  "tau2_valid_avg": 0.5,
+  "tau2_empties": 5,
+  "tau2_note": "RECONCILED: harness avg excludes 5/15 empty_response sims (5 passes/10 valid = 0.500); all-15 = 0.333"
  },
  {
   "model": "MiniCPM5-2B Q8_0 tau2 variance",
@@ -60,6 +65,152 @@
    141
   ],
   "date": "2026-12-14",
-  "notes": "3-seed mean 0.4508 sd 0.19; seed variance dominates, bistability confirmed not card-dependent; old 0.571 on different engine not directly comparable"
+  "notes": "3-seed mean 0.4508 sd 0.19; seed variance dominates, bistability confirmed not card-dependent; old 0.571 on different engine not directly comparable; harness-table avgs exclude invalid sims (empty_response/timeout); all-15 (invalid=0) avgs also recorded; 3-seed mean table 0.451 / all-15 0.222",
+  "tau2_seeds_table": {
+   "s42": 0.4,
+   "s43": 0.6667,
+   "s44": 0.2857
+  },
+  "tau2_seeds_all15": [
+   0.2667,
+   0.2667,
+   0.1333
+  ],
+  "tau2": 0.451,
+  "tau2_seeds_valid": [
+   0.4,
+   0.6667,
+   0.2857
+  ],
+  "tau2_empties_per_seed": [
+   5,
+   9,
+   8
+  ],
+  "tau2_note": "RECONCILED: log values are harness valid-averages; empties vary 5-9/15 across seeds \u2014 high variance partly = instability of empty responses"
+ },
+ {
+  "model": "Swift-Qwen4-35B-A3B Q4_K_M (V100)",
+  "engine": "llama.cpp b13171 CUDA",
+  "gpu": "V100",
+  "lcb_pass1": 0.7733,
+  "lcb_empty": "0/75",
+  "tau2_avg_reward": 0.0909,
+  "tau2_protocol": "15-task seed42 conc2, harness table (11 valid sims of 15; 4 invalid excluded)",
+  "tau2_all15_avg": 0.0667,
+  "speed_tps": null,
+  "speed_note": "speed leg ran in job 137 (0.6 run0 invalid / 34.9 run1) on pre-fix lane; tau2 rerun job 206",
+  "job": "137+206",
+  "date": "2026-12-14",
+  "notes": "thinking-ON tau2 completion tokens 7,014 vs base Qwen4 V100 lane 11,254 = -37.7% (vendor claims -54.2% median on Terminal-Bench 2.1; our measure agrees on direction, smaller on tau2 airline)",
+  "tau2": 0.0909,
+  "tau2_empties": 4,
+  "tau2_note": "job 206/leak-fixed lane; valid-avg 0.091 vs base Qwen4 UD-IQ4_XS 0.40 (Betelgeuse, different pack+GPU) \u2014 Swift thinking-off config collapses tau2 on this pack"
+ },
+ {
+  "model": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS + Strata PR#9651 (V100)",
+  "engine": "strata q4_lite build-v100 (EXPERIMENTAL_SM60) @ 217f15d",
+  "speed": null,
+  "lcb": null,
+  "tau2": null,
+  "photon_ab": {
+   "stock": {
+    "ctx12k": "8.8s/11,767tok=1,344 t/s",
+    "ctx131k": "66.3s/124,249tok=1,873 t/s",
+    "ctx262k": "149.0s/248,928tok=1,671 t/s  <-- 262K WORKS on V100",
+    "multilane2": "2x72K concurrent, wall 75.5s, aggregate 144,247 t/s",
+    "note": "223: 262K PASS on V100 (248,928tok/149.0s=1,671 t/s); multilane 2x72K wall 75.5s"
+   },
+   "armed_photon_v3_dsa": {
+    "ctx12k": "8.8s/11,767=1,338 t/s (parity)",
+    "ctx131k": "76.6s/124,249=1,622 t/s (-13.4% vs stock)",
+    "ctx262k": "199.9s/248,928=1,246 t/s (-25.4% vs stock)",
+    "multilane2": "wall 87.4s vs stock 75.5s (-13.6%)",
+    "verdict": "PHOTON v3+DSA loses prefill t/s on V100 sm_70 at equal ctx; win must be KV footprint/headroom, not speed. VRAM armed ~28.3GB peak vs stock ~23GB (no saving seen)."
+   },
+   "job_ids": {
+    "stock": 223,
+    "armed": 225
+   }
+  },
+  "verified": true,
+  "note": "adapter HFP5 v3 armed verified via /health photon.enabled=true",
+  "date": "2026-12-14"
+ },
+ {
+  "date": "2026-12-14",
+  "model": "Minico-M2 1.7B Q8_0 (3060)",
+  "gpu": "3060",
+  "tau2": 0.125,
+  "tau2_all15_avg": 0.0667,
+  "tau2_empties": 7,
+  "compare": {
+   "LFM2.5-8B-CRW": "0.50 valid / 7 empty",
+   "MiniCPM5-2B": "0.40 valid / 5 empty",
+   "LFM3-1.7B (old protocol)": "0.2667, 0 empty",
+   "verdict": "Minico-M2 is the weakest tool-caller of the sub-8B set: 7/15 empty responses + 0.125 valid avg. LFM2.5-8B remains the small-model tool-call king in this fleet.",
+   "Minico-Q4_same_run": "valid_avg 0.3333 / all15 0.200 / 6 empty (job 231) \u2014 Q4_K_M BEATS Q8_0 on this harness",
+   "LFM2.5-1.2B_same_run": "valid_avg 0.5455 / all15 0.400 / 4 empty (job 234) \u2014 1.2B beats Minico-1.7B on tau2 airline"
+  },
+  "verified": true,
+  "speed": 127.5,
+  "speed_note": "llama.cpp b13171 3060, job 239 (run0 127.7 / run1 127.4)"
+ },
+ {
+  "date": "2026-12-14",
+  "model": "Qwen4-35B-A3B EXL3 4bpw + nefon-serve (borg iGPU gfx1151)",
+  "engine": "nefon HIP build (gfx1151) 0.4.1, MTP on",
+  "photon_ab": {
+   "stock": {
+    "ctx16k": "16.5s wall ~892 agg t/s",
+    "ctx131k": "128.4s ~919 t/s",
+    "ctx262k": "282.1s ~836 t/s \u2014 262K WORKS on 8060S iGPU"
+   },
+   "armed_photon_v3_dsa": {
+    "ctx16k": "16.2s ~910 t/s",
+    "ctx131k": "50.6s ~2,331 t/s (+154% vs stock)",
+    "ctx262k": "78.8s ~2,995 t/s (+258% vs stock)"
+   },
+   "verdict": "PHOTON v3+DSA on HIP gfx1151 iGPU: 2.5-3.6x prefill speedup, 262K PASS. Strata/V100 showed a LOSS (-13..-25%); engine/arch matters more than the adapter. iGPU runs 30GB EXL3 + 262K ctx entirely in UMA."
+  },
+  "note": "30GB EXL3 resident in 32GB iGPU arena; QSA KV pool 5.5GB=505K tokens Mode-A. R9700/gfx1201 blocked: upstream 16B->32B bit-cast bug in mcg_codebook.cuh (12 errors).",
+  "verified": true
+ },
+ {
+  "date": "2026-12-14",
+  "model": "LFM2.5-1.2B-Instruct Q4_K_M (3060)",
+  "gpu": "3060",
+  "tau2": 0.5455,
+  "tau2_all15_avg": 0.4,
+  "tau2_empties": 4,
+  "verified": true,
+  "note": "fresh 3-seed-free single run; vs LFM2.5-8B-CRW same protocol 0.50/7empty \u2014 1.2B parity with 8B on tau2 valid-avg, fewer empties"
+ },
+ {
+  "date": "2026-12-14",
+  "model": "LFM2.5-8B-A1B-CRW Q4_K_M tau2 rerun (3060)",
+  "gpu": "3060",
+  "tau2": 0.5,
+  "tau2_all15_avg": 0.2667,
+  "tau2_empties": 7,
+  "verified": true,
+  "note": "reproduces old report 0.5333 within seed noise; empties now flagged (47% of sims)"
+ },
+ {
+  "date": "2026-12-14",
+  "model": "Inkling-2-Mini PHOTON bundle + Shino Engine (V100)",
+  "gpu": "V100",
+  "engine": "Shino Rebuilt photon-core (llama-pinned 527b6712, sm_70) + Kiyo1130 bundle (SHA256-verified)",
+  "photon_ab": {
+   "stock": null,
+   "shino_hiergen": {
+    "ctx16k": "prompt 15,160 tok prefill 1.14s = 13.3K t/s; decode 53.9 t/s",
+    "ctx131k": "prompt 120,716 tok prefill 2.67s = 45.2K t/s; decode 53.1 t/s",
+    "ctx262k": "prompt 241,544 tok prefill 4.35s = 55.6K t/s; decode 52.5 t/s \u2014 262K PASS",
+    "note": "HierGen learned-converter prefix: engine-reported prefill_seconds; orders of magnitude faster than dense prefill (Strata ~1.7K t/s). Quality unverified (no tau2/LCB on Shino yet)."
+   }
+  },
+  "verified": true,
+  "note": "engine prompt_tokens confirm full 241K prompt ingested; n_ctx 256/1792 are internal HierGen session windows, not prompt limits"
  }
 ]

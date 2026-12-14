@@ -1,0 +1,49 @@
+2026-12-11T08:07:31Z	p1.C4.inplace-ref	result	wall_s=29.8	prompt_n=16069 prompt_ms=28621.656 prompt_tps=561.4280319769059 cache_n=0 cached_tokens=0 predicted_n=32 tg_tps=26.918438001193095 id_slot=? out_sha=9f540298485f0e25
+2026-12-11T08:07:31Z	p1.C4.inplace-ref	logmarker	HIT	0.11.322.841 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2026-12-11T08:07:31Z	p1.C4	status	NO-FILLED-SLOT	restore cell skipped
+== C5 vram/checkpoint evidence
+-- arm=p1
+0.00.724.754 I common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+0.00.724.760 I common_memory_breakdown_print: |   - CUDA0 (PG500-216)  | 32494 = 32208 + (17112 =  5894 +    4497 +    6720) +      -16826 |
+0.00.724.760 I common_memory_breakdown_print: |   - Host               |                    705 =   273 +       0 +     432                |
+0.00.800.488 I operator(): getting device memory data for the extra model at a context size of 32768:
+0.01.255.791 I common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+0.01.255.798 I common_memory_breakdown_print: |   - CUDA0 (PG500-216)  | 32494 = 32208 + (12662 =  5894 +     128 +    6640) +      -12377 |
+0.01.255.799 I common_memory_breakdown_print: |   - Host               |                    625 =   273 +       0 +     352                |
+0.01.348.025 I common_params_fit_impl: projected to use 23880 MiB of device memory vs. 32208 MiB of free device memory
+0.05.387.600 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.05.387.600 W srv    load_model: context checkpoints disabled for qwen35_looped (cross-request state contamination, ws40)
+0.11.322.858 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 32768 tokens, 8589934592 est)
+-- arm=p2
+0.00.935.636 I common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+0.00.935.695 I common_memory_breakdown_print: |   - CUDA0 (PG500-216)  | 32494 = 32208 + (14697 =  5894 +    5283 +    3520) +      -14412 |
+0.00.935.719 I common_memory_breakdown_print: |   - Host               |                    577 =   273 +       0 +     304                |
+0.01.031.368 I operator(): getting device memory data for the extra model at a context size of 32768:
+0.01.589.414 I common_memory_breakdown_print: | memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+0.01.589.509 I common_memory_breakdown_print: |   - CUDA0 (PG500-216)  | 32494 = 32208 + (9462 =  5894 +     128 +    3440) +       -9177 |
+0.01.589.534 I common_memory_breakdown_print: |   - Host               |                   497 =   273 +       0 +     224                |
+0.01.707.454 I common_params_fit_impl: projected to use 18266 MiB of device memory vs. 32208 MiB of free device memory
+0.05.948.472 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 16384, kv_unified = 'false'
+0.05.948.471 W srv    load_model: context checkpoints disabled for qwen35_looped (cross-request state contamination, ws40)
+0.16.394.378 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 32768 tokens, 8589934592 est)
+-- arm=p8x16k
+0.00.904.544 I common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+0.00.904.687 I common_memory_breakdown_print: |   - CUDA0 (PG500-216)  | 32494 = 32208 + (30547 =  5894 +   21132 +    3520) +      -30261 |
+0.00.904.719 I common_memory_breakdown_print: |   - Host               |                    577 =   273 +       0 +     304                |
+0.01.030.570 I operator(): getting device memory data for the extra model at a context size of 131072:
+0.01.621.867 I common_memory_breakdown_print: | memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+0.01.621.947 I common_memory_breakdown_print: |   - CUDA0 (PG500-216)  | 32494 = 32208 + (9846 =  5894 +     512 +    3440) +       -9561 |
+0.01.621.970 I common_memory_breakdown_print: |   - Host               |                   497 =   273 +       0 +     224                |
+0.01.754.206 I common_params_fit_impl: projected to use 34499 MiB of device memory vs. 32208 MiB of free device memory
+-- arm=p8
+0.00.885.694 I common_memory_breakdown_print: | memory breakdown [MiB] | total    free     self   model   context   compute    unaccounted |
+0.00.885.709 I common_memory_breakdown_print: |   - CUDA0 (PG500-216)  | 32494 = 32208 + (17011 =  5894 +    9996 +    1120) +      -16725 |
+0.00.885.710 I common_memory_breakdown_print: |   - Host               |                    481 =   273 +       0 +     208                |
+0.00.997.250 I operator(): getting device memory data for the extra model at a context size of 32768:
+0.01.525.756 I common_memory_breakdown_print: | memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+0.01.525.774 I common_memory_breakdown_print: |   - CUDA0 (PG500-216)  | 32494 = 32208 + (7062 =  5894 +     128 +    1040) +       -6777 |
+0.01.525.774 I common_memory_breakdown_print: |   - Host               |                   401 =   273 +       0 +     128                |
+0.01.640.568 I common_params_fit_impl: projected to use 18179 MiB of device memory vs. 32208 MiB of free device memory
+0.05.725.327 I srv    load_model: initializing, n_slots = 8, n_ctx_slot = 4096, kv_unified = 'false'
+0.05.725.326 W srv    load_model: context checkpoints disabled for qwen35_looped (cross-request state contamination, ws40)
+0.13.920.827 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 32768 tokens, 8589934592 est)

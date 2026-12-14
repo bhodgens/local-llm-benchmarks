@@ -1,0 +1,12 @@
+Write a Python function that parses an ISO-8601 timestamp without libraries and returns epoch seconds. Include tests.
+Explain and fix: a Go program deadlocks when a buffered channel of size 10 receives from 32 goroutines that each send twice, but no reader exists until all sends complete.
+Solve: 17 people sit around a round table. How many distinct seating arrangements if two particular people never sit adjacent? Reason, then give the number.
+Refactor into idiomatic Rust ownership: fn concat_all(v: Vec<String>) -> String { let mut out = String::new(); for s in v.iter() { out.push_str(s); } out }
+A train leaves Denver at 60 mph east; another leaves Kansas City 1.5h later at 80 mph westbound. Distance 600 miles. When do they meet?
+Write a bash one-liner that deduplicates a 10M-line CSV by column 2 keeping first occurrence, streaming without sort. Explain the memory profile.
+Prove the sum of two even integers is even. Then disprove the converse.
+Debug: 32GB card, 6GB weights, 128K ctx KV is 14.8GB, crash is a 6.5GB cudaMalloc. Name the buffer and two launch-flag fixes.
+Design a token-bucket rate limiter: 100 req/min burst 20. State machine plus refill-boundary edge cases.
+Expected number of coin flips until two consecutive heads? Derive, then verify with a 10000-trial Python simulation.
+Convert this SQL to window functions: SELECT id, amount, (SELECT AVG(amount) FROM orders o2 WHERE o2.cust=o1.cust) FROM orders o1. Discuss plans.
+Explain looped transformer KV slots to an engineer who knows standard transformers: what changes, what costs multiply, what stays fixed.

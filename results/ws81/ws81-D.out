@@ -1,0 +1,2 @@
+{"tag": "D-draftoff", "staged": "off", "T": 3, "nmax": 0, "commit": "e9db1049b", "timings_tps": [18.2, 16.4, 20.9, 20.7, 18.2, 16.8, 15.6, 18.1, 15.1], "median_tps": 18.09, "tokens_out": [256, 256, 256, 256, 256, 256, 256, 256, 256], "n_accept_lines": 0, "tau_mean": null, "tau_median": null, "tau_last": null, "acceptances_last": [], "walls": 0, "proof_s1_lines": 0, "proof_s2_lines": 0}
+DONE D-draftoff

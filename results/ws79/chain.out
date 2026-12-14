@@ -7,3 +7,124 @@
 2026-12-09 19:35:23 GPU gate wait 5: used=16748MiB load=7.56 h1pid=1857826
 2026-12-09 19:40:23 GPU gate wait 6: used=16748MiB load=8.32 h1pid=1857826
 2026-12-09 19:45:23 GPU gate wait 7: used=16748MiB load=9.07 h1pid=1857826
+2026-12-09 19:50:23 GPU gate wait 8: used=16754MiB load=8.60 h1pid=1857826
+2026-12-09 19:55:23 GPU gate wait 9: used=16754MiB load=8.45 h1pid=1857826
+2026-12-09 20:00:23 GPU gate wait 10: used=16754MiB load=8.81 h1pid=1857826
+2026-12-09 20:05:24 GPU gate wait 11: used=16754MiB load=8.48 h1pid=1857826
+2026-12-09 20:10:24 GPU GATE OK used=6170MiB load=8.03 H1-clear
+2026-12-09 20:10:24 ARM START C8192-b8192 budget=8192 seed=42 port=46810 dataset=medium40
+2026-12-09 20:10:24 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46810 --reasoning-budget 8192 (env LLAMA_LOOPED_PASSES=1 MAXTOK=24576 SEED=42 DATASET=medium40)
+2026-12-09 20:10:31 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-09 20:11:01 BUDGET-PROOF first cell ok q=2779 tok=1664 finish=stop
+DONE C8192-b8192 passes=1 think=on budget=8192 seed=42 dataset=medium40
+2026-12-09 21:21:25 ARM DONE C8192-b8192
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 40...
+  0%|          | 0/40 [00:00<?, ?it/s]  2%|▎         | 1/40 [00:05<03:40,  5.66s/it]  5%|▌         | 2/40 [00:05<01:31,  2.40s/it] 10%|█         | 4/40 [00:06<00:35,  1.01it/s] 18%|█▊        | 7/40 [00:06<00:15,  2.18it/s] 22%|██▎       | 9/40 [00:06<00:10,  3.03it/s] 28%|██▊       | 11/40 [00:07<00:12,  2.30it/s] 32%|███▎      | 13/40 [00:08<00:11,  2.32it/s] 38%|███▊      | 15/40 [00:09<00:11,  2.11it/s] 40%|████      | 16/40 [00:09<00:10,  2.33it/s] 42%|████▎     | 17/40 [00:10<00:12,  1.87it/s] 52%|█████▎    | 21/40 [00:11<00:05,  3.49it/s] 55%|█████▌    | 22/40 [00:11<00:06,  2.92it/s] 60%|██████    | 24/40 [00:12<00:05,  2.70it/s] 62%|██████▎   | 25/40 [00:14<00:08,  1.71it/s] 65%|██████▌   | 26/40 [00:14<00:07,  1.95it/s] 70%|███████   | 28/40 [00:14<00:04,  2.61it/s] 72%|███████▎  | 29/40 [00:15<00:04,  2.52it/s] 78%|███████▊  | 31/40 [00:15<00:03,  2.91it/s] 85%|████████▌ | 34/40 [00:16<00:01,  3.12it/s] 88%|████████▊ | 35/40 [00:16<00:01,  3.13it/s] 92%|█████████▎| 37/40 [00:17<00:00,  4.11it/s] 95%|█████████▌| 38/40 [00:19<00:01,  1.68it/s] 98%|█████████▊| 39/40 [00:20<00:00,  1.22it/s]100%|██████████| 40/40 [00:27<00:00,  2.10s/it]100%|██████████| 40/40 [00:28<00:00,  1.43it/s]
+TAG ws79-C8192-b8192 PASS 36 / 40 fail_exec 4 fail_extract 0 wall 0
+strategy tally: {'last_fence': 40}
+non-pass: {'abc319_c': 'fail_exec', '3479': 'fail_exec', 'abc366_d': 'fail_exec', '3743': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws79/ws79-C8192-b8192-v2.json
+2026-12-09 21:23:36 GRADED C8192-b8192 pass="pass": 36
+2026-12-09 21:23:36 ARM START C12288-b12288 budget=12288 seed=42 port=46818 dataset=medium40
+2026-12-09 21:23:36 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46818 --reasoning-budget 12288 (env LLAMA_LOOPED_PASSES=1 MAXTOK=24576 SEED=42 DATASET=medium40)
+2026-12-09 21:24:15 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-09 21:24:45 BUDGET-PROOF first cell ok q=2779 tok=1664 finish=stop
+DONE C12288-b12288 passes=1 think=on budget=12288 seed=42 dataset=medium40
+2026-12-09 22:38:36 ARM DONE C12288-b12288
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 40...
+  0%|          | 0/40 [00:00<?, ?it/s]  2%|▎         | 1/40 [00:05<03:36,  5.56s/it]  5%|▌         | 2/40 [00:05<01:32,  2.44s/it] 10%|█         | 4/40 [00:05<00:34,  1.04it/s] 12%|█▎        | 5/40 [00:06<00:24,  1.43it/s] 18%|█▊        | 7/40 [00:06<00:14,  2.35it/s] 20%|██        | 8/40 [00:06<00:11,  2.74it/s] 25%|██▌       | 10/40 [00:06<00:08,  3.50it/s] 28%|██▊       | 11/40 [00:07<00:11,  2.57it/s] 30%|███       | 12/40 [00:07<00:08,  3.14it/s] 32%|███▎      | 13/40 [00:09<00:18,  1.43it/s] 40%|████      | 16/40 [00:09<00:09,  2.46it/s] 45%|████▌     | 18/40 [00:10<00:06,  3.46it/s] 48%|████▊     | 19/40 [00:10<00:08,  2.61it/s] 52%|█████▎    | 21/40 [00:11<00:05,  3.49it/s] 55%|█████▌    | 22/40 [00:11<00:06,  2.70it/s] 57%|█████▊    | 23/40 [00:12<00:07,  2.31it/s] 60%|██████    | 24/40 [00:12<00:06,  2.54it/s] 62%|██████▎   | 25/40 [00:13<00:07,  2.09it/s] 65%|██████▌   | 26/40 [00:14<00:08,  1.58it/s] 68%|██████▊   | 27/40 [00:15<00:09,  1.37it/s] 72%|███████▎  | 29/40 [00:15<00:04,  2.25it/s] 80%|████████  | 32/40 [00:15<00:02,  3.90it/s] 82%|████████▎ | 33/40 [00:15<00:01,  3.99it/s] 85%|████████▌ | 34/40 [00:16<00:02,  2.86it/s] 88%|████████▊ | 35/40 [00:16<00:01,  3.35it/s] 90%|█████████ | 36/40 [00:17<00:01,  3.05it/s] 92%|█████████▎| 37/40 [00:17<00:01,  2.88it/s] 95%|█████████▌| 38/40 [00:20<00:01,  1.02it/s] 98%|█████████▊| 39/40 [00:20<00:00,  1.21it/s]100%|██████████| 40/40 [00:25<00:00,  2.02s/it]100%|██████████| 40/40 [00:26<00:00,  1.51it/s]
+TAG ws79-C12288-b12288 PASS 37 / 40 fail_exec 3 fail_extract 0 wall 0
+strategy tally: {'last_fence': 40}
+non-pass: {'abc319_c': 'fail_exec', '3479': 'fail_exec', 'abc366_d': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws79/ws79-C12288-b12288-v2.json
+2026-12-09 22:40:52 GRADED C12288-b12288 pass="pass": 37
+2026-12-09 22:40:52 ARM START C10240-b10240 budget=10240 seed=42 port=46819 dataset=medium40
+2026-12-09 22:40:52 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46819 --reasoning-budget 10240 (env LLAMA_LOOPED_PASSES=1 MAXTOK=24576 SEED=42 DATASET=medium40)
+2026-12-09 22:41:29 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-09 22:41:59 BUDGET-PROOF first cell ok q=2779 tok=1664 finish=stop
+DONE C10240-b10240 passes=1 think=on budget=10240 seed=42 dataset=medium40
+2026-12-09 23:54:12 ARM DONE C10240-b10240
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 40...
+  0%|          | 0/40 [00:00<?, ?it/s]  2%|▎         | 1/40 [00:04<03:04,  4.73s/it]  5%|▌         | 2/40 [00:04<01:16,  2.01s/it] 10%|█         | 4/40 [00:04<00:28,  1.27it/s] 15%|█▌        | 6/40 [00:05<00:17,  1.92it/s] 18%|█▊        | 7/40 [00:05<00:14,  2.34it/s] 22%|██▎       | 9/40 [00:05<00:08,  3.51it/s] 25%|██▌       | 10/40 [00:06<00:11,  2.55it/s] 28%|██▊       | 11/40 [00:07<00:13,  2.14it/s] 35%|███▌      | 14/40 [00:07<00:08,  3.15it/s] 38%|███▊      | 15/40 [00:08<00:08,  2.99it/s] 40%|████      | 16/40 [00:08<00:08,  2.99it/s] 42%|████▎     | 17/40 [00:08<00:07,  2.95it/s] 45%|████▌     | 18/40 [00:09<00:09,  2.41it/s] 48%|████▊     | 19/40 [00:10<00:10,  2.00it/s] 50%|█████     | 20/40 [00:10<00:10,  1.95it/s] 52%|█████▎    | 21/40 [00:11<00:12,  1.53it/s] 55%|█████▌    | 22/40 [00:12<00:13,  1.37it/s] 57%|█████▊    | 23/40 [00:12<00:10,  1.62it/s] 60%|██████    | 24/40 [00:13<00:08,  1.94it/s] 62%|██████▎   | 25/40 [00:13<00:06,  2.36it/s] 68%|██████▊   | 27/40 [00:13<00:03,  3.93it/s] 70%|███████   | 28/40 [00:13<00:03,  3.60it/s] 72%|███████▎  | 29/40 [00:14<00:03,  3.31it/s] 75%|███████▌  | 30/40 [00:14<00:02,  3.40it/s] 78%|███████▊  | 31/40 [00:14<00:02,  3.45it/s] 80%|████████  | 32/40 [00:15<00:02,  3.44it/s] 82%|████████▎ | 33/40 [00:15<00:01,  3.65it/s] 88%|████████▊ | 35/40 [00:16<00:01,  3.00it/s] 90%|█████████ | 36/40 [00:16<00:01,  3.61it/s] 92%|█████████▎| 37/40 [00:18<00:02,  1.34it/s] 95%|█████████▌| 38/40 [00:19<00:01,  1.23it/s] 98%|█████████▊| 39/40 [00:20<00:00,  1.29it/s]100%|██████████| 40/40 [00:24<00:00,  1.87s/it]100%|██████████| 40/40 [00:25<00:00,  1.58it/s]
+TAG ws79-C10240-b10240 PASS 38 / 40 fail_exec 2 fail_extract 0 wall 0
+strategy tally: {'last_fence': 40}
+non-pass: {'abc319_c': 'fail_exec', 'abc366_d': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws79/ws79-C10240-b10240-v2.json
+2026-12-09 23:56:05 GRADED C10240-b10240 pass="pass": 38
+2026-12-09 23:56:05 ARM START C3072-b3072 budget=3072 seed=42 port=46814 dataset=medium40
+2026-12-09 23:56:05 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46814 --reasoning-budget 3072 (env LLAMA_LOOPED_PASSES=1 MAXTOK=8192 SEED=42 DATASET=medium40)
+2026-12-09 23:56:16 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-09 23:56:47 BUDGET-PROOF first cell ok q=2779 tok=1664 finish=stop
+DONE C3072-b3072 passes=1 think=on budget=3072 seed=42 dataset=medium40
+2026-12-10 00:29:53 ARM DONE C3072-b3072
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 38...
+  0%|          | 0/38 [00:00<?, ?it/s]  3%|▎         | 1/38 [00:05<03:09,  5.11s/it]  5%|▌         | 2/38 [00:05<01:22,  2.29s/it] 11%|█         | 4/38 [00:05<00:30,  1.12it/s] 16%|█▌        | 6/38 [00:05<00:16,  1.92it/s] 24%|██▎       | 9/38 [00:06<00:09,  2.92it/s] 29%|██▉       | 11/38 [00:06<00:08,  3.00it/s] 32%|███▏      | 12/38 [00:07<00:08,  2.98it/s] 34%|███▍      | 13/38 [00:07<00:08,  2.81it/s] 42%|████▏     | 16/38 [00:08<00:06,  3.19it/s] 45%|████▍     | 17/38 [00:08<00:06,  3.27it/s] 47%|████▋     | 18/38 [00:09<00:09,  2.08it/s] 58%|█████▊    | 22/38 [00:10<00:04,  3.71it/s] 61%|██████    | 23/38 [00:11<00:06,  2.41it/s] 63%|██████▎   | 24/38 [00:11<00:05,  2.65it/s] 66%|██████▌   | 25/38 [00:13<00:09,  1.38it/s] 68%|██████▊   | 26/38 [00:13<00:06,  1.71it/s] 71%|███████   | 27/38 [00:14<00:06,  1.77it/s] 74%|███████▎  | 28/38 [00:14<00:05,  1.74it/s] 76%|███████▋  | 29/38 [00:15<00:05,  1.76it/s] 79%|███████▉  | 30/38 [00:15<00:03,  2.08it/s] 84%|████████▍ | 32/38 [00:15<00:01,  3.12it/s] 87%|████████▋ | 33/38 [00:16<00:01,  3.73it/s] 89%|████████▉ | 34/38 [00:16<00:01,  3.29it/s] 92%|█████████▏| 35/38 [00:16<00:00,  3.90it/s] 95%|█████████▍| 36/38 [00:20<00:02,  1.14s/it] 97%|█████████▋| 37/38 [00:21<00:01,  1.20s/it]100%|██████████| 38/38 [00:26<00:00,  2.21s/it]100%|██████████| 38/38 [00:26<00:00,  1.42it/s]
+TAG ws79-C3072-b3072 PASS 34 / 40 fail_exec 4 fail_extract 2 wall 0
+strategy tally: {'last_fence': 38, 'none': 2}
+non-pass: {'2810': 'fail_exec', 'abc319_c': 'fail_exec', '3479': 'fail_exec', 'abc366_d': 'fail_exec', '3683': 'fail_extract', '3743': 'fail_extract'}
+wrote /home/caimlas/llm-benchmarks/results/ws79/ws79-C3072-b3072-v2.json
+2026-12-10 00:32:21 GRADED C3072-b3072 pass="pass": 34
+2026-12-10 00:32:21 ARM START C1024-b1024 budget=1024 seed=42 port=46815 dataset=medium40
+2026-12-10 00:32:21 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46815 --reasoning-budget 1024 (env LLAMA_LOOPED_PASSES=1 MAXTOK=8192 SEED=42 DATASET=medium40)
+2026-12-10 00:32:30 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-10 00:32:53 BUDGET-PROOF first cell ok q=2779 tok=1274 finish=stop
+DONE C1024-b1024 passes=1 think=on budget=1024 seed=42 dataset=medium40
+2026-12-10 00:58:12 ARM DONE C1024-b1024
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 37...
+  0%|          | 0/37 [00:00<?, ?it/s]  3%|▎         | 1/37 [00:05<03:03,  5.08s/it]  5%|▌         | 2/37 [00:05<01:15,  2.16s/it]  8%|▊         | 3/37 [00:05<00:44,  1.32s/it] 11%|█         | 4/37 [00:05<00:27,  1.18it/s] 16%|█▌        | 6/37 [00:05<00:13,  2.29it/s] 19%|█▉        | 7/37 [00:06<00:13,  2.26it/s] 22%|██▏       | 8/37 [00:06<00:13,  2.11it/s] 24%|██▍       | 9/37 [00:07<00:14,  1.93it/s] 30%|██▉       | 11/37 [00:07<00:08,  3.07it/s] 35%|███▌      | 13/37 [00:08<00:11,  2.14it/s]timeout occured: alarm went off
+ 41%|████      | 15/37 [00:10<00:13,  1.67it/s] 51%|█████▏    | 19/37 [00:11<00:06,  2.70it/s]timeout occured: alarm went off
+ 57%|█████▋    | 21/37 [00:12<00:07,  2.06it/s] 59%|█████▉    | 22/37 [00:13<00:08,  1.86it/s] 62%|██████▏   | 23/37 [00:13<00:06,  2.08it/s] 65%|██████▍   | 24/37 [00:14<00:05,  2.21it/s] 70%|███████   | 26/37 [00:14<00:03,  3.22it/s] 76%|███████▌  | 28/37 [00:14<00:02,  3.69it/s] 84%|████████▍ | 31/37 [00:15<00:01,  5.09it/s] 86%|████████▋ | 32/37 [00:15<00:00,  5.44it/s] 89%|████████▉ | 33/37 [00:15<00:00,  5.57it/s] 95%|█████████▍| 35/37 [00:19<00:01,  1.27it/s] 97%|█████████▋| 36/37 [00:21<00:01,  1.07s/it]100%|██████████| 37/37 [00:24<00:00,  1.53s/it]100%|██████████| 37/37 [00:25<00:00,  1.47it/s]
+TAG ws79-C1024-b1024 PASS 23 / 40 fail_exec 14 fail_extract 3 wall 0
+strategy tally: {'last_fence': 37, 'none': 3}
+non-pass: {'2810': 'fail_exec', 'abc307_c': 'fail_exec', '2811': 'fail_exec', 'abc319_c': 'fail_extract', '3230': 'fail_exec', 'abc341_c': 'fail_exec', '3394': 'fail_exec', '3479': 'fail_extract', 'abc366_d': 'fail_exec', 'abc373_c': 'fail_exec', 'abc376_b': 'fail_exec', '3654': 'fail_exec', 'abc383_d': 'fail_exec', '3683': 'fail_exec', '3743': 'fail_exec', '3779': 'fail_extract', '3759': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws79/ws79-C1024-b1024-v2.json
+2026-12-10 01:00:34 GRADED C1024-b1024 pass="pass": 23
+2026-12-10 01:00:34 ARM START E1-b4096-s43 budget=4096 seed=43 port=46816 dataset=medium40
+2026-12-10 01:00:34 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46816 --reasoning-budget 4096 (env LLAMA_LOOPED_PASSES=1 MAXTOK=8192 SEED=43 DATASET=medium40)
+2026-12-10 01:00:43 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-10 01:01:13 BUDGET-PROOF first cell ok q=2779 tok=1664 finish=stop
+DONE E1-b4096-s43 passes=1 think=on budget=4096 seed=43 dataset=medium40
+2026-12-10 01:40:26 ARM DONE E1-b4096-s43
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 39...
+  0%|          | 0/39 [00:00<?, ?it/s]  3%|▎         | 1/39 [00:08<05:19,  8.40s/it]  5%|▌         | 2/39 [00:09<02:34,  4.17s/it]  8%|▊         | 3/39 [00:09<01:24,  2.35s/it] 10%|█         | 4/39 [00:09<00:51,  1.47s/it] 13%|█▎        | 5/39 [00:10<00:36,  1.08s/it] 15%|█▌        | 6/39 [00:10<00:29,  1.13it/s] 18%|█▊        | 7/39 [00:11<00:23,  1.34it/s] 21%|██        | 8/39 [00:11<00:21,  1.42it/s] 23%|██▎       | 9/39 [00:12<00:16,  1.77it/s] 26%|██▌       | 10/39 [00:12<00:15,  1.81it/s] 28%|██▊       | 11/39 [00:13<00:15,  1.82it/s] 31%|███       | 12/39 [00:14<00:20,  1.34it/s] 36%|███▌      | 14/39 [00:14<00:12,  2.08it/s] 38%|███▊      | 15/39 [00:16<00:17,  1.35it/s] 46%|████▌     | 18/39 [00:16<00:08,  2.47it/s] 49%|████▊     | 19/39 [00:18<00:15,  1.26it/s] 59%|█████▉    | 23/39 [00:19<00:07,  2.16it/s] 62%|██████▏   | 24/39 [00:21<00:11,  1.36it/s] 64%|██████▍   | 25/39 [00:22<00:11,  1.26it/s] 67%|██████▋   | 26/39 [00:23<00:10,  1.27it/s] 69%|██████▉   | 27/39 [00:25<00:11,  1.07it/s] 72%|███████▏  | 28/39 [00:26<00:11,  1.05s/it] 77%|███████▋  | 30/39 [00:27<00:06,  1.32it/s] 79%|███████▉  | 31/39 [00:27<00:05,  1.57it/s] 82%|████████▏ | 32/39 [00:27<00:03,  1.85it/s] 85%|████████▍ | 33/39 [00:27<00:02,  2.16it/s] 90%|████████▉ | 35/39 [00:28<00:01,  2.55it/s] 92%|█████████▏| 36/39 [00:29<00:01,  1.67it/s] 95%|█████████▍| 37/39 [00:32<00:02,  1.12s/it] 97%|█████████▋| 38/39 [00:34<00:01,  1.43s/it]100%|██████████| 39/39 [00:42<00:00,  3.27s/it]100%|██████████| 39/39 [00:44<00:00,  1.14s/it]
+TAG ws79-E1-b4096-s43 PASS 36 / 40 fail_exec 3 fail_extract 1 wall 0
+strategy tally: {'last_fence': 39, 'none': 1}
+non-pass: {'abc319_c': 'fail_exec', '3479': 'fail_exec', 'abc366_d': 'fail_exec', '3743': 'fail_extract'}
+wrote /home/caimlas/llm-benchmarks/results/ws79/ws79-E1-b4096-s43-v2.json
+2026-12-10 01:43:09 GRADED E1-b4096-s43 pass="pass": 36
+2026-12-10 01:43:09 ARM START E2-easy75-b4096 budget=4096 seed=42 port=46817 dataset=easy75
+2026-12-10 01:43:09 SRV CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46817 --reasoning-budget 4096 (env LLAMA_LOOPED_PASSES=1 MAXTOK=8192 SEED=42 DATASET=easy75)
+2026-12-10 01:43:18 PROOF OK: loop lora: core=96 coda=72 gated=yes disabled_env=0
+2026-12-10 01:43:46 BUDGET-PROOF first cell ok q=2777 tok=1518 finish=stop
+DONE E2-easy75-b4096 passes=1 think=on budget=4096 seed=42 dataset=easy75
+2026-12-10 02:06:54 ARM DONE E2-easy75-b4096
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 75...
+  0%|          | 0/75 [00:00<?, ?it/s]  1%|▏         | 1/75 [00:04<06:01,  4.88s/it]  4%|▍         | 3/75 [00:05<01:34,  1.32s/it]  5%|▌         | 4/75 [00:05<01:08,  1.04it/s]  8%|▊         | 6/75 [00:05<00:35,  1.95it/s] 12%|█▏        | 9/75 [00:05<00:19,  3.34it/s] 17%|█▋        | 13/75 [00:05<00:11,  5.43it/s] 20%|██        | 15/75 [00:06<00:10,  5.95it/s] 23%|██▎       | 17/75 [00:07<00:18,  3.06it/s] 27%|██▋       | 20/75 [00:08<00:13,  3.97it/s] 31%|███       | 23/75 [00:08<00:09,  5.20it/s] 33%|███▎      | 25/75 [00:08<00:08,  6.05it/s] 37%|███▋      | 28/75 [00:08<00:07,  6.59it/s] 39%|███▊      | 29/75 [00:09<00:08,  5.26it/s] 40%|████      | 30/75 [00:09<00:08,  5.39it/s] 41%|████▏     | 31/75 [00:09<00:09,  4.62it/s] 43%|████▎     | 32/75 [00:10<00:12,  3.40it/s] 45%|████▌     | 34/75 [00:11<00:12,  3.28it/s] 47%|████▋     | 35/75 [00:11<00:11,  3.61it/s] 49%|████▉     | 37/75 [00:11<00:07,  5.12it/s] 51%|█████     | 38/75 [00:11<00:07,  5.13it/s] 53%|█████▎    | 40/75 [00:11<00:06,  5.78it/s] 56%|█████▌    | 42/75 [00:12<00:05,  6.24it/s] 59%|█████▊    | 44/75 [00:12<00:04,  7.19it/s] 60%|██████    | 45/75 [00:12<00:04,  7.26it/s] 63%|██████▎   | 47/75 [00:12<00:05,  5.55it/s] 64%|██████▍   | 48/75 [00:14<00:11,  2.41it/s] 67%|██████▋   | 50/75 [00:14<00:07,  3.35it/s] 71%|███████   | 53/75 [00:14<00:04,  4.92it/s] 73%|███████▎  | 55/75 [00:15<00:03,  5.32it/s] 76%|███████▌  | 57/75 [00:15<00:03,  5.50it/s] 77%|███████▋  | 58/75 [00:15<00:03,  4.55it/s] 81%|████████▏ | 61/75 [00:15<00:02,  6.85it/s] 84%|████████▍ | 63/75 [00:16<00:01,  7.59it/s] 87%|████████▋ | 65/75 [00:17<00:03,  3.21it/s] 91%|█████████ | 68/75 [00:17<00:01,  4.89it/s] 95%|█████████▍| 71/75 [00:17<00:00,  6.57it/s] 97%|█████████▋| 73/75 [00:17<00:00,  7.86it/s]100%|██████████| 75/75 [00:18<00:00,  9.19it/s]100%|██████████| 75/75 [00:18<00:00,  3.95it/s]
+TAG ws79-E2-easy75-b4096 PASS 73 / 75 fail_exec 2 fail_extract 0 wall 0
+strategy tally: {'last_fence': 75}
+non-pass: {'3227': 'fail_exec', '3605': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/ws79/ws79-E2-easy75-b4096-v2.json
+2026-12-10 02:08:42 GRADED E2-easy75-b4096 pass="pass": 73
+2026-12-10 02:08:42 CHAIN DONE
+1796868522 CHAIN_EXIT_OK

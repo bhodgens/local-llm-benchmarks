@@ -1,0 +1,4 @@
+staged=legacy lines_s1=0 lines_s2=0 lora=3 faon=4
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0

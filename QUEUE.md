@@ -187,6 +187,34 @@ purge). /home sits near capacity; prune before adding >30 GB models.
 - Status: QUEUED, awaiting go. Prior 0.64 LCB is a floor (27 empty); 133.4 t/s
   speed row stands.
 
+## QUEUED (2026-12-13): PHOTON lanes (user go: tok/s on 3060+V100, LCB+tau2 on V100 only)
+- PHOTON = Fujitsu technique, arXiv:2512.20687 ("Parallel Hierarchical Operation for
+  Top-down Networks"; HierGen + RecGen hierarchical KV/context compression, ACL 2026).
+  NOT the same as the top-8→16 expert knob Tono_Ken3 described for "Qwen4-35B-PHOTON"
+  (that's an active-experts scaling claim; may ride on PHOTON-branded builds).
+- Community implementations found:
+  * kiyo2010/Fujitsu-Kozuchi-PHOTON-Rebuilt-Ver (+ Tritlo fork) — GGUF -> .photon
+    bundles + Shino Engine runtime; CPU/Metal focus; issue #28 has AMD/ROCm HIP graft
+    recipe; Inkling sample bundles exist (Kiyo1130/Inkling2-mini-unlock-PHOTON, private).
+  * Tdamre/Photon-Unofficial-Inkling-2-Mini + adybag14-cyber/Photon-unofficial —
+    84.55 MiB FP32 L=2 sidecar GGUF + photon bridge on llama.cpp b13030; claims
+    Inkling-2-Mini IQ3_S + Q4_0 fixed KV = 128K ctx in ~10.82 GB VRAM at 97.3 t/s
+    decode, 469 ms TTFT (12 GB card). 281 dl. UNVERIFIED claims -> our lane proves it.
+    V100 (32GB) fits comfortably; 3060 (12GB) is the target card they claim.
+  * kr4ckhe4d/photon-scout — R9700 scouting of the rebuild: Qwen4 conversion gates
+    (A1 check-portable failed?), ngram-over-MTP + multi-stream decode ideas. READ FIRST.
+  * yuuichieguchi/Phollama — C++20 single-binary native PHOTON + llama.cpp (Apple Silicon focus).
+  * Qwen4 PHOTON bundles: NDTNHT4 IQ4_XS-PHOTON (README: "practicely broken lol",
+    316 dl), LTM-Lab MemoryV20-PHOTON x3 (safetensors + sglang, uncensored — no local
+    engine fit; sglang on V100 is sm_70-dead for FP8 paths).
+- Fleet blocker: sm_70 V100 — HierGen sidecar path is small-kernel; needs build test.
+  borg (gfx1151) may be best PHOTON host per issue #28 (HIP graft) but disk-blocked.
+- Staged: clones under ~/git/photon*, sidecar download to
+  /home/files/llms/photon-inkling (log /tmp/photon_stage.log).
+- Lane plan (pending child research verdicts): Inkling-2-Mini + Photon-unofficial on
+  3060 (speed 3060+V100; LCB+tau2 on V100 via sidecar if it runs sm_70), Qwen4 arm
+  only if a WORKING photon bundle appears (NDTNHT4 self-declares broken).
+
 ## ACTIVE (2026-12-12): Betelgeuse v0.10.0 engine lane — Qwen4-35B-A3B UD-IQ4_XS on 3060
 - Source: https://x.com/TeksEdge/status/2131766026056372301 — new llama.cpp-based
   engine (github.com/Betelgeuse-AI/Betelgeuse, MIT, SM86-only prebuilt). Claims:
@@ -858,3 +886,45 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
   candidate for the fleet plan. Intake: header check for MTP tensors (scripts/gguf_mtp_check.py), verify
   active-param math, lane port 18097, --reasoning-format deepseek, thinking ON/OFF pair.
 - Queue disposition: 708B = STAGED-BLOCKED (revisit if a big-RAM box joins the fleet); 37B = COMPLETE 2026-11-29 (LCB 77.3, HE 65, tau2 0.133, tg128 76.2 / served-MTP 97; results/intake_gigachat37b_flint_sage_20261129.md).
+
+## 2026-12-14 status (post-compact continuation)
+- STRATA #9651 V100 A/B DONE (jobs 223 stock / 225 armed, fixed token sizing):
+  stock: 12K 1,344 t/s | 131K 1,873 t/s | 262K PASS 1,671 t/s | 2x72K multilane wall 75.5s
+  armed(PHOTON v3+DSA): 12K 1,338 | 131K 1,622 (-13%) | 262K PASS 1,246 (-25%) | multilane 87.4s
+  VERDICT: PHOTON adapter costs prefill t/s on sm_70; no VRAM saving seen at these ctx
+  (peak ~28.3GB armed vs ~23GB stock). Its win is KV-footprint at multi-lane density,
+  not single-stream speed. 262K+ WORKS either way on one V100.
+- Minico/LFM tau2 comparison lanes dispatched: 226 minico-q8, 227 minico-q4,
+  228 LFM2.5-8B-CRW, 229 LFM2.5-1.2B (3060, lane protocol = minicpm5-2b baseline).
+- Kiyo bundle SHA256-VERIFIED (c22cad7d...); Shino lane resubmitted as job 230 (V100).
+- Borg: nefon HIP build OK for gfx1151 (nefon-serve 0.4.1); gfx1201 (R9700) FAILS
+  upstream bug: 16-byte uint4 bit-cast into 32-byte wmma_hv_t in mcg_codebook.cuh
+  (12 errors, one file). EXL3 dl retried xet-disabled; FP8 (Nao-png) 40G/55 files in.
+- TensorFold Target-PHOTON: .tpkv sidecar + FITQ pack staged (6.1MB + 15GB), but NO
+  engine loader: TFINKPH1/target_photon absent from TensorFold main + inkling2-small-tp.
+  BLOCKED upstream (recipe doc-only, no impl). 3060 lane parked pending engine.
+- probe leak fix validated in production: jobs 223/225 tore down their engines.
+
+## 2026-12-14 completion pass
+- tau2 RECONCILED: harness 'Average Reward' excludes empty_response sims;
+  file all-15 counts them as 0. Apprentice 0.50 valid / 0.333 all-15 (5 empty);
+  MiniCPM5-2B seeds 0.400/0.667/0.286 valid vs 0.267/0.267/0.133 all-15 (5/9/8 empty);
+  Swift-Qwen4 0.091 valid / 0.067 all-15. Both figures in progress.json now.
+- MINICO vs LFM (3060, same protocol, LFM-sim user): Minico-Q8 0.125 valid/7 empty;
+  Minico-Q4 0.333/6; LFM2.5-1.2B 0.545/4; LFM2.5-8B-CRW 0.50/7; (LFM3-1.7B 0.267 old
+  protocol, 0 empty). VERDICT: Minico-M2 is NOT competitive on tool calling at its size;
+  LFM2.5-1.2B is the best sub-2B tool-caller on this fleet. Minico decode 127.5 t/s.
+- PHOTON A/B FINAL:
+  * Strata #9651 V100: armed PHOTON+DSA LOSES prefill speed (-13..-25%) — no VRAM win
+    at 262K single-stream; value only in KV footprint at density. 262K+ CONFIRMED both arms.
+  * nefon HIP iGPU (gfx1151): armed WINS BIG (+154% @131K, +258% @262K, 2,995 t/s agg).
+    Engine/arch dependence confirmed. R9700 blocked by upstream gfx1201 WMMA bug.
+  * Shino + Kiyo bundle V100: HierGen prefill 241K tok in 4.35 s (~56K t/s), decode ~53,
+    262K PASS. Quality legs (LCB/tau2) not yet run on Shino.
+- 1M CONTEXT: Qwen4 native 1M — tested to 262K here; Strata refused >270K on 32GB V100.
+- PARKED/BLOCKED: TensorFold Target-PHOTON (no engine loader exists upstream — doc-only);
+  Nao-png engine (segfault in hipMemcpy under rocm6.4 torch on Strix, HSA_ENABLE_SDMA=0
+  no help — likely needs their tested env); Lux (cargo 1.75 too old for lockfile; rustup
+  install not consented). Betelgeuse BasinKV 512K path (upstream V100 refusal).
+- All lanes finished or canceled cleanly; jobd queue empty; borg lease 32 released;
+  no orphaned GPU processes (probe teardown verified in prod, jobs 223/225/233/238).

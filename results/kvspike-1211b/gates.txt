@@ -1,0 +1,3 @@
+G2 PASS T1ctl.1: T=1 KVCOND identical to plain T=1
+G2 PASS T1ctl.2: T=1 KVCOND identical to plain T=1
+G2 PASS T1ctl.3: T=1 KVCOND identical to plain T=1

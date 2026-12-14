@@ -1,0 +1,4 @@
+build 12409 (3e3141308)
+CMD: /home/caimlas/git/gh86-eval/build/bin/llama-server -m /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46912
+MODEL: /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf  TIER: hard40  SEED: 42  MAXTOK: 24576  CTX: 32768  think=on free
+file_sha16: 3759fd0f5ce5633f

@@ -1,0 +1,4 @@
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+loop lora: core=96 coda=72 gated=yes disabled_env=0
+CMD: /home/caimlas/git/posmask-eval/build/bin/llama-server -m /home/caimlas/models/looped-omega0-vendorhead.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46832 --reasoning-budget 8192 --reasoning-budget-adaptive 0.7
+BUDGET: 8192  ADAPTIVE: 0.7  THINK: on  PASSES: 1  SEED: 42  DATASET: medium40  MAXTOK: 24576

@@ -3,3 +3,4 @@ __pycache__/
 
 # raw engine/server logs stay local; distilled evidence in results/ is .md/.json
 *.log
+results/sharedprefix-*/

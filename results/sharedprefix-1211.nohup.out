@@ -1,0 +1,12 @@
+phase0 07:06:15: boot arm=p1 parallel=1 ctx=32768
+phase0 07:06:25: arm=p1 healthy on :45631
+phase0 07:12:49: arm=p1 driver rc=0
+phase0 07:12:59: boot arm=p2 parallel=2 ctx=32768
+phase0 07:13:09: arm=p2 healthy on :45631
+phase0 07:15:06: arm=p2 driver rc=0
+phase0 07:15:16: boot arm=p8x16k parallel=8 ctx=131072
+phase0 07:15:26: arm=p8x16k boot FAILED: projected to use 34499 MiB of device memory vs. 32208 MiB
+phase0 07:15:26: boot arm=p8 parallel=8 ctx=32768
+phase0 07:15:31: arm=p8 healthy on :45631
+phase0 07:17:12: arm=p8 driver rc=0
+phase0 07:17:22: STATUS=DONE rows=104

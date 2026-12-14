@@ -1,0 +1,27 @@
+{
+ "name": "minico-m2-tau2",
+ "seed": 42,
+ "display": "Minico-M2 1.7B Q8_0 (3060)",
+ "alias": "local/minico-m2-q8-3060",
+ "bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
+ "lib": "/var/tmp/llms/rel-b13171/llama-b13171",
+ "cva": 1,
+ "model": "/home/files/llms/minico-m2/Minico-M2-1.7B-Q8_0.gguf",
+ "ctx": 131072,
+ "extra": [
+  "--cache-type-k",
+  "q8_0",
+  "--cache-type-v",
+  "q8_0",
+  "--parallel",
+  "2",
+  "--jinja",
+  "--chat-template-kwargs",
+  "{\"enable_thinking\": false}"
+ ],
+ "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
+ "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
+ "sim_cva": 0,
+ "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf",
+ "gpu": "socrates:1"
+}

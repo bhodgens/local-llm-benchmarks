@@ -1,0 +1,4 @@
+phase0 08:19:14: boot arm=p1 parallel=1 ctx=32768
+phase0 08:19:24: arm=p1 healthy on :45631
+phase0 08:20:39: arm=p1 driver rc=0
+phase0 08:20:49: STATUS=DONE rows=28

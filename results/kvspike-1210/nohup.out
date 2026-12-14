@@ -1,0 +1,40 @@
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 0s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 240s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 480s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 720s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 960s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1200s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1440s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1680s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1920s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2160s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2400s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2640s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2880s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 0s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 240s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 480s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 720s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 960s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1200s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1440s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1680s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 1920s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2160s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2400s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2640s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 2880s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 3120s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 3360s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 3600s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 3840s total), never killing
+kvspike: 1 foreign llama-server proc(s) - waiting 240s (waited 4080s total), never killing
+== loopmax kvspike kvspike-1210 ==
+  arm T2off  median tau = 2.24
+  arm T2on   median tau = 1.62
+  arm T3off  median tau = 1.96
+  arm T3on   median tau = 1.54
+  arm T1off  median tau = 2.21
+  arm T1ctl  median tau = 2.21
+  bar: >= 2.38 ; G6 off-arm band [2.13,2.43] (ws73 legacy 2.28-2.31)
+  VERDICT: VOID (gates failed, see gates.txt)
