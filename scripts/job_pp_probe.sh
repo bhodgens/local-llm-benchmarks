@@ -24,12 +24,43 @@ if c.get("ctx"):
     pass  # llama-bench sizes its own context; lane ctx parity noted at collection
 print("RUN", " ".join(argv), flush=True)
 out = subprocess.run(argv, env=env, capture_output=True, text=True, timeout=3000)
-res = out.stdout.strip().splitlines()
-if not res:
-    print("NO_OUTPUT", out.stderr[-400:], flush=True); sys.exit(1)
-d = json.loads(res[0])
-print(f"PP512 {d.get('pp512')}  TG128 {d.get('tg128')}  for {key}", flush=True)
-json.dump({"pp512": d.get("pp512"), "tg128": d.get("tg128"), "model_file": c["model"],
+# b13171 -o json emits long-form array: {n_prompt|n_gen, avg_ns, avg_ts}
+import statistics
+txt = out.stdout
+dec = json.JSONDecoder()
+arr = None
+i = txt.find("[")
+if i >= 0:
+    try: arr = dec.decode(txt[i:])
+    except Exception: arr = None
+if arr is None:  # fall back to scanning objects (short form)
+    arr = []
+    i = 0
+    while i < len(txt):
+        if txt[i] == "{":
+            try:
+                obj, j = dec.raw_decode(txt, i)
+                arr.append(obj); i = j; continue
+            except Exception: pass
+        i += 1
+def mean_metric(kind, ntok):
+    vals = []
+    for e in arr:
+        if not isinstance(e, dict): continue
+        if e.get(kind) == ntok:
+            if "avg_ts" in e: vals.append(e["avg_ts"])
+            elif "avg_ns" in e: vals.append(ntok / (e["avg_ns"] * 1e-9))
+        # short form
+        if kind == "n_prompt" and f"pp{ntok}" in e: vals.append(e[f"pp{ntok}"])
+        if kind == "n_gen" and f"tg{ntok}" in e: vals.append(e[f"tg{ntok}"])
+    return round(statistics.mean(vals), 2) if vals else None
+pp = mean_metric("n_prompt", 512)
+tg = mean_metric("n_gen", 128)
+if pp is None and tg is None:
+    print("NO_JSON rc=", out.returncode, "stderr:", out.stderr[-500:],
+          "stdout head:", txt[:300], flush=True); sys.exit(1)
+print(f"PP512 {pp}  TG128 {tg}  for {key}", flush=True)
+json.dump({"pp512": pp, "tg128": tg, "model_file": c["model"],
            "gpu": env.get("CUDA_VISIBLE_DEVICES", "?"), "lane": lane},
           open(f"/tmp/pp_probe_{key}.json", "w"), indent=1)
 EOF
