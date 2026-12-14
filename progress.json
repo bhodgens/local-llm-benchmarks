@@ -225,5 +225,24 @@
   },
   "verified": true,
   "note": "engine prompt_tokens confirm full 241K prompt ingested; n_ctx 256/1792 are internal HierGen session windows, not prompt limits"
+ },
+ {
+  "date": "2026-12-14",
+  "model": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
+  "gpu": "V100",
+  "speed": 35.9,
+  "tau2": 0.4167,
+  "tau2_all15_avg": 0.3333,
+  "tau2_empties": 3,
+  "completion_tokens_total": 13020,
+  "completion_msgs": 169,
+  "compare": {
+   "Swift-Qwen4": "tau2 0.0909/4 empty \u2014 Swift collapses, Luce does not",
+   "base UD-IQ4_XS": "tau2 0.200 (Betelgeuse 50-task 0.400 different protocol)",
+   "verdict": "Luce is the agentic-use Qwen4 variant of this fleet; Swift is not usable for tau2-style tool work"
+  },
+  "report_row": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
+  "job": 260,
+  "verified": true
  }
 ]

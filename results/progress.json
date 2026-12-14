@@ -3906,8 +3906,24 @@
    "template": "stock",
    "note": "A/B arm vs stock row: agg 16K 910 / 131K 2,331 (+154%) / 262K 2,995 t/s (+258%); [PHOTON] HFP5 v3 load line verified in server log; 30GB EXL3 + 262K KV in UMA. Jobd lease 32",
    "end_time": "2026-12-14T11:20:00Z"
+  },
+  {
+   "name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
+   "file": "LuceQwen4-35B-Fast-UD-Q4_K_XL-00001-of-00002.gguf",
+   "category": "35B-A3B-moe",
+   "gpu": "V100",
+   "engine": "llama.cpp b13171 (--n-cpu-moe 12, fit on, 64K ctx)",
+   "thinking": false,
+   "template": "stock",
+   "decode_tps": 35.9,
+   "tau2": {
+    "reward": 0.4167,
+    "wall_time_s": 805
+   },
+   "note": "concise-reasoning Qwen4 (Lucebox). tau2 valid 0.4167 / all-15 0.3333 / 3 empties vs Swift 0.0909 (collapse) and base 0.200, same protocol. Speed run1 35.9 t/s (run0 6.9 cold). 13,020 completion tokens / 169 msgs \u2014 stays terse and functional. Maker claim 2.62x wall (-50.6% tokens, +18% decode) was vs base on R9700 luce_server, not directly comparable. Job 260",
+   "end_time": "2026-12-14T22:10:00Z"
   }
  ],
- "last_updated": "2026-12-14T11:30:00Z",
+ "last_updated": "2026-12-14T22:40:00Z",
  "updated": true
 }

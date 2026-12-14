@@ -1087,5 +1087,25 @@
   "mode": "hiergen",
   "timestamp": "2026-12-14T11:00:00+00:00",
   "entry_name": "Inkling-2-Mini PHOTON bundle Shino Engine (V100)"
+ },
+ "Minico-M2-1.7B-Q8_0.gguf [prefill]": {
+  "prefill": {
+   "pp512": 10722.28,
+   "tg128": 191.09
+  },
+  "gpu": "3060",
+  "mode": "plain",
+  "timestamp": "2026-12-14T22:00:00+00:00",
+  "entry_name": "Minico-M2 1.7B Q8_0 (3060)"
+ },
+ "LFM2.5-1.2B-Instruct-Q4_K_M.gguf [prefill]": {
+  "prefill": {
+   "pp512": 13690.21,
+   "tg128": 398.83
+  },
+  "gpu": "3060",
+  "mode": "plain",
+  "timestamp": "2026-12-14T22:00:00+00:00",
+  "entry_name": "LFM2.5-1.2B-Instruct Q4_K_M tau2 rerun (3060)"
  }
 }
