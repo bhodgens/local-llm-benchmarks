@@ -41,7 +41,8 @@ def serve(binp, lib, cva, model, ctx, extra, port, log):
     lf = open(log, "w")
     p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, env=env_for(lib, cva))
     try:
-        for _ in range(400):
+        # 1800s: multi-shard + PLE cold loads (Swift 35GB) blew the old 800s cap
+        for _ in range(900):
             try:
                 if json.load(ur.urlopen(f"http://127.0.0.1:{port}/health", timeout=3))["status"] == "ok":
                     return p, lf
