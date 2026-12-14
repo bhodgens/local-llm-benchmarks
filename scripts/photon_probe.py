@@ -64,27 +64,63 @@ def run(p):
         while len(filler.split()) < n:
             filler += " " + filler[: len(filler) // 2]
         return f"Repeat exactly the last words: zulu yankee xray. {filler}"
+    # house short-decode leg: 512-token gen on a tiny prompt, 2 reps
+    for rep in range(2):
+        body = json.dumps({"model": "x", "temperature": 0.0, "max_tokens": 512,
+                           "messages": [{"role": "user",
+                                         "content": "Write a haiku about GPUs. Be concise."}]}).encode()
+        rq = ur.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", body,
+                        {"Content-Type": "application/json"})
+        t0 = time.time()
+        try:
+            d = json.load(ur.urlopen(rq, timeout=600))
+            el = time.time() - t0
+            print(f"SPEED run{rep}: {d['usage']['completion_tokens']/el:.1f} t/s", flush=True)
+        except Exception as e:
+            print(f"SPEED run{rep} FAILED {e}", flush=True)
     for ctx in CTXS:
         prompt = make_prompt(int(ctx * 0.95))
         if HCLEAR:
             try: ur.urlopen(f"http://127.0.0.1:{PORT}/{HCLEAR}", timeout=10).read()
             except Exception: pass
-        req_body = json.dumps({"model": "x", "messages": [{"role": "user", "content": prompt}],
-                               "max_tokens": 32, "temperature": 0.0}).encode()
-        req = ur.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", req_body,
-                         {"Content-Type": "application/json"})
-        t1 = time.time()
+        # single streaming request: t(first piece) = prefill, rest = decode
+        sbody = json.dumps({"model": "x", "messages": [{"role": "user", "content": prompt}],
+                            "max_tokens": 128, "temperature": 0.0, "stream": True}).encode()
+        sreq = ur.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", sbody,
+                          {"Content-Type": "application/json"})
+        t2 = time.time(); f2 = None; ntok = 0; pre = 0
         try:
-            d = json.load(ur.urlopen(req, timeout=1800))
+            with ur.urlopen(sreq, timeout=2400) as rr:
+                for line in rr:
+                    if not line.startswith(b"data:"): continue
+                    now = time.time()
+                    if f2 is None: f2 = now - t2
+                    ntok += 1
+                    if b"usage" in line:
+                        try:
+                            pl = json.loads(line[5:].strip())
+                            pre = pl.get("usage", {}).get("prompt_tokens", pre)
+                        except Exception: pass
         except Exception as e:
             print(f"PREFLOW ctx={ctx} FAILED {e}", flush=True)
             continue
-        pre = d["usage"].get("prompt_tokens", 0)
-        # rough split: time first token via a tiny second probe is engine-dependent;
-        # report combined throughput + counts (collectors compute prefill from timings file)
-        el = time.time() - t1
-        ct = d["usage"].get("completion_tokens", 32)
-        print(f"PREFLOW ctx={ctx} ptok={pre} ctok={ct} total_s={el:.1f} tps={(pre+ct)/el:.0f}", flush=True)
+        t3 = time.time() - t2
+        if not pre:
+            # fallback: engine's own print_timing line in its log
+            try:
+                txt = open(LOG, errors="ignore").read()
+                import re as _re
+                ms = _re.findall(r"prompt eval time = .*?/\s*([\d,]+) tokens", txt)
+                if ms:
+                    pre = int(ms[-1].replace(",", ""))
+                else:
+                    ms = [int(x.replace(",", "")) for x in _re.findall(r"prompt:\s*([\d,]+) tokens", txt)]
+                    pre = ms[-1] if ms else 0
+            except Exception: pass
+        if f2 is None: f2 = t3
+        dec = max(0.01, t3 - f2)
+        print(f"STREAMCTX ctx={ctx} ptok={pre} pp_tok_s={(pre/f2 if f2>0 else 0):.0f} "
+              f"decode_tok_s={max(0,ntok-1)/dec:.1f} prefill_s={f2:.1f} (n={ntok})", flush=True)
         # authoritative numbers: the engine's own slot print_timing lines
         try:
             txt = open(LOG, errors="ignore").read()

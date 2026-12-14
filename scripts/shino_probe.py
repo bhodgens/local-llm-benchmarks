@@ -82,9 +82,11 @@ def main():
                 elif "tokens" in r:
                     total = time.time() - t1
                     dtot = max(total - (first or 0.0), 1e-6)
-                    print(f"CTX {ctx}: engine_prompt_tokens={r.get('prompt_tokens')} "
-                          f"engine_prefill_s={r.get('prefill_seconds')} "
-                          f"wall prefill~{first:.1f}s decode "
+                    ept = r.get("prompt_tokens") or 0
+                    epf = r.get("prefill_seconds") or 0
+                    print(f"CTX {ctx}: engine_prompt_tokens={ept} "
+                          f"engine_prefill_s={epf} pp_tok_s={(ept/epf if epf else 0):.0f} "
+                          f"decode "
                           f"{pieces/dtot:.1f} t/s ({pieces} pc in {dtot:.1f}s) "
                           f"total {total:.1f}s", flush=True)
                     break

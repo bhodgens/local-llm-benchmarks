@@ -46,7 +46,8 @@
   "tau2": 0.5,
   "tau2_valid_avg": 0.5,
   "tau2_empties": 5,
-  "tau2_note": "RECONCILED: harness avg excludes 5/15 empty_response sims (5 passes/10 valid = 0.500); all-15 = 0.333"
+  "tau2_note": "RECONCILED: harness avg excludes 5/15 empty_response sims (5 passes/10 valid = 0.500); all-15 = 0.333",
+  "report_row": "Apprentice-19B-A3B (V100)"
  },
  {
   "model": "MiniCPM5-2B Q8_0 tau2 variance",
@@ -105,7 +106,8 @@
   "notes": "thinking-ON tau2 completion tokens 7,014 vs base Qwen4 V100 lane 11,254 = -37.7% (vendor claims -54.2% median on Terminal-Bench 2.1; our measure agrees on direction, smaller on tau2 airline)",
   "tau2": 0.0909,
   "tau2_empties": 4,
-  "tau2_note": "job 206/leak-fixed lane; valid-avg 0.091 vs base Qwen4 UD-IQ4_XS 0.40 (Betelgeuse, different pack+GPU) \u2014 Swift thinking-off config collapses tau2 on this pack"
+  "tau2_note": "job 206/leak-fixed lane; valid-avg 0.091 vs base Qwen4 UD-IQ4_XS 0.40 (Betelgeuse, different pack+GPU) \u2014 Swift thinking-off config collapses tau2 on this pack",
+  "report_row": "Swift-Qwen4-35B-A3B Q4_K_M (V100)"
  },
  {
   "model": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS + Strata PR#9651 (V100)",
@@ -158,7 +160,8 @@
   },
   "verified": true,
   "speed": 127.5,
-  "speed_note": "llama.cpp b13171 3060, job 239 (run0 127.7 / run1 127.4)"
+  "speed_note": "llama.cpp b13171 3060, job 239 (run0 127.7 / run1 127.4)",
+  "report_row": "Minico-M2 1.7B Q8_0 (3060)"
  },
  {
   "date": "2026-12-14",
@@ -192,7 +195,8 @@
   "tau2_all15_avg": 0.4,
   "tau2_empties": 4,
   "verified": true,
-  "note": "fresh 3-seed-free single run; vs LFM2.5-8B-CRW same protocol 0.50/7empty \u2014 1.2B parity with 8B on tau2 valid-avg, fewer empties"
+  "note": "fresh 3-seed-free single run; vs LFM2.5-8B-CRW same protocol 0.50/7empty \u2014 1.2B parity with 8B on tau2 valid-avg, fewer empties",
+  "report_row": "LFM2.5-1.2B-Instruct Q4_K_M tau2 rerun (3060)"
  },
  {
   "date": "2026-12-14",
@@ -202,7 +206,8 @@
   "tau2_all15_avg": 0.2667,
   "tau2_empties": 7,
   "verified": true,
-  "note": "reproduces old report 0.5333 within seed noise; empties now flagged (47% of sims)"
+  "note": "reproduces old report 0.5333 within seed noise; empties now flagged (47% of sims)",
+  "report_row": "LFM2.5-8B-A1B-CRW Q4_K_M tau2 rerun (3060)"
  },
  {
   "date": "2026-12-14",

@@ -21,5 +21,7 @@
  "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
  "sim_cva": 0,
  "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf",
- "gpu": "socrates:1"
+ "gpu": "socrates:1",
+ "port": 18204,
+ "sim_port": 18604
 }

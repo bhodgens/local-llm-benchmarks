@@ -3781,7 +3781,7 @@
    "engine": "llama.cpp b13171",
    "thinking": false,
    "template": "stock",
-   "decode_tps": null,
+   "decode_tps": 34.9,
    "livecodebench": {
     "pass_at_1": 0.7733,
     "empty": 0,
@@ -3791,7 +3791,8 @@
     "reward": 0.0909
    },
    "note": "thinking-off specialist pack: LCB 0.773 strong but tau2 collapses (valid-avg 0.091, 4/15 empty, all-15 0.067); completion tokens 7,014 (lean replies); jobs 137+206",
-   "end_time": "2026-12-14T07:40:00Z"
+   "end_time": "2026-12-14T07:40:00Z",
+   "category": "35B-A3B-moe"
   },
   {
    "name": "MiniCPM5-2B Q8_0 tau2 3-seed (3060)",
@@ -3819,7 +3820,8 @@
     "reward": 0.125
    },
    "note": "tool-calling: 7/15 empty_response (47%), valid-avg 0.125, all-15 0.067. Q4_K_M better: valid 0.333/all15 0.2, 6 empty. Weakest sub-8B tool-caller vs LFM2.5-1.2B 0.545 (4 empty), LFM2.5-8B-CRW 0.50 (7), LFM3-1.7B 0.267 (0), MiniCPM5-2B 0.40 (5); jobs 226/231/239",
-   "end_time": "2026-12-14T10:40:00Z"
+   "end_time": "2026-12-14T10:40:00Z",
+   "category": "1.7B"
   },
   {
    "name": "LFM2.5-1.2B-Instruct Q4_K_M tau2 rerun (3060)",
@@ -3832,7 +3834,8 @@
     "reward": 0.5455
    },
    "note": "new-protocol rerun: valid 0.545/all15 0.400/4 empty \u2014 parity-or-better vs 8B on tau2; job 234",
-   "end_time": "2026-12-14T10:20:00Z"
+   "end_time": "2026-12-14T10:20:00Z",
+   "category": "1.2B"
   },
   {
    "name": "LFM2.5-8B-A1B-CRW Q4_K_M tau2 rerun (3060)",
@@ -3845,7 +3848,9 @@
     "reward": 0.5
    },
    "note": "valid 0.50/all15 0.267/7 empty \u2014 reproduces old 0.533 in seed noise; empties now flagged; job 228",
-   "end_time": "2026-12-14T10:00:00Z"
+   "end_time": "2026-12-14T10:00:00Z",
+   "category": "8B-A1B-moe",
+   "decode_tps": 106
   },
   {
    "name": "Qwen4 GSQ-RCO IQ3_XXS Strata PR#9651 stock vs PHOTON-armed (V100)",
