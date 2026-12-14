@@ -1090,36 +1090,69 @@
  },
  "Minico-M2-1.7B-Q8_0.gguf [prefill]": {
   "prefill": {
-   "pp512": 10722.28,
-   "tg128": 191.09,
-   "note": "SUSPECT: no CVD pin, may have run on wrong card, plus concurrent q4f RAM thrash; rerun jobs 278"
+   "pp512": 7297.19,
+   "note": "llama-bench rerun job 278, CUDA_VISIBLE_DEVICES pinned to lane cva=1"
   },
   "gpu": "3060",
-  "mode": "plain",
-  "timestamp": "2026-12-14T22:00:00+00:00",
-  "entry_name": "Minico-M2 1.7B Q8_0 (3060)",
-  "valid": false
+  "decode_tps": 154.34,
+  "timestamp": "2026-12-14T23:05:00+00:00",
+  "entry_name": "Minico-M2 1.7B Q8_0"
  },
  "LFM2.5-1.2B-Instruct-Q4_K_M.gguf [prefill]": {
   "prefill": {
-   "pp512": 13690.21,
-   "tg128": 398.83,
-   "note": "SUSPECT: no CVD pin, may have run on wrong card, plus concurrent q4f RAM thrash; rerun jobs 279"
+   "pp512": 11936.44,
+   "note": "llama-bench rerun job 279, CVA pinned to cva=1"
   },
   "gpu": "3060",
-  "mode": "plain",
-  "timestamp": "2026-12-14T22:00:00+00:00",
-  "entry_name": "LFM2.5-1.2B-Instruct Q4_K_M tau2 rerun (3060)",
-  "valid": false
+  "decode_tps": 338.15,
+  "timestamp": "2026-12-14T23:05:00+00:00",
+  "entry_name": "LFM2.5-1.2B-Instruct Q4_K_M tau2"
  },
- "qwen4_iq.q4iq [q4f-nospec]": {
+ "Swift-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf [prefill]": {
+  "prefill": {
+   "pp512": 14.23,
+   "note": "llama-bench job 276 CVA pinned; --n-cpu-moe 32 passthrough from serving cfg: prefill runs CPU-expert-bound. tg128 6.44 = llama.cpp PLAIN (no MTP); serving speed row 34.9 includes MTP. Canonical 131K: N/A (lane served via longctx probe)."
+  },
+  "gpu": "V100",
+  "decode_tps": 6.44,
+  "timestamp": "2026-12-14T23:05:00+00:00",
+  "entry_name": "Swift-Qwen4-35B-A3B Q4_K_M (V100)",
+  "lcb": {
+   "full": 0.7733
+  }
+ },
+ "LuceQwen4-35B-Fast-UD-Q4_K_XL-00001-of-00002.gguf [prefill]": {
+  "prefill": {
+   "pp512": 342.05,
+   "note": "llama-bench job 277 CVA pinned; NO forced n-cpu-moe (llama.cpp auto-fit, 36GB model on 32GB card) -> pp512 342 t/s. Not directly comparable to Swift's 14.2 (which forces 32 CPU MoE layers). tg128 45.9 = llama-bench plain; serving plain 35.9; with spec 68.1."
+  },
+  "gpu": "V100",
+  "decode_tps": 45.86,
+  "timestamp": "2026-12-14T23:05:00+00:00",
+  "entry_name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)"
+ },
+ "Apprentice-19B-A3B.gguf [prefill]": {
+  "prefill": {
+   "pp512": 11.47,
+   "note": "llama-bench job 274; --n-cpu-moe passthrough -> prefill CPU-expert-bound. Serving plain \u2248 same; speed row 32.1 is with DFlash spec."
+  },
+  "gpu": "V100",
+  "decode_tps": 6.61,
+  "timestamp": "2026-12-14T23:05:00+00:00",
+  "entry_name": "Apprentice-19B-A3B (V100)",
+  "lcb": {
+   "full": 0.6533
+  }
+ },
+ "qwen4_iq.q4iq [prefill]": {
   "prefill": {
    "pp512": 5250,
-   "note": "engine [gen] lines, RTX 3060, mode nospec (accept=1.00x verified): 11,767tok pp=5,032 / 124,249tok pp=5,250 / 248,928tok pp=5,251 t/s; tg=64-67K t/s is engine's own (spec-graph) accounting, implausible as plain decode \u2014 do NOT use as decode_tps; comp=128/512"
+   "note": "engine [gen] lines (llama-bench cannot load .q4iq pack): nospec 11,767tok pp=5,032 / 124,249tok pp=5,250 / 248,928 pp=5,251; hybrid identical 5,251. tg engine-accounting includes spec/graph batching \u2014 NOT plain decode. Jobs 270 (nospec) / 271 (hybrid), RTX 3060, --kv int4, 262K PASS."
   },
   "gpu": "3060",
-  "mode": "nospec",
-  "timestamp": "2026-12-14T22:25:00+00:00",
-  "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)"
+  "decode_tps": 12.5,
+  "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
+  "timestamp": "2026-12-14T23:10:00+00:00",
+  "note": "decode_tps=12.5 = client-measured STREAMCTX single-stream @ctx12288 nospec (hybrid client decode 1.3-12.5 \u2014 speculation NEGATIVE e2e for long prompts, engine accounting paradox). multilane 2x72K: 27.8s nospec / 28.0s hybrid."
  }
 }

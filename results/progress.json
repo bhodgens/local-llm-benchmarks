@@ -3920,8 +3920,9 @@
     "reward": 0.4167,
     "wall_time_s": 805
    },
-   "note": "concise-reasoning Qwen4 (Lucebox). tau2 valid 0.4167 / all-15 0.3333 / 3 empties vs Swift 0.0909 (collapse) and base 0.200, same protocol. Speed run1 35.9 t/s (run0 6.9 cold). 13,020 completion tokens / 169 msgs \u2014 stays terse and functional. Maker claim 2.62x wall (-50.6% tokens, +18% decode) was vs base on R9700 luce_server, not directly comparable. Job 260",
-   "end_time": "2026-12-14T22:10:00Z"
+   "note": "concise-reasoning Qwen4 (Lucebox). tau2 valid 0.4167 / all-15 0.3333 / 3 empties vs Swift 0.0909 (collapse) and base 0.200, same protocol. Speed run1 35.9 t/s (run0 6.9 cold). 13,020 completion tokens / 169 msgs \u2014 stays terse and functional. Maker claim 2.62x wall (-50.6% tokens, +18% decode) was vs base on R9700 luce_server, not directly comparable. Job 260 | pp512 342 (auto-fit, no forced cpu-moe; not comparable to Swift pp512 14 which forces 32 CPU experts) | job 277",
+   "end_time": "2026-12-14T22:10:00Z",
+   "pp512": 342.05
   },
   {
    "name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
@@ -3931,8 +3932,9 @@
    "engine": "qwen4_fast chenwainuo native CUDA sm_86 (serve.py --kv int4 --mode nospec)",
    "thinking": null,
    "template": "stock",
-   "note": "PLACEHOLDER speed row until hybrid arm + clean decode probe land; engine-reported prefill ~5,250 t/s at 124K/249K (vs llama.cpp Strata 1,873 on V100 \u2014 3060 doing 2.8x the V100's dense prefill); 262K PASS on 12 GB card (int4 KV, hybrid AVX2/PCIe cold experts); multilane 2x72K wall 27.8s. V100/sm_70 impossible: m16n8k32 INT8 MMA is Turing+ (2,628 ptxas errors). Jobs 270/271",
-   "end_time": "2026-12-14T22:25:00Z"
+   "note": "ENGINE-REPORTED prefill ~5,250 t/s @124K/249K nospec+hybrid (vs llama.cpp Strata V100 1,873 @131K \u2014 2.8x on a 12 GB card); 262K PASS int4 KV; multilane 2x72K wall 27.8-28.0s (vs Strata V100 stock 75.5s = 2.7x); SPEED 2,428-3,174 t/s engine-accounted (tg metric includes spec/graph batching \u2014 e2e client decode 12.5-22.5 plain, 1.3-12.5 hybrid; do NOT quote 2,400 as decode). V100/sm_70 impossible: m16n8k32 INT8 MMA Turing+ (2,628 ptxas errors). Jobs 270/271 | decode caveat: 12.5 = client e2e single-stream nospec; engine tg-accounting inflated \u2014 see bench entry",
+   "end_time": "2026-12-14T22:25:00Z",
+   "decode_tps": 12.5
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
