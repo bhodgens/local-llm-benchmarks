@@ -1091,22 +1091,26 @@
  "Minico-M2-1.7B-Q8_0.gguf [prefill]": {
   "prefill": {
    "pp512": 10722.28,
-   "tg128": 191.09
+   "tg128": 191.09,
+   "note": "SUSPECT: no CVD pin, may have run on wrong card, plus concurrent q4f RAM thrash; rerun jobs 278"
   },
   "gpu": "3060",
   "mode": "plain",
   "timestamp": "2026-12-14T22:00:00+00:00",
-  "entry_name": "Minico-M2 1.7B Q8_0 (3060)"
+  "entry_name": "Minico-M2 1.7B Q8_0 (3060)",
+  "valid": false
  },
  "LFM2.5-1.2B-Instruct-Q4_K_M.gguf [prefill]": {
   "prefill": {
    "pp512": 13690.21,
-   "tg128": 398.83
+   "tg128": 398.83,
+   "note": "SUSPECT: no CVD pin, may have run on wrong card, plus concurrent q4f RAM thrash; rerun jobs 279"
   },
   "gpu": "3060",
   "mode": "plain",
   "timestamp": "2026-12-14T22:00:00+00:00",
-  "entry_name": "LFM2.5-1.2B-Instruct Q4_K_M tau2 rerun (3060)"
+  "entry_name": "LFM2.5-1.2B-Instruct Q4_K_M tau2 rerun (3060)",
+  "valid": false
  },
  "qwen4_iq.q4iq [q4f-nospec]": {
   "prefill": {

@@ -11,6 +11,10 @@ lane, key, bin = sys.argv[1], sys.argv[2], sys.argv[3]
 c = json.load(open(lane))
 env = dict(os.environ)
 env["LD_LIBRARY_PATH"] = c.get("lib", bin) + ":" + env.get("LD_LIBRARY_PATH", "")
+# honour the lane's visible-device convention; jobd exports CVD but nested python
+# heredocs have lost it before — pin explicitly from the lane config
+if "cva" in c:
+    env["CUDA_VISIBLE_DEVICES"] = str(c["cva"])
 argv = [f"{bin}/llama-bench", "-m", c["model"], "-ngl", "99",
         "-fa", "1", "-p", "512", "-n", "128", "-r", "2", "-o", "json"]
 ex = c.get("extra", [])
