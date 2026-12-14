@@ -3833,9 +3833,10 @@
    "tau2": {
     "reward": 0.5455
    },
-   "note": "new-protocol rerun: valid 0.545/all15 0.400/4 empty \u2014 parity-or-better vs 8B on tau2; job 234",
+   "note": "new-protocol rerun: valid 0.545/all15 0.400/4 empty \u2014 parity-or-better vs 8B on tau2; job 234 | pp512 rerun 11936 / tg128 338 (job 279, CVA-pinned)",
    "end_time": "2026-12-14T10:20:00Z",
-   "category": "1.2B"
+   "category": "1.2B",
+   "decode_tps": 338.15
   },
   {
    "name": "LFM2.5-8B-A1B-CRW Q4_K_M tau2 rerun (3060)",

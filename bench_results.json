@@ -1106,7 +1106,8 @@
   "gpu": "3060",
   "decode_tps": 338.15,
   "timestamp": "2026-12-14T23:05:00+00:00",
-  "entry_name": "LFM2.5-1.2B-Instruct Q4_K_M tau2"
+  "entry_name": "LFM2.5-1.2B-Instruct Q4_K_M tau2 rerun (3060)",
+  "valid": true
  },
  "Swift-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf [prefill]": {
   "prefill": {
