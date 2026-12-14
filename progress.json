@@ -28,5 +28,38 @@
   "tau2": 0.4,
   "engine": "b13171/Betelgeuse-v0.10.0",
   "notes": "41.4 = DFlash2 arm (plain 9.5); tau2 = full 50-task set, not 15-task comparable"
+ },
+ {
+  "model": "Apprentice-19B-A3B",
+  "engine": "llama.cpp b13171 CUDA",
+  "gpu": "V100",
+  "speed_tps": 32.1,
+  "speed_note": "run0 1.1 invalid (cold page-cache load)",
+  "lcb_pass1": 0.6533,
+  "lcb_empty": "0/75",
+  "tau2_avg_reward": 0.5,
+  "tau2_protocol": "15-task seed42 conc2",
+  "job": 138,
+  "date": "2026-12-14",
+  "notes": "qwen4exp stock b13171 (no Chantless patch needed); PLE IQ4_NL RAM tier"
+ },
+ {
+  "model": "MiniCPM5-2B Q8_0 tau2 variance",
+  "engine": "llama.cpp b13171 CUDA",
+  "gpu": "RTX 3060",
+  "tau2_avg_reward": 0.4508,
+  "tau2_seeds": {
+   "s42": 0.4,
+   "s43": 0.6667,
+   "s44": 0.2857
+  },
+  "tau2_protocol": "15-task airline conc2",
+  "jobs": [
+   139,
+   140,
+   141
+  ],
+  "date": "2026-12-14",
+  "notes": "3-seed mean 0.4508 sd 0.19; seed variance dominates, bistability confirmed not card-dependent; old 0.571 on different engine not directly comparable"
  }
 ]
