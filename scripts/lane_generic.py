@@ -40,15 +40,29 @@ def serve(binp, lib, cva, model, ctx, extra, port, log):
            "--gpu-layers", "99"] + extra
     lf = open(log, "w")
     p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, env=env_for(lib, cva))
-    for _ in range(400):
-        try:
-            if json.load(ur.urlopen(f"http://127.0.0.1:{port}/health", timeout=3))["status"] == "ok":
-                return p, lf
-        except Exception:
-            if p.poll() is not None:
-                raise SystemExit(f"server died on port {port}; log {log}")
-        time.sleep(2)
-    raise SystemExit(f"server {port} did not come up; log {log}")
+    try:
+        for _ in range(400):
+            try:
+                if json.load(ur.urlopen(f"http://127.0.0.1:{port}/health", timeout=3))["status"] == "ok":
+                    return p, lf
+            except Exception:
+                if p.poll() is not None:
+                    raise SystemExit(f"server died on port {port}; log {log}")
+            time.sleep(2)
+        raise SystemExit(f"server {port} did not come up; log {log}")
+    except SystemExit:
+        # Give-up path: the caller never learns the PID (serve raised
+        # before returning), so reap here or the server is reparented to
+        # init and squats the GPU (seen 2026-12-13, job 137 leg-3).
+        if p.poll() is None:
+            p.terminate()
+            try:
+                p.wait(timeout=15)
+            except Exception:
+                p.kill()
+                p.wait()
+        lf.close()
+        raise
 
 def up_agent(extra=None, ctx=None):
     global srv
@@ -58,9 +72,17 @@ def up_agent(extra=None, ctx=None):
 
 def down(proc):
     if proc:
-        proc.terminate()
-        try: proc.wait(timeout=30)
-        except Exception: proc.kill()
+        try:
+            proc.terminate()
+        except Exception:
+            pass  # already reaped (e.g. serve() give-up path)
+        try:
+            proc.wait(timeout=30)
+        except Exception:
+            try:
+                proc.kill(); proc.wait()
+            except Exception:
+                pass
 
 def sim_up():
     global sim
@@ -70,16 +92,18 @@ def sim_up():
 
 def speed():
     up_agent(CFG.get("speed_extra", CFG.get("extra")))
-    for rep in range(2):
-        body = json.dumps({"model": "x", "temperature": 0.0, "max_tokens": 512,
-                           "messages": [{"role": "user",
-                                         "content": "Write a haiku about GPUs. Be concise."}]}).encode()
-        req = ur.Request(BASE + "/chat/completions", body, {"Content-Type": "application/json"})
-        t0 = time.time()
-        d = json.load(ur.urlopen(req, timeout=600))
-        el = time.time() - t0
-        print(f"SPEED run{rep}: {d['usage']['completion_tokens']/el:.1f} t/s", flush=True)
-    down(srv)
+    try:
+        for rep in range(2):
+            body = json.dumps({"model": "x", "temperature": 0.0, "max_tokens": 512,
+                               "messages": [{"role": "user",
+                                             "content": "Write a haiku about GPUs. Be concise."}]}).encode()
+            req = ur.Request(BASE + "/chat/completions", body, {"Content-Type": "application/json"})
+            t0 = time.time()
+            d = json.load(ur.urlopen(req, timeout=600))
+            el = time.time() - t0
+            print(f"SPEED run{rep}: {d['usage']['completion_tokens']/el:.1f} t/s", flush=True)
+    finally:
+        down(srv); globals()["srv"] = None
 
 def lcb():
     up_agent()
