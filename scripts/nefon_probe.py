@@ -29,6 +29,6 @@ for ctx in CTXS:
     el = time.time() - t1
     pre_t = (first - t1) if first else el
     dec_t = max(0.01, time.time() - first) if first else 0.01
-    print(f"CTX {ctx}: wall={el:.1f}s prefill~{pre_t:.1f}s pieces={pieces} "
-          f"agg={(n*1.54)/el:.0f} t/s", flush=True)
+    print(f"CTX {ctx}: wall={el:.1f}s prefill={pre_t:.1f}s pp_tok_s={(n*1.54)/max(0.01,pre_t):.0f} "
+          f"decode_tok_s={max(0,pieces-1)/dec_t:.1f} pieces={pieces}", flush=True)
 print("NEFON_PROBE_DONE", flush=True)

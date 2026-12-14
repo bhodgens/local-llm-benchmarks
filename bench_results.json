@@ -1037,5 +1037,55 @@
   "gpu": "borg R9700",
   "lcb_pass_at_1": 0.8133,
   "note": "Paiton plugin vLLM 0.29 r1 image, rootful podman (rootless+single-renderD = KFD SET_MEMORY_POLICY ESRCH, ROCm#3144), 4bit fnq weights + DFlash2 drafter (accept 2.5-3.7), fp8 KV, 128K ctx. Speed 2026-12-09; LCB 61/75 zero empties. Vendor claim 230/9000."
+ },
+ "strata-q4_lite-pack [prefill]": {
+  "prefill": {
+   "pp512": 1873,
+   "note": "large-ctx prefill: 12K 1,344 / 131K 1,873 / 262K 1,671 t/s (stock arm, job 223); not pp512-identical protocol"
+  },
+  "gpu": "V100",
+  "mode": "stock",
+  "timestamp": "2026-12-14T09:30:00+00:00",
+  "entry_name": "Qwen4 GSQ-RCO IQ3_XXS Strata PR#9651 stock vs PHOTON-armed (V100)"
+ },
+ "strata-q4_lite-pack-photon [prefill]": {
+  "prefill": {
+   "pp512": 1622,
+   "note": "armed PHOTON v3+DSA: 12K 1,338 / 131K 1,622 / 262K 1,246 (job 225) = -13%/-25% vs stock"
+  },
+  "gpu": "V100",
+  "mode": "photon-armed",
+  "timestamp": "2026-12-14T09:30:00+00:00",
+  "entry_name": "Qwen4 GSQ-RCO IQ3_XXS + Strata PR#9651 PHOTON-armed (V100)"
+ },
+ "nefon-hip-igpu-exl3 [prefill]": {
+  "prefill": {
+   "pp512": 919,
+   "note": "stock: 16K 892 / 131K 919 / 262K 836 agg t/s (lease 32)"
+  },
+  "gpu": "borg iGPU",
+  "mode": "stock",
+  "timestamp": "2026-12-14T10:50:00+00:00",
+  "entry_name": "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B (borg iGPU gfx1151)"
+ },
+ "nefon-hip-igpu-exl3-photon [prefill]": {
+  "prefill": {
+   "pp512": 2331,
+   "note": "armed PHOTON v3+DSA: 16K 910 / 131K 2,331 / 262K 2,995 \u2014 +154%/+258%"
+  },
+  "gpu": "borg iGPU",
+  "mode": "photon-armed",
+  "timestamp": "2026-12-14T11:20:00+00:00",
+  "entry_name": "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)"
+ },
+ "shino-kiyo-inkling-bundle [prefill]": {
+  "prefill": {
+   "pp512": 45200,
+   "note": "HierGen engine-reported: 15,160tok/1.14s=13.3K / 120,716/2.67s=45.2K / 241,544/4.35s=55.6K t/s (job 238); distillation, not dense prefill"
+  },
+  "gpu": "V100",
+  "mode": "hiergen",
+  "timestamp": "2026-12-14T11:00:00+00:00",
+  "entry_name": "Inkling-2-Mini PHOTON bundle Shino Engine (V100)"
  }
 }

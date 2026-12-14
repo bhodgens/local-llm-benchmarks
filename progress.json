@@ -135,7 +135,11 @@
   },
   "verified": true,
   "note": "adapter HFP5 v3 armed verified via /health photon.enabled=true",
-  "date": "2026-12-14"
+  "date": "2026-12-14",
+  "report_row": [
+   "Qwen4 GSQ-RCO IQ3_XXS Strata PR#9651 stock vs PHOTON-armed (V100)",
+   "Qwen4 GSQ-RCO IQ3_XXS + Strata PR#9651 PHOTON-armed (V100)"
+  ]
  },
  {
   "date": "2026-12-14",
@@ -174,7 +178,11 @@
    "verdict": "PHOTON v3+DSA on HIP gfx1151 iGPU: 2.5-3.6x prefill speedup, 262K PASS. Strata/V100 showed a LOSS (-13..-25%); engine/arch matters more than the adapter. iGPU runs 30GB EXL3 + 262K ctx entirely in UMA."
   },
   "note": "30GB EXL3 resident in 32GB iGPU arena; QSA KV pool 5.5GB=505K tokens Mode-A. R9700/gfx1201 blocked: upstream 16B->32B bit-cast bug in mcg_codebook.cuh (12 errors).",
-  "verified": true
+  "verified": true,
+  "report_row": [
+   "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B (borg iGPU gfx1151)",
+   "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)"
+  ]
  },
  {
   "date": "2026-12-14",

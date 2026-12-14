@@ -3855,7 +3855,8 @@
    "thinking": null,
    "template": "stock",
    "note": "A/B prefill t/s @249K ctx: stock 1,671 vs armed 1,246 (-25%); @124K: 1,873 vs 1,622 (-13%); multilane 2x72K wall 75.5s vs 87.4s; 262K PASS both arms on ONE V100 (q4_lite+KV int8+CPU experts); PHOTON v3+DSA costs speed on sm_70, value = KV footprint. Jobs 223/225",
-   "end_time": "2026-12-14T09:30:00Z"
+   "end_time": "2026-12-14T09:30:00Z",
+   "decode_tps": null
   },
   {
    "name": "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B (borg iGPU gfx1151)",
@@ -3865,7 +3866,8 @@
    "thinking": null,
    "template": "stock",
    "note": "stock: 16K 892 / 131K 919 / 262K 836 agg t/s (262K PASS). ARMED (--photon v3.hfp + photon-dsa): 910 / 2,331 / 2,995 \u2014 +154%/+258% at long ctx. OPPOSITE of Strata/V100: PHOTON DSA is a big prefill WIN on RDNA3.5 iGPU UMA (30GB model + 262K KV in 32GB). R9700/gfx1201 blocked by upstream bit-cast bug (mcg_codebook.cuh). Lease 32",
-   "end_time": "2026-12-14T11:20:00Z"
+   "end_time": "2026-12-14T11:20:00Z",
+   "category": "35B-A3B-moe"
   },
   {
    "name": "Inkling-2-Mini PHOTON bundle Shino Engine (V100)",
@@ -3875,7 +3877,30 @@
    "thinking": null,
    "template": "stock",
    "note": "HierGen learned-converter: engine-reported prefill of 241,544-token prompt = 4.35 s (~55.6K t/s), 120,716 tok = 2.67 s; decode 52.5-53.9 t/s; 262K PASS on V100 with 17.6GB bundle. Order-of-magnitude faster long-ctx prefill vs dense (Strata 1.7K t/s); quality NOT yet bench-verified (no LCB/tau2 legs). Job 238, SHA256-verified bundle",
-   "end_time": "2026-12-14T11:00:00Z"
+   "end_time": "2026-12-14T11:00:00Z",
+   "decode_tps": 53.1
+  },
+  {
+   "name": "Qwen4 GSQ-RCO IQ3_XXS + Strata PR#9651 PHOTON-armed (V100)",
+   "file": "pack_gsq_rco + photon_qwen4_adapter_v3.hfp",
+   "category": "35B-A3B-moe",
+   "gpu": "V100",
+   "engine": "strata q4_lite sm_70-exp @217f15d",
+   "thinking": null,
+   "template": "stock",
+   "note": "A/B arm vs stock row: prefill 12K 1,338 / 131K 1,622 (-13.4%) / 262K 1,246 t/s (-25.4%); 2x72K multilane 87.4s vs 75.5s; peak VRAM 28.3 vs 23 GB; /health photon.enabled verified. VERDICT: loses speed on Volta, value = KV footprint. Job 225",
+   "end_time": "2026-12-14T09:30:00Z"
+  },
+  {
+   "name": "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)",
+   "file": "qwen4-exl3 + photon_qwen4_adapter_v3.hfp",
+   "category": "35B-A3B-moe",
+   "gpu": "borg 8060S iGPU",
+   "engine": "nefon 0.4.1 HIP gfx1151 + photon-dsa",
+   "thinking": null,
+   "template": "stock",
+   "note": "A/B arm vs stock row: agg 16K 910 / 131K 2,331 (+154%) / 262K 2,995 t/s (+258%); [PHOTON] HFP5 v3 load line verified in server log; 30GB EXL3 + 262K KV in UMA. Jobd lease 32",
+   "end_time": "2026-12-14T11:20:00Z"
   }
  ],
  "last_updated": "2026-12-14T11:30:00Z",
