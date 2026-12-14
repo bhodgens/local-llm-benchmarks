@@ -1107,5 +1107,15 @@
   "mode": "plain",
   "timestamp": "2026-12-14T22:00:00+00:00",
   "entry_name": "LFM2.5-1.2B-Instruct Q4_K_M tau2 rerun (3060)"
+ },
+ "qwen4_iq.q4iq [q4f-nospec]": {
+  "prefill": {
+   "pp512": 5250,
+   "note": "engine [gen] lines, RTX 3060, mode nospec (accept=1.00x verified): 11,767tok pp=5,032 / 124,249tok pp=5,250 / 248,928tok pp=5,251 t/s; tg=64-67K t/s is engine's own (spec-graph) accounting, implausible as plain decode \u2014 do NOT use as decode_tps; comp=128/512"
+  },
+  "gpu": "3060",
+  "mode": "nospec",
+  "timestamp": "2026-12-14T22:25:00+00:00",
+  "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)"
  }
 }

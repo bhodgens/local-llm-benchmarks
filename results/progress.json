@@ -3922,6 +3922,17 @@
    },
    "note": "concise-reasoning Qwen4 (Lucebox). tau2 valid 0.4167 / all-15 0.3333 / 3 empties vs Swift 0.0909 (collapse) and base 0.200, same protocol. Speed run1 35.9 t/s (run0 6.9 cold). 13,020 completion tokens / 169 msgs \u2014 stays terse and functional. Maker claim 2.62x wall (-50.6% tokens, +18% decode) was vs base on R9700 luce_server, not directly comparable. Job 260",
    "end_time": "2026-12-14T22:10:00Z"
+  },
+  {
+   "name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
+   "file": "qwen4_iq.q4iq",
+   "category": "35B-A3B-moe",
+   "gpu": "3060",
+   "engine": "qwen4_fast chenwainuo native CUDA sm_86 (serve.py --kv int4 --mode nospec)",
+   "thinking": null,
+   "template": "stock",
+   "note": "PLACEHOLDER speed row until hybrid arm + clean decode probe land; engine-reported prefill ~5,250 t/s at 124K/249K (vs llama.cpp Strata 1,873 on V100 \u2014 3060 doing 2.8x the V100's dense prefill); 262K PASS on 12 GB card (int4 KV, hybrid AVX2/PCIe cold experts); multilane 2x72K wall 27.8s. V100/sm_70 impossible: m16n8k32 INT8 MMA is Turing+ (2,628 ptxas errors). Jobs 270/271",
+   "end_time": "2026-12-14T22:25:00Z"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

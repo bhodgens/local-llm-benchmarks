@@ -17,8 +17,7 @@ ex = c.get("extra", [])
 # translate serving extras llama-bench understands
 if "--n-cpu-moe" in ex:
     argv += ["--n-cpu-moe", ex[ex.index("--n-cpu-moe") + 1]]
-if "--fit" in ex:
-    argv += ["--fit", ex[ex.index("--fit") + 1]]
+# NOTE: --fit is serving-only; llama-bench rejects it (invalid parameter -> help dump)
 argv += ["--cache-type-k", "q8_0", "--cache-type-v", "q8_0"]
 if c.get("ctx"):
     pass  # llama-bench sizes its own context; lane ctx parity noted at collection
