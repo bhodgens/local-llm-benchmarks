@@ -64,7 +64,10 @@ def run(p):
         while len(filler.split()) < n:
             filler += " " + filler[: len(filler) // 2]
         return f"Repeat exactly the last words: zulu yankee xray. {filler}"
-    # house short-decode leg: 512-token gen on a tiny prompt, 2 reps
+    # house short-decode leg: 512-token gen on a tiny prompt, 2 reps.
+    # Verify usage.completion_tokens against actual returned content — speculative
+    # engines have been seen to report batched/draft tokens in usage (q4f SPEED 2,428
+    # vs streamed 46.7 on same run). Print SPEED runN (usage) AND speed_len (content).
     for rep in range(2):
         body = json.dumps({"model": "x", "temperature": 0.0, "max_tokens": 512,
                            "messages": [{"role": "user",
@@ -75,7 +78,11 @@ def run(p):
         try:
             d = json.load(ur.urlopen(rq, timeout=600))
             el = time.time() - t0
-            print(f"SPEED run{rep}: {d['usage']['completion_tokens']/el:.1f} t/s", flush=True)
+            ct = d['usage']['completion_tokens']
+            content = (d.get('choices') or [{}])[0].get('message', {}).get('content') or ''
+            # crude content-token bound: chars/4 conservative lower->upper band
+            print(f"SPEED run{rep}: {ct/el:.1f} t/s (usage ctok={ct} wall={el:.2f}s "
+                  f"content_chars={len(content)})", flush=True)
         except Exception as e:
             print(f"SPEED run{rep} FAILED {e}", flush=True)
     for ctx in CTXS:
