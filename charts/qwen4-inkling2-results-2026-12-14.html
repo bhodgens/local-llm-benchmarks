@@ -44,9 +44,9 @@ Protocols: LCB = LocalCodeBench easy-75 pass@1 · tau2 = airline 15-task seed 42
   <td class="n">42.7</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">0.2222</td><td class="n win">0.1333</td><td class="n">6/15</td>
   <td class="note">reference serving row; wall 975 s</td></tr>
 <tr>
-  <td class="rowname">Qwen4 UD-IQ4_XS Betelgeuse</td><td>b13171 + Betelgeuse v0.10.0</td><td>3060</td>
+  <td class="rowname">Qwen4 UD-IQ4_XS Betelgeuse</td><td>bel-server v0.10.0 (llama.cpp-forked engine, SM86 prebuilt) on pack UD-IQ4_XS — socrates RTX 3060 12 GB dGPU (jobd-leased), NOT an iGPU; the iGPU lanes are on borg</td><td>3060</td>
   <td class="n">9.5 plain / <span class="win">41.4 DFlash2</span></td><td class="n dim">—</td><td class="n win">0.7867</td><td class="n warn" colspan="2">0.400 — 50-task set, non-comparable protocol</td><td class="n">—</td>
-  <td class="note">fleet-best LCB. BasinKV/512K flagship path refused V100/3060 upstream; FAST profile only</td></tr>
+  <td class="note"><b>Vendor claims 63.3 → 104.7 t/s on "3060 12GB + 16GB DDR4"; we measured ~15–40% of that.</b> Root cause: the vendor FAST profile forces <code>--n-cpu-moe 25</code> + CPU expert offload + PLE table on host — decode is host-RAM-bandwidth-bound. socrates is legacy AM4: Ryzen 5 2600X, DDR4 at 1866 MT/s (~30 GB/s). A modern 3200–6000 MT/s testbed gets 2–3× the bandwidth, which covers the gap. Claim is bandwidth-conditional, not false. Fleet-best LCB regardless. BasinKV/512K flagship path refused V100/3060 upstream (flagged); FAST profile only</td></tr>
 <tr>
   <td class="rowname">Qwen4 UD-IQ4_XS Strata</td><td>Strata 0.2.27 HIP (rx9070)</td><td>R9700</td>
   <td class="n win">99.8</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">0.400</td><td class="n win">0.400</td><td class="n">3/15</td>
@@ -70,29 +70,30 @@ Protocols: LCB = LocalCodeBench easy-75 pass@1 · tau2 = airline 15-task seed 42
 <tr>
   <td class="rowname">qwen4_fast IQ3_XXS native</td><td>chenwainuo qwen4_fast sm_86, --kv int4</td><td>3060</td>
   <td class="n">12.5–22.5 <small>client e2e, nospec</small></td><td class="n win">≈5,250 <small>engine rpt @124K–249K</small></td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
-  <td class="note"><b>262K PASS on 12 GB</b>; 2×72K multilane wall 27.8 s (V100 Strata: 75.5 s). Engine tg counters 2,400–3,100 = spec-graph accounting, not plain decode. Hybrid adds nothing multistream (28.0 s). <span class="loss">V100/sm_70 impossible: m16n8k32 INT8 MMA = Turing+, 2,628 ptxas errors.</span> Jobs 270/271</td></tr>
+  <td class="note"><b>nospec = engine's <code>--mode nospec</code>: speculation (DFlash2 draft + SamLookup ngram) DISABLED — pure single-token decode, verified by <code>accept=1.00x</code> in the server log; chosen first so draft tokens couldn't inflate results.</b> <b>262K PASS on 12 GB</b>; 2×72K multilane wall 27.8 s (V100 Strata: 75.5 s). Hybrid arm = speculation ON; its tg counters 2,400–3,100 = spec-graph accounting, not plain decode; hybrid added nothing multistream (28.0 s) and client decode degraded. <span class="loss">V100/sm_70 impossible: m16n8k32 INT8 MMA = Turing+, 2,628 ptxas errors.</span> Jobs 270/271</td></tr>
 </table>
 
-<h2>2 · Qwen4 PHOTON A/B — Strata V100 &nbsp;vs&nbsp; nefon borg iGPU</h2>
+<h2>2 · Qwen4 PHOTON A/B — two engines, two hosts (one row = one card)</h2>
+<div class="sub">Host legend: <b>socrates GPU0</b> = Tesla V100 32 GB (Volta sm_70) · <b>borg card1</b> = Radeon 8060S <b>iGPU</b> inside the Strix APU, gfx1151, 32 GB unified (UMA) — NOT the R9700 dGPU. All prefill values = prompt tokens ÷ prefill wall, engine-measured. "Output" = sustained decode t/s; <b>not measured</b> means the Strata probe jobs only ran prefill arms (documented gap, not zero).</div>
 <table>
-<tr><th>Arm</th><th>Engine / host</th><th>12–16K ctx</th><th>131K ctx</th><th>262K ctx</th><th>2×72K multilane wall</th><th>VRAM</th><th>Verdict</th></tr>
+<tr><th>Arm</th><th>Engine</th><th>Card (host)</th><th>Prefill 12–16K</th><th>Prefill 131K</th><th>Prefill 262K</th><th>Output / decode t/s</th><th>2×72K multilane</th><th>Peak VRAM</th><th>Verdict</th></tr>
 <tr>
-  <td class="rowname">Strata stock <span class="tag">job 223</span></td><td>Strata PR#9651 q4_lite sm_70-exp + GSQ IQ3_XXS · V100</td>
-  <td class="n">1,344 <small>11,767 tok / 8.8 s</small></td><td class="n">1,873 <small>124,249 / 66.3 s</small></td><td class="n">1,671 <small>248,928 / 149.0 s — 262K PASS</small></td><td class="n">75.5 s</td><td class="n">≈23 GB</td>
-  <td class="note">262K on a 32 GB Volta card via q4_lite tiering</td></tr>
+  <td class="rowname">Strata stock <span class="tag">job 223</span></td><td>Strata PR#9651 q4_lite (sm_70 experimental) + GSQ-RCO IQ3_XXS pack</td><td><b>V100 32 GB</b><br><span class="dim">socrates GPU0</span></td>
+  <td class="n">1,344 <small>11,767 tok / 8.8 s</small></td><td class="n">1,873 <small>124,249 / 66.3 s</small></td><td class="n">1,671 <small>248,928 / 149.0 s — 262K PASS</small></td><td class="n dim">not measured</td><td class="n">75.5 s wall</td><td class="n">≈23 GB</td>
+  <td class="note">baseline arm; 262K on Volta via q4_lite tiering</td></tr>
 <tr>
-  <td class="rowname ph">Strata PHOTON-armed (v3+DSA) <span class="tag">job 225</span></td><td>+ photon_qwen4_adapter_v3.hfp (HFP5 verified) --prefill-profile photon-dsa · V100</td>
-  <td class="n">1,338 <span class="dim">(parity)</span></td><td class="n loss">1,622 (−13.4%)</td><td class="n loss">1,246 (−25.4%)</td><td class="n loss">87.4 s (−13.6%)</td><td class="n loss">≈28.3 GB</td>
-  <td class="note"><span class="loss">PHOTON loses on Volta</span> — slower prefill AND higher peak VRAM. No win at any measured axis</td></tr>
+  <td class="rowname ph">Strata + PHOTON v3+DSA <span class="tag">job 225</span></td><td>same + photon_qwen4_adapter_v3.hfp, --prefill-profile photon-dsa</td><td><b>V100 32 GB</b><br><span class="dim">socrates GPU0</span></td>
+  <td class="n">1,338 <span class="dim">(parity)</span></td><td class="n loss">1,622 (−13.4%)</td><td class="n loss">1,246 (−25.4%)</td><td class="n dim">not measured</td><td class="n loss">87.4 s (−13.6%)</td><td class="n loss">≈28.3 GB</td>
+  <td class="note"><span class="loss">PHOTON loses on Volta</span> — slower prefill AND higher peak VRAM at equal ctx</td></tr>
 <tr>
-  <td class="rowname">nefon stock <span class="tag">lease 32</span></td><td>nefon-serve 0.4.1 HIP gfx1151 + Qwen4 EXL3 4bpw (30 GB) · borg 8060S</td>
-  <td class="n">≈892 <small>16.5 s wall @16K</small></td><td class="n">919 <small>128.4 s @131K</small></td><td class="n">836 <small>282.1 s @262K — 262K PASS in UMA</small></td><td class="n dim">—</td>
-  <td class="n">30 GB model + 262K KV entirely in 32 GB iGPU arena</td>
+  <td class="rowname">nefon stock <span class="tag">lease 32</span></td><td>nefon-serve 0.4.1 HIP (gfx1151) + Qwen4 EXL3 4bpw, MTP on</td><td><b>8060S iGPU 32 GB UMA</b><br><span class="dim">borg card1 — Strix integrated, NOT R9700</span></td>
+  <td class="n">≈892 <small>16.5 s wall @16K</small></td><td class="n">919 <small>128.4 s @131K</small></td><td class="n">836 <small>282.1 s @262K — PASS</small></td><td class="n dim">not measured (MTP on; probe logged agg prefill rates)</td><td class="n dim">—</td>
+  <td class="n">30 GB model + 262K KV fit entirely in 32 GB UMA arena</td>
   <td class="note">QSA KV pool 5.5 GB = 505K tokens Mode-A</td></tr>
 <tr>
-  <td class="rowname ph">nefon PHOTON-armed (v3+DSA) <span class="tag">lease 32</span></td><td>+ adapter, --prefill-profile dsa · borg 8060S iGPU</td>
-  <td class="n">910 <span class="dim">(parity)</span></td><td class="n win">2,331 (+154%)</td><td class="n win">2,995 (+258%)</td><td class="n dim">—</td><td class="n">same UMA footprint</td>
-  <td class="note"><span class="win">Biggest PHOTON win of the set.</span> Armed log verified <code>[PHOTON] Loaded Post-L2 v3 (HFP5) C=8 adapter</code>. R9700/gfx1201 port blocked: upstream WMMA bit-cast bug (12 errors, 1 file)</td></tr>
+  <td class="rowname ph">nefon + PHOTON v3+DSA <span class="tag">lease 32</span></td><td>same + adapter, --prefill-profile dsa; <code>[PHOTON] Loaded Post-L2 v3 (HFP5) C=8 adapter</code> verified in log</td><td><b>8060S iGPU 32 GB UMA</b><br><span class="dim">borg card1</span></td>
+  <td class="n">910 <span class="dim">(parity)</span></td><td class="n win">2,331 (+154%)</td><td class="n win">2,995 (+258%)</td><td class="n dim">not measured</td><td class="n dim">—</td><td class="n">same footprint</td>
+  <td class="note"><span class="win">Biggest PHOTON win of the set.</span> R9700 (borg card0, gfx1201) port blocked upstream: WMMA bit-cast bug</td></tr>
 </table>
 <details><summary>Cross-engine PHOTON reading (click)</summary>
 PHOTON's sign flips by engine/arch: <b>−25%</b> (Strata/Volta CUDA) → <b>+258%</b> (nefon/RDNA3.5 UMA). Any PHOTON claim must be measured per-engine. Adapter effect at equal ctx is about <b>KV footprint & lane headroom</b>, not raw single-stream tok/s — on V100 we even observed <i>higher</i> peak VRAM armed (28.3 vs 23 GB). Decode tok/s was not improved by PHOTON anywhere measured.</details>
