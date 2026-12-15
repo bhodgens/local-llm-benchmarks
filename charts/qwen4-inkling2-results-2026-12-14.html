@@ -41,8 +41,8 @@ Protocols: LCB = LocalCodeBench easy-75 pass@1 · tau2 = airline 15-task seed 42
 <tr><th>Row</th><th>Engine / pack</th><th>GPU</th><th>Decode t/s</th><th>Prefill t/s (pp512)</th><th>LCB pass@1</th><th>tau2 valid</th><th>tau2 all-15</th><th>Empties</th><th>Notes</th></tr>
 <tr>
   <td class="rowname">Qwen4 base UD-Q4_K_M</td><td>llama.cpp 8b8de44c2 (sm_70); redo lane b13171 --n-cpu-moe 12 --fit on (V100 32 GB, 35 GB pack)</td><td>V100</td>
-  <td class="n">34.0 <small>redo (job 320, plain)</small></td><td class="n loss">15.8 <small>pp512, CPU-expert-bound cfg</small></td><td class="n dim">rerun pending (322/327)</td><td class="n">0.2222</td><td class="n win">0.1333</td><td class="n">6/15</td>
-  <td class="note">Dec-4 42.7 row superseded — head unrecordable (UNKNOWN), rerun with plain head. Quality legs 320/322/327</td></tr>
+  <td class="n">34.0 <small>redo (job 320, plain)</small></td><td class="n loss">15.8 <small>pp512, CPU-expert-bound cfg</small></td><td class="n">0.8667 <small>(Dec-4, 65/75; reconfirm 327)</small></td><td class="n">0.1333</td><td class="n win">0.1333</td><td class="n win">0/15 <small>redo</small></td>
+  <td class="note">Only head was unrecordable from Dec-4 → rerun. Redo tau2 0.1333 valid = all-15 (2/15 pass, ZERO empties vs Dec-4's 6 — clean harness run; earlier 0.2222 cell was the empties-excluded avg)</td></tr>
 <tr>
   <td class="rowname">Qwen4 UD-IQ4_XS Betelgeuse</td><td>bel-server v0.10.0 (llama.cpp-forked engine, SM86 prebuilt) on pack UD-IQ4_XS — socrates RTX 3060 12 GB dGPU (jobd-leased), NOT an iGPU; the iGPU lanes are on borg</td><td>3060</td>
   <td class="n">9.5 plain / <span class="win">41.4 DFlash2</span></td><td class="n dim">—</td><td class="n win">0.7867</td><td class="n warn" colspan="2">0.400 — 50-task set, non-comparable protocol</td><td class="n">—</td>

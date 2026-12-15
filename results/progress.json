@@ -4066,8 +4066,11 @@
    "pp512": 342.05,
    "head": "plain",
    "head_note": "decode 35.9 = plain; DFlash2 arm 68.1 recorded separately in notes",
-   "lcb": {
-    "full": 0.7333
+   "livecodebench": {
+    "pass_at_1": 0.7333,
+    "empty": 0,
+    "of": 75,
+    "job": 322
    }
   },
   {
