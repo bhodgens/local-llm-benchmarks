@@ -1286,7 +1286,8 @@
   "gpu": "V100",
   "entry_name": "Qwen4 Strata #9651 PHOTON-armed (V100)",
   "timestamp": "2026-12-15T14:40:00+00:00",
-  "valid": true
+  "valid": false,
+  "cause": "adapter load not proven (shared /tmp log overwritten; parity = silent-fallback signature); rerun job 331"
  },
  "Qwen4 Shino Engine Kiyo [regime 2026-12-15]": {
   "prefill": {

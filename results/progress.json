@@ -4034,10 +4034,10 @@
    "template": "stock",
    "note": "A/B arm vs stock row: prefill 12K 1,338 / 131K 1,622 (-13.4%) / 262K 1,246 t/s (-25.4%); 2x72K multilane 87.4s vs 75.5s; peak VRAM 28.3 vs 23 GB; /health photon.enabled verified. VERDICT: loses speed on Volta, value = KV footprint. Job 225 | decode STREAMCTX 111.2 @2K = \u22127.5% vs stock (job 310)",
    "end_time": "2026-12-14T09:30:00Z",
-   "head": "MTP --spec 3 (mtp-rt)",
+   "head": "MTP+spec, PHOTON arm UNPROVEN (331 rerun pending)",
    "head_note": "decode rerun job 310",
    "decode_tps": 135.7,
-   "notes": " | REVISED 12-15 (job 253): armed pp +21% @12K / parity @131K / -0.1% @262K; short decode 135.7 parity; multilane 77.0s = parity. Dec-14 loss verdict was thinking-token + 262K-only artifact"
+   "notes": " | job 253 UNPROVEN ARM (adapter load line lost to shared-log overwrite; near-exact stock parity is the silent-fallback signature) \u2014 rerun 331 gates on [PHOTON] Loaded before the number is recorded; Dec-14 loss verdict stands PENDING until then"
   },
   {
    "name": "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)",

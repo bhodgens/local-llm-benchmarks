@@ -19,7 +19,18 @@ export PHOTON_ARGS="$(python3 -c "import json;print(json.dumps(['--engine','stra
 export PHOTON_PORT=$PORT
 export PHOTON_CWD=/ssd/builds/photon/strata-pr/terminal
 export PHOTON_CTXS=${2:-12288,131072,262144}
-export PHOTON_LOG=/tmp/photon_strata_$N.log
+# unique per-run engine log: shared names got overwritten and destroyed the
+# armed-arm proof for job 253 (adapter load line lost).
+RUNLOG=/tmp/photon_strata_${N}_$(date +%s).log
+export PHOTON_LOG=$RUNLOG
 export PYTHONPATH=/ssd/builds/photon/strata-pr/terminal
 cd /ssd/builds/photon/strata-pr/terminal
-exec python3 /home/caimlas/llm-benchmarks/scripts/photon_probe.py
+python3 /home/caimlas/llm-benchmarks/scripts/photon_probe.py
+# gate: armed runs MUST show the adapter actually loaded in THIS run's engine log
+if [ "$N" = "armed" ]; then
+  if ! grep -qiE "\[PHOTON\] Loaded|photon.*adapter" "$RUNLOG"; then
+    echo "ARM_GATE_FAIL: no adapter load line in $RUNLOG — numbers invalid"
+    exit 1
+  fi
+  echo "ARM_GATE_OK $(grep -miE '\[PHOTON\] Loaded|photon.*adapter' "$RUNLOG" | head -1 | cut -c1-90)"
+fi
