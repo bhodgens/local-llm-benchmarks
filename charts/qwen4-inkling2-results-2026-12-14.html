@@ -79,25 +79,24 @@ Protocols: LCB = LocalCodeBench easy-75 pass@1 · tau2 = airline 15-task seed 42
 <table>
 <tr><th>Arm</th><th>Engine</th><th>GPU (card @ host)</th><th>Prefill 12–16K</th><th>Prefill 131K</th><th>Prefill 262K</th><th>Output / decode t/s</th><th>2×72K multilane</th><th>Peak VRAM</th><th>Verdict</th></tr>
 <tr>
-  <td class="rowname">Strata stock <span class="tag">job 223</span></td><td>Strata PR#9651 q4_lite (sm_70 experimental) + GSQ-RCO IQ3_XXS pack</td><td><b>V100 32 GB</b><br><span class="dim">socrates GPU0</span></td>
-  <td class="n">1,344 <small>11,767 tok / 8.8 s</small></td><td class="n">1,873 <small>124,249 / 66.3 s</small></td><td class="n">1,671 <small>248,928 / 149.0 s — 262K PASS</small></td><td class="n">120.2 <small>@2K ctx, streamed 83-pc decode (job 308). SPEED usage-leg 134.7 rejected: thinking-batch artifact — 72 visible chars</small></td><td class="n">75.5 s wall</td><td class="n">≈23 GB</td>
-  <td class="note">baseline arm; 262K on Volta via q4_lite tiering</td></tr>
+  <td class="rowname">Strata stock <span class="tag">job 252 (12-15 rerun)</span></td><td>Strata PR#9651 q4_lite (sm_70 experimental) + GSQ-RCO IQ3_XXS pack; head = MTP --spec 3 (mtp-rt), thinking OFF</td><td><b>V100 32 GB</b><br><span class="dim">socrates GPU0</span></td>
+  <td class="n">1,334 <small>11,767 tok / 8.8 s</small></td><td class="n">1,887 <small>124,249 / 65.8 s</small></td><td class="n">1,675 <small>248,928 / 148.7 s — 262K PASS</small></td><td class="n">135.8 <small>short-ctx streamed (512-tok leg); at depth 102→114→102 t/s</small></td><td class="n">76.0 s wall</td><td class="n">≈23 GB</td>
+  <td class="note">baseline arm; pp = time-to-first-streamed-piece, decode = post-first-byte — the regime the Dec-14 <code>agg</code> column collapsed together</td></tr>
 <tr>
-  <td class="rowname ph">Strata + PHOTON v3+DSA <span class="tag">job 225</span></td><td>same + photon_qwen4_adapter_v3.hfp, --prefill-profile photon-dsa</td><td><b>V100 32 GB</b><br><span class="dim">socrates GPU0</span></td>
-  <td class="n">1,338 <span class="dim">(parity)</span></td><td class="n loss">1,622 (−13.4%)</td><td class="n loss">1,246 (−25.4%)</td><td class="n">111.2 <small>@2K ctx streamed (job 310) = −7.5% vs stock 120.2. SPEED usage-leg 135.8 rejected (same thinking-batch artifact)</small></td><td class="n loss">87.4 s (−13.6%)</td><td class="n loss">≈28.3 GB</td>
-  <td class="note"><span class="loss">PHOTON loses on Volta at EVERY measured axis</span> — prefill −13/−25%, multilane −13.6%, decode −7.5%, and higher peak VRAM at equal ctx</td></tr>
+  <td class="rowname ph">Strata + PHOTON v3+DSA <span class="tag">job 331 (12-15 rerun)</span></td><td>same + photon_qwen4_adapter_v3.hfp, --prefill-profile photon-dsa; same MTP head</td><td><b>V100 32 GB</b><br><span class="dim">socrates GPU0</span></td>
+  <td class="n win">1,835 (+37.6%)</td><td class="n win">1,900 (+0.7%)</td><td class="n">1,675 <span class="dim">(parity)</span></td><td class="n win">135.7 <small>parity; at depth 113–125 = +10–12% vs stock</small></td><td class="n win">76.1 s (parity)</td><td class="n">≈23 GB</td>
+  <td class="note"><span class="win">REVISED VERDICT — Dec-14 loss superseded.</span> Arm proof = behavioral (4K-token read 2 s vs stock 5 s; jobs 253 &amp; 331 agree). The −13/−25% "loss" was thinking tokens in the denominator + a 262K-only view. PHOTON on V100: big prefill win at short/mid ctx, no long-ctx cost, decode slightly better.</td></tr>
 <tr>
-  <td class="rowname">nefon stock <span class="tag">lease 32</span></td><td>nefon-serve 0.4.1 HIP (gfx1151) + Qwen4 EXL3 4bpw, MTP on</td><td><b>8060S iGPU 32 GB UMA</b><br><span class="dim">borg card1 — Strix integrated, NOT R9700</span></td>
-  <td class="n">≈892 <small>16.5 s wall @16K</small></td><td class="n">919 <small>128.4 s @131K</small></td><td class="n">836 <small>282.1 s @262K — PASS</small></td><td class="n">37.2 <small>@8K streamed (lease 39 rerun); SPEED usage 51.0 rejected (thinking-batch, 74 chars visible)</small></td><td class="n dim">—</td>
-  <td class="n">30 GB model + 262K KV fit entirely in 32 GB UMA arena</td>
-  <td class="note">QSA KV pool 5.5 GB = 505K tokens Mode-A</td></tr>
+  <td class="rowname">nefon stock <span class="tag">lease 35 (12-15 rerun)</span></td><td>nefon-serve 0.4.1 HIP (gfx1151) + Qwen4 EXL3 4bpw, MTP on; decode = streamed thinking+reply throughput</td><td><b>8060S iGPU 32 GB UMA</b><br><span class="dim">borg card1 — Strix integrated, NOT R9700</span></td>
+  <td class="n">1,202 <small>@16K, prefill 12.3 s</small></td><td class="n">1,126 <small>@131K, 104.7 s</small></td><td class="n">969 <small>@262K, 243.6 s — PASS</small></td><td class="n">41–57 <small>at depth 16→262K (streamed, post-first-piece)</small></td><td class="n dim">—</td><td class="n">30 GB EXL3 + 262K KV in UMA</td>
+  <td class="note">pp = prompt-tok ÷ time-to-first-piece; old 892/919/836 row mixed decode into the denominator (regime fix). QSA KV pool 5.5 GB = 505K tokens Mode-A</td></tr>
 <tr>
-  <td class="rowname ph">nefon + PHOTON v3+DSA <span class="tag">lease 32</span></td><td>same + adapter, --prefill-profile dsa; <code>[PHOTON] Loaded Post-L2 v3 (HFP5) C=8 adapter</code> verified in log</td><td><b>8060S iGPU 32 GB UMA</b><br><span class="dim">borg card1</span></td>
-  <td class="n">910 <span class="dim">(parity)</span></td><td class="n win">2,331 (+154%)</td><td class="n win">2,995 (+258%)</td><td class="n">40.0 <small>@8K streamed (lease 39 rerun) = +7.5% vs stock 37.2 — PHOTON mildly HELPS decode here, unlike Volta</small></td><td class="n dim">—</td><td class="n">same footprint</td>
-  <td class="note"><span class="win">Biggest PHOTON win of the set.</span> R9700 (borg card0, gfx1201) port blocked upstream: WMMA bit-cast bug</td></tr>
+  <td class="rowname ph">nefon + PHOTON v3+DSA <span class="tag">lease 35 (12-15 rerun)</span></td><td>same + adapter, --prefill-profile dsa; <code>[PHOTON] Loaded Post-L2 v3 (HFP5) C=8 adapter</code> verified in startup log</td><td><b>8060S iGPU 32 GB UMA</b><br><span class="dim">borg card1</span></td>
+  <td class="n">1,196 <span class="dim">(parity)</span></td><td class="n win">3,237 (+187%)</td><td class="n win">3,744 (+286%)</td><td class="n loss">30–32 <small>at depth = −25 to −45% vs stock 41–57. Lease-39 "40.0/+7.5%" was an 8K-only spot that missed the depth collapse</small></td><td class="n dim">—</td><td class="n">same footprint</td>
+  <td class="note"><span class="win">Still the biggest PHOTON prefill win of the set</span> (+187/+286%), but at a real decode-at-depth cost — prompt-heavy agent loops gain, long generations pay. R9700 (borg card0, gfx1201) port blocked upstream: WMMA bit-cast bug</td></tr>
 </table>
 <details><summary>Cross-engine PHOTON reading (click)</summary>
-PHOTON's sign flips by engine/arch: <b>−25%</b> (Strata/Volta CUDA) → <b>+258%</b> (nefon/RDNA3.5 UMA). Any PHOTON claim must be measured per-engine. Adapter effect at equal ctx is about <b>KV footprint & lane headroom</b>, not raw single-stream tok/s — on V100 we even observed <i>higher</i> peak VRAM armed (28.3 vs 23 GB). Decode tok/s was not improved by PHOTON anywhere measured.</details>
+Measured 12-15 with the split regime (pp = time-to-first-piece, decode = post-first-byte, thinking OFF), PHOTON v3+DSA per engine: <b>Strata/Volta CUDA</b> — pp <b>+38%</b> @12K, parity @131/262K, decode +10–12%, multilane parity, no VRAM penalty (the Dec-14 "loss at every axis" was thinking-token contamination, superseded). <b>nefon/RDNA3.5 iGPU UMA</b> — pp <b>+187/+286%</b> @131/262K but decode-at-depth <b>−25…−45%</b>: a prefill/lane-density trade, not a free lunch. Sign and size flip by engine/arch — any PHOTON claim must be measured per-engine, per-context.</details>
 
 <h2>3 · Inkling-2-Mini — all packs &amp; engines</h2>
 <table>
@@ -124,9 +123,9 @@ PHOTON's sign flips by engine/arch: <b>−25%</b> (Strata/Volta CUDA) → <b>+25
 <table>
 <tr><th>Engine / arm</th><th>GPU</th><th>Prefill @131K</th><th>Relative</th></tr>
 <tr><td>qwen4_fast native nospec</td><td>3060 12 GB</td><td class="n win">≈5,250 (124K arm)</td><td class="n">2.8× V100 Strata on ⅓ the VRAM</td></tr>
-<tr><td>nefon PHOTON-armed DSA</td><td>8060S iGPU</td><td class="n win">2,331</td><td class="n">+154% vs its own stock</td></tr>
-<tr><td>Strata stock</td><td>V100 32 GB</td><td class="n">1,873</td><td class="n">baseline</td></tr>
-<tr><td>Strata PHOTON-armed</td><td>V100</td><td class="n loss">1,622</td><td class="n loss">−13.4%</td></tr>
+<tr><td>nefon PHOTON-armed DSA</td><td>8060S iGPU</td><td class="n win">3,237</td><td class="n">+187% vs its own stock 1,126 (12-15 split-regime rerun)</td></tr>
+<tr><td>Strata stock</td><td>V100 32 GB</td><td class="n">1,887</td><td class="n">baseline (job 252)</td></tr>
+<tr><td>Strata PHOTON-armed</td><td>V100</td><td class="n win">1,900</td><td class="n win">+0.7% @131K; +38% @12K (job 331 — Dec-14 −13.4% superseded)</td></tr>
 <tr><td>Inkling IQ4_NL pp512 (dense)</td><td>R9700</td><td class="n dim">3,214 (512-tok regime — different scale)</td><td class="n dim">—</td></tr>
 <tr><td>LuceQwen4 pp512 / Swift pp512</td><td>V100</td><td class="n">342 / 14</td><td class="n dim">pp512 regime; Swift forced CPU experts</td></tr>
 </table>

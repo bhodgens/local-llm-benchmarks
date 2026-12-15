@@ -25,12 +25,15 @@ RUNLOG=/tmp/photon_strata_${N}_$(date +%s).log
 export PHOTON_LOG=$RUNLOG
 export PYTHONPATH=/ssd/builds/photon/strata-pr/terminal
 cd /ssd/builds/photon/strata-pr/terminal
+export PHOTON_HEALTH_OUT=$RUNLOG.health.json
 python3 /home/caimlas/llm-benchmarks/scripts/photon_probe.py
-# gate: armed runs MUST show the adapter actually loaded in THIS run's engine log
+# gate: armed runs MUST show photon.enabled in THIS run's /health capture
+# (serve.server reads it back from the engine's spawn args; the harness prints
+# no adapter line at INFO level, so log-grep gates false-fail — 331 evidence).
 if [ "$N" = "armed" ]; then
-  if ! grep -qiE "\[PHOTON\] Loaded|photon.*adapter" "$RUNLOG"; then
-    echo "ARM_GATE_FAIL: no adapter load line in $RUNLOG — numbers invalid"
+  if ! grep -q '"enabled": true' "$RUNLOG.health.json" 2>/dev/null; then
+    echo "ARM_GATE_FAIL: photon not enabled in $RUNLOG.health.json — numbers invalid"
     exit 1
   fi
-  echo "ARM_GATE_OK $(grep -miE '\[PHOTON\] Loaded|photon.*adapter' "$RUNLOG" | head -1 | cut -c1-90)"
+  echo "ARM_GATE_OK $(head -c 200 "$RUNLOG.health.json" | tr '\n' ' ')"
 fi

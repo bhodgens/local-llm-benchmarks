@@ -4008,7 +4008,8 @@
    "category": "35B-A3B-moe",
    "head": "MTP on",
    "head_note": "nefon 0.4.1 --mtp; decode leg absent -> rerun pending (probe patched)",
-   "decode_tps": 37.2
+   "decode_tps": 41,
+   "notes": " | 12-15 lease-35 split regime: pp 1202@16K/1126@131K/969@262K, decode-at-depth 41-57 (old 892/919/836 mixed decode into denominator)"
   },
   {
    "name": "Inkling-2-Mini PHOTON bundle Shino Engine (V100)",
@@ -4051,7 +4052,8 @@
    "end_time": "2026-12-14T11:20:00Z",
    "head": "MTP on",
    "head_note": "decode rerun pending",
-   "decode_tps": 40.0
+   "decode_tps": 31,
+   "notes": " | 12-15 lease-35: pp 1196/3237/3744 = +187/+286% @131/262K BUT decode-at-depth 30-32 vs stock 41-57 (-25..-45%). 8K-only +7.5% claim superseded \u2014 PHOTON iGPU = prefill/lane-density trade, pays on long generations"
   },
   {
    "name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
