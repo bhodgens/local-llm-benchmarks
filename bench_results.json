@@ -1155,5 +1155,50 @@
   "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
   "timestamp": "2026-12-14T23:10:00+00:00",
   "note": "decode_tps=12.5 = client-measured STREAMCTX single-stream @ctx12288 nospec (hybrid client decode 1.3-12.5 \u2014 speculation NEGATIVE e2e for long prompts, engine accounting paradox). multilane 2x72K: 27.8s nospec / 28.0s hybrid."
+ },
+ "Inkling-2-Mini-Q8_0.gguf [prefill]": {
+  "prefill": {
+   "pp512": 1439.11,
+   "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 48.79 = PLAIN decode (no draft head)"
+  },
+  "gpu": "V100",
+  "entry_name": "Inkling-2-Mini Q8_0 (V100) [intake]",
+  "timestamp": "2026-12-14T23:55:00+00:00"
+ },
+ "Inkling-2-Mini-IQ4_NL.gguf [prefill]": {
+  "prefill": {
+   "pp512": 1427.4,
+   "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 56.52 = PLAIN decode (no draft head)"
+  },
+  "gpu": "V100",
+  "entry_name": "Inkling-2-Mini IQ4_NL (V100) [intake]",
+  "timestamp": "2026-12-14T23:55:00+00:00"
+ },
+ "Inkling-2-Mini-UD-IQ1_M.gguf [prefill]": {
+  "prefill": {
+   "pp512": 1015.0,
+   "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 64.18 = PLAIN decode (no draft head)"
+  },
+  "gpu": "3060",
+  "entry_name": "Inkling-2-Mini UD-IQ1_M (3060 llama.cpp)",
+  "timestamp": "2026-12-14T23:55:00+00:00"
+ },
+ "Inkling-2-Mini-UD-IQ2_XXS.gguf [prefill]": {
+  "prefill": {
+   "pp512": 1010.08,
+   "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 62.46 = PLAIN decode (no draft head)"
+  },
+  "gpu": "3060",
+  "entry_name": "Inkling-2-Mini UD-IQ2_XXS (3060 llama.cpp)",
+  "timestamp": "2026-12-14T23:55:00+00:00"
+ },
+ "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf [prefill]": {
+  "prefill": {
+   "pp512": 15.81,
+   "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 8.08 = PLAIN decode (no draft head)"
+  },
+  "gpu": "V100",
+  "entry_name": "Qwen4-35B-A3B UD-Q4_K_M (V100)",
+  "timestamp": "2026-12-14T23:55:00+00:00"
  }
 }

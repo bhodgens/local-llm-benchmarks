@@ -76,7 +76,7 @@ Protocols: LCB = LocalCodeBench easy-75 pass@1 · tau2 = airline 15-task seed 42
 <h2>2 · Qwen4 PHOTON A/B — two engines, two hosts (one row = one card)</h2>
 <div class="sub">Host legend: <b>socrates GPU0</b> = Tesla V100 32 GB (Volta sm_70) · <b>borg card1</b> = Radeon 8060S <b>iGPU</b> inside the Strix APU, gfx1151, 32 GB unified (UMA) — NOT the R9700 dGPU. All prefill values = prompt tokens ÷ prefill wall, engine-measured. "Output" = sustained decode t/s; <b>not measured</b> means the Strata probe jobs only ran prefill arms (documented gap, not zero).</div>
 <table>
-<tr><th>Arm</th><th>Engine</th><th>Card (host)</th><th>Prefill 12–16K</th><th>Prefill 131K</th><th>Prefill 262K</th><th>Output / decode t/s</th><th>2×72K multilane</th><th>Peak VRAM</th><th>Verdict</th></tr>
+<tr><th>Arm</th><th>Engine</th><th>GPU (card @ host)</th><th>Prefill 12–16K</th><th>Prefill 131K</th><th>Prefill 262K</th><th>Output / decode t/s</th><th>2×72K multilane</th><th>Peak VRAM</th><th>Verdict</th></tr>
 <tr>
   <td class="rowname">Strata stock <span class="tag">job 223</span></td><td>Strata PR#9651 q4_lite (sm_70 experimental) + GSQ-RCO IQ3_XXS pack</td><td><b>V100 32 GB</b><br><span class="dim">socrates GPU0</span></td>
   <td class="n">1,344 <small>11,767 tok / 8.8 s</small></td><td class="n">1,873 <small>124,249 / 66.3 s</small></td><td class="n">1,671 <small>248,928 / 149.0 s — 262K PASS</small></td><td class="n dim">not measured</td><td class="n">75.5 s wall</td><td class="n">≈23 GB</td>

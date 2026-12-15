@@ -510,6 +510,10 @@ def build_detail(m):
 
     # Errors
     if m.get('error'): detail['hard_error'] = str(m['error'])[:500]
+    # Run notes / head accounting (recorded by orchestrators in progress.json)
+    if m.get('head'): detail['head'] = str(m['head'])
+    if m.get('head_note'): detail['head_note'] = str(m['head_note'])[:400]
+    if m.get('note'): detail['notes'] = str(m['note'])[:600]
     if m.get('lcb_error'): detail['lcb_error'] = str(m['lcb_error'])[:500]
     if m.get('tau2_error'): detail['tau2_error'] = str(m['tau2_error'])[:500]
 
@@ -681,6 +685,7 @@ for m in progress['models']:
         'mtp_tps': mtp_tps,
         'template': template,
         'engine': engine,
+        'head': m.get('head') or ('MTP' if mtp_acc else None),
         'benchkit_sanity': bk_score,
         'bench_date': find_bench_date(m),
         'failures': m.get('failures', []),
@@ -729,6 +734,7 @@ tr:hover { background: #161b22; }
 .badge-stock { background: #8b949e18; color: #6e7681; border: 1px solid #8b949e30; }
 .badge-ft { background: #a371f722; color: #a371f7; border: 1px solid #a371f744; }
 .badge-lcpp { background: #8b949e14; color: #768390; border: 1px solid #8b949e28; }
+.badge-unknown { background: #d2992214; color: #d29922; border: 1px solid #d2992228; }
 .badge-think { background: #23863622; color: #3fb950; border: 1px solid #23863644; }
 .badge-nothink { background: #8b949e18; color: #6e7681; border: 1px solid #8b949e30; }
 .badge-exl3 { background: #f0883e22; color: #f0883e; border: 1px solid #f0883e44; }
@@ -874,6 +880,7 @@ tr.filtered-out { display: none; }
   <th data-type="string" data-key="thinking" title="Benchmarked thinking state: THINK = enabled, no-think = disabled">Mode</th>
   <th data-type="string" data-key="template">Template</th>
   <th data-type="string" data-key="engine">Engine</th>
+  <th data-type="string" data-key="head" title="Speculative/draft head active during decode: plain = no head, MTP/DFlash2/spec = head + size. UNKNOWN = pre-ledger run (row flagged for rerun). Blank = row has no decode figure.">Head</th>
   <th data-type="number" data-key="bk">Sanity %</th>
   <th data-type="string" data-key="bench_date">Run Date</th>
   <th data-type="string" data-key="gpu">GPU</th>
@@ -919,9 +926,26 @@ for i, m in enumerate(models_sorted, 1):
 
     detail_count = len(m['detail']) - 3  # subtract name, category, gpu
     detail_class = 'has-detail' if detail_count > 1 else ''
-    engine_badge = ('<span class="badge badge-ft">FreeToken</span>' if m.get('engine') == 'freetoken'
-                    else '<span class="badge badge-exl3">EXL3</span>' if m.get('engine') == 'exllamav3'
-                    else '<span class="badge badge-lcpp">llama.cpp</span>')
+    _eng = str(m.get('engine') or '').lower()
+    if _eng == 'freetoken':
+        engine_badge = '<span class="badge badge-ft">FreeToken</span>'
+    elif _eng == 'exllamav3':
+        engine_badge = '<span class="badge badge-exl3">EXL3</span>'
+    else:
+        _elabel = ('Strata' if 'strata' in _eng else 'nefon' if 'nefon' in _eng
+                   else 'Shino' if 'shino' in _eng else 'q4f-native' if 'q4f' in _eng or 'qwen4_fast' in _eng
+                   else 'NInfer' if 'ninfer' in _eng else 'ZINC' if 'zinc' in _eng
+                   else 'vLLM' if 'vllm' in _eng else 'llama.cpp')
+        engine_badge = (f'<span class="badge badge-lcpp" title="{html.escape(str(m.get("engine")))}">{_elabel}</span>')
+    _head = m.get('head')
+    if _head and str(_head).lower() in ('plain', 'none', 'no-head'):
+        head_badge = '<span class="badge badge-nothink" title="no speculative/draft head active">plain</span>'
+    elif _head and str(_head).upper() == 'UNKNOWN':
+        head_badge = '<span class="badge badge-unknown" title="head state not recorded for this run — flagged for rerun">UNKNOWN</span>'
+    elif _head:
+        head_badge = f'<span class="badge badge-think" title="speculative/draft head active">{html.escape(str(_head))}</span>'
+    else:
+        head_badge = '<span class="na" title="no decode figure recorded">-</span>'
     if m.get('thinking') is True:
         think_badge = '<span class="badge badge-think" title="benchmarked with thinking ENABLED (enable_thinking=true)">THINK</span>'
     elif m.get('thinking') is False:
@@ -950,6 +974,7 @@ for i, m in enumerate(models_sorted, 1):
   <td class="center">{think_badge}</td>
   <td class="center">{tmpl_badge}</td>
   <td class="center">{engine_badge}</td>
+  <td class="center">{head_badge}</td>
   {bar_cell(m['benchkit_sanity'], 100.0, lambda v: f'{v:.0f}%', '#39c5cf')}
   <td class="center">{'<span class="na">-</span>' if not m['bench_date'] else m['bench_date']}</td>
   <td class="center">{m['gpu']}</td>
@@ -1162,6 +1187,15 @@ function showModal(detail) {
       body += '</div></div>';
     }
     body += '</div>';
+  }
+
+  // Run Notes & Head (recorded by orchestrators; head = draft/MTP state during decode)
+  {
+    var nh = {};
+    if (detail.head) nh['Head'] = detail.head;
+    if (detail.head_note) nh['Head basis'] = detail.head_note;
+    if (Object.keys(nh).length) body += '<div class="modal-section"><div class="modal-section-title">Head Accounting</div>' + kvGrid(nh) + '</div>';
+    if (detail.notes) body += '<div class="modal-section"><div class="modal-section-title">Notes</div><div style="font-size:12px;color:#8b949e;white-space:pre-wrap">' + esc(detail.notes) + '</div></div>';
   }
 
   // Timing
