@@ -50,6 +50,18 @@ def run(p):
     else:
         p.terminate(); print("SERVER_TIMEOUT", flush=True); sys.exit(1)
     print(f"UP after {time.time()-t0:.0f}s", flush=True)
+    # arm-state proof: dump full /health (strata exposes photon_health fields,
+    # bel-server exposes dflash2_enabled, q4f exposes mode). Engine logs may not
+    # print any load banner -> /health is the authoritative per-run arm evidence.
+    try:
+        h = json.load(ur.urlopen(f"http://127.0.0.1:{PORT}/health", timeout=5))
+        line = "HEALTH " + json.dumps(h, sort_keys=True)[:600]
+        print(line, flush=True)
+        hp = os.environ.get("PHOTON_HEALTH_OUT")
+        if hp:
+            open(hp, "w").write(json.dumps(h, indent=1))
+    except Exception as e:
+        print(f"HEALTH_FAIL {e}", flush=True)
 
     import random
     rng = random.Random(42)
