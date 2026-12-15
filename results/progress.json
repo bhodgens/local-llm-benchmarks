@@ -3438,10 +3438,11 @@
    "server_identity_ok": true,
    "decode_tps": 34.0,
    "livecodebench": {
-    "pass_at_1": 0.8666666666666667,
-    "wall_time_s": 3098.0,
-    "exit_code": 0,
-    "pass_count": "65/75"
+    "pass_at_1": 0.7733,
+    "empty": 0,
+    "of": 75,
+    "job": 327,
+    "note": "RECONFIRM under b13171 redo config; Dec-4 0.8667 (65/75) was on unreproducible config (head/args unrecorded) \u2014 downgraded to historical"
    },
    "tau2": {
     "reward": 0.1333,
@@ -3450,7 +3451,7 @@
     "note": "REDO job 320 clean protocol: 2/15 pass, 0 empties, wall 2451s; LCB leg failed (pre-fix alias), rerun job 327"
    },
    "status": "completed",
-   "end_time": "2026-12-04T23:36:47.257593+00:00",
+   "end_time": "2026-12-15T08:35:00+00:00",
    "speed_note": "42.7 t/s warm probe (9.4 first-hit); n-cpu-moe 12 + fit, 65K ctx q8_0 KV",
    "tau2_rerun_thinkoff": {
     "reward": 0.1333,
