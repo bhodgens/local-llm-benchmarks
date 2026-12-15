@@ -11,7 +11,10 @@ while [ $# -gt 0 ]; do
   esac
 done
 MODE=${Q4F_MODE:-nospec}
-exec python3 /ssd/builds/qwen4_fast/tools/serve.py \
+# MUST use bench-venv python: system python3 (hermes toolchain) lacks `tokenizers`,
+# and serve.py dies at load_qwen4_tokenizer (jobs 332/339 "engine rc=-9" signature).
+exec /home/caimlas/bench-venv/bin/python /ssd/builds/qwen4_fast/tools/serve.py \
   --models-dir /ssd/llms/qwen4-fast --track iq3_xxs \
+  --iq-model /ssd/llms/qwen4-fast/iq3_xxs/qwen4_iq.q4iq \
   --max-seq "$CTX" --kv int4 --mode "$MODE" \
   --port "$PORT" --host 127.0.0.1

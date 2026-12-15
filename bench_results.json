@@ -1236,5 +1236,108 @@
   "decode_tps": 47.6,
   "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
   "timestamp": "2026-12-15T07:40:00+00:00"
+ },
+ "Qwen4-35B-A3B-Strata-stock-PHOTON A/B [regime 2026-12-15]": {
+  "prefill": {
+   "pp512": null,
+   "ctx_ladder": {
+    "12288": {
+     "pp_tok_s": 1334,
+     "decode_tok_s": 103.2
+    },
+    "131072": {
+     "pp_tok_s": 1887,
+     "decode_tok_s": 114.4
+    },
+    "262144": {
+     "pp_tok_s": 1675,
+     "decode_tok_s": 101.8
+    }
+   },
+   "short_decode_tps": 135.8,
+   "multilane2_72k_s": 76.0,
+   "note": "jobs 252/330 thinking-off probe. STREAMCTX 12K arm: 1211/102.2 (330) vs 1334/103.2 (252) \u2014 330 ran CONCURRENT with q4f 262K RAM-streaming (DRAM contention: prefill -9%, multilane n=0 18047s) -> 330 ladder QUARANTINED, 252 authoritative."
+  },
+  "gpu": "V100",
+  "entry_name": "Qwen4 Strata #9651 stock (V100)",
+  "timestamp": "2026-12-15T14:40:00+00:00",
+  "valid": true
+ },
+ "Qwen4-35B-A3B-Strata-armed-PHOTON A/B [regime 2026-12-15]": {
+  "prefill": {
+   "ctx_ladder": {
+    "12288": {
+     "pp_tok_s": 1610,
+     "decode_tok_s": 112.5
+    },
+    "131072": {
+     "pp_tok_s": 1877,
+     "decode_tok_s": 110.2
+    },
+    "262144": {
+     "pp_tok_s": 1673,
+     "decode_tok_s": 97.9
+    }
+   },
+   "short_decode_tps": 135.7,
+   "multilane2_72k_s": 77.0,
+   "note": "job 253. REVISED VERDICT vs Dec-14 262K-only probe: armed pp +21% @12K (1610 vs 1334), parity @131K, decode +9/+\u22124/\u22124% \u2014 PHOTON not a uniform loss; the -13/-25% loss claims were single-262K-arm artifacts. Adapter load line not captured (shared log overwritten) \u2014 331 rerun gates on it."
+  },
+  "gpu": "V100",
+  "entry_name": "Qwen4 Strata #9651 PHOTON-armed (V100)",
+  "timestamp": "2026-12-15T14:40:00+00:00",
+  "valid": true
+ },
+ "Qwen4 Shino Engine Kiyo [regime 2026-12-15]": {
+  "prefill": {
+   "ctx_ladder": {
+    "16384": {
+     "pp_tok_s": 11693,
+     "decode_tok_s": 53.9
+    },
+    "131072": {
+     "pp_tok_s": 44391,
+     "decode_tok_s": 53.2
+    },
+    "262144": {
+     "pp_tok_s": 53412,
+     "decode_tok_s": 52.0
+    }
+   },
+   "note": "job 254 engine-authoritative print_timing: 241,544 tok in 4.52 s = 53,412 t/s pp @262K; decode steady 52-54 t/s."
+  },
+  "gpu": "V100",
+  "entry_name": "Qwen4 Shino Engine (V100)",
+  "timestamp": "2026-12-15T14:40:00+00:00",
+  "valid": true
+ },
+ "Swift-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf [regime 2026-12-15]": {
+  "prefill": {
+   "ctx_ladder": {
+    "16384": {
+     "pp_tok_s": 80,
+     "decode_tok_s": 7.9
+    },
+    "62000": {
+     "pp_tok_s": 209,
+     "decode_tok_s": 8.0
+    }
+   },
+   "short_decode_tps": 33.6,
+   "note": "job 258 V100 n-cpu-moe-12 offload ctx65536 p1: warm short decode 33.6 (first-hit 2.7). Long-ctx prefill COLLAPSES to 80-209 t/s \u2014 expert DRAM streaming dominates (same regime as q4f long-ctx 2.5 t/s decode). Swift speed story = 34 t/s short, unusable pp at 16K+ offload."
+  },
+  "gpu": "V100",
+  "entry_name": "Swift-Qwen4-35B-A3B Q4_K_M (V100)",
+  "timestamp": "2026-12-15T14:40:00+00:00",
+  "valid": true
+ },
+ "q4f-quality-339-diag": {
+  "prefill": {
+   "note": "jobs 332/339: serve.py up, engine READY, then rc=-9 at first LEG. Engine log shows torch compat traceback (serve.py tokenizer-compat loads torch). Need dmesg/oom + full server log next run. 339 was NOT killed by jobd (events show job_ended exit1 self-fail)."
+  },
+  "gpu": "3060",
+  "timestamp": "2026-12-15T14:40:00+00:00",
+  "valid": false,
+  "cause": "quality leg engine death, diagnosing"
  }
 }
