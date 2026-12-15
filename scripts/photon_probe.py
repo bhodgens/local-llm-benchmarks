@@ -67,9 +67,12 @@ def run(p):
     # house short-decode leg: 512-token gen on a tiny prompt, 2 reps.
     # Verify usage.completion_tokens against actual returned content — speculative
     # engines have been seen to report batched/draft tokens in usage (q4f SPEED 2,428
-    # vs streamed 46.7 on same run). Print SPEED runN (usage) AND speed_len (content).
+    # vs streamed 46.7 on same run). Thinking engines batch the thinking phase
+    # (Strata: 460 ctok, 72 visible chars; q4f: phase2_prefill) — disable thinking
+    # where the server supports it and log real-answer wall time.
     for rep in range(2):
         body = json.dumps({"model": "x", "temperature": 0.0, "max_tokens": 512,
+                           "chat_template_kwargs": {"enable_thinking": False},
                            "messages": [{"role": "user",
                                          "content": "Write a haiku about GPUs. Be concise."}]}).encode()
         rq = ur.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", body,
@@ -79,10 +82,11 @@ def run(p):
             d = json.load(ur.urlopen(rq, timeout=600))
             el = time.time() - t0
             ct = d['usage']['completion_tokens']
-            content = (d.get('choices') or [{}])[0].get('message', {}).get('content') or ''
-            # crude content-token bound: chars/4 conservative lower->upper band
+            ch = (d.get('choices') or [{}])[0].get('message', {})
+            content = ch.get('content') or ''
+            reason = ch.get('reasoning_content') or ch.get('thinking') or ''
             print(f"SPEED run{rep}: {ct/el:.1f} t/s (usage ctok={ct} wall={el:.2f}s "
-                  f"content_chars={len(content)})", flush=True)
+                  f"content_chars={len(content)} think_chars={len(reason)})", flush=True)
         except Exception as e:
             print(f"SPEED run{rep} FAILED {e}", flush=True)
     for ctx in CTXS:

@@ -1,0 +1,20 @@
+{
+ "name": "q4f-native-iq3xxs-3060",
+ "display": "Qwen4 qwen4_fast IQ3_XXS native (3060)",
+ "alias": "local/q4f-native-iq3xxs-3060",
+ "bin": "/home/caimlas/llm-benchmarks/scripts/shim_q4f_serve.sh",
+ "lib": "/usr/local/cuda-12.8/lib64",
+ "cva": 1,
+ "model": "/ssd/llms/qwen4-fast/iq3_xxs/qwen4_iq.q4iq",
+ "ctx": 32768,
+ "extra": [
+  "--reasoning",
+  "off"
+ ],
+ "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
+ "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
+ "sim_cva": 1,
+ "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf",
+ "port": 18146,
+ "sim_port": 18146
+}

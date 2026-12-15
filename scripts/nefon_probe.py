@@ -2,11 +2,25 @@
 """nefon-serve tok/s probe: prefill + decode at escalating ctx via /v1/chat/completions."""
 import json, random, sys, time, urllib.request as ur
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 18310
-CTXS = [16384, 131072, 262144]
+CTXS = [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else "16384,131072,262144").split(",")]
 rng = random.Random(42)
 words = ("alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo "
          "lima mike november oscar papa quebec romeo sierra tango uniform victor "
          "whiskey xray yankee zulu").split()
+# house short-decode leg: 512-token gen on tiny prompt, 2 reps (best-of counts thinking)
+for rep in range(2):
+    body = json.dumps({"model": "x", "temperature": 0.0, "max_tokens": 512,
+                       "messages": [{"role": "user", "content": "Write a haiku about GPUs. Be concise."}]}).encode()
+    rq = ur.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", body, {"Content-Type": "application/json"})
+    t0 = time.time()
+    try:
+        d0 = json.load(ur.urlopen(rq, timeout=600))
+        el = time.time() - t0
+        ct = d0['usage']['completion_tokens']
+        cont = (d0.get('choices') or [{}])[0].get('message', {}).get('content') or ''
+        print(f"SPEED run{rep}: {ct/el:.1f} t/s (usage ctok={ct} wall={el:.2f}s content_chars={len(cont)})", flush=True)
+    except Exception as e:
+        print(f"SPEED run{rep} FAILED {e}", flush=True)
 for ctx in CTXS:
     n = max(64, int(ctx * 0.9 / 1.54))
     filler = " ".join(rng.choice(words) for _ in range(min(n, 200000)))

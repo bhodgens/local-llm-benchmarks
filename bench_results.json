@@ -613,7 +613,7 @@
    "pp512": 179.35,
    "method": "XING4.0 llama-server prompt_per_second, 512-tok chat prompt, partial offload (66GB Q2_0, 32K ctx q4_0 KV), best of 3 (rep0 cold)"
   },
-  "entry_name": "Qwen3.8-Flash-Next GSQ-RCO Q2_0 (V100)",
+  "entry_name": "Qwen3.8-Flash-Next GSQ-RCO Q2_0 (V100 prefill probe)",
   "gpu": "GPU0",
   "timestamp": "2026-10-15T05:57:14+00:00"
  },
@@ -621,7 +621,7 @@
   "prefill": {
    "pp512": 763.45
   },
-  "entry_name": "Muse-Glimmer-30B-UD-Q4_K_XL (think)",
+  "entry_name": "Muse-Glimmer-30B-UD-Q4_K_XL",
   "gpu": "GPU0",
   "timestamp": "2026-10-15T05:31:23+00:00"
  },
@@ -646,7 +646,7 @@
    "pp512": 455.92,
    "method": "PrismML prebuilt llama-server prompt_per_second, 512-tok chat prompt, -fit off, best of 3"
   },
-  "entry_name": "Bonsai-2-27B Ternary CRACK PQ2_0 (think)",
+  "entry_name": "Bonsai-2-27B Ternary CRACK PQ2_0 (V100)",
   "gpu": "GPU0",
   "timestamp": "2026-10-15T05:52:32+00:00"
  },
@@ -1045,8 +1045,9 @@
   },
   "gpu": "V100",
   "mode": "stock",
-  "timestamp": "2026-12-14T09:30:00+00:00",
-  "entry_name": "Qwen4 GSQ-RCO IQ3_XXS Strata PR#9651 stock vs PHOTON-armed (V100)"
+  "timestamp": "2026-12-15T06:55:00+00:00",
+  "entry_name": "Qwen4 GSQ-RCO IQ3_XXS Strata PR#9651 stock vs PHOTON-armed (V100)",
+  "decode_tps": 111.2
  },
  "strata-q4_lite-pack-photon [prefill]": {
   "prefill": {
@@ -1055,8 +1056,9 @@
   },
   "gpu": "V100",
   "mode": "photon-armed",
-  "timestamp": "2026-12-14T09:30:00+00:00",
-  "entry_name": "Qwen4 GSQ-RCO IQ3_XXS + Strata PR#9651 PHOTON-armed (V100)"
+  "timestamp": "2026-12-15T06:55:00+00:00",
+  "entry_name": "Qwen4 GSQ-RCO IQ3_XXS + Strata PR#9651 PHOTON-armed (V100)",
+  "decode_tps": 111.2
  },
  "nefon-hip-igpu-exl3 [prefill]": {
   "prefill": {
@@ -1096,7 +1098,7 @@
   "gpu": "3060",
   "decode_tps": 154.34,
   "timestamp": "2026-12-14T23:05:00+00:00",
-  "entry_name": "Minico-M2 1.7B Q8_0"
+  "entry_name": "Minico-M2 1.7B Q8_0 (3060)"
  },
  "LFM2.5-1.2B-Instruct-Q4_K_M.gguf [prefill]": {
   "prefill": {
@@ -1148,12 +1150,12 @@
  "qwen4_iq.q4iq [prefill]": {
   "prefill": {
    "pp512": 5250,
-   "note": "engine [gen] lines (llama-bench cannot load .q4iq pack): nospec 11,767tok pp=5,032 / 124,249tok pp=5,250 / 248,928 pp=5,251; hybrid identical 5,251. tg engine-accounting includes spec/graph batching \u2014 NOT plain decode. Jobs 270 (nospec) / 271 (hybrid), RTX 3060, --kv int4, 262K PASS."
+   "note": "engine [gen] lines (llama-bench cannot load .q4iq pack): nospec 11,767tok pp=5,032 / 124,249tok pp=5,250 / 248,928 pp=5,251; hybrid identical 5,251. tg engine-accounting includes spec/graph batching \u2014 NOT plain decode. Jobs 270 (nospec) / 271 (hybrid), RTX 3060, --kv int4, 262K PASS. | DECODE (client STREAMCTX): 175 t/s @2K, 46.7 @12K, 5.0 @131K, 2.5 @262K (nospec; job 270/321) \u2014 decode collapses with ctx = host-RAM expert streaming. SPEED leg via usage.completion_tokens is FAKE on q4f: 512 tok in 0.17s because its thinking-budget path prefills phase2 tokens (engine log: phase2_prefill=853 tok/s, decode=82,703 t/s absurd). Use STREAMCTX client numbers only."
   },
   "gpu": "3060",
-  "decode_tps": 12.5,
+  "decode_tps": 175.0,
   "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
-  "timestamp": "2026-12-14T23:10:00+00:00",
+  "timestamp": "2026-12-15T06:15:00+00:00",
   "note": "decode_tps=12.5 = client-measured STREAMCTX single-stream @ctx12288 nospec (hybrid client decode 1.3-12.5 \u2014 speculation NEGATIVE e2e for long prompts, engine accounting paradox). multilane 2x72K: 27.8s nospec / 28.0s hybrid."
  },
  "Inkling-2-Mini-Q8_0.gguf [prefill]": {
@@ -1200,5 +1202,25 @@
   "gpu": "V100",
   "entry_name": "Qwen4-35B-A3B UD-Q4_K_M (V100)",
   "timestamp": "2026-12-14T23:55:00+00:00"
+ },
+ "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B": {
+  "prefill": {
+   "pp512": null,
+   "note": "nefon decode rerun under lease 39 (client-side legs, probe patched): SPEED best-of-2 = 51.0 t/s (usage ctok=303 incl thinking, wall 5.94s, content 74 chars); CTX 8192: prefill 1301 t/s client, decode 37.2 t/s streamed. Engine-accounted agg from original run: stock 16K 892 / 131K 919 / 262K 836."
+  },
+  "gpu": "iGPU-UMA",
+  "decode_tps": 37.2,
+  "entry_name": "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B (borg iGPU gfx1151)",
+  "timestamp": "2026-12-15T06:45:00+00:00"
+ },
+ "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA": {
+  "prefill": {
+   "pp512": null,
+   "note": "armed decode rerun (lease 39, probe patched, adapter verified in log): CTX 8192 prefill 1311 t/s / DECODE 40.0 t/s streamed (+7.5% vs stock 37.2); SPEED usage 52-53 rejected (thinking-batch, 77 visible chars). Engine-accounted ladder: 16K 910 / 131K 2,331 / 262K 2,995."
+  },
+  "gpu": "iGPU-UMA",
+  "decode_tps": 40.0,
+  "entry_name": "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)",
+  "timestamp": "2026-12-15T06:55:00+00:00"
  }
 }

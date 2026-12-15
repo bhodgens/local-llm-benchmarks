@@ -40,9 +40,9 @@ Protocols: LCB = LocalCodeBench easy-75 pass@1 · tau2 = airline 15-task seed 42
 <table>
 <tr><th>Row</th><th>Engine / pack</th><th>GPU</th><th>Decode t/s</th><th>Prefill t/s (pp512)</th><th>LCB pass@1</th><th>tau2 valid</th><th>tau2 all-15</th><th>Empties</th><th>Notes</th></tr>
 <tr>
-  <td class="rowname">Qwen4 base UD-Q4_K_M</td><td>llama.cpp 8b8de44c2 (sm_70)</td><td>V100</td>
-  <td class="n">42.7</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">0.2222</td><td class="n win">0.1333</td><td class="n">6/15</td>
-  <td class="note">reference serving row; wall 975 s</td></tr>
+  <td class="rowname">Qwen4 base UD-Q4_K_M</td><td>llama.cpp 8b8de44c2 (sm_70); redo lane b13171 --n-cpu-moe 12 --fit on (V100 32 GB, 35 GB pack)</td><td>V100</td>
+  <td class="n">34.0 <small>redo (job 320, plain)</small></td><td class="n loss">15.8 <small>pp512, CPU-expert-bound cfg</small></td><td class="n dim">rerun pending (322/327)</td><td class="n">0.2222</td><td class="n win">0.1333</td><td class="n">6/15</td>
+  <td class="note">Dec-4 42.7 row superseded — head unrecordable (UNKNOWN), rerun with plain head. Quality legs 320/322/327</td></tr>
 <tr>
   <td class="rowname">Qwen4 UD-IQ4_XS Betelgeuse</td><td>bel-server v0.10.0 (llama.cpp-forked engine, SM86 prebuilt) on pack UD-IQ4_XS — socrates RTX 3060 12 GB dGPU (jobd-leased), NOT an iGPU; the iGPU lanes are on borg</td><td>3060</td>
   <td class="n">9.5 plain / <span class="win">41.4 DFlash2</span></td><td class="n dim">—</td><td class="n win">0.7867</td><td class="n warn" colspan="2">0.400 — 50-task set, non-comparable protocol</td><td class="n">—</td>
@@ -69,30 +69,31 @@ Protocols: LCB = LocalCodeBench easy-75 pass@1 · tau2 = airline 15-task seed 42
   <td class="note">fleet decode king. rootless podman = KFD ESRCH (ROCm#3144), needs rootful</td></tr>
 <tr>
   <td class="rowname">qwen4_fast IQ3_XXS native</td><td>chenwainuo qwen4_fast sm_86, --kv int4</td><td>3060</td>
-  <td class="n">12.5–22.5 <small>client e2e, nospec</small></td><td class="n win">≈5,250 <small>engine rpt @124K–249K</small></td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
-  <td class="note"><b>nospec = engine's <code>--mode nospec</code>: speculation (DFlash2 draft + SamLookup ngram) DISABLED — pure single-token decode, verified by <code>accept=1.00x</code> in the server log; chosen first so draft tokens couldn't inflate results.</b> <b>262K PASS on 12 GB</b>; 2×72K multilane wall 27.8 s (V100 Strata: 75.5 s). Hybrid arm = speculation ON; its tg counters 2,400–3,100 = spec-graph accounting, not plain decode; hybrid added nothing multistream (28.0 s) and client decode degraded. <span class="loss">V100/sm_70 impossible: m16n8k32 INT8 MMA = Turing+, 2,628 ptxas errors.</span> Jobs 270/271</td></tr>
+  <td class="n">175→2.5 <small>client t/s, ctx-dependent (see note)</small></td><td class="n win">≈5,250 <small>engine rpt @124K–249K</small></td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+  <td class="note"><b>nospec = <code>--mode nospec</code>: speculation (DFlash2 draft + SamLookup ngram) OFF — pure single-token decode, verified <code>accept=1.00x</code>.</b> <b>Decode (output), consistently:</b> 175 t/s at short ctx (2K, job 321) collapsing to 46.7 @12K / 5.0 @131K / 2.5 @262K — decode is llama.cpp-class until host-RAM expert streaming takes over at depth. Engine tg counters (2,428–3,174) = spec/draft + thinking-batch accounting, NOT decode. <b>262K PASS on 12 GB</b>; 2×72K multilane wall 27.8 s (V100 Strata: 75.5 s). Hybrid added nothing multistream (28.0 s). <span class="loss">V100/sm_70 impossible: m16n8k32 INT8 MMA = Turing+, 2,628 ptxas errors.</span> Jobs 270/271/321</td></tr>
 </table>
 
 <h2>2 · Qwen4 PHOTON A/B — two engines, two hosts (one row = one card)</h2>
-<div class="sub">Host legend: <b>socrates GPU0</b> = Tesla V100 32 GB (Volta sm_70) · <b>borg card1</b> = Radeon 8060S <b>iGPU</b> inside the Strix APU, gfx1151, 32 GB unified (UMA) — NOT the R9700 dGPU. All prefill values = prompt tokens ÷ prefill wall, engine-measured. "Output" = sustained decode t/s; <b>not measured</b> means the Strata probe jobs only ran prefill arms (documented gap, not zero).</div>
+<div class="sub">Host legend: <b>socrates GPU0</b> = Tesla V100 32 GB (Volta sm_70) · <b>borg card1</b> = Radeon 8060S <b>iGPU</b> inside the Strix APU, gfx1151, 32 GB unified (UMA) — NOT the R9700 dGPU.<br>
+<b>Units (all cells identical): tokens ÷ wall-seconds = t/s.</b> <i>Prefill</i> columns = <b>prompt ingestion</b> (e.g. 1,344 = engine read an 11,767-token prompt in 8.8 s — nothing was generated). <i>Output / decode</i> = <b>generated tokens ÷ time</b> (house leg: 512-token haiku incl. thinking, usage-cross-checked vs streamed content). Heads: Strata ran --mtp (mtp-rt) + --spec 3 in <b>both</b> A/B arms → head-neutral comparison; nefon ran --mtp in both arms.</div>
 <table>
 <tr><th>Arm</th><th>Engine</th><th>GPU (card @ host)</th><th>Prefill 12–16K</th><th>Prefill 131K</th><th>Prefill 262K</th><th>Output / decode t/s</th><th>2×72K multilane</th><th>Peak VRAM</th><th>Verdict</th></tr>
 <tr>
   <td class="rowname">Strata stock <span class="tag">job 223</span></td><td>Strata PR#9651 q4_lite (sm_70 experimental) + GSQ-RCO IQ3_XXS pack</td><td><b>V100 32 GB</b><br><span class="dim">socrates GPU0</span></td>
-  <td class="n">1,344 <small>11,767 tok / 8.8 s</small></td><td class="n">1,873 <small>124,249 / 66.3 s</small></td><td class="n">1,671 <small>248,928 / 149.0 s — 262K PASS</small></td><td class="n dim">not measured</td><td class="n">75.5 s wall</td><td class="n">≈23 GB</td>
+  <td class="n">1,344 <small>11,767 tok / 8.8 s</small></td><td class="n">1,873 <small>124,249 / 66.3 s</small></td><td class="n">1,671 <small>248,928 / 149.0 s — 262K PASS</small></td><td class="n">120.2 <small>@2K ctx, streamed 83-pc decode (job 308). SPEED usage-leg 134.7 rejected: thinking-batch artifact — 72 visible chars</small></td><td class="n">75.5 s wall</td><td class="n">≈23 GB</td>
   <td class="note">baseline arm; 262K on Volta via q4_lite tiering</td></tr>
 <tr>
   <td class="rowname ph">Strata + PHOTON v3+DSA <span class="tag">job 225</span></td><td>same + photon_qwen4_adapter_v3.hfp, --prefill-profile photon-dsa</td><td><b>V100 32 GB</b><br><span class="dim">socrates GPU0</span></td>
-  <td class="n">1,338 <span class="dim">(parity)</span></td><td class="n loss">1,622 (−13.4%)</td><td class="n loss">1,246 (−25.4%)</td><td class="n dim">not measured</td><td class="n loss">87.4 s (−13.6%)</td><td class="n loss">≈28.3 GB</td>
-  <td class="note"><span class="loss">PHOTON loses on Volta</span> — slower prefill AND higher peak VRAM at equal ctx</td></tr>
+  <td class="n">1,338 <span class="dim">(parity)</span></td><td class="n loss">1,622 (−13.4%)</td><td class="n loss">1,246 (−25.4%)</td><td class="n">111.2 <small>@2K ctx streamed (job 310) = −7.5% vs stock 120.2. SPEED usage-leg 135.8 rejected (same thinking-batch artifact)</small></td><td class="n loss">87.4 s (−13.6%)</td><td class="n loss">≈28.3 GB</td>
+  <td class="note"><span class="loss">PHOTON loses on Volta at EVERY measured axis</span> — prefill −13/−25%, multilane −13.6%, decode −7.5%, and higher peak VRAM at equal ctx</td></tr>
 <tr>
   <td class="rowname">nefon stock <span class="tag">lease 32</span></td><td>nefon-serve 0.4.1 HIP (gfx1151) + Qwen4 EXL3 4bpw, MTP on</td><td><b>8060S iGPU 32 GB UMA</b><br><span class="dim">borg card1 — Strix integrated, NOT R9700</span></td>
-  <td class="n">≈892 <small>16.5 s wall @16K</small></td><td class="n">919 <small>128.4 s @131K</small></td><td class="n">836 <small>282.1 s @262K — PASS</small></td><td class="n dim">not measured (MTP on; probe logged agg prefill rates)</td><td class="n dim">—</td>
+  <td class="n">≈892 <small>16.5 s wall @16K</small></td><td class="n">919 <small>128.4 s @131K</small></td><td class="n">836 <small>282.1 s @262K — PASS</small></td><td class="n">37.2 <small>@8K streamed (lease 39 rerun); SPEED usage 51.0 rejected (thinking-batch, 74 chars visible)</small></td><td class="n dim">—</td>
   <td class="n">30 GB model + 262K KV fit entirely in 32 GB UMA arena</td>
   <td class="note">QSA KV pool 5.5 GB = 505K tokens Mode-A</td></tr>
 <tr>
   <td class="rowname ph">nefon + PHOTON v3+DSA <span class="tag">lease 32</span></td><td>same + adapter, --prefill-profile dsa; <code>[PHOTON] Loaded Post-L2 v3 (HFP5) C=8 adapter</code> verified in log</td><td><b>8060S iGPU 32 GB UMA</b><br><span class="dim">borg card1</span></td>
-  <td class="n">910 <span class="dim">(parity)</span></td><td class="n win">2,331 (+154%)</td><td class="n win">2,995 (+258%)</td><td class="n dim">not measured</td><td class="n dim">—</td><td class="n">same footprint</td>
+  <td class="n">910 <span class="dim">(parity)</span></td><td class="n win">2,331 (+154%)</td><td class="n win">2,995 (+258%)</td><td class="n">40.0 <small>@8K streamed (lease 39 rerun) = +7.5% vs stock 37.2 — PHOTON mildly HELPS decode here, unlike Volta</small></td><td class="n dim">—</td><td class="n">same footprint</td>
   <td class="note"><span class="win">Biggest PHOTON win of the set.</span> R9700 (borg card0, gfx1201) port blocked upstream: WMMA bit-cast bug</td></tr>
 </table>
 <details><summary>Cross-engine PHOTON reading (click)</summary>

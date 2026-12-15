@@ -3436,7 +3436,7 @@
    "quant": "unsloth UD-Q4_K_M (Dynamic v3.1), partial offload n-cpu-moe 12 + fit",
    "start_time": "2026-12-04T22:27:23.855651+00:00",
    "server_identity_ok": true,
-   "decode_tps": 42.7,
+   "decode_tps": 34.0,
    "livecodebench": {
     "pass_at_1": 0.8666666666666667,
     "wall_time_s": 3098.0,
@@ -3513,8 +3513,10 @@
     "status": "RUNNING",
     "detail": "UD-Q4_K_M n-cpu-moe 12, ctx 131072 (2x65536 slots), q8_0 KV, 42.7 t/s verified. MTP disabled (offload+MTP = 5.2 t/s trap, verified). IQ4_XS full-res rejected: 8.8 t/s (IQ quant dequant not MMQ on sm_70)."
    },
-   "head": "UNKNOWN",
-   "head_note": "b13171 lineage: Dec-4 run, no server-args recorded; rerun in flight"
+   "head": "plain (redo; original 42.7 was UNKNOWN-head)",
+   "head_note": "b13171 lineage: Dec-4 run, no server-args recorded; rerun in flight",
+   "pp512": 15.81,
+   "note": " | REDO job 320: plain serving decode 34.0 (run1; run0 3.6 cold), pp512 15.8 (job 306). LCB+tau2 legs 322/327/running. Dec-4 42.7 row superseded \u2014 head unrecordable."
   },
   {
    "name": "Qwen4-35B-A3B UD-IQ4_XS (R9700)",
@@ -3988,9 +3990,9 @@
    "engine": "strata q4_lite sm_70-exp @217f15d",
    "thinking": null,
    "template": "stock",
-   "note": "A/B prefill t/s @249K ctx: stock 1,671 vs armed 1,246 (-25%); @124K: 1,873 vs 1,622 (-13%); multilane 2x72K wall 75.5s vs 87.4s; 262K PASS both arms on ONE V100 (q4_lite+KV int8+CPU experts); PHOTON v3+DSA costs speed on sm_70, value = KV footprint. Jobs 223/225",
+   "note": "A/B prefill t/s @249K ctx: stock 1,671 vs armed 1,246 (-25%); @124K: 1,873 vs 1,622 (-13%); multilane 2x72K wall 75.5s vs 87.4s; 262K PASS both arms on ONE V100 (q4_lite+KV int8+CPU experts); PHOTON v3+DSA costs speed on sm_70, value = KV footprint. Jobs 223/225 | decode STREAMCTX 120.2 @2K (job 308) | decode STREAMCTX 111.2 @2K = \u22127.5% vs stock (job 310)",
    "end_time": "2026-12-14T09:30:00Z",
-   "decode_tps": null,
+   "decode_tps": 111.2,
    "head": "MTP --spec 3 (mtp-rt)",
    "head_note": "head active in BOTH arms -> A/B clean; decode rerun jobs 308/310"
   },
@@ -4001,11 +4003,12 @@
    "engine": "nefon 0.4.1 HIP gfx1151",
    "thinking": null,
    "template": "stock",
-   "note": "stock: 16K 892 / 131K 919 / 262K 836 agg t/s (262K PASS). ARMED (--photon v3.hfp + photon-dsa): 910 / 2,331 / 2,995 \u2014 +154%/+258% at long ctx. OPPOSITE of Strata/V100: PHOTON DSA is a big prefill WIN on RDNA3.5 iGPU UMA (30GB model + 262K KV in 32GB). R9700/gfx1201 blocked by upstream bit-cast bug (mcg_codebook.cuh). Lease 32",
+   "note": "stock: 16K 892 / 131K 919 / 262K 836 agg t/s (262K PASS). ARMED (--photon v3.hfp + photon-dsa): 910 / 2,331 / 2,995 \u2014 +154%/+258% at long ctx. OPPOSITE of Strata/V100: PHOTON DSA is a big prefill WIN on RDNA3.5 iGPU UMA (30GB model + 262K KV in 32GB). R9700/gfx1201 blocked by upstream bit-cast bug (mcg_codebook.cuh). Lease 32 | decode leg (lease 39, client): 51.0 t/s best-of-2 @short, 37.2 @8K streamed",
    "end_time": "2026-12-14T11:20:00Z",
    "category": "35B-A3B-moe",
    "head": "MTP on",
-   "head_note": "nefon 0.4.1 --mtp; decode leg absent -> rerun pending (probe patched)"
+   "head_note": "nefon 0.4.1 --mtp; decode leg absent -> rerun pending (probe patched)",
+   "decode_tps": 37.2
   },
   {
    "name": "Inkling-2-Mini PHOTON bundle Shino Engine (V100)",
@@ -4028,10 +4031,11 @@
    "engine": "strata q4_lite sm_70-exp @217f15d",
    "thinking": null,
    "template": "stock",
-   "note": "A/B arm vs stock row: prefill 12K 1,338 / 131K 1,622 (-13.4%) / 262K 1,246 t/s (-25.4%); 2x72K multilane 87.4s vs 75.5s; peak VRAM 28.3 vs 23 GB; /health photon.enabled verified. VERDICT: loses speed on Volta, value = KV footprint. Job 225",
+   "note": "A/B arm vs stock row: prefill 12K 1,338 / 131K 1,622 (-13.4%) / 262K 1,246 t/s (-25.4%); 2x72K multilane 87.4s vs 75.5s; peak VRAM 28.3 vs 23 GB; /health photon.enabled verified. VERDICT: loses speed on Volta, value = KV footprint. Job 225 | decode STREAMCTX 111.2 @2K = \u22127.5% vs stock (job 310)",
    "end_time": "2026-12-14T09:30:00Z",
    "head": "MTP --spec 3 (mtp-rt)",
-   "head_note": "decode rerun job 310"
+   "head_note": "decode rerun job 310",
+   "decode_tps": 111.2
   },
   {
    "name": "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)",
@@ -4041,10 +4045,11 @@
    "engine": "nefon 0.4.1 HIP gfx1151 + photon-dsa",
    "thinking": null,
    "template": "stock",
-   "note": "A/B arm vs stock row: agg 16K 910 / 131K 2,331 (+154%) / 262K 2,995 t/s (+258%); [PHOTON] HFP5 v3 load line verified in server log; 30GB EXL3 + 262K KV in UMA. Jobd lease 32",
+   "note": "A/B arm vs stock row: agg 16K 910 / 131K 2,331 (+154%) / 262K 2,995 t/s (+258%); [PHOTON] HFP5 v3 load line verified in server log; 30GB EXL3 + 262K KV in UMA. Jobd lease 32 | decode STREAMCTX 40.0 @8K = +7.5% vs stock 37.2 (lease 39)",
    "end_time": "2026-12-14T11:20:00Z",
    "head": "MTP on",
-   "head_note": "decode rerun pending"
+   "head_note": "decode rerun pending",
+   "decode_tps": 40.0
   },
   {
    "name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
@@ -4073,11 +4078,11 @@
    "engine": "qwen4_fast d0e0fcf (sm_86 build, serve.py + engine_iq nvcc 12.8)",
    "thinking": null,
    "template": "stock",
-   "note": "ENGINE-REPORTED prefill ~5,250 t/s @124K/249K nospec+hybrid (vs llama.cpp Strata V100 1,873 @131K \u2014 2.8x on a 12 GB card); 262K PASS int4 KV; multilane 2x72K wall 27.8-28.0s (vs Strata V100 stock 75.5s = 2.7x); SPEED 2,428-3,174 t/s engine-accounted (tg metric includes spec/graph batching \u2014 e2e client decode 12.5-22.5 plain, 1.3-12.5 hybrid; do NOT quote 2,400 as decode). V100/sm_70 impossible: m16n8k32 INT8 MMA Turing+ (2,628 ptxas errors). Jobs 270/271 | decode caveat: 12.5 = client e2e single-stream nospec; engine tg-accounting inflated \u2014 see bench entry",
+   "note": "ENGINE-REPORTED prefill ~5,250 t/s @124K/249K nospec+hybrid (vs llama.cpp Strata V100 1,873 @131K \u2014 2.8x on a 12 GB card); 262K PASS int4 KV; multilane 2x72K wall 27.8-28.0s (vs Strata V100 stock 75.5s = 2.7x); SPEED 2,428-3,174 t/s engine-accounted (tg metric includes spec/graph batching \u2014 e2e client decode 12.5-22.5 plain, 1.3-12.5 hybrid; do NOT quote 2,400 as decode). V100/sm_70 impossible: m16n8k32 INT8 MMA Turing+ (2,628 ptxas errors). Jobs 270/271 | decode caveat: 12.5 = client e2e single-stream nospec; engine tg-accounting inflated \u2014 see bench entry | DECODE FIXED job 321: client 175/46.7/5.0/2.5 t/s @2K/12K/131K/262K; engine 82,703 t/s counter = thinking-budget prefill artifact",
    "end_time": "2026-12-14T22:25:00Z",
-   "decode_tps": 46.7,
+   "decode_tps": 175.0,
    "head": "nospec (hybrid arm: DFlash2+SamLookup)",
-   "head_note": "decode 46.7 = nospec client STREAMCTX @12K (job 270); hybrid client 12.5; usage-counter inflation documented"
+   "head_note": "nospec decode 175 t/s @2K ctx (client) collapsing to 5.0 @131K = host-RAM expert streaming; usage-counter SPEED leg falsified (prefills phase2)"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
