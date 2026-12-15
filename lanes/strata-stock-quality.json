@@ -1,0 +1,22 @@
+{
+ "name": "strata-stock-quality",
+ "display": "Qwen4 GSQ IQ3_XXS Strata stock quality (V100)",
+ "alias": "local/strata-stock-q4lite-v100",
+ "bin": "/home/caimlas/llm-benchmarks/scripts/shim_strata_serve.sh",
+ "lib": "/ssd/builds/photon/strata-pr/engine/build-v100",
+ "cva": 0,
+ "model": "/home/caimlas/llm-benchmarks/lanes/strata-photon-stock.json",
+ "ctx": 65536,
+ "extra": [
+  "--strata-lane",
+  "/home/caimlas/llm-benchmarks/lanes/strata-photon-stock.json",
+  "--reasoning",
+  "off"
+ ],
+ "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
+ "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
+ "sim_cva": 1,
+ "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf",
+ "port": 18148,
+ "sim_port": 18148
+}
