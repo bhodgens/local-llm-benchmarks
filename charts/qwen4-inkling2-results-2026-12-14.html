@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Qwen4 &amp; Inkling-2-Mini — Full Benchmark Results (incl. PHOTON) — 2026-12-14</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --tx:#c9d1d9; --dim:#8b949e;
+          --hi:#58a6ff; --good:#3fb950; --bad:#f85149; --warn:#d29922; --ph:#bc8cff; }
+  * { box-sizing:border-box; }
+  body { background:var(--bg); color:var(--tx); font:13px/1.45 -apple-system,'Segoe UI',Roboto,sans-serif; margin:24px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  h2 { font-size:15px; margin:28px 0 8px; color:var(--hi); border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .sub { color:var(--dim); font-size:12px; margin-bottom:18px; }
+  table { border-collapse:collapse; width:100%; background:var(--panel); margin-bottom:10px; }
+  th,td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+  th { background:#1c2128; font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--dim); position:sticky; top:0; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .win { color:var(--good); font-weight:600; }
+  .loss { color:var(--bad); }
+  .warn { color:var(--warn); }
+  .ph { color:var(--ph); font-weight:600; }
+  .dim { color:var(--dim); }
+  .rowname { font-weight:600; }
+  .tag { display:inline-block; border:1px solid var(--line); border-radius:10px; padding:0 7px; font-size:10.5px; color:var(--dim); margin-left:4px; }
+  .note { font-size:11.5px; color:var(--dim); max-width:520px; }
+  .legend { font-size:11.5px; color:var(--dim); margin:6px 0 0; }
+  .legend b { color:var(--tx); }
+  details { margin:8px 0 20px; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:8px 12px; }
+  summary { cursor:pointer; color:var(--hi); font-size:12.5px; }
+  td small { color:var(--dim); }
+</style>
+</head>
+<body>
+
+<h1>Qwen4-35B-A3B &amp; Inkling-2-Mini — complete results incl. PHOTON arms</h1>
+<div class="sub">Fleet: socrates V100 32GB · socrates RTX 3060 12GB · borg R9700 34GB (gfx1201) · borg 8060S iGPU 32GB UMA (gfx1151)<br>
+Protocols: LCB = LocalCodeBench easy-75 pass@1 · tau2 = airline 15-task seed 42 conc 2, user-sim LFM2.5-8B-CRW — <b>valid-avg</b> = harness table (excludes empty_response sims), <b>all-15</b> counts empties as 0 · prefill = pp512 via llama-bench unless labelled engine-reported · all leases via jobd broker · 2026-12-14</div>
+
+<h2>1 · Qwen4-35B-A3B — llama.cpp-compatible packs</h2>
+<table>
+<tr><th>Row</th><th>Engine / pack</th><th>GPU</th><th>Decode t/s</th><th>Prefill t/s (pp512)</th><th>LCB pass@1</th><th>tau2 valid</th><th>tau2 all-15</th><th>Empties</th><th>Notes</th></tr>
+<tr>
+  <td class="rowname">Qwen4 base UD-Q4_K_M</td><td>llama.cpp 8b8de44c2 (sm_70)</td><td>V100</td>
+  <td class="n">42.7</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">0.2222</td><td class="n win">0.1333</td><td class="n">6/15</td>
+  <td class="note">reference serving row; wall 975 s</td></tr>
+<tr>
+  <td class="rowname">Qwen4 UD-IQ4_XS Betelgeuse</td><td>b13171 + Betelgeuse v0.10.0</td><td>3060</td>
+  <td class="n">9.5 plain / <span class="win">41.4 DFlash2</span></td><td class="n dim">—</td><td class="n win">0.7867</td><td class="n warn" colspan="2">0.400 — 50-task set, non-comparable protocol</td><td class="n">—</td>
+  <td class="note">fleet-best LCB. BasinKV/512K flagship path refused V100/3060 upstream; FAST profile only</td></tr>
+<tr>
+  <td class="rowname">Qwen4 UD-IQ4_XS Strata</td><td>Strata 0.2.27 HIP (rx9070)</td><td>R9700</td>
+  <td class="n win">99.8</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">0.400</td><td class="n win">0.400</td><td class="n">3/15</td>
+  <td class="note">thinking OFF via engine config; 3× the V100 llama.cpp tau2. Wall 460 s (fastest agentic run)</td></tr>
+<tr>
+  <td class="rowname">Swift-Qwen4 Q4_K_M</td><td>b13171, --n-cpu-moe 32</td><td>V100</td>
+  <td class="n">34.9</td><td class="n loss">14.2</td><td class="n">0.7733</td><td class="n loss">0.0909</td><td class="n loss">0.0667</td><td class="n loss">4/15</td>
+  <td class="note">thinking-off specialist: LCB strong, <b>tau2 collapses</b> — not usable for tool work. pp512 low = forced CPU experts (real serving cfg). Jobs 137/206/276</td></tr>
+<tr>
+  <td class="rowname">LuceQwen4-Fast UD-Q4_K_XL</td><td>b13171, auto-fit (no forced cpu-moe)</td><td>V100</td>
+  <td class="n">35.9 plain / <span class="win">68.1 DFlash</span></td><td class="n win">342.1</td><td class="n dim">—</td><td class="n win">0.4167</td><td class="n win">0.3333</td><td class="n">3/15</td>
+  <td class="note"><b>agentic Qwen4 of this fleet.</b> 15/15 sims completed; 13,020 completion tokens / 169 msgs vs Swift 103K-msg token-sum reversal — Luce finishes tasks, Swift spins empties. Wall 805 s. Jobs 260/277</td></tr>
+<tr>
+  <td class="rowname">Apprentice-19B-A3B</td><td>b13171 + DFlash spec</td><td>V100</td>
+  <td class="n">32.1</td><td class="n loss">11.5</td><td class="n">0.6533</td><td class="n">0.500</td><td class="n">0.333</td><td class="n">5/15</td>
+  <td class="note">smaller 19B-A3B sibling; best valid-avg in set. pp512 = cpu-moe passthrough. Jobs 138/274</td></tr>
+<tr>
+  <td class="rowname">Paiton-Qwen4 W4A8</td><td>Paiton plugin + vLLM 0.29 (rootful)</td><td>R9700</td>
+  <td class="n win">173.6</td><td class="n dim">vendor claim 9,000 (unverified)</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+  <td class="note">fleet decode king. rootless podman = KFD ESRCH (ROCm#3144), needs rootful</td></tr>
+<tr>
+  <td class="rowname">qwen4_fast IQ3_XXS native</td><td>chenwainuo qwen4_fast sm_86, --kv int4</td><td>3060</td>
+  <td class="n">12.5–22.5 <small>client e2e, nospec</small></td><td class="n win">≈5,250 <small>engine rpt @124K–249K</small></td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+  <td class="note"><b>262K PASS on 12 GB</b>; 2×72K multilane wall 27.8 s (V100 Strata: 75.5 s). Engine tg counters 2,400–3,100 = spec-graph accounting, not plain decode. Hybrid adds nothing multistream (28.0 s). <span class="loss">V100/sm_70 impossible: m16n8k32 INT8 MMA = Turing+, 2,628 ptxas errors.</span> Jobs 270/271</td></tr>
+</table>
+
+<h2>2 · Qwen4 PHOTON A/B — Strata V100 &nbsp;vs&nbsp; nefon borg iGPU</h2>
+<table>
+<tr><th>Arm</th><th>Engine / host</th><th>12–16K ctx</th><th>131K ctx</th><th>262K ctx</th><th>2×72K multilane wall</th><th>VRAM</th><th>Verdict</th></tr>
+<tr>
+  <td class="rowname">Strata stock <span class="tag">job 223</span></td><td>Strata PR#9651 q4_lite sm_70-exp + GSQ IQ3_XXS · V100</td>
+  <td class="n">1,344 <small>11,767 tok / 8.8 s</small></td><td class="n">1,873 <small>124,249 / 66.3 s</small></td><td class="n">1,671 <small>248,928 / 149.0 s — 262K PASS</small></td><td class="n">75.5 s</td><td class="n">≈23 GB</td>
+  <td class="note">262K on a 32 GB Volta card via q4_lite tiering</td></tr>
+<tr>
+  <td class="rowname ph">Strata PHOTON-armed (v3+DSA) <span class="tag">job 225</span></td><td>+ photon_qwen4_adapter_v3.hfp (HFP5 verified) --prefill-profile photon-dsa · V100</td>
+  <td class="n">1,338 <span class="dim">(parity)</span></td><td class="n loss">1,622 (−13.4%)</td><td class="n loss">1,246 (−25.4%)</td><td class="n loss">87.4 s (−13.6%)</td><td class="n loss">≈28.3 GB</td>
+  <td class="note"><span class="loss">PHOTON loses on Volta</span> — slower prefill AND higher peak VRAM. No win at any measured axis</td></tr>
+<tr>
+  <td class="rowname">nefon stock <span class="tag">lease 32</span></td><td>nefon-serve 0.4.1 HIP gfx1151 + Qwen4 EXL3 4bpw (30 GB) · borg 8060S</td>
+  <td class="n">≈892 <small>16.5 s wall @16K</small></td><td class="n">919 <small>128.4 s @131K</small></td><td class="n">836 <small>282.1 s @262K — 262K PASS in UMA</small></td><td class="n dim">—</td>
+  <td class="n">30 GB model + 262K KV entirely in 32 GB iGPU arena</td>
+  <td class="note">QSA KV pool 5.5 GB = 505K tokens Mode-A</td></tr>
+<tr>
+  <td class="rowname ph">nefon PHOTON-armed (v3+DSA) <span class="tag">lease 32</span></td><td>+ adapter, --prefill-profile dsa · borg 8060S iGPU</td>
+  <td class="n">910 <span class="dim">(parity)</span></td><td class="n win">2,331 (+154%)</td><td class="n win">2,995 (+258%)</td><td class="n dim">—</td><td class="n">same UMA footprint</td>
+  <td class="note"><span class="win">Biggest PHOTON win of the set.</span> Armed log verified <code>[PHOTON] Loaded Post-L2 v3 (HFP5) C=8 adapter</code>. R9700/gfx1201 port blocked: upstream WMMA bit-cast bug (12 errors, 1 file)</td></tr>
+</table>
+<details><summary>Cross-engine PHOTON reading (click)</summary>
+PHOTON's sign flips by engine/arch: <b>−25%</b> (Strata/Volta CUDA) → <b>+258%</b> (nefon/RDNA3.5 UMA). Any PHOTON claim must be measured per-engine. Adapter effect at equal ctx is about <b>KV footprint & lane headroom</b>, not raw single-stream tok/s — on V100 we even observed <i>higher</i> peak VRAM armed (28.3 vs 23 GB). Decode tok/s was not improved by PHOTON anywhere measured.</details>
+
+<h2>3 · Inkling-2-Mini — all packs &amp; engines</h2>
+<table>
+<tr><th>Row</th><th>Engine / quant</th><th>GPU</th><th>Decode t/s</th><th>Prefill t/s</th><th>LCB pass@1</th><th>tau2 (15-task)</th><th>Empties</th><th>Notes</th></tr>
+<tr><td class="rowname">Q8_0 [intake]</td><td>llama.cpp upstream</td><td>V100</td><td class="n">30.8</td><td class="n dim">—</td><td class="n win">75.0%</td><td class="n loss">0.0667</td><td class="n dim">—</td><td class="note">intake 2026-11-21; LCB-strong / agentic-weak signature</td></tr>
+<tr><td class="rowname">IQ4_NL [intake]</td><td>llama.cpp upstream</td><td>V100</td><td class="n">33.8</td><td class="n dim">—</td><td class="n">73.3%</td><td class="n loss">0.1333</td><td class="n dim">—</td><td class="note">—</td></tr>
+<tr><td class="rowname">Q8 (no-reasoning)</td><td>llama.cpp, thinking off</td><td>V100</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="note">intake config row, legs not run</td></tr>
+<tr><td class="rowname">Q8 NInfer</td><td>NInfer 0.19.0</td><td>V100</td><td class="n win">84.4</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">N/A (harness gap)</td><td class="n dim">—</td><td class="note">2.7× llama.cpp decode on same card; tool-API gap blocked tau2</td></tr>
+<tr><td class="rowname">IQ4_NL Lucebox</td><td>llama.cpp-HIP</td><td>R9700</td><td class="n">77.9</td><td class="n">3,214 (pp512)</td><td class="n">0.7067 <small>cliff anchor</small></td><td class="n">0.2667</td><td class="n loss">9/15</td><td class="note">best Inkling tau2 of non-PHOTON rows; heavy empty-collapse</td></tr>
+<tr><td class="rowname">IQ4_NL llama.cpp-HIP</td><td>llama.cpp-HIP (own build)</td><td>R9700</td><td class="n">50.3</td><td class="n">3,214 (pp512)</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="note">Lucebox engine 1.55× faster decode same quant</td></tr>
+<tr><td class="rowname">Q4_0 ZINC</td><td>ZINC 0.2.0</td><td>R9700</td><td class="n">80.9</td><td class="n dim">—</td><td class="n dim">—</td><td class="n loss">0.0667</td><td class="n">4/15</td><td class="note">ZINC drops tools param → tau2 invalid-ish; engine gap logged</td></tr>
+<tr><td class="rowname">UD-IQ1_M cliff</td><td>b13171</td><td>3060</td><td class="n">51.3</td><td class="n dim">—</td><td class="n">0.680 <small>96.2% retention</small></td><td class="n dim">—</td><td class="n dim">—</td><td class="note">1-bit tier holds up vs 0.7067 anchor</td></tr>
+<tr><td class="rowname">UD-IQ2_XXS cliff</td><td>b13171</td><td>3060</td><td class="n">49.9</td><td class="n dim">—</td><td class="n loss">0.600 <small>84.9% retention</small></td><td class="n dim">—</td><td class="n dim">—</td><td class="note"><b>non-monotonic vs IQ1_M</b> — UD expert-bit mixing anomaly</td></tr>
+<tr>
+  <td class="rowname ph">Inkling PHOTON bundle + Shino <span class="tag">job 238</span></td>
+  <td>Shino photon-core (llama-pinned 527b6712 sm_70) + Kiyo1130 17.64 GB bundle (SHA-verified)</td><td>V100</td>
+  <td class="n">52.5–53.9 <small>@16K→262K</small></td>
+  <td class="n win">13,300 @16K · 45,200 @131K · 55,600 @262K <small>engine rpt — 241,544 tok / 4.35 s</small></td>
+  <td class="n dim">—</td><td class="n dim">not run</td><td class="n dim">—</td>
+  <td class="note"><b>HierGen ≠ PHOTON-KV:</b> learned prompt-distillation prefix (n_ctx 256/1792 = internal session windows, full 241K prompt ingested per engine token counters). 24–33× any dense prefill here, <span class="warn">quality legs not run — fast-but-unproven</span></td></tr>
+</table>
+
+<h2>4 · Same-card reference ladder (Qwen4 prefill t/s, 131K-class)</h2>
+<table>
+<tr><th>Engine / arm</th><th>GPU</th><th>Prefill @131K</th><th>Relative</th></tr>
+<tr><td>qwen4_fast native nospec</td><td>3060 12 GB</td><td class="n win">≈5,250 (124K arm)</td><td class="n">2.8× V100 Strata on ⅓ the VRAM</td></tr>
+<tr><td>nefon PHOTON-armed DSA</td><td>8060S iGPU</td><td class="n win">2,331</td><td class="n">+154% vs its own stock</td></tr>
+<tr><td>Strata stock</td><td>V100 32 GB</td><td class="n">1,873</td><td class="n">baseline</td></tr>
+<tr><td>Strata PHOTON-armed</td><td>V100</td><td class="n loss">1,622</td><td class="n loss">−13.4%</td></tr>
+<tr><td>Inkling IQ4_NL pp512 (dense)</td><td>R9700</td><td class="n dim">3,214 (512-tok regime — different scale)</td><td class="n dim">—</td></tr>
+<tr><td>LuceQwen4 pp512 / Swift pp512</td><td>V100</td><td class="n">342 / 14</td><td class="n dim">pp512 regime; Swift forced CPU experts</td></tr>
+</table>
+<div class="legend">
+<b>Reading the numbers:</b> decode t/s = sustained single-stream serving. Prefill pp512 = llama-bench (b13171) canonical; PHOTON/shino rows are engine-reported long-context token rates — not pp512-equivalent, shown in their own tables. tau2 valid = harness Average Reward (excludes empties); all-15 counts empties as zero. Engine-accounted "tg" counters on speculative engines (qwen4_fast 2,400–3,100) include draft-graph batching — client e2e is the honest decode figure.
+</div>
+<div class="legend">Raw data: bench_results.json ([prefill] entries + q4f arms), results/progress.json rows (report_row cross-links), jobd logs 223/225/238/260/270/271/274/276/277 + lease-32 probes. Repo: local-llm-benchmarks @ 6e059df.</div>
+
+</body>
+</html>
