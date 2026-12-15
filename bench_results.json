@@ -1131,8 +1131,12 @@
   },
   "gpu": "V100",
   "decode_tps": 45.86,
-  "timestamp": "2026-12-14T23:05:00+00:00",
-  "entry_name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)"
+  "timestamp": "2026-12-15T07:40:00+00:00",
+  "entry_name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
+  "lcb": {
+   "full": 0.7333,
+   "empties": "0/75"
+  }
  },
  "Apprentice-19B-A3B.gguf [prefill]": {
   "prefill": {
@@ -1222,5 +1226,15 @@
   "decode_tps": 40.0,
   "entry_name": "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)",
   "timestamp": "2026-12-15T06:55:00+00:00"
+ },
+ "qwen4_iq.q4iq [q4f-hybrid-speed]": {
+  "prefill": {
+   "pp512": null,
+   "note": "job 329 hybrid @2K-only: SPEED usage 86,223 t/s ABSURD (512 tok in 0.01s wall = accept-batch counting; rejected). STREAMCTX client decode 47.6 t/s @2K (vs nospec 175). MULTILANE 2x72K 27.2s (parity vs nospec 27.8/28.0)."
+  },
+  "gpu": "3060",
+  "decode_tps": 47.6,
+  "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
+  "timestamp": "2026-12-15T07:40:00+00:00"
  }
 }

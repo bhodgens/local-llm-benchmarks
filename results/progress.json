@@ -3445,14 +3445,9 @@
    },
    "tau2": {
     "reward": 0.1333,
-    "task_pass_rate": null,
-    "empty_message_retries": 0,
-    "wall_time_s": 975.1,
-    "exit_code": 0,
-    "scored_mean_all15": 0.1333,
-    "harness_stdout_average": 0.2222,
-    "empty_response_terminations": 6,
-    "user_sim": "LFM2.5-8B-A1B-Clean-RealWorld-v2 Q4_K_M on 3060"
+    "all15": 0.1333,
+    "empties": 0,
+    "note": "REDO job 320 clean protocol: 2/15 pass, 0 empties, wall 2451s; LCB leg failed (pre-fix alias), rerun job 327"
    },
    "status": "completed",
    "end_time": "2026-12-04T23:36:47.257593+00:00",
@@ -3516,7 +3511,9 @@
    "head": "plain (redo; original 42.7 was UNKNOWN-head)",
    "head_note": "b13171 lineage: Dec-4 run, no server-args recorded; rerun in flight",
    "pp512": 15.81,
-   "note": " | REDO job 320: plain serving decode 34.0 (run1; run0 3.6 cold), pp512 15.8 (job 306). LCB+tau2 legs 322/327/running. Dec-4 42.7 row superseded \u2014 head unrecordable."
+   "note": " | REDO job 320: plain serving decode 34.0 (run1; run0 3.6 cold), pp512 15.8 (job 306). LCB+tau2 legs 322/327/running. Dec-4 42.7 row superseded (redo: decode 34.0 plain, tau2 0.1333/0 empty) \u2014 head unrecordable.",
+   "tau2_all15_avg": 0.1333,
+   "tau2_empties": 0
   },
   {
    "name": "Qwen4-35B-A3B UD-IQ4_XS (R9700)",
@@ -4064,11 +4061,14 @@
     "reward": 0.4167,
     "wall_time_s": 805
    },
-   "note": "concise-reasoning Qwen4 (Lucebox). tau2 valid 0.4167 / all-15 0.3333 / 3 empties vs Swift 0.0909 (collapse) and base 0.200, same protocol. Speed run1 35.9 t/s (run0 6.9 cold). 13,020 completion tokens / 169 msgs \u2014 stays terse and functional. Maker claim 2.62x wall (-50.6% tokens, +18% decode) was vs base on R9700 luce_server, not directly comparable. Job 260 | pp512 342 (auto-fit, no forced cpu-moe; not comparable to Swift pp512 14 which forces 32 CPU experts) | job 277",
+   "note": "concise-reasoning Qwen4 (Lucebox). tau2 valid 0.4167 / all-15 0.3333 / 3 empties vs Swift 0.0909 (collapse) and base 0.200, same protocol. Speed run1 35.9 t/s (run0 6.9 cold). 13,020 completion tokens / 169 msgs \u2014 stays terse and functional. Maker claim 2.62x wall (-50.6% tokens, +18% decode) was vs base on R9700 luce_server, not directly comparable. Job 260 | pp512 342 (auto-fit, no forced cpu-moe; not comparable to Swift pp512 14 which forces 32 CPU experts) | job 277 | LCB 0.7333 (0/75 empty, job 322) \u2014 below Betelgeuse 0.7867/Swift 0.7733 but ONLY usable agentic Qwen4 (tau2 0.4167)",
    "end_time": "2026-12-14T22:10:00Z",
    "pp512": 342.05,
    "head": "plain",
-   "head_note": "decode 35.9 = plain; DFlash2 arm 68.1 recorded separately in notes"
+   "head_note": "decode 35.9 = plain; DFlash2 arm 68.1 recorded separately in notes",
+   "lcb": {
+    "full": 0.7333
+   }
   },
   {
    "name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
@@ -4078,7 +4078,7 @@
    "engine": "qwen4_fast d0e0fcf (sm_86 build, serve.py + engine_iq nvcc 12.8)",
    "thinking": null,
    "template": "stock",
-   "note": "ENGINE-REPORTED prefill ~5,250 t/s @124K/249K nospec+hybrid (vs llama.cpp Strata V100 1,873 @131K \u2014 2.8x on a 12 GB card); 262K PASS int4 KV; multilane 2x72K wall 27.8-28.0s (vs Strata V100 stock 75.5s = 2.7x); SPEED 2,428-3,174 t/s engine-accounted (tg metric includes spec/graph batching \u2014 e2e client decode 12.5-22.5 plain, 1.3-12.5 hybrid; do NOT quote 2,400 as decode). V100/sm_70 impossible: m16n8k32 INT8 MMA Turing+ (2,628 ptxas errors). Jobs 270/271 | decode caveat: 12.5 = client e2e single-stream nospec; engine tg-accounting inflated \u2014 see bench entry | DECODE FIXED job 321: client 175/46.7/5.0/2.5 t/s @2K/12K/131K/262K; engine 82,703 t/s counter = thinking-budget prefill artifact",
+   "note": "ENGINE-REPORTED prefill ~5,250 t/s @124K/249K nospec+hybrid (vs llama.cpp Strata V100 1,873 @131K \u2014 2.8x on a 12 GB card); 262K PASS int4 KV; multilane 2x72K wall 27.8-28.0s (vs Strata V100 stock 75.5s = 2.7x); SPEED 2,428-3,174 t/s engine-accounted (tg metric includes spec/graph batching \u2014 e2e client decode 12.5-22.5 plain, 1.3-12.5 hybrid; do NOT quote 2,400 as decode). V100/sm_70 impossible: m16n8k32 INT8 MMA Turing+ (2,628 ptxas errors). Jobs 270/271 | decode caveat: 12.5 = client e2e single-stream nospec; engine tg-accounting inflated \u2014 see bench entry | DECODE FIXED job 321: client 175/46.7/5.0/2.5 t/s @2K/12K/131K/262K; engine 82,703 t/s counter = thinking-budget prefill artifact | hybrid decode 47.6 @2K (< nospec 175 \u2014 speculation HURTS e2e decode); SPEED usage 86,223 rejected as accept-batch artifact (job 329)",
    "end_time": "2026-12-14T22:25:00Z",
    "decode_tps": 175.0,
    "head": "nospec (hybrid arm: DFlash2+SamLookup)",
