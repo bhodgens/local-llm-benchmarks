@@ -4,7 +4,7 @@
  "alias": "local/minicpm5-15b-q4km-v100",
  "bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
  "lib": "/var/tmp/llms/rel-b13171/llama-b13171",
- "cva": 0,
+ "cva": "Tesla",
  "model": "/home/files/llms/minicpm5-15b/MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
  "ctx": 131072,
  "extra": [
@@ -27,7 +27,7 @@
  ],
  "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
  "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
- "sim_cva": 1,
+ "sim_cva": "RTX 3060",
  "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf",
  "port": 18210,
  "sim_port": 18610

@@ -29,8 +29,27 @@ LANE = CFG["name"]; DISPLAY = CFG["display"]
 def env_for(lib, cva):
     e = dict(os.environ)
     e["LD_LIBRARY_PATH"] = lib + ":" + e.get("LD_LIBRARY_PATH", "")
-    e["CUDA_VISIBLE_DEVICES"] = str(cva)
+    e["CUDA_VISIBLE_DEVICES"] = str(resolve_cva(cva))
     return e
+
+def resolve_cva(v):
+    """Reboots shuffle CUDA indices (2026-12-16 boot added a 3090 at 0: V100 0->1,
+    3060 1->2). Accept a name substring ('Tesla', 'RTX 3060') and resolve live;
+    integers pass through unchanged for old lanes."""
+    s = str(v)
+    if s.isdigit():
+        return s
+    try:
+        import subprocess as _sp
+        out = _sp.run(["nvidia-smi", "--query-gpu=index,name", "--format=csv,noheader"],
+                      capture_output=True, text=True, timeout=20).stdout
+        for line in out.splitlines():
+            idx, _, name = line.partition(", ")
+            if s.lower() in name.lower():
+                return idx.strip()
+    except Exception:
+        pass
+    raise SystemExit(f"no GPU matches name pattern '{s}'")
 
 srv = None; sim = None
 

@@ -1,7 +1,7 @@
 {
  "model": "/home/files/llms/inkling2-mini/Inkling-2-Mini-UD-IQ2_XXS.gguf",
  "lib": "/var/tmp/llms/rel-b13171/llama-b13171",
- "cva": 1,
+ "cva": "RTX 3060",
  "ctx": 65536,
  "port": 18144,
  "sim_port": 18144,

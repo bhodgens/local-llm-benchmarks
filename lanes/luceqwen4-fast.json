@@ -4,7 +4,7 @@
  "alias": "local/luceqwen4-fast-q4kxl-v100",
  "bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
  "lib": "/var/tmp/llms/rel-b13171/llama-b13171",
- "cva": 0,
+ "cva": "Tesla",
  "model": "/ssd/llms/luceqwen4-fast/UD-Q4_K_XL/LuceQwen4-35B-Fast-UD-Q4_K_XL-00001-of-00002.gguf",
  "ctx": 65536,
  "extra": [
@@ -31,7 +31,7 @@
  ],
  "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
  "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
- "sim_cva": 1,
+ "sim_cva": "RTX 3060",
  "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf",
  "port": 18231,
  "sim_port": 18631

@@ -6,6 +6,7 @@
 # executes only the first token (silent exit-0 no-op, jobs 299-301 evidence).
 set -e
 N="${1:-stock}"
+source /home/caimlas/llm-benchmarks/scripts/gpu_index.sh
 CFG=/home/caimlas/llm-benchmarks/lanes/strata-photon-$N.json
 # armed leg: wait for the .hfp adapter download to finish (jobd has no file gate)
 if [ "$N" = "armed" ]; then
@@ -14,6 +15,8 @@ if [ "$N" = "armed" ]; then
   sleep 5
 fi
 PORT=$(python3 -c "import json;print(json.load(open('$CFG'))['port'])")
+# post-2026-12-16-reboot: 3090@0,V100@1,3060@2 -> pin V100 by NAME
+export CUDA_VISIBLE_DEVICES=$(gpu_index Tesla)
 export PHOTON_ENGINE="python3 -m serve.server"
 export PHOTON_ARGS="$(python3 -c "import json;print(json.dumps(['--engine','strata','--config','$CFG']))")"
 export PHOTON_PORT=$PORT

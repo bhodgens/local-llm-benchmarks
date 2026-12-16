@@ -4,7 +4,7 @@
  "alias": "local/swift-qwen4-35b-q4km-v100",
  "bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
  "lib": "/var/tmp/llms/rel-b13171/llama-b13171",
- "cva": 0,
+ "cva": "Tesla",
  "model": "/home/files/llms/swift-qwen4/Q4_K_M/Swift-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf",
  "ctx": 65536,
  "extra": [
@@ -31,7 +31,7 @@
  ],
  "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
  "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
- "sim_cva": 1,
+ "sim_cva": "RTX 3060",
  "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf",
  "port": 18224,
  "sim_port": 18624

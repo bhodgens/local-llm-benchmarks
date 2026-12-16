@@ -4,7 +4,7 @@
  "alias": "local/apprentice-19b-v100",
  "bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
  "lib": "/var/tmp/llms/rel-b13171/llama-b13171",
- "cva": 0,
+ "cva": "Tesla",
  "model": "/home/files/llms/apprentice/Apprentice-19B-A3B.gguf",
  "ctx": 65536,
  "extra": [
@@ -53,7 +53,7 @@
  ],
  "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
  "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
- "sim_cva": 1,
+ "sim_cva": "RTX 3060",
  "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf",
  "port": 18200,
  "sim_port": 18600

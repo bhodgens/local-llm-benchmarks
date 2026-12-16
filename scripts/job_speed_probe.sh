@@ -4,6 +4,7 @@
 # usage: job_speed_probe.sh <lane-name>   (see LANES map below)
 set -e
 N="${1:?lane name}"
+source /home/caimlas/llm-benchmarks/scripts/gpu_index.sh
 PP=/home/caimlas/llm-benchmarks/scripts/photon_probe.py
 S=/var/tmp/llms/rel-b13171/llama-b13171   # b13171 CUDA rel (sm_70+sm_86)
 case "$N" in
@@ -11,13 +12,13 @@ case "$N" in
     export PHOTON_ENGINE="$S/llama-server"
     export PHOTON_ARGS='["-m","/home/files/llms/swift-qwen4/Q4_K_M/Swift-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf","--n-cpu-moe","12","--fit","on","-c","65536","--cache-type-k","q8_0","--cache-type-v","q8_0","--parallel","1","--jinja","--chat-template-kwargs","{\"enable_thinking\": false}"]'
     export PHOTON_PORT=18120 PHOTON_CTXS=16384,62000 PHOTON_LOG=/tmp/speed_swift_engine.log
-    export LD_LIBRARY_PATH="$S"
+    export LD_LIBRARY_PATH="$S"; WANT_GPU="Tesla"
     ;;
   q4fast-3060)
     export PHOTON_ENGINE="python3 tools/serve.py"
     export PHOTON_ARGS='["--models-dir","/ssd/llms/qwen4-fast","--track","iq3_xxs","--iq-model","/ssd/llms/qwen4-fast/iq3_xxs/qwen4_iq.q4iq","--max-seq","262144"]'
     export PHOTON_PORT=18121 PHOTON_CTXS=16384,131072,262144 PHOTON_LOG=/tmp/speed_q4f_engine.log
-    export PHOTON_CWD=/ssd/builds/qwen4_fast
+    export PHOTON_CWD=/ssd/builds/qwen4_fast; WANT_GPU="RTX 3060"
     cd /ssd/builds/qwen4_fast
     ;;
   luce-v100)
@@ -28,5 +29,9 @@ case "$N" in
     ;;
   *) echo "unknown lane $N"; exit 1;;
 esac
-export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
+# resolve by NAME (post-reboot 2026-12-16: 3090@0, V100@1, 3060@2)
+IDX=$(gpu_index "${WANT_GPU:-Tesla}")
+[ -n "$IDX" ] || { echo "GPU match failed for '${WANT_GPU}'"; exit 1; }
+export CUDA_VISIBLE_DEVICES="$IDX"
+echo "[pin] want='${WANT_GPU}' -> CUDA_VISIBLE_DEVICES=$IDX"
 /home/caimlas/bench-venv/bin/python "$PP"

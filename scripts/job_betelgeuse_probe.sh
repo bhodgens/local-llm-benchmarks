@@ -3,6 +3,7 @@
 # Usage: job_betelgeuse_probe.sh <fast|plain>
 set -e
 N="${1:-fast}"
+source /home/caimlas/llm-benchmarks/scripts/gpu_index.sh
 BEL=$HOME/.local/opt/betelgeuse
 MODEL=/home/files/llms/qwen4-35b/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
 PLE=/home/files/llms/qwen4-35b/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf
@@ -17,4 +18,6 @@ export PHOTON_PORT=18147
 export PHOTON_CTXS=${2:-2048,16384,30720}
 export PHOTON_LOG=/tmp/bel_probe_$N.log
 export LD_LIBRARY_PATH=$BEL/lib:$LD_LIBRARY_PATH
+# bel-server is sm_86-only; pin the 3060 by NAME (post-reboot index shuffle)
+export CUDA_VISIBLE_DEVICES=$(gpu_index "RTX 3060")
 exec /home/caimlas/bench-venv/bin/python /home/caimlas/llm-benchmarks/scripts/photon_probe.py

@@ -1,7 +1,7 @@
 {
  "model": "/home/files/llms/qwen4-35b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
  "lib": "/var/tmp/llms/rel-b13171/llama-b13171",
- "cva": 0,
+ "cva": "Tesla",
  "ctx": 65536,
  "port": 18142,
  "sim_port": 18142,
