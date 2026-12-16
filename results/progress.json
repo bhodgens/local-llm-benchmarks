@@ -4238,6 +4238,39 @@
    "notes": "V100 impossible: bel-server prebuilt sm_86-only (job 344 no-kernel-image). Dec-14: plain 9.5 / DFlash2 41.4 agg. NVMe RE-LADDER 12-16 job 360 (3060, streamed): decode 31.7/30.7/22.9 @2K/16K/30K, pp 528/1381/1387 \u2014 honest streamed ~31.7 vs agg-claim 41.4 (regime inflation ~30%). 358 on 3090 with model on /home HDD = pp 21-83, STORAGE-bound not GPU (quarantined). Vendor 63.3->104.7 claim is DDR4-bandwidth-conditional: FAST profile forces n-cpu-moe 25 + CPU experts + PLE on host; socrates AM4 DDR4-1866 caps host stream ~30 GB/s. LCB 0.7867 superseded as fleet-best by Strata 0.9200 / q4f 0.8800 | report Prefill cell = 528 t/s @2K streamed pp rung (no pp512 llama-bench probe exists for bel-server; full ladder 528/1381/1387 in ctx_depth)",
    "prefill_pp512": null,
    "prompt_tps": 528
+  },
+  {
+   "name": "Qwen4-35B-A3B NVFP4 qwengine 2.1 (3090)",
+   "alias": "local/qwengine-qwen4-3090",
+   "quant": "NVFP4 experts + FP8 dense/PLE (44 GB safetensors; 16.88 GiB experts VRAM-resident)",
+   "size_gib": 19.5,
+   "gpu": "RTX 3090 24GB",
+   "host": "socrates",
+   "card": "socrates:0",
+   "engine": "qwengine (satellitedown) main@2026-12-16, sm_86 build, CUDA 13.4 private toolchain",
+   "head": "DFlash2 (auto, 0.40 GiB) \u2014 spec 55/55 & 84/185 acceptance in engine log; thinking ON (reasoning=104/128)",
+   "status": "benchmarked",
+   "date": "2026-12-16",
+   "end_time": "2026-12-16T21:35:00+00:00",
+   "decode_tps": 96.6,
+   "decode_ctx_depth": {
+    "2048": 105.4,
+    "16384": 96.6,
+    "62000": 95.2,
+    "131072": 99.6,
+    "cold-52K": 69.0,
+    "cold-96K": 67.6
+   },
+   "prefill_ctx_depth": {
+    "16384": 4991,
+    "62000": 6056,
+    "131072": 8043,
+    "cold-52K": 4874,
+    "cold-96K": 5316
+   },
+   "speed_leg": "engine-authoritative (request-done log lines: prompt/reused/ttft/prefill), streamed client cross-check; 262K step rejected at prompt 262145>max_ctx 262144 (off-by-one)",
+   "vram": "22.43 GiB @262K ctx k8v8 (fits!); 19.54 GiB at idle ctx 65536",
+   "notes": "Qwen4's first FULLY-RESIDENT 262K card (no expert streaming, no host KV) \u2014 decode holds 68-99 t/s at 131-262K vs q4f's 2.5-22.5 on 3060 (RAM-streamed). Cold prefill ~5K at 52-96K rungs, warm cached 8-9.8K (multi-branch prefix cache: reused=63,488 on 138K prompt = TTFT 17.2s not 26s). Engine log decode 289-680 t/s during thinking bursts = accept-batch artifact per house rule; client-streamed values authoritative. Vendor table match: pp4096 ~5.0K claim vs our 4991 @16K \u2014 honest. No PHOTON (verified zero hits). Quality legs via shim_qwengine_serve: dispatched"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

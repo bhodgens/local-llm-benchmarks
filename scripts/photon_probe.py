@@ -12,6 +12,7 @@ ARGS   = json.loads(os.environ["PHOTON_ARGS"])     # full argv after binary
 PORT   = int(os.environ.get("PHOTON_PORT", "18110"))
 CTXS   = [int(x) for x in os.environ.get("PHOTON_CTXS", "16384,140000,270000").split(",")]
 LOG    = os.environ.get("PHOTON_LOG", f"/tmp/photon_probe_{PORT}.log")
+MODELID = os.environ.get("PHOTON_MODELID", "x")   # qwengine 404s on unknown model ids
 HCLEAR = os.environ.get("PHOTON_HCLEAR", "")       # optional endpoint to wipe prefix cache
 CWD    = os.environ.get("PHOTON_CWD") or None     # server working dir
 
@@ -27,7 +28,8 @@ def main():
     import shlex
     argv = shlex.split(ENGINE)
     p = subprocess.Popen(argv + ARGS + ["--port", str(PORT), "--host", "127.0.0.1"],
-                         stdout=lf, stderr=subprocess.STDOUT, env=env, cwd=CWD)
+                         stdout=lf, stderr=subprocess.STDOUT, env=env, cwd=CWD,
+                         stdin=subprocess.DEVNULL)
     try:
         run(p)
     finally:
@@ -83,7 +85,7 @@ def run(p):
     # (Strata: 460 ctok, 72 visible chars; q4f: phase2_prefill) — disable thinking
     # where the server supports it and log real-answer wall time.
     for rep in range(2):
-        body = json.dumps({"model": "x", "temperature": 0.0, "max_tokens": 512,
+        body = json.dumps({"model": MODELID, "temperature": 0.0, "max_tokens": 512,
                            "chat_template_kwargs": {"enable_thinking": False},
                            "messages": [{"role": "user",
                                          "content": "Write a haiku about GPUs. Be concise."}]}).encode()
@@ -107,8 +109,9 @@ def run(p):
             try: ur.urlopen(f"http://127.0.0.1:{PORT}/{HCLEAR}", timeout=10).read()
             except Exception: pass
         # single streaming request: t(first piece) = prefill, rest = decode
-        sbody = json.dumps({"model": "x", "messages": [{"role": "user", "content": prompt}],
-                            "max_tokens": 128, "temperature": 0.0, "stream": True}).encode()
+        sbody = json.dumps({"model": MODELID, "messages": [{"role": "user", "content": prompt}],
+                            "max_tokens": 128, "temperature": 0.0, "stream": True,
+                            "stream_options": {"include_usage": True}}).encode()
         sreq = ur.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", sbody,
                           {"Content-Type": "application/json"})
         t2 = time.time(); f2 = None; ntok = 0; pre = 0
@@ -117,13 +120,20 @@ def run(p):
                 for line in rr:
                     if not line.startswith(b"data:"): continue
                     now = time.time()
-                    if f2 is None: f2 = now - t2
-                    ntok += 1
-                    if b"usage" in line:
-                        try:
-                            pl = json.loads(line[5:].strip())
-                            pre = pl.get("usage", {}).get("prompt_tokens", pre)
-                        except Exception: pass
+                    # first TOKEN, not first SSE piece: some engines (qwengine)
+                    # emit an empty role-chunk at t~0 — that's not prefill done.
+                    try:
+                        dd = json.loads(line[5:].strip())
+                    except Exception:
+                        dd = {}
+                    if dd.get("usage"):
+                        pre = dd["usage"].get("prompt_tokens", pre)
+                    d = (dd.get("choices") or [{}])[0].get("delta") or {}
+                    piece = (d.get("content") or d.get("reasoning_content")
+                             or d.get("thinking") or "")
+                    if piece:
+                        if f2 is None: f2 = now - t2
+                        ntok += 1
         except Exception as e:
             print(f"PREFLOW ctx={ctx} FAILED {e}", flush=True)
             continue
@@ -162,7 +172,7 @@ def run(p):
     results = {}
     def one(i):
         prompt = make_prompt(int(CTXS[1] * 0.55)) if len(CTXS) > 1 else make_prompt(70000)
-        body = json.dumps({"model": "x", "messages": [{"role": "user", "content": prompt}],
+        body = json.dumps({"model": MODELID, "messages": [{"role": "user", "content": prompt}],
                            "max_tokens": 24, "temperature": 0.0}).encode()
         req = ur.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", body,
                          {"Content-Type": "application/json"})

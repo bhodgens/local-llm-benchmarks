@@ -1419,5 +1419,33 @@
   "date": "2026-12-16T08:20:00+00:00",
   "arm_proof": "health snapshot artifact",
   "card": "V100 (socrates:1)"
+ },
+ "qwengine-nvfp4-3090 [prefill]": {
+  "entry_name": "Qwen4-35B-A3B NVFP4 qwengine 2.1 (3090)",
+  "prefill": {
+   "pp512": null,
+   "ctx_depth": {
+    "16384": 4991,
+    "62000": 6056,
+    "131072": 8043,
+    "cold-52K": 4874,
+    "cold-96K": 5316
+   },
+   "regime": "engine request-log prompt/reused + streamed TTFT"
+  },
+  "decode_tps": 96.6,
+  "decode_ctx_depth": {
+   "2048": 105.4,
+   "16384": 96.6,
+   "62000": 95.2,
+   "131072": 99.6,
+   "cold-52K": 69.0,
+   "cold-96K": 67.6
+  },
+  "job": "manual lease 44",
+  "date": "2026-12-16T21:35:00+00:00",
+  "card": "RTX 3090 24GB",
+  "engine": "qwengine sm_86",
+  "head": "DFlash2 auto"
  }
 }

@@ -1,0 +1,17 @@
+{
+ "name": "qwengine-qwen4-nvfp4-3090",
+ "display": "Qwen4-35B-A3B NVFP4 qwengine 2.1 (3090)",
+ "alias": "local/qwengine-qwen4-3090",
+ "bin": "/home/caimlas/llm-benchmarks/scripts/shim_qwengine_serve.sh",
+ "lib": "",
+ "cva": "RTX 3090",
+ "model": "/ssd/llms/qwen4-nvfp4-abliterated/model-00001-of-00003.safetensors",
+ "ctx": 65536,
+ "extra": [],
+ "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
+ "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
+ "sim_cva": "Tesla",
+ "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf",
+ "port": 18162,
+ "sim_port": 18149
+}
