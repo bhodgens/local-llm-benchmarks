@@ -18,14 +18,16 @@ export PHOTON_PORT=18147
 export PHOTON_CTXS=${2:-2048,16384,30720}
 export PHOTON_LOG=/tmp/bel_probe_$N.log
 export LD_LIBRARY_PATH=$BEL/lib:$LD_LIBRARY_PATH
-# bel-server is sm_86-only; pin the 3060 by NAME (post-reboot index shuffle).
-# FAIL FAST if jobd leased a different card (override would collide with the
-# lease holder — 349 evidence: q4f held the 3060, bel-server OOM'd at load).
-WANT=$(gpu_index "RTX 3060")
+# bel-server prebuilt is sm_86-only (build-info; V100 = "no kernel image", job 344).
+# Accept whatever card jobd leased IF it's sm_86 class (3060 or 3090) and record the
+# real card; refuse a V100 lease (349-class silent-override OOM guard).
 GOT="${CUDA_VISIBLE_DEVICES:-}"
-if [ -n "$GOT" ] && [ "$GOT" != "$WANT" ]; then
-  echo "LEASE_MISMATCH: jobd gave idx $GOT but lane needs the 3060 (idx $WANT)" >&2
-  exit 1
-fi
-export CUDA_VISIBLE_DEVICES="$WANT"
+if [ -z "$GOT" ]; then GOT=$(gpu_index "RTX 3060"); fi
+CARD=$(nvidia-smi --query-gpu=name --format=csv,noheader -i "${GOT%%,*}" 2>/dev/null)
+case "$CARD" in
+  *"RTX 3060"*|*"RTX 3090"*) : ;;
+  *) echo "WRONG_CARD: lease idx $GOT = '$CARD', bel-server needs sm_86 (3060/3090)" >&2; exit 1 ;;
+esac
+export CUDA_VISIBLE_DEVICES="$GOT"
+echo "BEL_CARD=$CARD idx=$GOT"
 exec /home/caimlas/bench-venv/bin/python /home/caimlas/llm-benchmarks/scripts/photon_probe.py

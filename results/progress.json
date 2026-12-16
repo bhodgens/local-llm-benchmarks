@@ -3990,11 +3990,28 @@
    "thinking": null,
    "template": "stock",
    "note": "A/B prefill t/s @249K ctx: stock 1,671 vs armed 1,246 (-25%); @124K: 1,873 vs 1,622 (-13%); multilane 2x72K wall 75.5s vs 87.4s; 262K PASS both arms on ONE V100 (q4_lite+KV int8+CPU experts); PHOTON v3+DSA costs speed on sm_70, value = KV footprint. Jobs 223/225 | decode STREAMCTX 120.2 @2K (job 308) | decode STREAMCTX 111.2 @2K = \u22127.5% vs stock (job 310)",
-   "end_time": "2026-12-14T09:30:00Z",
+   "end_time": "2026-12-16T06:45:00+00:00",
    "decode_tps": 135.8,
    "head": "MTP --spec 3 (mtp-rt)",
    "head_note": "head active in BOTH arms -> A/B clean; decode rerun jobs 308/310",
-   "notes": " | 12-15 thinking-off regime (job 252): short decode 135.8, pp 1334@12K/1887@131K/1675@262K, decode-at-depth 102-114, multilane 76.0s"
+   "notes": " | 12-15 thinking-off regime (job 252): short decode 135.8, pp 1334@12K/1887@131K/1675@262K, decode-at-depth 102-114, multilane 76.0s | QUALITY 12-16 job 350 (stock arm, harness shim): LCB 0.9200 = NEW FLEET BEST (69/75, 0 empty), tau2 0.800 valid=all-15 (15/15 user_stop). GSQ-RCO IQ3_XXS pack beats UD-Q4_K_M (0.7733) AND Betelgeuse (0.7867) on code",
+   "livecodebench": {
+    "pass_at_1": 0.92,
+    "empty": 0,
+    "of": 75,
+    "job": 350
+   },
+   "tau2": {
+    "reward": 0.8,
+    "all15": 0.8,
+    "empties": 0,
+    "jobs": [
+     350
+    ],
+    "seed": 42
+   },
+   "tau2_all15_avg": 0.8,
+   "tau2_empties": 0
   },
   {
    "name": "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B (borg iGPU gfx1151)",
@@ -4089,10 +4106,28 @@
    "thinking": null,
    "template": "stock",
    "note": "ENGINE-REPORTED prefill ~5,250 t/s @124K/249K nospec+hybrid (vs llama.cpp Strata V100 1,873 @131K \u2014 2.8x on a 12 GB card); 262K PASS int4 KV; multilane 2x72K wall 27.8-28.0s (vs Strata V100 stock 75.5s = 2.7x); SPEED 2,428-3,174 t/s engine-accounted (tg metric includes spec/graph batching \u2014 e2e client decode 12.5-22.5 plain, 1.3-12.5 hybrid; do NOT quote 2,400 as decode). V100/sm_70 impossible: m16n8k32 INT8 MMA Turing+ (2,628 ptxas errors). Jobs 270/271 | decode caveat: 12.5 = client e2e single-stream nospec; engine tg-accounting inflated \u2014 see bench entry | DECODE FIXED job 321: client 175/46.7/5.0/2.5 t/s @2K/12K/131K/262K; engine 82,703 t/s counter = thinking-budget prefill artifact | hybrid decode 47.6 @2K (< nospec 175 \u2014 speculation HURTS e2e decode); SPEED usage 86,223 rejected as accept-batch artifact (job 329)",
-   "end_time": "2026-12-14T22:25:00Z",
+   "end_time": "2026-12-16T06:45:00+00:00",
    "decode_tps": 175.0,
-   "head": "nospec (hybrid arm: DFlash2+SamLookup)",
-   "head_note": "nospec decode 175 t/s @2K ctx (client) collapsing to 5.0 @131K = host-RAM expert streaming; usage-counter SPEED leg falsified (prefills phase2)"
+   "head": "nospec (DFlash2+SamLookup OFF, accept=1.00x verified)",
+   "head_note": "nospec decode 175 t/s @2K ctx (client) collapsing to 5.0 @131K = host-RAM expert streaming; usage-counter SPEED leg falsified (prefills phase2)",
+   "livecodebench": {
+    "pass_at_1": 0.88,
+    "empty": 0,
+    "of": 75,
+    "job": 348
+   },
+   "tau2": {
+    "reward": 0.8,
+    "all15": 0.8,
+    "empties": 0,
+    "jobs": [
+     348
+    ],
+    "seed": 42
+   },
+   "tau2_all15_avg": 0.8,
+   "tau2_empties": 0,
+   "notes": " | QUALITY 12-16 job 348: LCB 0.8800 (66/75, 0 empty), tau2 0.800 valid=all-15 (12/15, 13 user_stop + 2 max_steps, 0 empty) \u2014 FLEET BEST tau2; native engine drives harness via shim_q4f_serve (bench-venv python fix)"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
