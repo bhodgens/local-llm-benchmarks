@@ -4235,7 +4235,9 @@
    "tau2_all15_avg": null,
    "tau2_empties": null,
    "speed_job": 360,
-   "notes": "V100 impossible: bel-server prebuilt sm_86-only (job 344 no-kernel-image). Dec-14: plain 9.5 / DFlash2 41.4 agg. NVMe RE-LADDER 12-16 job 360 (3060, streamed): decode 31.7/30.7/22.9 @2K/16K/30K, pp 528/1381/1387 \u2014 honest streamed ~31.7 vs agg-claim 41.4 (regime inflation ~30%). 358 on 3090 with model on /home HDD = pp 21-83, STORAGE-bound not GPU (quarantined). Vendor 63.3->104.7 claim is DDR4-bandwidth-conditional: FAST profile forces n-cpu-moe 25 + CPU experts + PLE on host; socrates AM4 DDR4-1866 caps host stream ~30 GB/s. LCB 0.7867 superseded as fleet-best by Strata 0.9200 / q4f 0.8800"
+   "notes": "V100 impossible: bel-server prebuilt sm_86-only (job 344 no-kernel-image). Dec-14: plain 9.5 / DFlash2 41.4 agg. NVMe RE-LADDER 12-16 job 360 (3060, streamed): decode 31.7/30.7/22.9 @2K/16K/30K, pp 528/1381/1387 \u2014 honest streamed ~31.7 vs agg-claim 41.4 (regime inflation ~30%). 358 on 3090 with model on /home HDD = pp 21-83, STORAGE-bound not GPU (quarantined). Vendor 63.3->104.7 claim is DDR4-bandwidth-conditional: FAST profile forces n-cpu-moe 25 + CPU experts + PLE on host; socrates AM4 DDR4-1866 caps host stream ~30 GB/s. LCB 0.7867 superseded as fleet-best by Strata 0.9200 / q4f 0.8800 | report Prefill cell = 528 t/s @2K streamed pp rung (no pp512 llama-bench probe exists for bel-server; full ladder 528/1381/1387 in ctx_depth)",
+   "prefill_pp512": null,
+   "prompt_tps": 528
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
