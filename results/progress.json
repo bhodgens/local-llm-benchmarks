@@ -4080,13 +4080,13 @@
    "engine": "llama.cpp b13171 (rel)",
    "thinking": false,
    "template": "stock",
-   "decode_tps": 35.9,
+   "decode_tps": 35.6,
    "tau2": {
     "reward": 0.4167,
     "wall_time_s": 805
    },
    "note": "concise-reasoning Qwen4 (Lucebox). tau2 valid 0.4167 / all-15 0.3333 / 3 empties vs Swift 0.0909 (collapse) and base 0.200, same protocol. Speed run1 35.9 t/s (run0 6.9 cold). 13,020 completion tokens / 169 msgs \u2014 stays terse and functional. Maker claim 2.62x wall (-50.6% tokens, +18% decode) was vs base on R9700 luce_server, not directly comparable. Job 260 | pp512 342 (auto-fit, no forced cpu-moe; not comparable to Swift pp512 14 which forces 32 CPU experts) | job 277 | LCB 0.7333 (0/75 empty, job 322) \u2014 below Betelgeuse 0.7867/Swift 0.7733 but ONLY usable agentic Qwen4 (tau2 0.4167)",
-   "end_time": "2026-12-14T22:10:00Z",
+   "end_time": "2026-12-16T07:05:00+00:00",
    "pp512": 342.05,
    "head": "plain",
    "head_note": "decode 35.9 = plain; DFlash2 arm 68.1 recorded separately in notes",
@@ -4095,7 +4095,18 @@
     "empty": 0,
     "of": 75,
     "job": 322
-   }
+   },
+   "decode_ctx_depth": {
+    "16384": 35.6,
+    "62000": 15.2
+   },
+   "prefill_pp512": 342,
+   "prefill_ctx_depth": {
+    "16384": 453,
+    "62000": 327
+   },
+   "speed_job": 359,
+   "notes": " | SPEED REGIME 12-16 job 359 (V100 name-pin, streamed): decode 35.6 @16K -> 15.2 @62K; pp 453 @16K -> 327 @62K (config unconfirmed, engine log empty). Short warm decode 28.9 (non-thinking, usage cross-checked ctok19/0.66s OK). Luce decode-at-depth ~matches base Qwen4 shape; prefill ~3x base"
   },
   {
    "name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",

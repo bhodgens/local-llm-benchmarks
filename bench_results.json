@@ -1340,5 +1340,44 @@
   "timestamp": "2026-12-15T14:40:00+00:00",
   "valid": false,
   "cause": "quality leg engine death, diagnosing"
+ },
+ "betelgeuse-fast-3090-hddstream [prefill]": {
+  "entry_name": "Betelgeuse qwen4 FAST (3090, HDD-streamed) [quarantined]",
+  "prefill": {
+   "pp512": null,
+   "note": "STREAMCTX pp 21/83/45 t/s @2K/16K/30K; model on /home HDD + cache-ram 0 -> disk-bound; superseded by NVMe rerun job 360"
+  },
+  "decode_tps": {
+   "short": 31.2,
+   "note": "SPEED run1 usage-based, content_chars=81 -> provisional; streamed 6.6-11.4 t/s disk-bound"
+  },
+  "valid": false,
+  "cause": "storage-bound expert streaming (not GPU)",
+  "job": 358,
+  "date": "2026-12-16T06:55:00+00:00",
+  "card": "RTX 3090 (jobd lease socrates:0)",
+  "engine": "bel-server v0.10.0 sm_86",
+  "head": "DFlash2 sagittarius-a"
+ },
+ "luceqwen4-fast-regime [prefill]": {
+  "entry_name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
+  "prefill": {
+   "pp512": 342,
+   "ctx_depth": {
+    "16384": 453,
+    "62000": 327
+   },
+   "regime": "streamed time-to-first-piece"
+  },
+  "decode_tps": 35.6,
+  "decode_ctx_depth": {
+   "16384": 35.6,
+   "62000": 15.2
+  },
+  "job": 359,
+  "date": "2026-12-16T07:05:00+00:00",
+  "card": "V100 32GB (socrates:1 name-pinned)",
+  "engine": "llama.cpp b13171",
+  "head": "plain (no spec)"
  }
 }
