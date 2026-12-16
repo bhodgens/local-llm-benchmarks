@@ -1402,5 +1402,22 @@
   "card": "RTX 3060 12GB",
   "engine": "bel-server v0.10.0 sm_86",
   "head": "DFlash2 sagittarius-a"
+ },
+ "strata-armed-quality-356 [quality]": {
+  "entry_name": "Qwen4 GSQ-RCO IQ3_XXS Strata PR#9651 stock vs PHOTON-armed (V100)",
+  "lcb": 0.92,
+  "lcb_counted": "69/75",
+  "empty": 0,
+  "tau2_valid": 0.6,
+  "tau2_all15": 0.6,
+  "tau2_empties": 0,
+  "term": {
+   "user_stop": 13,
+   "timeout": 2
+  },
+  "job": 356,
+  "date": "2026-12-16T08:20:00+00:00",
+  "arm_proof": "health snapshot artifact",
+  "card": "V100 (socrates:1)"
  }
 }

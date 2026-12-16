@@ -3990,11 +3990,11 @@
    "thinking": null,
    "template": "stock",
    "note": "A/B prefill t/s @249K ctx: stock 1,671 vs armed 1,246 (-25%); @124K: 1,873 vs 1,622 (-13%); multilane 2x72K wall 75.5s vs 87.4s; 262K PASS both arms on ONE V100 (q4_lite+KV int8+CPU experts); PHOTON v3+DSA costs speed on sm_70, value = KV footprint. Jobs 223/225 | decode STREAMCTX 120.2 @2K (job 308) | decode STREAMCTX 111.2 @2K = \u22127.5% vs stock (job 310)",
-   "end_time": "2026-12-16T06:45:00+00:00",
+   "end_time": "2026-12-16T08:20:00+00:00",
    "decode_tps": 135.8,
    "head": "MTP --spec 3 (mtp-rt)",
    "head_note": "head active in BOTH arms -> A/B clean; decode rerun jobs 308/310",
-   "notes": " | 12-15 thinking-off regime (job 252): short decode 135.8, pp 1334@12K/1887@131K/1675@262K, decode-at-depth 102-114, multilane 76.0s | QUALITY 12-16 job 350 (stock arm, harness shim): LCB 0.9200 = NEW FLEET BEST (69/75, 0 empty), tau2 0.800 valid=all-15 (15/15 user_stop). GSQ-RCO IQ3_XXS pack beats UD-Q4_K_M (0.7733) AND Betelgeuse (0.7867) on code",
+   "notes": " | 12-15 thinking-off regime (job 252): short decode 135.8, pp 1334@12K/1887@131K/1675@262K, decode-at-depth 102-114, multilane 76.0s | QUALITY 12-16 job 350 (stock arm, harness shim): LCB 0.9200 = NEW FLEET BEST (69/75, 0 empty), tau2 0.800 valid=all-15 (15/15 user_stop). GSQ-RCO IQ3_XXS pack beats UD-Q4_K_M (0.7733) AND Betelgeuse (0.7867) on code | ARMED QUALITY 12-16 job 356 (gated, live health proof): LCB 0.9200 = EXACT stock parity (69/75); tau2 0.600 valid=all-15 (-20pp vs stock 0.800; 2 timeouts vs stock 15/15 user_stop, 0 empties both arms) -> PHOTON arm trades agentic reliability for KV/context density, code quality untouched",
    "livecodebench": {
     "pass_at_1": 0.92,
     "empty": 0,
@@ -4014,8 +4014,24 @@
    "tau2_empties": 0,
    "livecodebench_armed": {
     "pass_at_1": 0.92,
+    "empty": 0,
+    "of": 75,
     "job": 356,
-    "arm_proof": "live /health snapshot results/artifacts/strata-armed-quality-356-health.json (photon.enabled=true adapter v3 photon-dsa)"
+    "arm_proof": "live /health snapshot results/artifacts/strata-armed-quality-356-health.json (photon.enabled=true, adapter v3, photon-dsa); LCB eval audited 69/75 identical to stock"
+   },
+   "tau2_armed": {
+    "reward": 0.6,
+    "all15": 0.6,
+    "empties": 0,
+    "jobs": [
+     356
+    ],
+    "seed": 42,
+    "term": {
+     "user_stop": 13,
+     "timeout": 2
+    },
+    "divergence": "5/15 flip vs stock: 2 timeouts (tasks 2,10; -13.3pp alone) + 3 wrong-final-answer (9,12 down, 8 up); 0 empties both arms"
    }
   },
   {
@@ -4051,16 +4067,53 @@
    "name": "Qwen4 GSQ-RCO IQ3_XXS + Strata PR#9651 PHOTON-armed (V100)",
    "file": "pack_gsq_rco + photon_qwen4_adapter_v3.hfp",
    "category": "35B-A3B-moe",
-   "gpu": "V100",
+   "gpu": "V100 32GB",
    "engine": "strata q4_lite sm_70-exp @217f15d",
    "thinking": null,
    "template": "stock",
    "note": "A/B arm vs stock row: prefill 12K 1,338 / 131K 1,622 (-13.4%) / 262K 1,246 t/s (-25.4%); 2x72K multilane 87.4s vs 75.5s; peak VRAM 28.3 vs 23 GB; /health photon.enabled verified. VERDICT: loses speed on Volta, value = KV footprint. Job 225 | decode STREAMCTX 111.2 @2K = \u22127.5% vs stock (job 310)",
-   "end_time": "2026-12-14T09:30:00Z",
+   "end_time": "2026-12-16T08:25:00+00:00",
    "head": "MTP --spec 3 (mtp-rt) both arms identical -> clean PHOTON A/B",
    "head_note": "decode rerun job 310",
    "decode_tps": 135.7,
-   "notes": " | CONFIRMED by 331 re-run (behavioral arm proof; two independent runs 253/331 agree): armed pp 1835/1900/1675 vs stock 1334/1887/1675 = +38% @12K, parity @131/262K; decode-at-depth 125/120/114 vs 103/114/102; short decode 135.7 parity; multilane 77.0s parity. REVISED VERDICT: PHOTON on V100 = big short/mid-ctx prefill win, no long-ctx loss; Dec-14 loss was thinking-token artifact"
+   "notes": " | CONFIRMED by 331 re-run (behavioral arm proof; two independent runs 253/331 agree): armed pp 1835/1900/1675 vs stock 1334/1887/1675 = +38% @12K, parity @131/262K; decode-at-depth 125/120/114 vs 103/114/102; short decode 135.7 parity; multilane 77.0s parity. REVISED VERDICT: PHOTON on V100 = big short/mid-ctx prefill win, no long-ctx loss; Dec-14 loss was thinking-token artifact | QUALITY 12-16 job 356: LCB 0.9200 stock-parity; tau2 0.600 (all-15, 0 empty) \u2014 agentic -20pp cost of the arm, code quality free",
+   "livecodebench": {
+    "pass_at_1": 0.92,
+    "empty": 0,
+    "of": 75,
+    "job": 356,
+    "note": "armed arm via shim, /health arm proof artifact; 69/75 = exact stock parity"
+   },
+   "tau2": {
+    "reward": 0.6,
+    "all15": 0.6,
+    "empties": 0,
+    "jobs": [
+     356
+    ],
+    "seed": 42,
+    "term": {
+     "user_stop": 13,
+     "timeout": 2
+    },
+    "note": "-20pp vs stock 0.800: flips tasks 2,10 (timeout), 9,12 (wrong ans), 8 (up)"
+   },
+   "tau2_all15_avg": 0.6,
+   "tau2_empties": 0,
+   "decode_ctx_depth": {
+    "12K": 125,
+    "131K": 120,
+    "262K": 114
+   },
+   "prefill_ctx_depth": {
+    "12288": 1835,
+    "131072": 1900,
+    "262144": 1675
+   },
+   "speed_job": 331,
+   "host": "socrates",
+   "card": "socrates:0 (pre-reboot idx; name-pinned Tesla after)",
+   "status": "benchmarked"
   },
   {
    "name": "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)",
