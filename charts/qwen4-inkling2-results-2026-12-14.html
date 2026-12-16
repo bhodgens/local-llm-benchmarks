@@ -56,9 +56,9 @@ Protocols: LCB = LocalCodeBench easy-75 pass@1 · tau2 = airline 15-task seed 42
   <td class="n">34.9</td><td class="n loss">14.2</td><td class="n">0.7733</td><td class="n loss">0.0909</td><td class="n loss">0.0667</td><td class="n loss">4/15</td>
   <td class="note">thinking-off specialist: LCB strong, <b>tau2 collapses</b> — not usable for tool work. pp512 low = forced CPU experts (real serving cfg). Jobs 137/206/276</td></tr>
 <tr>
-  <td class="rowname">LuceQwen4-Fast UD-Q4_K_XL</td><td>b13171, auto-fit (no forced cpu-moe)</td><td>V100</td>
-  <td class="n">35.9 plain / <span class="win">68.1 DFlash</span></td><td class="n win">342.1</td><td class="n dim">—</td><td class="n win">0.4167</td><td class="n win">0.3333</td><td class="n">3/15</td>
-  <td class="note"><b>agentic Qwen4 of this fleet.</b> 15/15 sims completed; 13,020 completion tokens / 169 msgs vs Swift 103K-msg token-sum reversal — Luce finishes tasks, Swift spins empties. Wall 805 s. Jobs 260/277</td></tr>
+  <td class="rowname">LuceQwen4-Fast UD-Q4_K_XL</td><td>b13171, n-cpu-moe 12 + fit (CONFIRMED wrapper cfg)</td><td>V100</td>
+  <td class="n">35.6 streamed @16K <small>job 359 (→15.2 @62K; agg-era: 35.9 plain / 68.1 DFlash)</small></td><td class="n win">453 @16K · 327 @62K <small>streamed pp</small></td><td class="n win">0.7333 <small>0/75 empty</small></td><td class="n win">0.4167</td><td class="n win">0.3333</td><td class="n">3/15</td>
+  <td class="note"><b>agentic Qwen4 of this fleet.</b> 15/15 sims completed; 13,020 completion tokens / 169 msgs vs Swift 103K-msg token-sum reversal — Luce finishes tasks, Swift spins empties. Wall 805 s. Speed regime 12-16 job 359 closes the tok/s gap for this row. Jobs 260/277/359</td></tr>
 <tr>
   <td class="rowname">Apprentice-19B-A3B</td><td>b13171 + DFlash spec</td><td>V100</td>
   <td class="n">32.1</td><td class="n loss">11.5</td><td class="n">0.6533</td><td class="n">0.500</td><td class="n">0.333</td><td class="n">5/15</td>
