@@ -29,9 +29,14 @@ case "$N" in
     ;;
   *) echo "unknown lane $N"; exit 1;;
 esac
-# resolve by NAME (post-reboot 2026-12-16: 3090@0, V100@1, 3060@2)
+# resolve by NAME (post-reboot 2026-12-16: 3090@0, V100@1, 3060@2); fail fast on lease mismatch
 IDX=$(gpu_index "${WANT_GPU:-Tesla}")
 [ -n "$IDX" ] || { echo "GPU match failed for '${WANT_GPU}'"; exit 1; }
+GOT="${CUDA_VISIBLE_DEVICES:-}"
+if [ -n "$GOT" ] && [ "$GOT" != "$IDX" ]; then
+  echo "LEASE_MISMATCH: jobd gave idx $GOT but lane wants '${WANT_GPU}' (idx $IDX)" >&2
+  exit 1
+fi
 export CUDA_VISIBLE_DEVICES="$IDX"
 echo "[pin] want='${WANT_GPU}' -> CUDA_VISIBLE_DEVICES=$IDX"
 /home/caimlas/bench-venv/bin/python "$PP"

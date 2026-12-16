@@ -15,8 +15,15 @@ if [ "$N" = "armed" ]; then
   sleep 5
 fi
 PORT=$(python3 -c "import json;print(json.load(open('$CFG'))['port'])")
-# post-2026-12-16-reboot: 3090@0,V100@1,3060@2 -> pin V100 by NAME
-export CUDA_VISIBLE_DEVICES=$(gpu_index Tesla)
+# post-2026-12-16-reboot: 3090@0,V100@1,3060@2 -> pin V100 by NAME, but fail fast
+# if jobd leased a different card (349 lesson: silent override collides w/ holder).
+WANT=$(gpu_index Tesla)
+GOT="${CUDA_VISIBLE_DEVICES:-}"
+if [ -n "$GOT" ] && [ "$GOT" != "$WANT" ]; then
+  echo "LEASE_MISMATCH: jobd gave idx $GOT but lane needs V100 (idx $WANT)" >&2
+  exit 1
+fi
+export CUDA_VISIBLE_DEVICES="$WANT"
 export PHOTON_ENGINE="python3 -m serve.server"
 export PHOTON_ARGS="$(python3 -c "import json;print(json.dumps(['--engine','strata','--config','$CFG']))")"
 export PHOTON_PORT=$PORT

@@ -18,6 +18,14 @@ export PHOTON_PORT=18147
 export PHOTON_CTXS=${2:-2048,16384,30720}
 export PHOTON_LOG=/tmp/bel_probe_$N.log
 export LD_LIBRARY_PATH=$BEL/lib:$LD_LIBRARY_PATH
-# bel-server is sm_86-only; pin the 3060 by NAME (post-reboot index shuffle)
-export CUDA_VISIBLE_DEVICES=$(gpu_index "RTX 3060")
+# bel-server is sm_86-only; pin the 3060 by NAME (post-reboot index shuffle).
+# FAIL FAST if jobd leased a different card (override would collide with the
+# lease holder — 349 evidence: q4f held the 3060, bel-server OOM'd at load).
+WANT=$(gpu_index "RTX 3060")
+GOT="${CUDA_VISIBLE_DEVICES:-}"
+if [ -n "$GOT" ] && [ "$GOT" != "$WANT" ]; then
+  echo "LEASE_MISMATCH: jobd gave idx $GOT but lane needs the 3060 (idx $WANT)" >&2
+  exit 1
+fi
+export CUDA_VISIBLE_DEVICES="$WANT"
 exec /home/caimlas/bench-venv/bin/python /home/caimlas/llm-benchmarks/scripts/photon_probe.py

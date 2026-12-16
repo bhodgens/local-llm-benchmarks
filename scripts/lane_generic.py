@@ -35,10 +35,15 @@ def env_for(lib, cva):
 def resolve_cva(v):
     """Reboots shuffle CUDA indices (2026-12-16 boot added a 3090 at 0: V100 0->1,
     3060 1->2). Accept a name substring ('Tesla', 'RTX 3060') and resolve live;
-    integers pass through unchanged for old lanes."""
+    integers pass through unchanged for old lanes.
+    Lease guard: when jobd already exported CUDA_VISIBLE_DEVICES and it points at
+    a DIFFERENT physical card than the name match, FAIL LOUD (349 class: silent
+    override leased the V100 but pinned onto a busy 3060 -> load-time OOM on the
+    co-tenant). Same-card-different-order is fine: use the jobd value."""
     s = str(v)
     if s.isdigit():
         return s
+    want_idx = None
     try:
         import subprocess as _sp
         out = _sp.run(["nvidia-smi", "--query-gpu=index,name", "--format=csv,noheader"],
@@ -46,10 +51,30 @@ def resolve_cva(v):
         for line in out.splitlines():
             idx, _, name = line.partition(", ")
             if s.lower() in name.lower():
-                return idx.strip()
+                want_idx = idx.strip()
+                break
     except Exception:
         pass
-    raise SystemExit(f"no GPU matches name pattern '{s}'")
+    if want_idx is None:
+        raise SystemExit(f"no GPU matches name pattern '{s}'")
+    got = os.environ.get("CUDA_VISIBLE_DEVICES", "")
+    if got:
+        got_first = got.split(",")[0].strip()
+        if got_first.isdigit() and got_first != want_idx:
+            # is the jobd idx actually the SAME card (probe name agrees)?
+            try:
+                import subprocess as _sp
+                nm = _sp.run(["nvidia-smi", "--query-gpu=index,name", "--format=csv,noheader"],
+                             capture_output=True, text=True, timeout=20).stdout
+                same = any(l.startswith(got_first + ",") and s.lower() in l.lower()
+                           for l in nm.splitlines())
+            except Exception:
+                same = False
+            if not same:
+                raise SystemExit(
+                    f"LEASE_MISMATCH: jobd leased idx {got_first}, name-pin '{s}' "
+                    f"resolves to idx {want_idx} — refusing to override the lease")
+    return want_idx
 
 srv = None; sim = None
 
