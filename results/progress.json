@@ -4251,7 +4251,7 @@
    "head": "DFlash2 (auto, 0.40 GiB) \u2014 spec 55/55 & 84/185 acceptance in engine log; thinking ON (reasoning=104/128)",
    "status": "benchmarked",
    "date": "2026-12-16",
-   "end_time": "2026-12-16T21:35:00+00:00",
+   "end_time": "2026-12-16T21:50:00+00:00",
    "decode_tps": 96.6,
    "decode_ctx_depth": {
     "2048": 105.4,
@@ -4270,7 +4270,15 @@
    },
    "speed_leg": "engine-authoritative (request-done log lines: prompt/reused/ttft/prefill), streamed client cross-check; 262K step rejected at prompt 262145>max_ctx 262144 (off-by-one)",
    "vram": "22.43 GiB @262K ctx k8v8 (fits!); 19.54 GiB at idle ctx 65536",
-   "notes": "Qwen4's first FULLY-RESIDENT 262K card (no expert streaming, no host KV) \u2014 decode holds 68-99 t/s at 131-262K vs q4f's 2.5-22.5 on 3060 (RAM-streamed). Cold prefill ~5K at 52-96K rungs, warm cached 8-9.8K (multi-branch prefix cache: reused=63,488 on 138K prompt = TTFT 17.2s not 26s). Engine log decode 289-680 t/s during thinking bursts = accept-batch artifact per house rule; client-streamed values authoritative. Vendor table match: pp4096 ~5.0K claim vs our 4991 @16K \u2014 honest. No PHOTON (verified zero hits). Quality legs via shim_qwengine_serve: dispatched"
+   "notes": "Qwen4's first FULLY-RESIDENT 262K card (no expert streaming, no host KV) \u2014 decode holds 68-99 t/s at 131-262K vs q4f's 2.5-22.5 on 3060 (RAM-streamed). Cold prefill ~5K at 52-96K rungs, warm cached 8-9.8K (multi-branch prefix cache: reused=63,488 on 138K prompt = TTFT 17.2s not 26s). Engine log decode 289-680 t/s during thinking bursts = accept-batch artifact per house rule; client-streamed values authoritative. Vendor table match: pp4096 ~5.0K claim vs our 4991 @16K \u2014 honest. No PHOTON (verified zero hits). Quality legs via shim_qwengine_serve: dispatched | LCB 12-16 job 426: 0.8400 (63/75, 0 empty). tau2 first pass INVALID (lane_generic sent display-name to strict engine; 14/15 infra_error) \u2014 rerun job 427 with tau2_modelid fix",
+   "livecodebench": {
+    "pass_at_1": 0.84,
+    "empty": 0,
+    "of": 75,
+    "job": 426,
+    "note": "eval audited 63/75, 0 empty, 0 model-not-found contamination in outputs"
+   },
+   "tau2": null
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
