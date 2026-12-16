@@ -9,18 +9,23 @@ N="${1:-stock}"
 source /home/caimlas/llm-benchmarks/scripts/gpu_index.sh
 CFG=/home/caimlas/llm-benchmarks/lanes/strata-photon-$N.json
 # armed leg: wait for the .hfp adapter download to finish (jobd has no file gate)
-if [ "$N" = "armed" ]; then
+case "$N" in *armed*) ARMED=1 ;; *) ARMED=0 ;; esac
+if [ "$ARMED" = "1" ]; then
   A=/ssd/llms/photon-inkling/photon_qwen4_adapter_v3.hfp
   while [ ! -f "$A" ]; do echo "[wait] adapter $A"; sleep 30; done
   sleep 5
 fi
 PORT=$(python3 -c "import json;print(json.load(open('$CFG'))['port'])")
-# post-2026-12-16-reboot: 3090@0,V100@1,3060@2 -> pin V100 by NAME, but fail fast
-# if jobd leased a different card (349 lesson: silent override collides w/ holder).
-WANT=$(gpu_index Tesla)
+# card target: lanes ending -3090 pin the 3090 by NAME, else V100. Fail fast if
+# jobd leased a different card (349 lesson: silent override collides w/ holder).
+case "$N" in
+  *-3090) WANTGPU="RTX 3090" ;;
+  *)      WANTGPU="Tesla" ;;
+esac
+WANT=$(gpu_index "$WANTGPU")
 GOT="${CUDA_VISIBLE_DEVICES:-}"
 if [ -n "$GOT" ] && [ "$GOT" != "$WANT" ]; then
-  echo "LEASE_MISMATCH: jobd gave idx $GOT but lane needs V100 (idx $WANT)" >&2
+  echo "LEASE_MISMATCH: jobd gave idx $GOT but lane needs $WANTGPU (idx $WANT)" >&2
   exit 1
 fi
 export CUDA_VISIBLE_DEVICES="$WANT"
@@ -40,7 +45,7 @@ python3 /home/caimlas/llm-benchmarks/scripts/photon_probe.py
 # gate: armed runs MUST show photon.enabled in THIS run's /health capture
 # (serve.server reads it back from the engine's spawn args; the harness prints
 # no adapter line at INFO level, so log-grep gates false-fail — 331 evidence).
-if [ "$N" = "armed" ]; then
+if [ "$ARMED" = "1" ]; then
   if ! grep -q '"enabled": true' "$RUNLOG.health.json" 2>/dev/null; then
     echo "ARM_GATE_FAIL: photon not enabled in $RUNLOG.health.json — numbers invalid"
     exit 1
