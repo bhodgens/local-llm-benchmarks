@@ -184,8 +184,11 @@ def tau2():
     sim_up()
     try:
         safe = DISPLAY.replace(" ", "-").replace("(", "").replace(")", "").replace(",", "")
+        # strict engines (qwengine 404 unknown ids) need the served id, not the
+        # display-derived name: lane may set "tau2_modelid"
+        mid = CFG.get("tau2_modelid", safe)
         cmd = ["uv", "run", "tau2", "run", "--domain", "airline",
-               "--agent-llm", f"openai/{safe}",
+               "--agent-llm", f"openai/{mid}",
                "--agent-llm-args", json.dumps({"api_key": "none", "api_base": BASE, "temperature": 0.0}),
                "--user-llm", "openai/LFM2.5-8B-A1B-Clean-RealWorld-v2",
                "--user-llm-args", json.dumps({"api_key": "none",
