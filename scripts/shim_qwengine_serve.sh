@@ -14,4 +14,5 @@ export CUDA_VISIBLE_DEVICES=$(gpu_index "RTX 3090")
 MD=/ssd/llms/qwen4-nvfp4-abliterated
 exec /ssd/builds/qwengine/build-install/apps/qwengine-serve \
   --model-dir "$MD" --dflash-dir "$MD/dflash2" --ctx "$CTX" \
+  --model-id "local/qwengine-qwen4-3090" \
   --prefill-chunk 2048 --kv k8v8 --no-vision --port "$PORT" --host 127.0.0.1
