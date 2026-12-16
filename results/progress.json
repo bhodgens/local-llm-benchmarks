@@ -4139,6 +4139,45 @@
    "tau2_all15_avg": 0.8,
    "tau2_empties": 0,
    "notes": " | QUALITY 12-16 job 348: LCB 0.8800 (66/75, 0 empty), tau2 0.800 valid=all-15 (12/15, 13 user_stop + 2 max_steps, 0 empty) \u2014 FLEET BEST tau2; native engine drives harness via shim_q4f_serve (bench-venv python fix)"
+  },
+  {
+   "name": "Qwen4-35B-A3B UD-IQ4_XS Betelgeuse (3060)",
+   "alias": "local/betelgeuse-qwen4-3060",
+   "quant": "UD-IQ4_XS (22.0+11.5 GB shards, PLE split)",
+   "size_gib": 32.0,
+   "gpu": "RTX 3060 12GB",
+   "host": "socrates",
+   "card": "socrates:2",
+   "engine": "bel-server v0.10.0 (llama.cpp-fork, sm_86-only prebuilt)",
+   "head": "DFlash2 sagittarius-a (221 MB draft, n-max 7)",
+   "status": "benchmarked",
+   "date": "2026-12-13",
+   "end_time": "2026-12-16T07:35:00+00:00",
+   "decode_tps": 31.7,
+   "decode_ctx_depth": {
+    "2048": 31.7,
+    "16384": 30.7,
+    "30720": 22.9
+   },
+   "prefill_ctx_depth": {
+    "2048": 528,
+    "16384": 1381,
+    "30720": 1387
+   },
+   "livecodebench": {
+    "pass_at_1": 0.7867,
+    "empty": null,
+    "of": 75,
+    "note": "Dec-13 harness run"
+   },
+   "tau2": {
+    "reward": 0.4,
+    "note": "FULL 50-task set \u2014 non-comparable to house 15-task protocol"
+   },
+   "tau2_all15_avg": null,
+   "tau2_empties": null,
+   "speed_job": 360,
+   "notes": "V100 impossible: bel-server prebuilt sm_86-only (job 344 no-kernel-image). Dec-14: plain 9.5 / DFlash2 41.4 agg. NVMe RE-LADDER 12-16 job 360 (3060, streamed): decode 31.7/30.7/22.9 @2K/16K/30K, pp 528/1381/1387 \u2014 honest streamed ~31.7 vs agg-claim 41.4 (regime inflation ~30%). 358 on 3090 with model on /home HDD = pp 21-83, STORAGE-bound not GPU (quarantined). Vendor 63.3->104.7 claim is DDR4-bandwidth-conditional: FAST profile forces n-cpu-moe 25 + CPU experts + PLE on host; socrates AM4 DDR4-1866 caps host stream ~30 GB/s. LCB 0.7867 superseded as fleet-best by Strata 0.9200 / q4f 0.8800"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

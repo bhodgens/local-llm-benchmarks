@@ -1379,5 +1379,28 @@
   "card": "V100 32GB (socrates:1 name-pinned)",
   "engine": "llama.cpp b13171",
   "head": "plain (no spec)"
+ },
+ "betelgeuse-fast-nvme-3060 [prefill]": {
+  "entry_name": "Qwen4-35B-A3B UD-IQ4_XS Betelgeuse (3060)",
+  "prefill": {
+   "pp512": null,
+   "ctx_depth": {
+    "2048": 528,
+    "16384": 1381,
+    "30720": 1387
+   },
+   "regime": "streamed"
+  },
+  "decode_tps": 31.7,
+  "decode_ctx_depth": {
+   "2048": 31.7,
+   "16384": 30.7,
+   "30720": 22.9
+  },
+  "job": 360,
+  "date": "2026-12-16T07:35:00+00:00",
+  "card": "RTX 3060 12GB",
+  "engine": "bel-server v0.10.0 sm_86",
+  "head": "DFlash2 sagittarius-a"
  }
 }
