@@ -4278,7 +4278,9 @@
     "job": 426,
     "note": "eval audited 63/75, 0 empty, 0 model-not-found contamination in outputs"
    },
-   "tau2": null
+   "tau2": {
+    "pending": "job 427 rerun"
+   }
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
