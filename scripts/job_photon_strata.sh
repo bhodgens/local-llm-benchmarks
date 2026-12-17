@@ -15,7 +15,7 @@ if [ "$ARMED" = "1" ]; then
   while [ ! -f "$A" ]; do echo "[wait] adapter $A"; sleep 30; done
   sleep 5
 fi
-PORT=$(python3 -c "import json;print(json.load(open('$CFG'))['port'])")
+PORT=$(/home/caimlas/bench-venv/bin/python -c "import json;print(json.load(open('$CFG'))['port'])")
 # card target: lanes ending -3090 pin the 3090 by NAME, else V100. Fail fast if
 # jobd leased a different card (349 lesson: silent override collides w/ holder).
 case "$N" in
@@ -29,8 +29,10 @@ if [ -n "$GOT" ] && [ "$GOT" != "$WANT" ]; then
   exit 1
 fi
 export CUDA_VISIBLE_DEVICES="$WANT"
-export PHOTON_ENGINE="python3 -m serve.server"
-export PHOTON_ARGS="$(python3 -c "import json;print(json.dumps(['--engine','strata','--config','$CFG']))")"
+# jobd exec env has bare python3 WITHOUT jinja2 (428/429 SERVER_DIED; the harness
+# imports serve.frontend->jinja2 at module load). bench-venv has it.
+export PHOTON_ENGINE="/home/caimlas/bench-venv/bin/python -m serve.server"
+export PHOTON_ARGS="$(/home/caimlas/bench-venv/bin/python -c "import json;print(json.dumps(['--engine','strata','--config','$CFG']))")"
 export PHOTON_PORT=$PORT
 export PHOTON_CWD=/ssd/builds/photon/strata-pr/terminal
 export PHOTON_CTXS=${2:-12288,131072,262144}

@@ -3,7 +3,7 @@
 # config to finish staging, then runs the legs. Dispatched under a jobd lease.
 set -e
 CFG="$1"; LEGS="${2:-all}"
-PATHS=$(python3 - "$CFG" <<'EOF'
+PATHS=$(/home/caimlas/bench-venv/bin/python - "$CFG" <<'EOF'
 import json, sys
 def flat(x):
     if isinstance(x, dict):
@@ -25,4 +25,4 @@ while :; do
   sleep 30
 done
 sleep 3  # let hf CLI finish sibling files
-exec python3 /home/caimlas/llm-benchmarks/scripts/lane_generic.py "$CFG" "$LEGS"
+exec /home/caimlas/bench-venv/bin/python /home/caimlas/llm-benchmarks/scripts/lane_generic.py "$CFG" "$LEGS"
