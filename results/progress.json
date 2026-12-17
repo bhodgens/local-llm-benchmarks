@@ -3227,9 +3227,20 @@
    "engine": "NInfer 0.19.0",
    "quant": "q8 .ninfer",
    "size_gib": 22.3,
-   "notes": [],
-   "head": "UNKNOWN",
-   "head_note": "NInfer 0.19.0 \u2014 head state unrecorded, engine-gap row"
+   "notes": [
+    "2026-12-17 audit: row had head=UNKNOWN from Nov ingest; lane report proves DSpark leg ran (+2.3%). pp512 never measured (N/A cells legitimate)."
+   ],
+   "head": "DSpark sidecar available and measured: plain 84.4 -> DSpark 86.3 t/s (+2.3%), greedy byte-equality PASS (lane_report_20261126; ingest had left head UNKNOWN)",
+   "head_note": "NInfer 0.19.0 \u2014 head state unrecorded, engine-gap row",
+   "dspark": {
+    "decode_tps": 86.3,
+    "gain_pct": 2.3,
+    "gate": "greedy byte-equality PASS",
+    "source": "results/lane_report_20261126.md"
+   },
+   "category": "Inkling",
+   "base": "Inkling-2-Mini (upstream)",
+   "lcb_scope": "25q sanity slice only \u2014 NOT comparable to house 75q; full LCB + pp512 queued jobd 12-17"
   },
   {
    "name": "Bonsai-2.5-27B PTQ1_0 + DFlash2 + LoRA (V100)",
