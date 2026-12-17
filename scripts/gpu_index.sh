@@ -8,3 +8,6 @@ gpu_index() {
   nvidia-smi --query-gpu=index,name --format=csv,noheader \
     | grep -i "$want" | head -1 | cut -d, -f1 | tr -d ' '
 }
+# direct execution (not sourced) = resolve CLI: standalone callers (job_pp_probe)
+# get nothing without this — 517-520 GPU_RESOLVE_FAIL
+[ "${BASH_SOURCE[0]}" = "$0" ] && gpu_index "$1"
