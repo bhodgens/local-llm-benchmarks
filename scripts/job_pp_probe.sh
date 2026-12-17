@@ -23,6 +23,9 @@ if "cva" in c:
         if not out.isdigit():
             print("GPU_RESOLVE_FAIL", v); sys.exit(1)
         v = out
+    got = os.environ.get("CUDA_VISIBLE_DEVICES", "")
+    if got and got != v:
+        print(f"LEASE_MISMATCH: jobd gave idx {got}, lane wants {c['cva']} (idx {v})"); sys.exit(1)
     env["CUDA_VISIBLE_DEVICES"] = v
 argv = [f"{bin}/llama-bench", "-m", c["model"], "-ngl", "99",
         "-fa", "1", "-p", "512", "-n", "128", "-r", "2", "-o", "json"]
