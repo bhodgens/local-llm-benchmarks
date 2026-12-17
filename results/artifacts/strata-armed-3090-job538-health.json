@@ -1,0 +1,21 @@
+{
+ "status": "ok",
+ "max_context": 270336,
+ "model": "qwen4-35b-a3b-gsq-photon-3090-armed",
+ "family": "qwen4",
+ "images": false,
+ "api_key": false,
+ "image_generation": false,
+ "loaded": true,
+ "service": "strata",
+ "photon": {
+  "enabled": true,
+  "adapter": "/ssd/llms/photon-inkling/photon_qwen4_adapter_v3.hfp",
+  "profile": "photon-dsa",
+  "dsa": true,
+  "min_tail": null,
+  "front_exact": null,
+  "budget": null,
+  "max_coh": null
+ }
+}

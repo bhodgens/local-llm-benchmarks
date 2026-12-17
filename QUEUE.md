@@ -928,3 +928,10 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
   install not consented). Betelgeuse BasinKV 512K path (upstream V100 refusal).
 - All lanes finished or canceled cleanly; jobd queue empty; borg lease 32 released;
   no orphaned GPU processes (probe teardown verified in prod, jobs 223/225/233/238).
+
+## 2026-12-17 memclock-fix rerun + 3090 set (closed)
+- V100 A/B: 513-516 unchanged vs pre-fix (V100 FB clock pinned; bug = consumer cards). Old V100 rows stand.
+- 3090 llama.cpp baselines: inkling IQ4_NL 2,668pp/94tg (524), IQ2_XXS 2,497/102 (525); Luce 3090 quarantined (offload); base 3090 159/6.0 CPU-bound.
+- qwengine 3090: LCB 0.84 (426), tau2 0.200 w/ user-sim caveat (529), ladder flat 68-99 decode 16K-262K resident 22.4GiB.
+- Strata PR#9651 sm_86 q4_lite rebuild -> 537/538: 3090 ladder 2,411/2,551/2,201 pp; armed = stock parity (ARM_GATE_OK snapshots in results/artifacts).
+- Queue: empty of bench lanes. Remaining optional: Strata-3090 quality legs (LCB/tau2) if user wants.

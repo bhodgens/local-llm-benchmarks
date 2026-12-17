@@ -4356,6 +4356,28 @@
    "head": "plain",
    "status": "quarantined",
    "note": "job 526. 33.5GB GGUF on 24GB card = CPU-offload decode dominates; INVALID-for-speed row (kept for completeness). V100 rerun (515: 348pp/52tg) ~= old 342/45.9 \u2014 V100 Luce numbers stand."
+  },
+  {
+   "name": "Qwen4 GSQ-IQ3_XXS Strata PHOTON stock (3090)",
+   "engine": "Strata PR#9651 @217f15d build-3090 (sm_86)",
+   "gpu": "RTX 3090 (socrates:0)",
+   "host": "socrates",
+   "date": "2026-12-17T03:20:00+00:00",
+   "decode_tps": 193.0,
+   "pp512": null,
+   "status": "speed+context-ladder",
+   "note": "job 537 post memclock fix. Streamed ladder pp/decode: 2,411/193 @12K, 2,551/181 @131K, 2,201/163 @262K. Multilane n=2 aggregate 144K prompt tok 56.5s. vs V100 stock (1,887pp@131K, 102-120 decode): 3090 +35% pp, +60-88% decode."
+  },
+  {
+   "name": "Qwen4 GSQ-IQ3_XXS Strata PHOTON-armed (3090)",
+   "engine": "Strata PR#9651 @217f15d build-3090 + adapter v3",
+   "gpu": "RTX 3090 (socrates:0)",
+   "host": "socrates",
+   "date": "2026-12-17T03:20:00+00:00",
+   "decode_tps": 193.3,
+   "pp512": null,
+   "status": "speed+context-ladder",
+   "note": "job 538. ARM_GATE_OK via /health snapshot (photon.enabled=true, adapter v3, profile photon-dsa). Ladder 2,411/193 @12K, 2,551/182 @131K, 2,201/163 @262K = stock parity (pp deterministic same-chunk, decode within noise). PHOTON arm adds KV density/adapter path, NOT speed on Ampere \u2014 same story as V100 parity finding."
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

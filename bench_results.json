@@ -1517,5 +1517,31 @@
   "card": "RTX 3090 24GB",
   "engine": "qwengine sm_86",
   "head": "DFlash2 auto"
+ },
+ "Qwen4 GSQ-IQ3_XXS Strata PHOTON stock 3090 [prefill]": {
+  "prefill": {
+   "pp512": null,
+   "ctx_ladder": {
+    "12288": 2411,
+    "131072": 2551,
+    "262144": 2201
+   },
+   "entry_name": "Qwen4 GSQ-IQ3_XXS Strata PHOTON stock (3090)",
+   "note": "streamed STREAMCTX job 537 post-memclock-fix; decode 193/181/163; no llama-bench pp512 (Strata-native pack)"
+  },
+  "engine": "Strata PR#9651 sm_86 build"
+ },
+ "Qwen4 GSQ-IQ3_XXS Strata PHOTON armed 3090 [prefill]": {
+  "prefill": {
+   "pp512": null,
+   "ctx_ladder": {
+    "12288": 2411,
+    "131072": 2551,
+    "262144": 2201
+   },
+   "entry_name": "Qwen4 GSQ-IQ3_XXS Strata PHOTON-armed (3090)",
+   "note": "job 538 ARM_GATE_OK health snapshot; stock parity on Ampere (arm = KV density path, not speed)"
+  },
+  "engine": "Strata PR#9651 sm_86 build + adapter v3"
  }
 }

@@ -48,6 +48,22 @@ Protocols: LCB = LocalCodeBench easy-75 pass@1 · tau2 = airline 15-task seed 42
   <td class="n">31.7 <small>streamed @2K, job 360 NVMe (agg-era: 9.5 plain / 41.4 DFlash2)</small></td><td class="n">528→1,387 <small>pp streamed @2K→30K</small></td><td class="n win">0.7867</td><td class="n warn" colspan="2">0.400 — 50-task set, non-comparable protocol</td><td class="n">—</td>
   <td class="note"><b>Vendor claims 63.3 → 104.7 t/s on "3060 12GB + 16GB DDR4"; we measured ~15–40% of that.</b> Root cause: the vendor FAST profile forces <code>--n-cpu-moe 25</code> + CPU expert offload + PLE table on host — decode is host-RAM-bandwidth-bound. socrates is legacy AM4: Ryzen 5 2600X, DDR4 at 1866 MT/s (~30 GB/s). A modern 3200–6000 MT/s testbed gets 2–3× the bandwidth, which covers the gap. Claim is bandwidth-conditional, not false. <s>Fleet-best LCB regardless</s> — superseded 12-16: Strata GSQ pack 0.9200, q4f native 0.8800. BasinKV/512K flagship path refused V100/3060 upstream (flagged); FAST profile only</td></tr>
 <tr>
+  <td class="rowname">Qwen4 NVFP4 qwengine</td><td>qwengine v2.1 + DFlash2 (NVFP4 experts, FP8 dense/PLE/MTP, safetensors)</td><td>RTX 3090</td>
+  <td class="n win">68–99 <small>streamed, flat 16K→262K (job 424)</small></td><td class="n win">~4,990 <small>cold @16K; warm 8–19K (multi-branch KV reuse)</small></td><td class="n win">0.8400 <small>(63/75, 0 empty)</small></td><td class="n loss">0.200</td><td class="n loss">0.200</td><td class="n loss">10/15 <small>user-sim dropouts, not refusals</small></td>
+  <td class="note">FIRST fully-resident 262K Qwen4 card: 22.43 GiB @ctx262K k8v8, no RAM cliff. Strict model-id engine (404s unknown ids — shim pins --model-id). LCB strong, agentic weak.</td></tr>
+<tr>
+  <td class="rowname">Qwen4 GSQ Strata PHOTON stock</td><td>Strata PR#9651 @217f15d build-3090 sm_86 (rebuild 12-17: -DSTRATA_GEOMETRY=q4_lite; EP-plugin nvcc/AMX break unrelated)</td><td>RTX 3090</td>
+  <td class="n win">193 / 181 / 163 <small>@12K/131K/262K (job 537)</small></td><td class="n win">2,411 / 2,551 / 2,201 <small>streamed ladder (job 537)</small></td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+  <td class="note">vs V100 stock: +35% pp @131K (2,551 vs 1,887), +60–88% decode. Multilane n=2: 144K prompt tok / 56.5s. Quality legs pending if wanted (V100 stock arm: LCB 0.92 / tau2 0.80).</td></tr>
+<tr>
+  <td class="rowname">Qwen4 GSQ Strata PHOTON-armed</td><td>same build + photon_qwen4_adapter_v3.hfp, profile photon-dsa</td><td>RTX 3090</td>
+  <td class="n">193 / 182 / 163 <small>(job 538)</small></td><td class="n">2,411 / 2,551 / 2,201 <small>= stock parity</small></td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+  <td class="note">ARM_GATE_OK (/health photon.enabled=true snapshot in results/artifacts). On Ampere the arm buys KV density, NOT speed — same finding as the V100 parity rerun. nefon's claimed 11.7K PHOTON pp not replicated by this Strata port.</td></tr>
+<tr>
+  <td class="rowname">Inkling IQ4_NL / IQ2_XXS (llama.cpp)</td><td>llama.cpp b13171 llama-bench, post memclock fix</td><td>RTX 3090</td>
+  <td class="n win">94 / 102 <small>tg128 (jobs 524/525)</small></td><td class="n win">2,668 / 2,497 <small>pp512</small></td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td><td class="n dim">—</td>
+  <td class="note">Fastest plain-llama.cpp Inkling card in fleet: 4.7× V100 post-fix pp512 (570; old 1,427 was a warm-cache artifact), 1.9× decode. Q8 27.8GB can't fit 24GB. V100 A/B (jobs 513/514) confirmed the memory-clock bug never touched V100 — old V100 rows stand.</td></tr>
+<tr>
   <td class="rowname">Qwen4 UD-IQ4_XS Strata</td><td>Strata 0.2.27 HIP (rx9070)</td><td>R9700</td>
   <td class="n win">99.8</td><td class="n dim">—</td><td class="n dim">—</td><td class="n">0.400</td><td class="n win">0.400</td><td class="n">3/15</td>
   <td class="note">thinking OFF via engine config; 3× the V100 llama.cpp tau2. Wall 460 s (fastest agentic run)</td></tr>
