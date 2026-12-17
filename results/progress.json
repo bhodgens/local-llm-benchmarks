@@ -4294,7 +4294,7 @@
     "job": 529,
     "note": "10 empties are USER-SIM dropouts (LFM2.5 sim returned '' after agent turn; agent completed 4/15 to user_stop) \u2014 treat as harness-interaction failure, not raw model refusal; agentic reliability clearly BELOW Strata/q4f 0.800 either way"
    },
-   "note": "tau2 0.200 (529): 10/15 USER-SIM dropouts (LFM sim returned empty; agent completed 4 to user_stop) \u2014 agentic reliability far below Strata/q4f 0.800; LCB 0.84 strong"
+   "note": "tau2 0.200 (529): 10/15 USER-SIM dropouts (LFM sim returned empty; agent completed 4 to user_stop) \u2014 agentic reliability far below Strata/q4f 0.800; LCB 0.84 strong | 12-17 vendor-regime probe (lease 46): short-ctx coding-turn1 nospec 180 t/s (vendor 177 = MATCH), DFlash2 328-395 t/s (vendor 506 needs their accept rate; ours spec=174/361); 68-99 t/s = streamed 16K-262K depth ladder (different axis); 289-680 engine SPEED-run = accept-batch artifact, rejected. qwengine lives up to its numbers on our card."
   },
   {
    "name": "Inkling-2-Mini IQ4_NL (llama.cpp b13171, 3090)",

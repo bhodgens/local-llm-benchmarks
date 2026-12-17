@@ -1543,5 +1543,17 @@
    "note": "job 538 ARM_GATE_OK health snapshot; stock parity on Ampere (arm = KV density path, not speed)"
   },
   "engine": "Strata PR#9651 sm_86 build + adapter v3"
+ },
+ "qwengine-3090 vendor-regime [speed]": {
+  "short_ctx": {
+   "nospec_tg": 180.3,
+   "dflash2_tg": 328.1,
+   "dflash2_warm_tg": 395.0,
+   "engine_log": "nospec 182.1/179.8 spec=0/0 | dflash2 337.4/408.1 spec=174/361 & 188/337",
+   "vendor_table_3090": "177 plain / 506 DFlash2 coding-turn1 (pp4096 5.0K)",
+   "entry_name": "Qwen4-35B-A3B NVFP4 qwengine 2.1 (3090)",
+   "note": "coding-turn1-style 60-tok prompt, 256 visible tokens, greedy, ctx65K. Vendor 506 not reached: acceptance on our prompt 48-56%, their prompt/accept best-case."
+  },
+  "date": "2026-12-17T05:20:00+00:00"
  }
 }
