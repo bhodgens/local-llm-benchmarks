@@ -4378,7 +4378,8 @@
    "decode_tps": 193.0,
    "pp512": null,
    "status": "speed+context-ladder",
-   "note": "job 537 post memclock fix. Streamed ladder pp/decode: 2,411/193 @12K, 2,551/181 @131K, 2,201/163 @262K. Multilane n=2 aggregate 144K prompt tok 56.5s. vs V100 stock (1,887pp@131K, 102-120 decode): 3090 +35% pp, +60-88% decode."
+   "note": "job 537 post memclock fix. Streamed ladder pp/decode: 2,411/193 @12K, 2,551/181 @131K, 2,201/163 @262K. Multilane n=2 aggregate 144K prompt tok 56.5s. vs V100 stock (1,887pp@131K, 102-120 decode): 3090 +35% pp, +60-88% decode.",
+   "head": "MTP ON (--mtp /ssd/llms/gsq-iq3xxs/mtp-rt --spec in lane args; same serve config as V100 rows head=MTP --spec 3 mtp-rt) \u2014 recording was None by ingest gap, fixed 12-17"
   },
   {
    "name": "Qwen4 GSQ-IQ3_XXS Strata PHOTON-armed (3090)",
@@ -4389,7 +4390,8 @@
    "decode_tps": 193.3,
    "pp512": null,
    "status": "speed+context-ladder",
-   "note": "job 538. ARM_GATE_OK via /health snapshot (photon.enabled=true, adapter v3, profile photon-dsa). Ladder 2,411/193 @12K, 2,551/182 @131K, 2,201/163 @262K = stock parity (pp deterministic same-chunk, decode within noise). PHOTON arm adds KV density/adapter path, NOT speed on Ampere \u2014 same story as V100 parity finding."
+   "note": "job 538. ARM_GATE_OK via /health snapshot (photon.enabled=true, adapter v3, profile photon-dsa). Ladder 2,411/193 @12K, 2,551/182 @131K, 2,201/163 @262K = stock parity (pp deterministic same-chunk, decode within noise). PHOTON arm adds KV density/adapter path, NOT speed on Ampere \u2014 same story as V100 parity finding.",
+   "head": "MTP ON (--mtp /ssd/llms/gsq-iq3xxs/mtp-rt --spec in lane args; same serve config as V100 rows head=MTP --spec 3 mtp-rt) \u2014 recording was None by ingest gap, fixed 12-17"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

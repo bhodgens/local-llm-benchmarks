@@ -1555,5 +1555,26 @@
    "note": "coding-turn1-style 60-tok prompt, 256 visible tokens, greedy, ctx65K. Vendor 506 not reached: acceptance on our prompt 48-56%, their prompt/accept best-case."
   },
   "date": "2026-12-17T05:20:00+00:00"
+ },
+ "q4f-native-3060 post-memclock-fix [speed]": {
+  "streamctx_ladder": {
+   "16384": {
+    "pp": 2003,
+    "decode": 9.3
+   },
+   "131072": {
+    "pp": 1889,
+    "decode": 17.0
+   },
+   "262144": {
+    "pp": 1743,
+    "decode": 7.4
+   }
+  },
+  "multilane2_pp": 1838,
+  "job": 556,
+  "recorded": "2026-12-17T08:05:00+00:00",
+  "verdict": "post-fix numbers match pre-fix band (was 12.5-22.5 at depth, pp ~5.2K eng-rptd) -> RAM-streaming decode cliff is REAL, not the memory-clock bug; 3060 recommendation unchanged",
+  "note": "short-probe 33-48 t/s rows ignored (usage ctok=15, engine-counted; house rule client-streamed only)"
  }
 }
