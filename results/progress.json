@@ -3624,7 +3624,8 @@
     "exit_code": 0,
     "user_sim": "LFM2.5-8B-A1B-Clean-RealWorld-v2 Q4_K_M on socrates 3060"
    },
-   "head": "plain"
+   "head": "plain (BY OMISSION \u2014 verified 2026-12-17: pack ships no embedded MTP tensors (all 704 parsed, zero mtp/draft/nextn); vendor DSpark speculator = sidecar mtp.safetensors 636MB, auto-consumed by luce_server only; Dec-7 lane ran llama.cpp-HIP which ignores sidecars. Sidecar now downloaded to borg:/home/caimlas/models/mtp.safetensors; luce_server build+re-lane queued.)",
+   "notes": "MTP gap root-caused 12-17: sidecar-based DSpark (vendor claims 2.01x decode on same R9700); needs luce_server not llama.cpp-HIP."
   },
   {
    "name": "Inkling-2-Mini Q4_0 (R9700 ZINC)",
