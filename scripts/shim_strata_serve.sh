@@ -13,4 +13,4 @@ done
 [ -f "$LANE" ] || { echo "missing --strata-lane cfg: $LANE" >&2; exit 1; }
 cd /ssd/builds/photon/strata-pr/terminal
 export PYTHONPATH=/ssd/builds/photon/strata-pr/terminal
-exec python3 -m serve.server --engine strata --config "$LANE" --port "$PORT"
+exec /home/caimlas/bench-venv/bin/python -m serve.server --engine strata --config "$LANE" --port "$PORT"

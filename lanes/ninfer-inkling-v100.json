@@ -1,0 +1,18 @@
+{
+ "name": "local/ninfer-inkling-v100",
+ "display": "Inkling-2-Mini Q8 NInfer 0.19 DSpark (V100)",
+ "alias": "local/ninfer-inkling-v100",
+ "bin": "/home/caimlas/llm-benchmarks/scripts/shim_ninfer_serve.sh",
+ "lib": "",
+ "cva": "Tesla",
+ "model": "/home/caimlas/ninfer-3090/scripts/models/inkling2-mini-q8.ninfer",
+ "ctx": 32768,
+ "extra": [],
+ "port": 18150,
+ "sim_port": 18149,
+ "tau2_modelid": "local/ninfer-inkling-v100",
+ "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
+ "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
+ "sim_cva": "RTX 3060",
+ "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf"
+}

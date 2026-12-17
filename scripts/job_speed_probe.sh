@@ -27,6 +27,14 @@ case "$N" in
     export PHOTON_PORT=18122 PHOTON_CTXS=16384,62000 PHOTON_LOG=/tmp/speed_luce_engine.log
     export LD_LIBRARY_PATH="$S"
     ;;
+  ninfer-inkling-v100)
+    # DSpark ON (lossless byte-equal, Nov-26 gate). NINFER_SPEC handled inside shim.
+    export PHOTON_ENGINE="bash /home/caimlas/llm-benchmarks/scripts/shim_ninfer_serve.sh"
+    export PHOTON_ARGS='["--port","18150","--ctx-size","32768"]'
+    export PHOTON_PORT=18150 PHOTON_CTXS=2048,16384 PHOTON_LOG=/tmp/speed_ninfer_engine.log
+    export PHOTON_MODELID=local/ninfer-inkling-v100
+    WANT_GPU="Tesla"
+    ;;
   *) echo "unknown lane $N"; exit 1;;
 esac
 # resolve by NAME (post-reboot 2026-12-16: 3090@0, V100@1, 3060@2); fail fast on lease mismatch
