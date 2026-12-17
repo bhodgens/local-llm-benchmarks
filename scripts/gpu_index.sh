@@ -8,6 +8,7 @@ gpu_index() {
   nvidia-smi --query-gpu=index,name --format=csv,noheader \
     | grep -i "$want" | head -1 | cut -d, -f1 | tr -d ' '
 }
-# direct execution (not sourced) = resolve CLI: standalone callers (job_pp_probe)
-# get nothing without this — 517-520 GPU_RESOLVE_FAIL
-[ "${BASH_SOURCE[0]}" = "$0" ] && gpu_index "$1"
+# Direct execution (not sourced) = resolve CLI (standalone callers: job_pp_probe).
+# MUST be an if-block: `[ cond ] && fn` returns 1 when sourced, and wrappers that
+# source this under `set -e` die silently (522/523, empty logs).
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then gpu_index "$1"; fi
