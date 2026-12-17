@@ -12,9 +12,18 @@ c = json.load(open(lane))
 env = dict(os.environ)
 env["LD_LIBRARY_PATH"] = c.get("lib", bin) + ":" + env.get("LD_LIBRARY_PATH", "")
 # honour the lane's visible-device convention; jobd exports CVD but nested python
-# heredocs have lost it before — pin explicitly from the lane config
+# heredocs have lost it before — pin explicitly from the lane config. cva may be a
+# NAME (post-reboot indexes shuffle) -> resolve via gpu_index.sh semantics.
 if "cva" in c:
-    env["CUDA_VISIBLE_DEVICES"] = str(c["cva"])
+    v = str(c["cva"])
+    if not v.isdigit():
+        import subprocess as _sp
+        out = _sp.run(["bash","/home/caimlas/llm-benchmarks/scripts/gpu_index.sh",v],
+                      capture_output=True, text=True).stdout.strip()
+        if not out.isdigit():
+            print("GPU_RESOLVE_FAIL", v); sys.exit(1)
+        v = out
+    env["CUDA_VISIBLE_DEVICES"] = v
 argv = [f"{bin}/llama-bench", "-m", c["model"], "-ngl", "99",
         "-fa", "1", "-p", "512", "-n", "128", "-r", "2", "-o", "json"]
 ex = c.get("extra", [])
