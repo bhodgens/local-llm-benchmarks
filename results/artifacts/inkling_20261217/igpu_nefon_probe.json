@@ -1,0 +1,142 @@
+{
+ "port": 8093,
+ "tag": "igpu_nefon",
+ "ts_start": "2026-12-17T09:07:14Z",
+ "model_id": "inkling-2-mini",
+ "warmup": {
+  "prompt_tokens": 1892,
+  "decode_tokens": 8,
+  "prefill_tps": 1288.4,
+  "decode_tps": 39.9,
+  "spec_ran": null,
+  "accept_rate": null,
+  "wall_s": 1.67,
+  "timings_raw": {
+   "avg_accepted": 1.0,
+   "m1_steps": 0,
+   "predicted_ms": 200.492218,
+   "predicted_per_second": 39.90179808375405,
+   "prefix_hit_tokens": 0,
+   "prompt_ms": 1468.446592,
+   "prompt_per_second": 1288.4363723593974,
+   "spec_steps": 0
+  }
+ },
+ "pp512_cold": {
+  "prompt_tokens": 1454,
+  "decode_tokens": 1,
+  "prefill_tps": 1308.3,
+  "decode_tps": 575.1,
+  "spec_ran": null,
+  "accept_rate": null,
+  "wall_s": 1.12,
+  "timings_raw": {
+   "avg_accepted": 1.0,
+   "m1_steps": 0,
+   "predicted_ms": 1.738848,
+   "predicted_per_second": 575.0933951673752,
+   "prefix_hit_tokens": 0,
+   "prompt_ms": 1111.404935,
+   "prompt_per_second": 1308.2540433383986,
+   "spec_steps": 0
+  }
+ },
+ "pp16k_cold": {
+  "prompt_tokens": 16036,
+  "decode_tokens": 1,
+  "prefill_tps": 1197.7,
+  "decode_tps": 281.2,
+  "spec_ran": null,
+  "accept_rate": null,
+  "wall_s": 13.42,
+  "timings_raw": {
+   "avg_accepted": 1.0,
+   "m1_steps": 0,
+   "predicted_ms": 3.556089,
+   "predicted_per_second": 281.2078100407498,
+   "prefix_hit_tokens": 0,
+   "prompt_ms": 13388.600558,
+   "prompt_per_second": 1197.735336903312,
+   "spec_steps": 0
+  }
+ },
+ "decode_at_16k": {
+  "prompt_tokens": 16036,
+  "decode_tokens": 128,
+  "prefill_tps": 1199.2,
+  "decode_tps": 32.1,
+  "spec_ran": null,
+  "accept_rate": null,
+  "wall_s": 17.42,
+  "timings_raw": {
+   "avg_accepted": 1.6666666666666667,
+   "m1_steps": 0,
+   "predicted_ms": 3986.681901,
+   "predicted_per_second": 32.106900720595014,
+   "prefix_hit_tokens": 0,
+   "prompt_ms": 13371.789686,
+   "prompt_per_second": 1199.241117050276,
+   "spec_steps": 3
+  }
+ },
+ "decode_short": {
+  "prompt_tokens": 27,
+  "decode_tokens": 512,
+  "prefill_tps": 196.0,
+  "decode_tps": 37.8,
+  "spec_ran": null,
+  "accept_rate": null,
+  "wall_s": 13.69,
+  "timings_raw": {
+   "avg_accepted": 1.9491525423728813,
+   "m1_steps": 0,
+   "predicted_ms": 13548.524586,
+   "predicted_per_second": 37.790092696075654,
+   "prefix_hit_tokens": 0,
+   "prompt_ms": 137.771511,
+   "prompt_per_second": 195.97665587045785,
+   "spec_steps": 59
+  }
+ },
+ "decode_short_runs": [
+  {
+   "prompt_tokens": 27,
+   "decode_tokens": 512,
+   "prefill_tps": 196.0,
+   "decode_tps": 37.8,
+   "spec_ran": null,
+   "accept_rate": null,
+   "wall_s": 13.69,
+   "timings_raw": {
+    "avg_accepted": 1.9491525423728813,
+    "m1_steps": 0,
+    "predicted_ms": 13548.524586,
+    "predicted_per_second": 37.790092696075654,
+    "prefix_hit_tokens": 0,
+    "prompt_ms": 137.771511,
+    "prompt_per_second": 195.97665587045785,
+    "spec_steps": 59
+   }
+  },
+  {
+   "prompt_tokens": 27,
+   "decode_tokens": 512,
+   "prefill_tps": 192.9,
+   "decode_tps": 37.7,
+   "spec_ran": null,
+   "accept_rate": null,
+   "wall_s": 13.72,
+   "timings_raw": {
+    "avg_accepted": 1.896551724137931,
+    "m1_steps": 0,
+    "predicted_ms": 13580.37341,
+    "predicted_per_second": 37.70146700259253,
+    "prefix_hit_tokens": 0,
+    "prompt_ms": 139.990436,
+    "prompt_per_second": 192.87031865519728,
+    "spec_steps": 58
+   }
+  }
+ ],
+ "ts_end": "2026-12-17T09:08:15Z"
+}

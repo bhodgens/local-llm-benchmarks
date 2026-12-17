@@ -1,0 +1,6 @@
+[Inkling2 Req #1] in=1892(hit=0) out=8 | prefill=1468.4ms | dec=39.90 tok/s | spec=0 acc=1.00
+[Inkling2 Req #2] in=1454(hit=0) out=1 | prefill=1111.4ms | dec=575.09 tok/s | spec=0 acc=1.00
+[Inkling2 Req #3] in=16036(hit=0) out=1 | prefill=13388.6ms | dec=281.21 tok/s | spec=0 acc=1.00
+[Inkling2 Req #4] in=16036(hit=0) out=128 | prefill=13371.8ms | dec=32.11 tok/s | spec=3 acc=1.67
+[Inkling2 Req #5] in=27(hit=0) out=512 | prefill=137.8ms | dec=37.79 tok/s | spec=59 acc=1.95
+[Inkling2 Req #6] in=27(hit=0) out=512 | prefill=140.0ms | dec=37.70 tok/s | spec=58 acc=1.90

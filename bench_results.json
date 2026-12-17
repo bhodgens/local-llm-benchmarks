@@ -1576,5 +1576,87 @@
   "recorded": "2026-12-17T08:05:00+00:00",
   "verdict": "post-fix numbers match pre-fix band (was 12.5-22.5 at depth, pp ~5.2K eng-rptd) -> RAM-streaming decode cliff is REAL, not the memory-clock bug; 3060 recommendation unchanged",
   "note": "short-probe 33-48 t/s rows ignored (usage ctok=15, engine-counted; house rule client-streamed only)"
+ },
+ "ninfer-inkling-q8-v100 dspark [speed]": {
+  "streamctx": {
+   "2048": {
+    "pp": 2129,
+    "decode": 105.0
+   },
+   "16384": {
+    "pp": 2220,
+    "decode": 85.5
+   }
+  },
+  "short_probe": {
+   "runs": [
+    106.0,
+    104.3
+   ],
+   "note": "ctok=512 incl thinking; STREAMCTX client-streamed authoritative"
+  },
+  "engine": "NInfer 0.19.0-rtx3090+0446a085c build-v100, --spec dspark draft-tokens 4",
+  "kv_default": "bf16 global, 32,768 tok capacity (21.6GiB weights)",
+  "job": 561,
+  "recorded": "2026-12-17T08:55:00+00:00",
+  "verdict": "Inkling/V100 new speed king: pp 2,129-2,220 vs llama.cpp Q8 1,436; decode 105/85.5 vs 48.8. Quality legs queued (577)."
+ },
+ "inkling-iq4nl-borg-remeasure-2026-12-17 [speed]": {
+  "rows": {
+   "R9700 Lucebox+DSpark": {
+    "pp512": 3022,
+    "pp16k": 3514,
+    "pp131k~150k": 1983,
+    "decode_short": 106.9,
+    "decode_16k_streamed": 68.5,
+    "kv": "q8_0",
+    "mtp": "DSpark FIRED 37.9%/24.8% accept, byte-safe drafter",
+    "job": 569
+   },
+   "R9700 llama.cpp-HIP b12843": {
+    "pp512": 2282,
+    "pp16k": 745,
+    "decode_short": 50.6,
+    "decode_16k": 46.6,
+    "kv": "f16",
+    "mtp": "plain",
+    "job": 569,
+    "note": "fresh stock build 918fe468d (Dec-7 fork build gone from borg)"
+   },
+   "iGPU llama.cpp-HIP": {
+    "pp512": 724,
+    "pp16k": 544,
+    "decode_short": 33.1,
+    "decode_16k": 25.7,
+    "mtp": "plain",
+    "job": 572
+   },
+   "iGPU nefon EXL3 sc_4.10bpw": {
+    "pp512": 1308,
+    "pp16k": 1198,
+    "decode_short": 37.8,
+    "decode_16k": 32.1,
+    "kv": "INT8 global",
+    "mtp": "none fired (spec=0)",
+    "job": 572,
+    "note": "different quant/engine, not like-for-like"
+   }
+  },
+  "sidecar_flag": "Inkling & LuceLoop mtp.safetensors on borg share sha256 7c3b6513... (same vendor filename-discovery drafter; accept-rate proves functional fit to Inkling). FLAG for provenance check.",
+  "source": "results/inkling_borg_remeasure_2026-12-17.json (subagent deleg_b1788ce3)",
+  "recorded": "2026-12-17T08:55:00+00:00"
+ },
+ "strata-3090-quality [lcb-tau2]": {
+  "lcb_pass_at_1": 0.9067,
+  "lcb": "68/75",
+  "empty": 0,
+  "tau2_all15": 0.2,
+  "tau2_valid": 0.25,
+  "empties": 3,
+  "max_steps": 4,
+  "head": "MTP --spec 3 (mtp-rt) ON",
+  "job": 564,
+  "recorded": "2026-12-17T08:55:00+00:00",
+  "caveat": "VS V100 STOCK SAME PACK/HARNESS: LCB 0.9200~0.9067 parity, but tau2 0.800->0.200 (3 agent empties + 4 max_steps). 3060-hosted user-sim placement + sm_86 serve-config divergence unresolved; do NOT call 3090 agentic-broken until rerun with sim on V100. qwengine-3090 0.20 sits suspiciously same."
  }
 }

@@ -1,0 +1,2 @@
+Usage: /home/caimlas/git/lucebox/server/build-hip/luce_server <model.gguf> [options]
+       /home/caimlas/git/lucebox/server/build-hip/luce_server --list-devices [model.gguf]

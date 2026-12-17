@@ -1,0 +1,5 @@
+amdgpu.gtt_size=NA
+aperture=NA
+DirectMap4k:      312520 kB
+DirectMap2M:    12277760 kB
+DirectMap1G:    155189248 kB

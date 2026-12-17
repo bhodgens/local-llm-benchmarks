@@ -3207,8 +3207,8 @@
    "name": "Inkling-2-Mini Q8 (NInfer V100)",
    "status": "complete",
    "gpu": "V100",
-   "decode_tps": 84.4,
-   "prompt_tps": null,
+   "decode_tps": 105.0,
+   "prompt_tps": 2129,
    "prompt_tps_8192": null,
    "livecodebench": {
     "pass_at_1": 0.72,
@@ -3228,9 +3228,10 @@
    "quant": "q8 .ninfer",
    "size_gib": 22.3,
    "notes": [
-    "2026-12-17 audit: row had head=UNKNOWN from Nov ingest; lane report proves DSpark leg ran (+2.3%). pp512 never measured (N/A cells legitimate)."
+    "2026-12-17 audit: row had head=UNKNOWN from Nov ingest; lane report proves DSpark leg ran (+2.3%). pp512 never measured (N/A cells legitimate).",
+    "2026-12-17 job 561 (jobd): NEW Inkling/V100 speed leader vs llama.cpp Q8 (1,436/48.8). Full LCB+tau2 re-run queued job 577."
    ],
-   "head": "DSpark sidecar available and measured: plain 84.4 -> DSpark 86.3 t/s (+2.3%), greedy byte-equality PASS (lane_report_20261126; ingest had left head UNKNOWN)",
+   "head": "DSpark ON (byte-equal gate Nov; job 561 ladder: pp 2,129 @2K / 2,220 @16K, decode 105/85.5 streamed)",
    "head_note": "NInfer 0.19.0 \u2014 head state unrecorded, engine-gap row",
    "dspark": {
     "decode_tps": 86.3,
@@ -3240,7 +3241,8 @@
    },
    "category": "Inkling",
    "base": "Inkling-2-Mini (upstream)",
-   "lcb_scope": "25q sanity slice only \u2014 NOT comparable to house 75q; full LCB + pp512 queued jobd 12-17"
+   "lcb_scope": "25q sanity slice only \u2014 NOT comparable to house 75q; full LCB + pp512 queued jobd 12-17",
+   "prompt_tps_16384": 2220
   },
   {
    "name": "Bonsai-2.5-27B PTQ1_0 + DFlash2 + LoRA (V100)",
@@ -3595,8 +3597,8 @@
    "file": "Inkling-2-Mini-IQ4_NL.gguf",
    "gpu": "borg R9700 (gfx1201 34GB)",
    "status": "completed",
-   "decode_tps": 77.9,
-   "prompt_tps": 3214,
+   "decode_tps": 106.9,
+   "prompt_tps": 3022,
    "livecodebench": {
     "pass_at_1": 0.7067,
     "wall_time_s": 1500,
@@ -3610,10 +3612,16 @@
     "exit_code": 0,
     "user_sim": "LFM2.5-8B-A1B-Clean-RealWorld-v2 Q4_K_M on socrates 3060"
    },
-   "head": "plain",
+   "head": "DSpark sidecar FIRED (sha 7c3b6513 auto-discovered by luce_server; accept 37.9% shallow / 24.8% @16K)",
    "head_note": "llama.cpp-HIP fork, no draft arg recorded",
    "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe \u2014 re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)",
-   "note": "12-17 reruns: V100 570/50 (514, old 1,427 was warm-cache artifact); 3090 2,668pp/94tg (524) fastest llama.cpp inkling"
+   "note": "12-17 reruns: V100 570/50 (514, old 1,427 was warm-cache artifact); 3090 2,668pp/94tg (524) fastest llama.cpp inkling",
+   "decode_16k": 68.5,
+   "prompt_tps_16384": 3514,
+   "prompt_tps_131k": 1983,
+   "notes": [
+    "2026-12-17 jobd 569: 77.9->106.9 (prior was HTTP wall-clock incl prefill); cold pp ~150K = 1,983 t/s in 75.7s. FLAG: Inkling & LuceLoop mtp.safetensors identical file (vendor filename convention) \u2014 provenance check open."
+   ]
   },
   {
    "name": "LuceLoop-26B-Fast IQ4_NL (R9700 Lucebox)",
@@ -3666,11 +3674,15 @@
    "file": "Inkling-2-Mini-IQ4_NL.gguf",
    "gpu": "borg R9700 (gfx1201 34GB)",
    "status": "speed-only",
-   "decode_tps": 50.3,
+   "decode_tps": 50.6,
    "head": "plain",
    "head_note": "llama.cpp-HIP, no draft",
    "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe \u2014 re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)",
-   "note": "12-17 reruns: V100 570/50 (514, old 1,427 was warm-cache artifact); 3090 2,668pp/94tg (524) fastest llama.cpp inkling"
+   "note": "12-17 reruns: V100 570/50 (514, old 1,427 was warm-cache artifact); 3090 2,668pp/94tg (524) fastest llama.cpp inkling",
+   "pp512_bench": 2282,
+   "notes": [
+    "2026-12-17 jobd 569: 50.3->50.6 reproduced on fresh stock build 918fe468d gfx1201;gfx1151 (Dec-7 fork build gone from borg); Lucebox+DSpark = 2.1x decode / 1.32x pp512."
+   ]
   },
   {
    "name": "Inkling-2-Mini UD-IQ1_M (3060 llama.cpp)",
@@ -4392,6 +4404,58 @@
    "status": "speed+context-ladder",
    "note": "job 538. ARM_GATE_OK via /health snapshot (photon.enabled=true, adapter v3, profile photon-dsa). Ladder 2,411/193 @12K, 2,551/182 @131K, 2,201/163 @262K = stock parity (pp deterministic same-chunk, decode within noise). PHOTON arm adds KV density/adapter path, NOT speed on Ampere \u2014 same story as V100 parity finding.",
    "head": "MTP ON (--mtp /ssd/llms/gsq-iq3xxs/mtp-rt --spec in lane args; same serve config as V100 rows head=MTP --spec 3 mtp-rt) \u2014 recording was None by ingest gap, fixed 12-17"
+  },
+  {
+   "name": "Inkling-2-Mini IQ4_NL (iGPU llama.cpp-HIP)",
+   "status": "complete",
+   "gpu": "borg iGPU (gfx1151 UMA)",
+   "card": "iGPU",
+   "decode_tps": 33.1,
+   "prompt_tps": 724,
+   "pp512_bench": 724,
+   "engine": "llama.cpp-HIP 918fe468d",
+   "head": "plain (no draft)",
+   "notes": [
+    "2026-12-17 jobd 572 first-ever iGPU Inkling row: pp512 724 / 16K 544 / decode 33.1 (25.7 @16K). f16 KV."
+   ]
+  },
+  {
+   "name": "Inkling-2-Mini (iGPU nefon EXL3 sc_4.10bpw)",
+   "status": "complete",
+   "gpu": "borg iGPU (gfx1151 UMA)",
+   "card": "iGPU",
+   "decode_tps": 37.8,
+   "prompt_tps": 1308,
+   "pp512_bench": 1308,
+   "engine": "nefon-serve build-hip1151",
+   "head": "none fired (spec=0)",
+   "notes": [
+    "2026-12-17 jobd 572: EXL3 sc_4.10bpw ~14GB INT8 KV: pp512 1,308 / 16K 1,198 / decode 37.8. 1.8x llama.cpp-HIP iGPU prefill; different quant class."
+   ]
+  },
+  {
+   "name": "Qwen4 GSQ IQ3_XXS Strata PR#9651 quality (3090, MTP on)",
+   "status": "complete",
+   "gpu": "RTX 3090",
+   "card": "3090",
+   "engine": "Strata PR#9651 build-3090 q4_lite",
+   "head": "MTP --spec 3 (mtp-rt) ON",
+   "livecodebench": {
+    "pass_at_1": 0.9067,
+    "pass_count": "68/75",
+    "empty_count": 0
+   },
+   "tau2": {
+    "reward": 0.25,
+    "scored_mean_all15": 0.2,
+    "empty_response_terminations": 3,
+    "max_steps_terms": 4,
+    "domain": "airline",
+    "tasks": 15
+   },
+   "notes": [
+    "2026-12-17 job 564. LCB parity V100 (0.9067 vs 0.92). tau2 all15 0.20 vs V100 0.80: 3 empties+4 max_steps, 0 infra. NON-CAUSAL pending: sim host differs (3060 vs V100-for-stock) & qwengine-3090 landed same 0.20 (user-sim flaky). Rerun sim-on-V100 before altering 3090 rec."
+   ]
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

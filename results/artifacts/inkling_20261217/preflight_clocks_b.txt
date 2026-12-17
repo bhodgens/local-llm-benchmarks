@@ -1,0 +1,3 @@
+GPU[1]		: fclk clock level: 0: (400Mhz)
+GPU[1]		: mclk clock level: 0: (400Mhz)
+GPU[1]		: sclk clock level: 0: (600Mhz)
