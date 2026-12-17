@@ -3069,7 +3069,8 @@
     "fork = carl0sfelipe inkling2-speed (2eb2530ec), sm_70"
    ],
    "head": "plain",
-   "head_note": "llama.cpp upstream intake server, no draft"
+   "head_note": "llama.cpp upstream intake server, no draft",
+   "speed_note": " | 12-17 memclock-fix rerun V100 job 513: pp512 1,436 / tg128 48.8 = NO CHANGE (V100 mem clock was pinned 1107 all along; bug only hit consumer cards)"
   },
   {
    "name": "Inkling-2-Mini IQ4_NL (V100) [intake]",
@@ -3096,7 +3097,8 @@
     "fork = carl0sfelipe inkling2-speed (2eb2530ec), sm_70"
    ],
    "head": "plain",
-   "head_note": "llama.cpp upstream intake server, no draft"
+   "head_note": "llama.cpp upstream intake server, no draft",
+   "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe \u2014 re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)"
   },
   {
    "name": "Inkling-2-Mini Q8_0 no-reasoning (V100)",
@@ -3110,7 +3112,8 @@
     "LCB rerun with reasoning_effort=none, score 0.8"
    ],
    "head": "plain",
-   "head_note": "intake config row"
+   "head_note": "intake config row",
+   "speed_note": " | 12-17 memclock-fix rerun V100 job 513: pp512 1,436 / tg128 48.8 = NO CHANGE (V100 mem clock was pinned 1107 all along; bug only hit consumer cards)"
   },
   {
    "name": "Ling-3.2-air IQ1_S (V100)",
@@ -3594,7 +3597,8 @@
     "user_sim": "LFM2.5-8B-A1B-Clean-RealWorld-v2 Q4_K_M on socrates 3060"
    },
    "head": "plain",
-   "head_note": "llama.cpp-HIP fork, no draft arg recorded"
+   "head_note": "llama.cpp-HIP fork, no draft arg recorded",
+   "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe \u2014 re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)"
   },
   {
    "name": "LuceLoop-26B-Fast IQ4_NL (R9700 Lucebox)",
@@ -3648,7 +3652,8 @@
    "status": "speed-only",
    "decode_tps": 50.3,
    "head": "plain",
-   "head_note": "llama.cpp-HIP, no draft"
+   "head_note": "llama.cpp-HIP, no draft",
+   "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe \u2014 re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)"
   },
   {
    "name": "Inkling-2-Mini UD-IQ1_M (3060 llama.cpp)",
@@ -4275,12 +4280,27 @@
     "pass_at_1": 0.84,
     "empty": 0,
     "of": 75,
-    "job": 426,
-    "note": "eval audited 63/75, 0 empty, 0 model-not-found contamination in outputs"
+    "job": 426
    },
    "tau2": {
-    "pending": "job 427 rerun"
+    "all_15": 0.2,
+    "valid_avg": 0.2,
+    "term": "4 user_stop + 1 max_steps + 10 empty_response",
+    "job": 529,
+    "note": "10 empties are USER-SIM dropouts (LFM2.5 sim returned '' after agent turn; agent completed 4/15 to user_stop) \u2014 treat as harness-interaction failure, not raw model refusal; agentic reliability clearly BELOW Strata/q4f 0.800 either way"
    }
+  },
+  {
+   "name": "Inkling-2-Mini IQ4_NL (llama.cpp b13171, 3090)",
+   "engine": "llama.cpp b13171",
+   "gpu": "RTX 3090 (socrates:0)",
+   "host": "socrates",
+   "date": "2026-12-17T01:10:00+00:00",
+   "tok_s": 94.18,
+   "pp512": 2667.52,
+   "head": "plain, no draft",
+   "notes": "post memory-frequency-fix; job 524; IQ2_XXS same card job 525: 2,497pp/102tg. Q8 27.8GB cannot fit 24GB.",
+   "status": "speed-only"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

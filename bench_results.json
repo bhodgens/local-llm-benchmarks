@@ -1169,7 +1169,32 @@
   },
   "gpu": "V100",
   "entry_name": "Inkling-2-Mini Q8_0 (V100) [intake]",
-  "timestamp": "2026-12-14T23:55:00+00:00"
+  "timestamp": "2026-12-14T23:55:00+00:00",
+  "memclock_fix_rerun_v100": {
+   "inkq8-v100-r": {
+    "pp512": 1436.42,
+    "tg128": 48.83,
+    "gpu": "V100",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  },
+  "memclock_fix_rerun_3090": {
+   "inkq4nl-3090-r": {
+    "pp512": 2667.52,
+    "tg128": 94.18,
+    "gpu": "RTX 3090",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   },
+   "inkq2xxs-3090-r": {
+    "pp512": 2496.56,
+    "tg128": 101.88,
+    "gpu": "RTX 3090",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  }
  },
  "Inkling-2-Mini-IQ4_NL.gguf [prefill]": {
   "prefill": {
@@ -1178,7 +1203,16 @@
   },
   "gpu": "V100",
   "entry_name": "Inkling-2-Mini IQ4_NL (V100) [intake]",
-  "timestamp": "2026-12-14T23:55:00+00:00"
+  "timestamp": "2026-12-14T23:55:00+00:00",
+  "memclock_fix_rerun_v100": {
+   "inkq4nl-v100-r": {
+    "pp512": 570.32,
+    "tg128": 50.12,
+    "gpu": "V100",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  }
  },
  "Inkling-2-Mini-UD-IQ1_M.gguf [prefill]": {
   "prefill": {
@@ -1205,7 +1239,25 @@
   },
   "gpu": "V100",
   "entry_name": "Qwen4-35B-A3B UD-Q4_K_M (V100)",
-  "timestamp": "2026-12-14T23:55:00+00:00"
+  "timestamp": "2026-12-14T23:55:00+00:00",
+  "memclock_fix_rerun_v100": {
+   "basev100-r": {
+    "pp512": 13.87,
+    "tg128": 3.28,
+    "gpu": "V100",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  },
+  "memclock_fix_rerun_3090": {
+   "base3090-r": {
+    "pp512": 158.75,
+    "tg128": 5.98,
+    "gpu": "RTX 3090",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  }
  },
  "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B": {
   "prefill": {
@@ -1378,7 +1430,25 @@
   "date": "2026-12-16T07:05:00+00:00",
   "card": "V100 32GB (socrates:1 name-pinned)",
   "engine": "llama.cpp b13171",
-  "head": "plain (no spec)"
+  "head": "plain (no spec)",
+  "memclock_fix_rerun_v100": {
+   "lucev100-r": {
+    "pp512": 347.91,
+    "tg128": 52.21,
+    "gpu": "V100",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  },
+  "memclock_fix_rerun_3090": {
+   "luce3090-r": {
+    "pp512": 335.33,
+    "tg128": 13.39,
+    "gpu": "RTX 3090",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  }
  },
  "betelgeuse-fast-nvme-3060 [prefill]": {
   "entry_name": "Qwen4-35B-A3B UD-IQ4_XS Betelgeuse (3060)",
