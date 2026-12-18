@@ -20,4 +20,20 @@ ARGS=("$SERVE" "$MODEL" --model-id "${NINFER_MODELID:-local/ninfer-inkling-v100}
 if [ "${NINFER_SPEC:-on}" != "off" ]; then
   ARGS+=(--spec dspark --draft-tokens 4)
 fi
+# Anti-ramble (model-dependent): --reasoning-loop stops thinking runaways via loop
+# detection. NOT available on Inkling-2 (warmup FATAL: "Inkling-2 has no reasoning-loop
+# guard" — job 716); leave unset there and fix on the request side (effort=low).
+if [ -n "${NINFER_REASONING_LOOP:-}" ]; then
+  ARGS+=(--reasoning-loop "$NINFER_REASONING_LOOP")
+fi
+# Server-side thinking default for requests that state no reasoning_effort.
+# Quality/agent legs want NINFER_REASONING=none (Inkling defaults to xhigh ->
+# 24K-token thinking runaways; see 2026-12-18 job 641 forensics).
+# This build spells "none" as --no-thinking; --reasoning-effort takes
+# minimal..max only.
+if [ "${NINFER_REASONING:-}" = "none" ]; then
+  ARGS+=(--no-thinking)
+elif [ -n "${NINFER_REASONING:-}" ]; then
+  ARGS+=(--reasoning-effort "$NINFER_REASONING")
+fi
 exec "${ARGS[@]}" </dev/null

@@ -155,8 +155,15 @@ def lcb():
     try:
         outdir = os.path.join(LCB_DIR, "output", DISPLAY)
         if os.path.exists(outdir): shutil.rmtree(outdir)
+        # Inkling-family local lanes: the harness's reasoning_effort="none" maps to the
+        # template's NONE scale on NInfer/llama.cpp servers -> model rambles in the
+        # reasoning channel until max_tokens (finish=length, content empty). Effort LOW
+        # keeps thinking short and still yields clean code content (job 641/712/714 forensics).
+        alias = CFG["alias"]
+        ink_low = "inkling" in alias.lower() and "ninfer" in alias.lower()
         env = dict(os.environ, OPENAI_KEY="none", OPENAI_BASE_URL=BASE,
-                   HF_ALLOW_CODE_EVAL="1", LCB_DISABLE_THINKING="1")
+                   HF_ALLOW_CODE_EVAL="1", LCB_DISABLE_THINKING="1",
+                   LCB_INKLING_EFFORT_LOW="1" if ink_low else "0")
         cmd = [BENCH_PY, "-m", "lcb_runner.runner.main",
                "--model", CFG["alias"], "--scenario", "codegeneration",
                "--release_version", "release_latest", "--n", "1",
