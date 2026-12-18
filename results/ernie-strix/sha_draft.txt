@@ -1,0 +1,5 @@
+model-00001-of-00004.safetensors: OK
+model-00002-of-00004.safetensors: FAILED
+model-00003-of-00004.safetensors: FAILED
+model-00004-of-00004.safetensors: FAILED
+sha256sum: WARNING: 3 computed checksums did NOT match

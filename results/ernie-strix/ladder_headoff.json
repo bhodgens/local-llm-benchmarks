@@ -1,0 +1,113 @@
+{
+ "port": 8095,
+ "tag": "head-off",
+ "ladder": [
+  512,
+  2048,
+  16384
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-18T09:45:47Z",
+ "runs": [
+  {
+   "ctx": 512,
+   "rep": 0,
+   "prompt_tokens": 284,
+   "completion_tokens": 106,
+   "prefill_tps": 416.4,
+   "decode_tps": 23.0,
+   "decode_chars_per_s": 106.4,
+   "ttft_s": 0.682,
+   "decode_wall_s": 4.606,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 512,
+   "rep": 1,
+   "prompt_tokens": 275,
+   "completion_tokens": 120,
+   "prefill_tps": 391.2,
+   "decode_tps": 23.3,
+   "decode_chars_per_s": 114.0,
+   "ttft_s": 0.703,
+   "decode_wall_s": 5.16,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 2048,
+   "rep": 0,
+   "prompt_tokens": 1827,
+   "completion_tokens": 128,
+   "prefill_tps": 765.7,
+   "decode_tps": 23.3,
+   "decode_chars_per_s": 115.4,
+   "ttft_s": 2.386,
+   "decode_wall_s": 5.502,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 2048,
+   "rep": 1,
+   "prompt_tokens": 1813,
+   "completion_tokens": 128,
+   "prefill_tps": 792.0,
+   "decode_tps": 23.2,
+   "decode_chars_per_s": 116.8,
+   "ttft_s": 2.289,
+   "decode_wall_s": 5.512,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 16384,
+   "rep": 0,
+   "prompt_tokens": 16470,
+   "completion_tokens": 128,
+   "prefill_tps": 816.0,
+   "decode_tps": 23.4,
+   "decode_chars_per_s": 116.7,
+   "ttft_s": 20.184,
+   "decode_wall_s": 5.477,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 16384,
+   "rep": 1,
+   "prompt_tokens": 16425,
+   "completion_tokens": 128,
+   "prefill_tps": 813.2,
+   "decode_tps": 23.3,
+   "decode_chars_per_s": 115.4,
+   "ttft_s": 20.197,
+   "decode_wall_s": 5.487,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 131072,
+   "rep": 0,
+   "prompt_tokens": 133300,
+   "completion_tokens": 128,
+   "prefill_tps": 745.4,
+   "decode_tps": 22.8,
+   "decode_chars_per_s": 113.9,
+   "ttft_s": 178.835,
+   "decode_wall_s": 5.608,
+   "first_txt": "The"
+  }
+ ],
+ "model_id": "ernie-5.5-flash",
+ "warmup": {
+  "ttft_s": 0.728,
+  "decode_wall_s": 0.132,
+  "decode_chars": 14,
+  "usage": {
+   "prompt_tokens": 322,
+   "total_tokens": 326,
+   "completion_tokens": 4,
+   "completion_tokens_details": {
+    "reasoning_tokens": 4
+   }
+  },
+  "first_txt": "The"
+ },
+ "ts_end": "2026-12-18T09:47:06Z"
+}

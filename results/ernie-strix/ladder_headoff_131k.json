@@ -1,0 +1,39 @@
+{
+ "port": 8095,
+ "tag": "head-off",
+ "ladder": [
+  131072
+ ],
+ "reps": 1,
+ "ts_start": "2026-12-18T09:47:06Z",
+ "runs": [
+  {
+   "ctx": 131072,
+   "rep": 0,
+   "prompt_tokens": 133300,
+   "completion_tokens": 128,
+   "prefill_tps": 745.4,
+   "decode_tps": 22.8,
+   "decode_chars_per_s": 113.9,
+   "ttft_s": 178.835,
+   "decode_wall_s": 5.608,
+   "first_txt": "The"
+  }
+ ],
+ "model_id": "ernie-5.5-flash",
+ "warmup": {
+  "ttft_s": 0.69,
+  "decode_wall_s": 0.131,
+  "decode_chars": 13,
+  "usage": {
+   "prompt_tokens": 330,
+   "total_tokens": 334,
+   "completion_tokens": 4,
+   "completion_tokens_details": {
+    "reasoning_tokens": 4
+   }
+  },
+  "first_txt": "The"
+ },
+ "ts_end": "2026-12-18T09:50:12Z"
+}

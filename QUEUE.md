@@ -935,3 +935,16 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
 - qwengine 3090: LCB 0.84 (426), tau2 0.200 w/ user-sim caveat (529), ladder flat 68-99 decode 16K-262K resident 22.4GiB.
 - Strata PR#9651 sm_86 q4_lite rebuild -> 537/538: 3090 ladder 2,411/2,551/2,201 pp; armed = stock parity (ARM_GATE_OK snapshots in results/artifacts).
 - Queue: empty of bench lanes. Remaining optional: Strata-3090 quality legs (LCB/tau2) if user wants.
+
+
+## 2026-12-18 ERNIE-5.5-Flash HTR Strix lane (closed, speed_done)
+- vLLM-HTR v0.3.1 (rootful podman, digest ecb15ba0) + hstolte HTR v3 3.13bpw pack
+  (107 GiB, sha target OK; draft SHA256SUMS stale upstream, LFS-oid match verified)
+  serving gfx1151 iGPU 1M ctx NVFP4. Jobs 647/650/651c/653-657/658. results/ernie-strix/.
+- RESIDENT-FLAT depth ladder (hy4 contrast): head-on pp 382/800/807/738, dec
+  37.8/45.5/39.4/36.8 @512/2K/16K/131K; head-off dec FLAT 23.1-23.4. DSpark gain
+  +64/+96/+68/+61% no decay, accept len 3.0-3.6 (7 log lines) = published 3.08 repro.
+- Published band met/exceeds independently first time. Two env fixes: renderD129-only
+  device pass (image bakes ROCR_VISIBLE_DEVICES=0) + amdttm pages_limit reload for the
+  124 GiB window (NOT reboot-persistent; no grub consent). Quality legs out of scope.
+- Queue: empty of bench lanes.

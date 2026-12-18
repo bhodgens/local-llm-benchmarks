@@ -1,0 +1,2 @@
+Q38SPEC draft_filter PATCHED mrv2 DraftModelSpeculator.sample_draft/_copy_request_inputs + SamplingStates
+(APIServer pid=1) WARNING 12-18 09:45:19 [renderer.py:96] Ignoring chat_template_kwargs['cohere_format']: not accepted by TokenizerPoolCachedErnieChatTokenizer.render_chat

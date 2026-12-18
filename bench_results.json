@@ -1026,7 +1026,7 @@
    "scenario": "easy-75 release_latest, temp 0, max_tokens 4096, thinking-off",
    "source": "LiveCodeBench output/Inkling-2-Mini UD-IQ2_XXS (3060 llama.cpp)/Scenario.codegeneration_1_0.0_eval.json"
   },
-  "note": "Second cliff rung (run because IQ1_M gate passed): retention 0.60/0.7067 = 0.849 -> marginally BELOW 0.85 gate at this rung; no further rung defined. Anomaly: UD-IQ2_XXS (8.49GB) scores 6 points BELOW UD-IQ1_M (8.02GB, 68%) despite larger size \u2014 unsloth UD mix non-monotonic at low bits. Same setup as IQ1_M row: 32K ctx q8_0 KV, thinking-off, correctness gate clean; V100 untouched; haru restored.",
+  "note": "Second cliff rung (run because IQ1_M gate passed): retention 0.60/0.7067 = 0.849 -> marginally BELOW 0.85 gate at this rung; no further rung defined. Anomaly: UD-IQ2_XXS (8.49GB) scores 6 points BELOW UD-IQ1_M (8.02GB, 68%) despite larger size — unsloth UD mix non-monotonic at low bits. Same setup as IQ1_M row: 32K ctx q8_0 KV, thinking-off, correctness gate clean; V100 untouched; haru restored.",
   "vram_gb": 10.8,
   "date": "2026-12-08"
  },
@@ -1073,7 +1073,7 @@
  "nefon-hip-igpu-exl3-photon [prefill]": {
   "prefill": {
    "pp512": 2331,
-   "note": "armed PHOTON v3+DSA: 16K 910 / 131K 2,331 / 262K 2,995 \u2014 +154%/+258%"
+   "note": "armed PHOTON v3+DSA: 16K 910 / 131K 2,331 / 262K 2,995 — +154%/+258%"
   },
   "gpu": "borg iGPU",
   "mode": "photon-armed",
@@ -1141,7 +1141,7 @@
  "Apprentice-19B-A3B.gguf [prefill]": {
   "prefill": {
    "pp512": 11.47,
-   "note": "llama-bench job 274; --n-cpu-moe passthrough -> prefill CPU-expert-bound. Serving plain \u2248 same; speed row 32.1 is with DFlash spec."
+   "note": "llama-bench job 274; --n-cpu-moe passthrough -> prefill CPU-expert-bound. Serving plain ≈ same; speed row 32.1 is with DFlash spec."
   },
   "gpu": "V100",
   "decode_tps": 6.61,
@@ -1154,13 +1154,13 @@
  "qwen4_iq.q4iq [prefill]": {
   "prefill": {
    "pp512": 5250,
-   "note": "engine [gen] lines (llama-bench cannot load .q4iq pack): nospec 11,767tok pp=5,032 / 124,249tok pp=5,250 / 248,928 pp=5,251; hybrid identical 5,251. tg engine-accounting includes spec/graph batching \u2014 NOT plain decode. Jobs 270 (nospec) / 271 (hybrid), RTX 3060, --kv int4, 262K PASS. | DECODE (client STREAMCTX): 175 t/s @2K, 46.7 @12K, 5.0 @131K, 2.5 @262K (nospec; job 270/321) \u2014 decode collapses with ctx = host-RAM expert streaming. SPEED leg via usage.completion_tokens is FAKE on q4f: 512 tok in 0.17s because its thinking-budget path prefills phase2 tokens (engine log: phase2_prefill=853 tok/s, decode=82,703 t/s absurd). Use STREAMCTX client numbers only."
+   "note": "engine [gen] lines (llama-bench cannot load .q4iq pack): nospec 11,767tok pp=5,032 / 124,249tok pp=5,250 / 248,928 pp=5,251; hybrid identical 5,251. tg engine-accounting includes spec/graph batching — NOT plain decode. Jobs 270 (nospec) / 271 (hybrid), RTX 3060, --kv int4, 262K PASS. | DECODE (client STREAMCTX): 175 t/s @2K, 46.7 @12K, 5.0 @131K, 2.5 @262K (nospec; job 270/321) — decode collapses with ctx = host-RAM expert streaming. SPEED leg via usage.completion_tokens is FAKE on q4f: 512 tok in 0.17s because its thinking-budget path prefills phase2 tokens (engine log: phase2_prefill=853 tok/s, decode=82,703 t/s absurd). Use STREAMCTX client numbers only."
   },
   "gpu": "3060",
   "decode_tps": 175.0,
   "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
   "timestamp": "2026-12-15T06:15:00+00:00",
-  "note": "decode_tps=12.5 = client-measured STREAMCTX single-stream @ctx12288 nospec (hybrid client decode 1.3-12.5 \u2014 speculation NEGATIVE e2e for long prompts, engine accounting paradox). multilane 2x72K: 27.8s nospec / 28.0s hybrid."
+  "note": "decode_tps=12.5 = client-measured STREAMCTX single-stream @ctx12288 nospec (hybrid client decode 1.3-12.5 — speculation NEGATIVE e2e for long prompts, engine accounting paradox). multilane 2x72K: 27.8s nospec / 28.0s hybrid."
  },
  "Inkling-2-Mini-Q8_0.gguf [prefill]": {
   "prefill": {
@@ -1308,7 +1308,7 @@
    },
    "short_decode_tps": 135.8,
    "multilane2_72k_s": 76.0,
-   "note": "jobs 252/330 thinking-off probe. STREAMCTX 12K arm: 1211/102.2 (330) vs 1334/103.2 (252) \u2014 330 ran CONCURRENT with q4f 262K RAM-streaming (DRAM contention: prefill -9%, multilane n=0 18047s) -> 330 ladder QUARANTINED, 252 authoritative."
+   "note": "jobs 252/330 thinking-off probe. STREAMCTX 12K arm: 1211/102.2 (330) vs 1334/103.2 (252) — 330 ran CONCURRENT with q4f 262K RAM-streaming (DRAM contention: prefill -9%, multilane n=0 18047s) -> 330 ladder QUARANTINED, 252 authoritative."
   },
   "gpu": "V100",
   "entry_name": "Qwen4 Strata #9651 stock (V100)",
@@ -1333,7 +1333,7 @@
    },
    "short_decode_tps": 135.7,
    "multilane2_72k_s": 77.0,
-   "note": "job 253. REVISED VERDICT vs Dec-14 262K-only probe: armed pp +21% @12K (1610 vs 1334), parity @131K, decode +9/+\u22124/\u22124% \u2014 PHOTON not a uniform loss; the -13/-25% loss claims were single-262K-arm artifacts. Adapter load line not captured (shared log overwritten) \u2014 331 rerun gates on it."
+   "note": "job 253. REVISED VERDICT vs Dec-14 262K-only probe: armed pp +21% @12K (1610 vs 1334), parity @131K, decode +9/+−4/−4% — PHOTON not a uniform loss; the -13/-25% loss claims were single-262K-arm artifacts. Adapter load line not captured (shared log overwritten) — 331 rerun gates on it."
   },
   "gpu": "V100",
   "entry_name": "Qwen4 Strata #9651 PHOTON-armed (V100)",
@@ -1377,7 +1377,7 @@
     }
    },
    "short_decode_tps": 33.6,
-   "note": "job 258 V100 n-cpu-moe-12 offload ctx65536 p1: warm short decode 33.6 (first-hit 2.7). Long-ctx prefill COLLAPSES to 80-209 t/s \u2014 expert DRAM streaming dominates (same regime as q4f long-ctx 2.5 t/s decode). Swift speed story = 34 t/s short, unusable pp at 16K+ offload."
+   "note": "job 258 V100 n-cpu-moe-12 offload ctx65536 p1: warm short decode 33.6 (first-hit 2.7). Long-ctx prefill COLLAPSES to 80-209 t/s — expert DRAM streaming dominates (same regime as q4f long-ctx 2.5 t/s decode). Swift speed story = 34 t/s short, unusable pp at 16K+ offload."
   },
   "gpu": "V100",
   "entry_name": "Swift-Qwen4-35B-A3B Q4_K_M (V100)",
@@ -1707,5 +1707,71 @@
   "entry_name": "Hy4-flash IQ2_AH + MTP head (borg Strix iGPU gfx1151)",
   "status": "speed_done (depth ladder only; no LCB/tau2/HE quality legs in this task)",
   "notes": "jobs 633/635/637/638/642; v1 died on 503-during-load health bug, v2 tokenizer miscalib canceled, v3 clean. results/hy4-strix-head/"
+ },
+ "ERNIE-5.5-Flash-HTR.safetensors [htr]": {
+  "engine": "vLLM-HTR fork (HawgAuto) v0.3.1 digest ecb15ba0, rootful podman, gfx1151 iGPU (Radeon 8060S, Strix Halo), zero-overlay RDNA3.5",
+  "gpu": "borg Strix iGPU (8060S, UMA 124GiB window after amdttm pages_limit=32505856 reload)",
+  "quant": "HTR halo-trellis v3 3.13bpw (hstolte/ERNIE-5.5-Flash-Preview-HTR: 101.87GiB target + 5.14GiB DSpark K2 draft/, NVFP4 KV, 1M ctx, 107.26GiB loaded per engine log)",
+  "head": "DSpark-5 bundled 3-layer drafter (--speculative-config dspark num_speculative_tokens=5 probabilistic); head proof = 7 'SpecDecoding metrics' lines in server log, mean accept length 3.0-4.0",
+  "prefill": {
+   "pp512_streamed_equiv": 382.0,
+   "ctx_ladder": {
+    "512": 382.0,
+    "2048": 800.6,
+    "16384": 806.5,
+    "131072": 738.3
+   },
+   "note": "head-on streamed; pp RISES 382->807 (2K->16K, fixed-overhead amortisation) then FLAT -8% to 131K. No hy4-style collapse (hy4 pp 180/156/65 = -64%). HCA compressed KV + NVFP4 1M pool holds the resident regime."
+  },
+  "decode_tps": 45.5,
+  "depth_ramp_decode": {
+   "512": 37.8,
+   "2048": 45.5,
+   "16384": 39.4,
+   "131072": 36.8
+  },
+  "head_off_control": true,
+  "headoff_decode_ramp": {
+   "512": 23.1,
+   "2048": 23.2,
+   "16384": 23.4,
+   "131072": 22.8
+  },
+  "headoff_pp_ramp": {
+   "512": 403.8,
+   "2048": 778.9,
+   "16384": 814.6,
+   "131072": 745.4
+  },
+  "head_benefit_pct": {
+   "512": 64,
+   "2048": 96,
+   "16384": 68,
+   "131072": 61
+  },
+  "dspark_accept": {
+   "mean_tok_per_step": "3.0-3.6 (log lines: 3.53/3.11/3.59/3.00/4.00/3.19/3.02)",
+   "avg_draft_acceptance": "40-52% at greedy temp=0 on random-word filler",
+   "note": "published mean_acc 3.08 - reproduced"
+  },
+  "canonical_pp512_tg128": "engine exposes no llama-bench; streamed 512-rung legs stand (pp 382 @~282 tok incl ~0.7s fixed overhead; tg 37.8)",
+  "timestamp": "2026-12-18T09:59:28+00:00",
+  "entry_name": "ERNIE-5.5-Flash HTR v3 + DSpark head (borg Strix iGPU gfx1151)",
+  "status": "speed_done (depth ladder head-on/off; LCB/tau2 quality legs out of scope per task)",
+  "self_reported_vs_repro": "published (author self-report): B=1 27.9-39.6 decode (34.44 6-prompt mix), cold pp 568-620 @8-32K, B=1 no-spec 18.8. REPRO here (client-streamed, greedy): decode 45.5@2K / 39.4@16K / 36.8@131K head-on, 23.2-23.4 head-off FLAT; pp 800/807/738 @2K/16K/131K. Numbers meet/exceed the published band on this box - first independent confirmation outside author hardware.",
+  "notes": "jobs 647 (dl 107GiB, sha256 target OK; draft SHA256SUMS stale upstream - local hashes == HF LFS oids verified), 648/650 (image pull, 648 SIGKILLed under probe memory pressure), 651 cancelled (podman 'Unable to find group render' - host NSS lacks the group name for root; numeric GID fix), 653-657 diag, 658 final lane. KEY ENV FIXES: (1) container baked ROCR_VISIBLE_DEVICES=0 -> iGPU invisible with --device=/dev/dri; fix = pass ONLY --device=/dev/dri/renderD129 so iGPU becomes index 0 (124.0GiB total per torch). (2) iGPU GTT window defaults 62.47GiB, pack needs ~112: runtime recipe rmmod amdgpu/amddrm_ttm_helper/amdttm; modprobe amdttm pages_limit=32505856; modprobe amdgpu gttsize=126976 no_system_mem_limit=1 -> 124GiB visible, 112GiB hipMalloc OK (118+ fails, KHO ~9GiB reserved). NOT persistent across reboot (no grub edit consented). results/ernie-strix/"
+ },
+ "ERNIE-5.5-Flash-HTR.safetensors [prefill]": {
+  "prefill": {
+   "pp512": 382.0,
+   "ctx_ladder": {
+    "512": 382.0,
+    "2048": 800.6,
+    "16384": 806.5,
+    "131072": 738.3
+   }
+  },
+  "entry_name": "ERNIE-5.5-Flash HTR v3 + DSpark head (borg Strix iGPU gfx1151)",
+  "note": "streamed 512-rung cold-fill prefill (engine has no llama-bench); [prefill]-suffixed join key for report row"
  }
 }

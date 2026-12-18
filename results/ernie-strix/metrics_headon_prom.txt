@@ -1,0 +1,32 @@
+# HELP vllm:spec_decode_num_drafts_total Number of spec decoding drafts.
+# TYPE vllm:spec_decode_num_drafts_total counter
+vllm:spec_decode_num_drafts_total{engine="0",model_name="ernie-5.5-flash"} 18.0
+# HELP vllm:spec_decode_num_drafts_created Number of spec decoding drafts.
+# TYPE vllm:spec_decode_num_drafts_created gauge
+vllm:spec_decode_num_drafts_created{engine="0",model_name="ernie-5.5-flash"} 1.797586749318559e+09
+# HELP vllm:spec_decode_num_draft_tokens_total Number of draft tokens.
+# TYPE vllm:spec_decode_num_draft_tokens_total counter
+vllm:spec_decode_num_draft_tokens_total{engine="0",model_name="ernie-5.5-flash"} 90.0
+# HELP vllm:spec_decode_num_draft_tokens_created Number of draft tokens.
+# TYPE vllm:spec_decode_num_draft_tokens_created gauge
+vllm:spec_decode_num_draft_tokens_created{engine="0",model_name="ernie-5.5-flash"} 1.7975867493186078e+09
+# HELP vllm:spec_decode_num_accepted_tokens_total Number of accepted tokens.
+# TYPE vllm:spec_decode_num_accepted_tokens_total counter
+vllm:spec_decode_num_accepted_tokens_total{engine="0",model_name="ernie-5.5-flash"} 46.0
+# HELP vllm:spec_decode_num_accepted_tokens_created Number of accepted tokens.
+# TYPE vllm:spec_decode_num_accepted_tokens_created gauge
+vllm:spec_decode_num_accepted_tokens_created{engine="0",model_name="ernie-5.5-flash"} 1.797586749318636e+09
+# HELP vllm:spec_decode_num_accepted_tokens_per_pos_total Accepted tokens per draft position.
+# TYPE vllm:spec_decode_num_accepted_tokens_per_pos_total counter
+vllm:spec_decode_num_accepted_tokens_per_pos_total{engine="0",model_name="ernie-5.5-flash",position="0"} 15.0
+vllm:spec_decode_num_accepted_tokens_per_pos_total{engine="0",model_name="ernie-5.5-flash",position="1"} 11.0
+vllm:spec_decode_num_accepted_tokens_per_pos_total{engine="0",model_name="ernie-5.5-flash",position="2"} 8.0
+vllm:spec_decode_num_accepted_tokens_per_pos_total{engine="0",model_name="ernie-5.5-flash",position="3"} 6.0
+vllm:spec_decode_num_accepted_tokens_per_pos_total{engine="0",model_name="ernie-5.5-flash",position="4"} 6.0
+# HELP vllm:spec_decode_num_accepted_tokens_per_pos_created Accepted tokens per draft position.
+# TYPE vllm:spec_decode_num_accepted_tokens_per_pos_created gauge
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="ernie-5.5-flash",position="0"} 1.797586749318665e+09
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="ernie-5.5-flash",position="1"} 1.7975867493186748e+09
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="ernie-5.5-flash",position="2"} 1.7975867493186824e+09
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="ernie-5.5-flash",position="3"} 1.7975867493186886e+09
+vllm:spec_decode_num_accepted_tokens_per_pos_created{engine="0",model_name="ernie-5.5-flash",position="4"} 1.7975867493186958e+09
