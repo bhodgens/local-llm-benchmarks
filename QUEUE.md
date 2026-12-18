@@ -948,3 +948,5 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
   device pass (image bakes ROCR_VISIBLE_DEVICES=0) + amdttm pages_limit reload for the
   124 GiB window (NOT reboot-persistent; no grub consent). Quality legs out of scope.
 - Queue: empty of bench lanes.
+
+- 2026-12-18: 3060 inkling re-probes evicted twice by actor "hermes"/"api" outside my sessions (575/576 @11:39 UTC, 644/645 @07:17 UTC) — resubmitting as G4. NInfer quality landed (641): LCB 0.7733/tau2 0.20 = regression vs llama.cpp; agentic pick reverts pending harness root-cause. ERNIE-5.5 pushed 527fd8b; hy4 other-engine intel: Strata hy4 = per-family engine add (NOT full strata update: 0.2.32 swapped qwen4 main engines).

@@ -1,0 +1,6 @@
+ARCH: ['qwen35']
+LOOP-LORA-LINES: none (vanilla by design)
+CMD: /home/caimlas/lcb-gh/repo/build-cuda/bin/llama-server -m /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46841 --reasoning-budget 4096
+BUDGET: 4096  THINK: on  SEED: 42  DATASET: medium40  MAXTOK: 24576
+MODEL: /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf
+file_head_sha16: 3759fd0f5ce5633f

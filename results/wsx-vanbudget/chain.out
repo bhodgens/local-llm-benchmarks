@@ -1,0 +1,37 @@
+2026-12-17 22:05:02 CHAIN START pid=390008 owner=looping-wsx-vanbudget binary=/home/caimlas/lcb-gh/repo/build-cuda/bin/llama-server
+2026-12-17 22:05:02 BUILD: version: 0.7.0-dev (build 12586, commit 3e08aa386)
+2026-12-17 22:05:02 ARM START V1-van-b4096 vanilla budget=4096 seed=42 port=46841
+2026-12-17 22:05:03 SRV CMD: /home/caimlas/lcb-gh/repo/build-cuda/bin/llama-server -m /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46841 --reasoning-budget 4096 (env VANILLA MAXTOK=24576 SEED=42 DATASET=medium40)
+2026-12-17 22:05:36 PROOF OK: vanilla qwen35, no loop-lora line, budget=4096
+2026-12-17 22:05:36 FOREIGN llama-server [389033, 389035] on host - pausing 15min x4
+2026-12-17 22:20:36 FOREIGN cleared after 1 x15min
+2026-12-17 22:22:25 BUDGET-PROOF first cell ok q=2779 tok=1313 finish=stop
+DONE V1-van-b4096 VANILLA passes=1 think=on budget=4096 seed=42 dataset=medium40
+2026-12-17 23:04:36 ARM DONE V1-van-b4096
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 40...
+  0%|          | 0/40 [00:00<?, ?it/s]  2%|▎         | 1/40 [00:04<03:05,  4.76s/it]  8%|▊         | 3/40 [00:05<00:53,  1.44s/it] 12%|█▎        | 5/40 [00:05<00:26,  1.30it/s] 15%|█▌        | 6/40 [00:05<00:20,  1.67it/s] 20%|██        | 8/40 [00:05<00:11,  2.77it/s] 25%|██▌       | 10/40 [00:06<00:08,  3.40it/s] 28%|██▊       | 11/40 [00:06<00:09,  2.92it/s] 30%|███       | 12/40 [00:07<00:09,  2.97it/s] 32%|███▎      | 13/40 [00:07<00:09,  2.80it/s] 35%|███▌      | 14/40 [00:08<00:12,  2.14it/s] 38%|███▊      | 15/40 [00:08<00:10,  2.47it/s] 40%|████      | 16/40 [00:08<00:09,  2.66it/s] 42%|████▎     | 17/40 [00:08<00:06,  3.32it/s] 45%|████▌     | 18/40 [00:09<00:08,  2.47it/s] 52%|█████▎    | 21/40 [00:09<00:04,  4.12it/s] 55%|█████▌    | 22/40 [00:11<00:07,  2.27it/s] 57%|█████▊    | 23/40 [00:12<00:09,  1.80it/s] 62%|██████▎   | 25/40 [00:12<00:05,  2.56it/s] 65%|██████▌   | 26/40 [00:12<00:05,  2.54it/s] 68%|██████▊   | 27/40 [00:12<00:04,  3.06it/s] 72%|███████▎  | 29/40 [00:13<00:02,  4.19it/s] 75%|███████▌  | 30/40 [00:13<00:02,  4.43it/s] 80%|████████  | 32/40 [00:13<00:01,  4.42it/s] 85%|████████▌ | 34/40 [00:13<00:01,  5.61it/s] 88%|████████▊ | 35/40 [00:14<00:00,  5.09it/s] 90%|█████████ | 36/40 [00:14<00:00,  5.68it/s] 92%|█████████▎| 37/40 [00:16<00:01,  1.61it/s] 95%|█████████▌| 38/40 [00:16<00:01,  1.61it/s] 98%|█████████▊| 39/40 [00:20<00:01,  1.50s/it]100%|██████████| 40/40 [00:40<00:00,  6.71s/it]100%|██████████| 40/40 [00:41<00:00,  1.04s/it]
+TAG wsx-V1-van-b4096 PASS 37 / 40 fail_exec 3 fail_extract 0 wall 0
+strategy tally: {'last_fence': 40}
+non-pass: {'abc319_c': 'fail_exec', '3230': 'fail_exec', 'abc376_b': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/wsx-vanbudget/wsx-V1-van-b4096-v2.json
+2026-12-17 23:06:49 GRADED V1-van-b4096 pass="pass": 37
+2026-12-17 23:06:49 ARM START V2-van-free vanilla budget=-1 seed=42 port=46842
+2026-12-17 23:06:49 SRV CMD: /home/caimlas/lcb-gh/repo/build-cuda/bin/llama-server -m /home/caimlas/models/Bonsai-PTQ1_0-stock.gguf -ngl 999 -fa on -c 32768 --parallel 1 --jinja --reasoning-format deepseek -lv 5 --metrics --host 127.0.0.1 --port 46842 (env VANILLA MAXTOK=24576 SEED=42 DATASET=medium40)
+2026-12-17 23:07:22 PROOF OK: vanilla qwen35, no loop-lora line, budget=-1
+DONE V2-van-free VANILLA passes=1 think=on budget=-1 seed=42 dataset=medium40
+2026-12-18 00:30:17 ARM DONE V2-van-free
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 38...
+  0%|          | 0/38 [00:00<?, ?it/s]  3%|▎         | 1/38 [00:05<03:24,  5.53s/it]  5%|▌         | 2/38 [00:05<01:25,  2.38s/it] 11%|█         | 4/38 [00:06<00:35,  1.05s/it] 18%|█▊        | 7/38 [00:06<00:14,  2.13it/s] 24%|██▎       | 9/38 [00:06<00:11,  2.51it/s] 26%|██▋       | 10/38 [00:07<00:10,  2.57it/s] 32%|███▏      | 12/38 [00:07<00:08,  2.92it/s] 34%|███▍      | 13/38 [00:08<00:11,  2.27it/s] 37%|███▋      | 14/38 [00:08<00:08,  2.73it/s] 39%|███▉      | 15/38 [00:10<00:15,  1.52it/s] 53%|█████▎    | 20/38 [00:10<00:05,  3.59it/s] 55%|█████▌    | 21/38 [00:10<00:04,  3.67it/s] 58%|█████▊    | 22/38 [00:13<00:11,  1.38it/s] 61%|██████    | 23/38 [00:13<00:09,  1.65it/s] 63%|██████▎   | 24/38 [00:13<00:07,  1.91it/s] 66%|██████▌   | 25/38 [00:14<00:08,  1.62it/s] 68%|██████▊   | 26/38 [00:15<00:06,  2.00it/s] 74%|███████▎  | 28/38 [00:15<00:03,  2.99it/s] 79%|███████▉  | 30/38 [00:15<00:02,  3.58it/s] 82%|████████▏ | 31/38 [00:16<00:02,  2.95it/s] 84%|████████▍ | 32/38 [00:16<00:02,  2.50it/s] 89%|████████▉ | 34/38 [00:17<00:01,  3.51it/s] 92%|█████████▏| 35/38 [00:18<00:01,  2.25it/s] 95%|█████████▍| 36/38 [00:21<00:02,  1.13s/it] 97%|█████████▋| 37/38 [00:28<00:02,  2.56s/it]100%|██████████| 38/38 [00:47<00:00,  7.17s/it]100%|██████████| 38/38 [00:48<00:00,  1.28s/it]
+TAG wsx-V2-van-free PASS 34 / 40 fail_exec 4 fail_extract 1 wall 1
+strategy tally: {'last_fence': 38, 'none': 2}
+non-pass: {'2802': 'wall', 'abc319_c': 'fail_exec', '3394': 'fail_exec', '3479': 'fail_extract', '3654': 'fail_exec', '3779': 'fail_exec'}
+wrote /home/caimlas/llm-benchmarks/results/wsx-vanbudget/wsx-V2-van-free-v2.json
+2026-12-18 00:32:27 GRADED V2-van-free pass="pass": 34
+2026-12-18 00:32:27 CHAIN DONE
+1797553947 CHAIN_EXIT_OK
