@@ -1658,5 +1658,54 @@
   "job": 564,
   "recorded": "2026-12-17T08:55:00+00:00",
   "caveat": "VS V100 STOCK SAME PACK/HARNESS: LCB 0.9200~0.9067 parity, but tau2 0.800->0.200 (3 agent empties + 4 max_steps). 3060-hosted user-sim placement + sm_86 serve-config divergence unresolved; do NOT call 3090 agentic-broken until rerun with sim on V100. qwengine-3090 0.20 sits suspiciously same."
+ },
+ "Hy4-flash-IQ2_AH.gguf [mtp-draft-mtp]": {
+  "engine": "llama.cpp PR#32517 hy4-flash @6234f7e HIP gfx1151 (build 50)",
+  "gpu": "borg Strix iGPU (8060S, UMA)",
+  "quant": "IQ2_AH (AngelSlim, 2-shard 135GB, engram on RAM/page-cache, --n-cpu-moe 40)",
+  "head": "MTP blk.42 built-in (--spec-type draft-mtp --spec-draft-n-max 3); DFly2 unrunnable on any llama.cpp lane",
+  "prefill": {
+   "pp512": 203.05,
+   "ctx_ladder": {
+    "2048": 180.2,
+    "16384": 156.2,
+    "131072": 64.6
+   },
+   "note": "head-on streamed; depth COLLAPSE: pp -64% 2K->131K (PHOTON lanes rose +41%; hy4 DSA+SWA does NOT save pp on UMA strxi - indexer+engram dominate)"
+  },
+  "decode_tps": 9.35,
+  "depth_ramp_decode": {
+   "2048": 9.35,
+   "16384": 8.1,
+   "131072": 5.8
+  },
+  "head_off_control": true,
+  "headoff_decode_ramp": {
+   "2048": 6.3,
+   "16384": 6.15,
+   "131072": 5.0
+  },
+  "headoff_pp_ramp": {
+   "2048": 189.4,
+   "16384": 165.6,
+   "131072": 68.4
+  },
+  "head_benefit_pct": {
+   "2048": 49,
+   "16384": 32,
+   "131072": 16
+  },
+  "mtp_accept": {
+   "short": 74,
+   "2048": 51,
+   "16384": 45,
+   "131072": 45.6,
+   "note": "random-word filler depresses accept vs natural text"
+  },
+  "canonical_tg128_headoff": 6.16,
+  "timestamp": "2026-12-18T01:35:00+00:00",
+  "entry_name": "Hy4-flash IQ2_AH + MTP head (borg Strix iGPU gfx1151)",
+  "status": "speed_done (depth ladder only; no LCB/tau2/HE quality legs in this task)",
+  "notes": "jobs 633/635/637/638/642; v1 died on 503-during-load health bug, v2 tokenizer miscalib canceled, v3 clean. results/hy4-strix-head/"
  }
 }

@@ -1,0 +1,89 @@
+{
+ "port": 8094,
+ "tag": "head-off",
+ "ladder": [
+  2048,
+  16384
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-18T00:51:28Z",
+ "runs": [
+  {
+   "ctx": 2048,
+   "rep": 0,
+   "prompt_tokens": 1834,
+   "completion_tokens": 128,
+   "prefill_tps": 189.5,
+   "decode_tps": 6.3,
+   "decode_chars_per_s": 24.6,
+   "ttft_s": 9.679,
+   "decode_wall_s": 20.365,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 2048,
+   "rep": 1,
+   "prompt_tokens": 1784,
+   "completion_tokens": 128,
+   "prefill_tps": 189.2,
+   "decode_tps": 6.3,
+   "decode_chars_per_s": 30.6,
+   "ttft_s": 9.428,
+   "decode_wall_s": 20.325,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 16384,
+   "rep": 0,
+   "prompt_tokens": 16224,
+   "completion_tokens": 128,
+   "prefill_tps": 164.3,
+   "decode_tps": 6.1,
+   "decode_chars_per_s": 32.0,
+   "ttft_s": 98.723,
+   "decode_wall_s": 20.86,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 16384,
+   "rep": 1,
+   "prompt_tokens": 16197,
+   "completion_tokens": 128,
+   "prefill_tps": 166.9,
+   "decode_tps": 6.2,
+   "decode_chars_per_s": 30.5,
+   "ttft_s": 97.068,
+   "decode_wall_s": 20.773,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 131072,
+   "rep": 0,
+   "prompt_tokens": 131164,
+   "completion_tokens": 128,
+   "prefill_tps": 68.4,
+   "decode_tps": 5.0,
+   "decode_chars_per_s": 26.3,
+   "ttft_s": 1918.378,
+   "decode_wall_s": 25.403,
+   "first_txt": "We"
+  }
+ ],
+ "model_id": "/home/caimlas/hy4-models/angelslim/Hy4-flash-IQ2_AH-00001-of-00002.gguf",
+ "warmup": {
+  "ttft_s": 3.118,
+  "decode_wall_s": 0.339,
+  "decode_chars": 17,
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 319,
+   "total_tokens": 323,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "first_txt": "We",
+  "total_s": 3.46
+ },
+ "ts_end": "2026-12-18T00:56:29Z"
+}

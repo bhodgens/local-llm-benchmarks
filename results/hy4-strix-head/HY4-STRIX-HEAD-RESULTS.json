@@ -1,0 +1,33 @@
+{
+  "lane": "hy4-strix-llahip-mtp",
+  "date": "2026-12-18",
+  "host": "borg",
+  "gpu": "Strix iGPU Radeon 8060S (gfx1151, UMA ~64GiB device window / 124GiB RAM)",
+  "engine": "llama.cpp PR#32517 branch hy4-flash @ 6234f7e (b50), HIP build for gfx1151; /home/caimlas/lcpp-hy4-build",
+  "model": "AngelSlim/Hy4-flash-GGUF IQ2_AH (2-shard, 71.64GB + 63.36GB engram; arch hy_v4_flash, block_count=43 incl blk.42 nextn head)",
+  "model_sha256_part1": "e7f61037aa079f9ebac66f84b905fd040a2cd06b2e47d07809542f5bb29dda1e",
+  "head": "MTP (built-in blk.42 nextn head via --spec-type draft-mtp --spec-draft-n-max 3). DFly2 drafter NOT runnable on any llama.cpp lane (no runtime loads dfly2 yet; --fit-off build has no draft-dfly type).",
+  "serving_flags": "-ngl 99 --n-cpu-moe 40 -fa on -c 140000 -np 1 --fit off --jinja --load-mode mmap --lazy-mode on (ncpu=28 OOMs 34GB buffer; 40 fits)",
+  "protocol": "house: client-side streamed timing, unique random-word cold fillers calibrated via /tokenize (+/-3%), prefill = prompt_tokens/ttft(first non-empty), decode = 128 completion tokens / post-first-token wall; greedy temp 0",
+  "memory_note": "IQ2_AH = 135GB model; engram shard mmap'd lazy (stays in page cache), 40 of 42 MoE trunk layers' experts on CPU RAM. GPU holds attention+dense+KV. ~93GiB free RAM at start.",
+  "ladder": {
+    "head_on": {
+      "2048":   {"pp_tok_s": 180.2, "decode_tok_s": 9.35, "ttft_s": 10.13, "acceptance": 0.74},
+      "16384":  {"pp_tok_s": 156.2, "decode_tok_s": 8.1, "ttft_s": 103.1, "acceptance": 0.51},
+      "131072": {"pp_tok_s": 64.6,  "decode_tok_s": 5.8, "ttft_s": 2023.2, "acceptance": 0.456, "note": "1 rep (proj 948s < 2400s threshold -> ran, no skip)"}
+    },
+    "head_off": {
+      "2048":   {"pp_tok_s": 189.4, "decode_tok_s": 6.3, "ttft_s": 9.55},
+      "16384":  {"pp_tok_s": 165.6, "decode_tok_s": 6.15, "ttft_s": 97.9},
+      "131072": {"pp_tok_s": 68.4,  "decode_tok_s": 5.0, "ttft_s": 1918.4, "note": "1 rep"}
+    },
+    "head_benefit_pct": {"2048": "+49% decode (9.35 vs 6.3)", "16384": "+32% (8.1 vs 6.15)", "131072": "+16% (5.8 vs 5.0)"}
+  },
+  "canonical_pp512_tg128_headoff": {"pp512": 203.05, "tg128": 6.16, "source": "llama-bench -p 512 -n 128 -r 2 (head-off; llama-bench has no spec flags)"},
+  "depth_verdict": "COLLAPSE, not ramp: pp falls 180->156->65 tok/s across 2K->16K->131K (-64% at 131K vs 2K, and PR-indexer prefill degrades continuously - engine mid-prefill lines show 78->65 tok/s within the single 131K pass). Decode also slides 9.4->8.1->5.8 (head-on) despite hy4's slow-growth hybrid KV (12 sparse/30 SWA-512): on this UMA box the indexer top-k scoring over the growing pool + engram/page-cache pressure dominate, so the DSA+SWA advantage does NOT translate to PHOTON-style pp rise at depth (PHOTON lanes: 12K 1334 -> 131K 1887 = pp ROSE; here it halves).",
+  "acceptance_note": "MTP accept falls with depth: 74% short -> ~45-52% on cold 2K/16K filler prose -> 45.6% at 131K. Random-word filler prompts depress accept vs natural text (kyojin reference: 26.8-28.3 decode HX370 Q3_K resident; our IQ2_AH with 40 CPU-MoE layers is far slower but the head still nets +49/+32/+16%).",
+  "caveats": ["random-word filler = adversarial low-entropy text for both prefill kernel cost and accept rate; absolute tok/s is a floor, trend across depth is the deliverable", "engine print_timing (78->65 tok/s within 131K prefill) logged but client-side numbers are authoritative per house rule", "IQ2_AH quant: trunk experts IQ2_XXS-ish; NOT comparable to kyojin Q3_K reference on absolute scale", "131K leg = 1 rep (2K/16K = 2 reps)"],
+  "files": ["ladder_headon.json", "ladder_headoff.json", "ladder_headon_131k.json", "ladder_headoff_131k.json", "llama_bench_ctl.json", "accept_headon.log", "server_8094.log"],
+  "scripts": ["scripts/job_hy4_strix_head_v3.sh", "scripts/hy4_depth_probe.py", "scripts/job_hy4_pp512_v3.sh"],
+  "jobd_jobs": {"build": 633, "run_v1_healthbug": 635, "run_v2_calib_bug_canceled": 637, "run_v3": 638, "pp512": 642}
+}

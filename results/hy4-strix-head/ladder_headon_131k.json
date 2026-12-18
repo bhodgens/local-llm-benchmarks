@@ -1,0 +1,40 @@
+{
+ "port": 8094,
+ "tag": "head-on",
+ "ladder": [
+  131072
+ ],
+ "reps": 1,
+ "ts_start": "2026-12-18T00:17:04Z",
+ "runs": [
+  {
+   "ctx": 131072,
+   "rep": 0,
+   "prompt_tokens": 130710,
+   "completion_tokens": 128,
+   "prefill_tps": 64.6,
+   "decode_tps": 5.8,
+   "decode_chars_per_s": 31.1,
+   "ttft_s": 2023.231,
+   "decode_wall_s": 22.186,
+   "first_txt": "We"
+  }
+ ],
+ "model_id": "/home/caimlas/hy4-models/angelslim/Hy4-flash-IQ2_AH-00001-of-00002.gguf",
+ "warmup": {
+  "ttft_s": 2.172,
+  "decode_wall_s": 0.278,
+  "decode_chars": 17,
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 329,
+   "total_tokens": 333,
+   "prompt_tokens_details": {
+    "cached_tokens": 11
+   }
+  },
+  "first_txt": "We",
+  "total_s": 2.45
+ },
+ "ts_end": "2026-12-18T00:51:12Z"
+}

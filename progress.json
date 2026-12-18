@@ -244,5 +244,35 @@
   "report_row": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
   "job": 260,
   "verified": true
+ },
+ {
+  "date": "2026-12-18",
+  "model": "Hy4-flash IQ2_AH + MTP head (borg Strix iGPU)",
+  "gpu": "borg Strix iGPU gfx1151",
+  "speed": 9.35,
+  "status": "speed_done",
+  "depth_ladder": {
+   "head_on_pp": {
+    "2K": 180.2,
+    "16K": 156.2,
+    "131K": 64.6
+   },
+   "head_on_decode": {
+    "2K": 9.35,
+    "16K": 8.1,
+    "131K": 5.8
+   },
+   "head_off_decode": {
+    "2K": 6.3,
+    "16K": 6.15,
+    "131K": 5.0
+   },
+   "head_benefit": "+49/+32/+16%"
+  },
+  "verdict": "depth COLLAPSE not PHOTON-ramp: pp -64% 2K->131K despite DSA+SWA-512 hybrid KV; MTP head (blk.42) is the only runnable head lane (DFly2 unmerged); accept 74%->46% with depth",
+  "engine": "llama.cpp PR#32517 @6234f7e HIP gfx1151",
+  "job": 638,
+  "results": "results/hy4-strix-head/HY4-STRIX-HEAD-RESULTS.json",
+  "verified": true
  }
 ]
