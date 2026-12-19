@@ -1039,3 +1039,5 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
 - 2026-12-19 HY4 iGPU v7: 981/982 done — canon re-measure reproduces (pp423/dec33.5 vs 392/25.2, head +33% decode); 126K rung 400s on BOTH arms with filler safely under ctx — engine-side cap suspect, next iGPU window will capture the 400 response body before retry (queued behind dsv41 993/994).
 
 - 2026-12-19 CASCADE-3 unit CLOSED (deleg_2e7f86ba, 3a40005). Parent recheck: 4 community packs exist but NO head files anywhere; companion repos absent (401 = nonexistent). Quality on 986. Watcher relaunched (dies with children otherwise).
+
+- 2026-12-19 G5: 3060 inkling IQ2_XXS/IQ1_M probes re-queued (998/999) — G4 659/660 died in the api-actor cancel wave.
