@@ -23,9 +23,12 @@ sudo -n podman stop paiton 2>/dev/null || true
 sleep 5
 restore_prod() {
   pkill -9 -f "builds/glimmer-swa-hip/bin/llama-serv[e]r" 2>/dev/null
-  sudo -n systemctl start paiton-qwen4 2>/dev/null || true
-  sleep 30
-  curl -s -m 15 http://127.0.0.1:8090/v1/models 2>/dev/null | grep -q qwen4 && echo PAITON_RESTORED || echo PAITON_RESTORE_FAIL
+  sudo -n systemctl restart paiton-qwen4 2>/dev/null || sudo -n systemctl start paiton-qwen4 2>/dev/null || true
+  for i in $(seq 1 40); do
+    sleep 30
+    curl -s -m 15 http://127.0.0.1:8090/v1/models 2>/dev/null | grep -q qwen4 && { echo PAITON_RESTORED polls=$i; return 0; }
+  done
+  echo PAITON_RESTORE_FAIL
 }
 trap restore_prod EXIT
 cleanup_srv() { [ -n "${SRV:-}" ] && kill $SRV 2>/dev/null; sleep 3; }

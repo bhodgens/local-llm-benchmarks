@@ -28,9 +28,9 @@ sudo -n podman stop paiton 2>/dev/null || true
 sleep 5
 restore_prod() {
   pkill -9 -f "build-hip/luce_serv[e]r" 2>/dev/null
-  sudo -n systemctl start paiton-qwen4 2>/dev/null || true
-  for i in $(seq 1 24); do
-    sleep 15
+  sudo -n systemctl restart paiton-qwen4 2>/dev/null || sudo -n systemctl start paiton-qwen4 2>/dev/null || true
+  for i in $(seq 1 40); do
+    sleep 30
     curl -s -m 15 http://127.0.0.1:8090/v1/models 2>/dev/null | grep -q qwen4 && { echo PAITON_RESTORED polls=$i; return 0; }
   done
   echo PAITON_RESTORE_FAIL
