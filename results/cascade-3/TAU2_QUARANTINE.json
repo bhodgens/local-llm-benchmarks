@@ -1,0 +1,33 @@
+{
+ "lane": "Cascade-3-30B-A3B Q4_K self-conv, V100, llama.cpp fork 1831d2d",
+ "verdict": "QUARANTINED \u2014 tau2 airline 15/s42 not usable; LCB stands as sole quality axis",
+ "reproductions": [
+  {
+   "job": 985,
+   "result": "15/15 empty_response",
+   "note": "direct probes same-day: prose + tool paths both clean (finish=tool_calls)"
+  },
+  {
+   "job": "1010/1012",
+   "result": "died at resume-prompt (save-to collision), never scored"
+  },
+  {
+   "job": 1015,
+   "result": "14/15 empty_response + 1 user_stop",
+   "note": "fresh alias c3-v100-low, default reasoning flags, 168s rc0"
+  }
+ ],
+ "forensics_v8_1015": {
+  "pattern": "agent answers turns 1-2 normally (greeting + booking-ask), then returns content=\"\" with NO tool_calls at turn 3 in 14 sims",
+  "user_sim_anomaly": "user-role messages carry agent-flavored text (\"Hi! How can I help you today?\", \"I have located your reservation EHGLP3. Let me check the cancellation policy for you.\") \u2014 role reversal in user sim, NOT present for other models in the same harness (91 healthy tau2 rows incl. Muse Glimmer same week)",
+  "counterexample": "the single user_stop sim reached 21 msgs with real tool_calls firing (assistant msg idx4 content=0 tool_calls=True then tool response 917B) \u2014 the model CAN drive the loop; failure is turn-3 content-empty sampling, inconsistent run-to-run",
+  "direct_probe": "985-era probes: single-turn prose OK, function-calling OK finish=tool_calls \u2014 anomaly only emerges at multi-turn agent-policy depth in this harness"
+ },
+ "root_cause_status": "UNRESOLVED day-0 anomaly: either (a) C3 post-training mis-consumes the role-reversed user-sim opener at depth (model-side), or (b) harness/user-sim prompt-assembly defect specific to models whose greeting text collides with the airline user-sim script. No engine error logged; server healthy both runs.",
+ "decision": "QUARANTINE per house rule (repeat = quarantine with evidence, do not fake a score). Row keeps LCB 0.48 valid-only; tau2 recorded null + link here. Revisit only if nvidia ships fixes or a community report names the cause.",
+ "artifacts": {
+  "v8_results_json": "/home/caimlas/git/tau2-bench/data/simulations/tau2_Cascade-3-30B-A3B-Q4K-llama-V100_s42.invalid-1015/results.json",
+  "v985_quarantine": "/home/caimlas/git/tau2-bench/data/simulations/tau2_Cascade-3-30B-A3B-Q4_K_M-llama.cpp-V100_s42.invalid-985"
+ },
+ "recorded": "2026-12-19T10:19:18+00:00"
+}

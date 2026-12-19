@@ -1058,3 +1058,5 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
 - 2026-12-19 G5b CLOSED: 3060 Inkling post-memclock pp512/tg128 = IQ2_XXS 997/61.9, IQ1_M 1000/63.2 (dec +20..23% vs pre-fix 49.9/51.3). 5-generation saga done (557/558/619/620/644/645/659/660/998/999 -> 1013/1014).
 
 - 2026-12-19 C3 LCB v6 DONE: 0.48 reasonoff-VALID (1011). v1 0.4133 superseded per root-cause (no template knobs -> server --reasoning off). tau2 v8 = 1015 running. ctx-ceiling ladder job 1016 chained behind dsv41 iGPU chain (probe now captures 400 error bodies: server raises ContextOverflow w/ prompt/room/floor text).
+
+- 2026-12-19 C3 TAU2 QUARANTINED: 1015 reproduced empties (14/15, turn-3 content-empty, no tool_calls) after 985 (15/15); direct probes clean both times; user-sim role-reversal anomaly unique to this model in harness. Forensics in results/cascade-3/TAU2_QUARANTINE.json; v8 sims archived .invalid-1015. LCB 0.48 = sole quality axis.
