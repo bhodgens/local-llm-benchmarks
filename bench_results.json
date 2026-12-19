@@ -1220,8 +1220,18 @@
    "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 64.18 = PLAIN decode (no draft head)"
   },
   "gpu": "3060",
-  "entry_name": "Inkling-2-Mini UD-IQ1_M (3060 llama.cpp)",
-  "timestamp": "2026-12-14T23:55:00+00:00"
+  "entry_name": "Inkling-2-Mini-UD-IQ1_M.gguf [prefill]",
+  "timestamp": "2026-12-14T23:55:00+00:00",
+  "pp512": 999.79,
+  "prompt_tps": 999.79,
+  "decode_tps": 63.23,
+  "tg128": 63.23,
+  "jobs": [
+   1014
+  ],
+  "date": "2026-12-19",
+  "file": "/home/files/llms/inkling2-mini/Inkling-2-Mini-UD-IQ1_M.gguf",
+  "method": "llama-bench b13171 -p512 -n128 -r2 -ngl99 -fa1 q8_0KV, post-memclock G5b"
  },
  "Inkling-2-Mini-UD-IQ2_XXS.gguf [prefill]": {
   "prefill": {
@@ -1229,8 +1239,18 @@
    "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 62.46 = PLAIN decode (no draft head)"
   },
   "gpu": "3060",
-  "entry_name": "Inkling-2-Mini UD-IQ2_XXS (3060 llama.cpp)",
-  "timestamp": "2026-12-14T23:55:00+00:00"
+  "entry_name": "Inkling-2-Mini-UD-IQ2_XXS.gguf [prefill]",
+  "timestamp": "2026-12-14T23:55:00+00:00",
+  "pp512": 997.05,
+  "prompt_tps": 997.05,
+  "decode_tps": 61.93,
+  "tg128": 61.93,
+  "jobs": [
+   1013
+  ],
+  "date": "2026-12-19",
+  "file": "/home/files/llms/inkling2-mini/Inkling-2-Mini-UD-IQ2_XXS.gguf",
+  "method": "llama-bench b13171 -p512 -n128 -r2 -ngl99 -fa1 q8_0KV, post-memclock G5b"
  },
  "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf [prefill]": {
   "prefill": {

@@ -3711,30 +3711,34 @@
    "file": "Inkling-2-Mini-UD-IQ1_M.gguf",
    "gpu": "RTX 3060",
    "status": "completed",
-   "decode_tps": 51.3,
+   "decode_tps": 63.23,
    "livecodebench": {
     "pass_at_1": 0.68,
     "pass_count": "51/75",
     "exit_code": 0
    },
-   "note": "cliff probe: 96.2% retention vs IQ4_NL anchor 0.7067",
+   "note": "G5b RE-MEASURE 12-19 post-memclock-fix (jobs 1013/1014, llama-b13171 pp512/tg128 -ngl99 fa1 q8_0 KV r2): pp512 999.79 tg128 63.23 (was dec 51.3, pp missing). Prior G1-G4 attempts all canceled/failed by waves/argv shape; closed. | cliff probe: 96.2% retention vs IQ4_NL anchor 0.7067",
    "head": "plain",
-   "head_note": "b13171 server, no draft"
+   "head_note": "b13171 server, no draft",
+   "prompt_tps": 999.79,
+   "decode_tps_pre_memclock_fix": 51.3
   },
   {
    "name": "Inkling-2-Mini UD-IQ2_XXS (3060 llama.cpp)",
    "file": "Inkling-2-Mini-UD-IQ2_XXS.gguf",
    "gpu": "RTX 3060",
    "status": "completed",
-   "decode_tps": 49.9,
+   "decode_tps": 61.93,
    "livecodebench": {
     "pass_at_1": 0.6,
     "pass_count": "45/75",
     "exit_code": 0
    },
-   "note": "non-monotonic vs IQ1_M (0.849 retention) - UD expert-bit mixing anomaly",
+   "note": "G5b RE-MEASURE 12-19 post-memclock-fix (jobs 1013/1014, llama-b13171 pp512/tg128 -ngl99 fa1 q8_0 KV r2): pp512 997.05 tg128 61.93 (was dec 49.9, pp missing). Prior G1-G4 attempts all canceled/failed by waves/argv shape; closed. | non-monotonic vs IQ1_M (0.849 retention) - UD expert-bit mixing anomaly",
    "head": "plain",
-   "head_note": "b13171 server, no draft"
+   "head_note": "b13171 server, no draft",
+   "prompt_tps": 997.05,
+   "decode_tps_pre_memclock_fix": 49.9
   },
   {
    "name": "MiniCPM5-15B-A2.5B Q4_K_M (V100)",

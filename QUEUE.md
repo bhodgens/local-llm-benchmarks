@@ -1054,3 +1054,5 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
   missing --profile arg (job_strata_hy4_strix_v2.sh headoff run).
 
 - 2026-12-19 INGEST: hy4 R9700 v8 clean (995/996): R9700 ladder 110->344->651 RISES, dec 36.1/33.6 head on/off, quadlet prod guard OK; 131K rung 400s = ENGINE deep-chat cap (fails even at DEEP=126K; both cards) — ladder-to-16K recorded, cap investigation watch-item. C3 LCB 0.4133 = effort=none misroute w/ 42 empties (INVALID vs house protocol — alias __effort shape; effort-low rerun next). tau2 v1 dir quarantined, rerun 1010. G5 998/999 failed: I passed model path where job_pp_probe wants a LANE JSON — resubmit correct shape.
+
+- 2026-12-19 G5b CLOSED: 3060 Inkling post-memclock pp512/tg128 = IQ2_XXS 997/61.9, IQ1_M 1000/63.2 (dec +20..23% vs pre-fix 49.9/51.3). 5-generation saga done (557/558/619/620/644/645/659/660/998/999 -> 1013/1014).
