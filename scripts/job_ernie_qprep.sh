@@ -20,14 +20,18 @@ stopc
 
 serve() { # $1 arm
   local arm=$1 SPEC=() CG="[1,2,4,8]"
+  local GRP=()
+  getent group render >/dev/null 2>&1 && GRP+=(--group-add render)
+  getent group video  >/dev/null 2>&1 && GRP+=(--group-add video)
   if [ "$arm" = headon ]; then
     SPEC=(--speculative-config "{\"method\":\"dspark\",\"model\":\"/model/draft\",\"num_speculative_tokens\":5,\"draft_sample_method\":\"probabilistic\"}")
     CG="[1,5,6]"
   fi
+  for attempt in 1 2 3; do
   sudo -n podman run -d --name $CNAME \
     --memory=117g --memory-swap=117g \
     --security-opt seccomp=unconfined \
-    --device=/dev/kfd --device=/dev/dri --group-add video --group-add render --ipc=host \
+    --device=/dev/kfd --device=/dev/dri --ipc=host "${GRP[@]}" \
     -p ${PORT}:8000 \
     -v /home/caimlas/ernie-lane/workspace:/workspace -v $M:/model:ro \
     -e TMPDIR=/tmp -e HIP_VISIBLE_DEVICES=1 \
@@ -43,13 +47,16 @@ serve() { # $1 arm
     --reasoning-parser ernie55 \
     -cc.mode=none -cc.cudagraph_capture_sizes="$CG" \
     "${SPEC[@]}" > $RUN/${arm}_qid.txt 2>&1
-  local CID; CID=$(cat $RUN/${arm}_qid.txt)
+  local CID; CID=$(head -c 64 $RUN/${arm}_qid.txt)
+  echo "$CID" | grep -qE '^[0-9a-f]{12,64}$' || { echo "CONTAINER_CREATE_FAIL $arm attempt=$attempt: $(head -c 200 $RUN/${arm}_qid.txt)"; stopc; sleep 30; continue; }
   for i in $(seq 1 120); do
     curl -s -m 5 http://127.0.0.1:$PORT/v1/models 2>/dev/null | grep -q ernie && { echo "SERVER_READY $arm polls=$i"; return 0; }
-    sudo -n podman ps --format "{{.Status}}" --filter name=$CNAME | grep -qiE "exited|dead" && { echo "CONTAINER_DIED $arm"; sudo -n podman logs $CNAME > $RUN/${arm}_boot.log 2>&1; tail -30 $RUN/${arm}_boot.log; return 1; }
+    sudo -n podman ps --format "{{.Status}}" --filter name=$CNAME | grep -qiE "exited|dead" && { echo "CONTAINER_DIED $arm attempt=$attempt"; sudo -n podman logs $CNAME > $RUN/${arm}_boot.log 2>&1; tail -30 $RUN/${arm}_boot.log; stopc; sleep 30; continue; }
     echo "BOOT_WAIT $arm poll=$i $(date -u +%T)"; sleep 30
   done
-  echo "BOOT_TIMEOUT $arm"; sudo -n podman logs $CNAME > $RUN/${arm}_boot.log 2>&1; tail -30 $RUN/${arm}_boot.log; return 1
+  echo "BOOT_TIMEOUT $arm"; sudo -n podman logs $CNAME > $RUN/${arm}_boot.log 2>&1; tail -30 $RUN/${arm}_boot.log; stopc; sleep 30
+  done
+  return 1
 }
 
 sample30() { # $1 arm — N=30 identical greedy prompts, save raw text
