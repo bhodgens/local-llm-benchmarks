@@ -52,9 +52,8 @@ run_arm() { # $1 tag $2 extra flags
 # head-ON first (sidecar auto-discovery); head-OFF via explicit draft=none if flag exists,
 # else rename the sidecar aside (same dir) for a true control.
 echo "=== head-on $(date -u +%FT%TZ)"
-run_arm headon "" || echo HEADON_FAIL
+run_arm headon "--draft $SIDECAR" || { echo "EXPLICIT_DRAFT_FAIL -> auto-discovery retry"; run_arm headon-auto "" || echo HEADON_FAIL; }
 echo "=== head-off $(date -u +%FT%TZ)"
-# draft_path sentinel "none" disables auto-discovery (inkling2_backend.h). Fallback:
-# move sidecar aside if the server won't come up with --draft none.
-run_arm headoff "--draft none" || { echo "HEADOFF_FLAG_FAIL -> sidecar-aside fallback"; mv "$SIDECAR" "$SIDECAR.aside"; run_arm headoff-nocfg "" ; mv "$SIDECAR.aside" "$SIDECAR" 2>/dev/null || true; }
+# rebuilt f31770f exposes --no-draft (true target-only control). Fallback: sidecar aside.
+run_arm headoff "--no-draft" || { echo "HEADOFF_FLAG_FAIL -> sidecar-aside fallback"; mv "$SIDECAR" "$SIDECAR.aside"; run_arm headoff-nocfg "" ; mv "$SIDECAR.aside" "$SIDECAR" 2>/dev/null || true; }
 echo LUCE26B_R9700_DONE $(date -u +%FT%TZ)
