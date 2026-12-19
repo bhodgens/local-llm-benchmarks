@@ -22,6 +22,7 @@ free -g | head -2
 for i in $(seq 1 480); do
   [ -f "$MDIR/.lane-ready" ] && break
   pgrep -f 'dsv41_dl_bor[g]' >/dev/null || setsid nohup bash /home/caimlas/dsv41_dl_borg.sh >/dev/null 2>&1 &
+  echo "GATE_WAIT $i $(date -u +%FT%TZ) $(du -sh $MDIR 2>/dev/null | cut -f1)"
   sleep 60
 done
 [ -f "$MDIR/.lane-ready" ] || { echo DOWNLOAD_TIMEOUT; tail -5 "$MDIR/dl.log"; exit 1; }
