@@ -1041,3 +1041,14 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
 - 2026-12-19 CASCADE-3 unit CLOSED (deleg_2e7f86ba, 3a40005). Parent recheck: 4 community packs exist but NO head files anywhere; companion repos absent (401 = nonexistent). Quality on 986. Watcher relaunched (dies with children otherwise).
 
 - 2026-12-19 G5: 3060 inkling IQ2_XXS/IQ1_M probes re-queued (998/999) — G4 659/660 died in the api-actor cancel wave.
+
+- v4 FINAL chain (transient podman render-group failure killed v3 967-972; shift/set-u bug
+  killed 973 mid-run before any data; both fixed in a7f336d/b623578):
+  iGPU lane: 987 ernie-qprep -> 988 ernie-quality(3060-sim) -> 989 glimmer-iGPU ladder.
+  R9700 lane: 1000 glimmer-SWA -> 1001 luce26b -> 1002 paiton-tau2 -> 1003 paiton-depth(cpu, prod).
+  Parent chain v2: 939 headon DONE + 953 headoff DONE (iGPU artifacts in strata-hy4-out/);
+  R9700 legs 941/942/954/955 canceled by parent (awaiting re-queue) — hy4-quality card
+  decision currently iGPU (only leg with both arms done); R9700 arms TBD.
+  NOTE for parent: flashnext unit broken (strata-0211 path missing; crash-loop counter 50+;
+  I stopped+disabled it, paiton-qwen4 :8090 serves prod). 940 died on `strata serve`
+  missing --profile arg (job_strata_hy4_strix_v2.sh headoff run).
