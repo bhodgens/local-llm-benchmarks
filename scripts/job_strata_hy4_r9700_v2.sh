@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # strata-hy4 SQ-64 via the CANONICAL install->serve route (v2; v1 failed: `strata launch`
 # gates hy4 options behind is_hy4_gguf which only matches .gguf model-paths, not .strata packs).
-# R9700 variant: stops prod flashnext+paiton, restores+verifies at exit (trap).  Args: $1=mode(headon|headoff) $2=port $3=card(1=iGPU Strix, 0=R9700)
+# R9700 variant: stops prod (podman paiton + systemd flashnext), restores on exit (trap).  Args: $1=mode(headon|headoff) $2=port $3=card(1=iGPU Strix, 0=R9700)
 set -uo pipefail
 APP=/home/caimlas/strata-hy4/app
 MODE="${1:-headon}"; PORT="${2:-18271}"; CARD="${3:-1}"
-OUT="${JOB_LOG_DIR:-$HOME/strata-hy4-out}"; mkdir -p "$OUT"
+OUT="${JOB_LOG_DIR:-$HOME/strata-hy4-out}/r9700"; mkdir -p "$OUT"
 SD=/home/caimlas/.local/share/strata
 DATA="$SD/Strata-data/models/hy4-flash"
 CFG="$SD/install/strata-hy4-flash-sq-64.json"
@@ -15,9 +15,10 @@ export NO_PROXY="$NO_PROXY_ALL" no_proxy="$NO_PROXY_ALL"
 
 
 # ---- prod guard (R9700): stop services, restore on exit ----
-restore() { sudo -n systemctl restart flashnext paiton 2>>"$OUT/prod.log" || true; for i in $(seq 1 24); do curl -s --max-time 3 localhost:8080/health >/dev/null 2>&1 && { echo PROD_OK; break; }; sleep 5; done; }
+restore() { sudo -n systemctl restart flashnext 2>>"$OUT/prod.log" || true; sudo -n podman start paiton-qwen4-35b-prod 2>>"$OUT/prod.log" || true; for i in $(seq 1 24); do curl -s --max-time 3 localhost:8080/health >/dev/null 2>&1 && { echo PROD_OK; break; }; sleep 5; done; }
 trap restore EXIT
-sudo -n systemctl stop flashnext paiton 2>>"$OUT/prod.log" || true
+sudo -n systemctl stop flashnext 2>>"$OUT/prod.log" || true
+sudo -n podman stop -t 15 paiton-qwen4-35b-prod 2>>"$OUT/prod.log" || true
 sleep 5
 # ---- gate: finished SQ-64 (exact size), engram present, run config exists ----
 for i in $(seq 1 240); do
