@@ -17,7 +17,9 @@ rocminfo 2>/dev/null | grep -q gfx1151 || { echo NO_IGPU; exit 1; }
 # iGPU exclusivity: clear any leftover lane containers/processes
 sudo -n podman rm -f ernie55_qlane ernie55_lane 2>/dev/null || true
 pgrep -f "builds/glimmer-strix-hip/bin/llama-serv[e]r" >/dev/null && { echo STRAY_SERVER; exit 2; }
+[ -x "$B/llama-server" ] || { echo "WAIT_BUILD $(date -u +%T)"; for i in $(seq 1 60); do sleep 60; [ -x "$B/llama-server" ] && break; done; }
 [ -x "$B/llama-server" ] || { echo NO_BUILD; exit 3; }
+[ -s "$M" ] || { echo "WAIT_PACK $(date -u +%T)"; for i in $(seq 1 60); do sleep 60; [ -f /home/caimlas/glimmer_stage_done.txt ] && break; done; }
 [ -s "$M" ] || { echo NO_PACK; exit 3; }
 cleanup() { [ -n "${SRV:-}" ] && kill $SRV 2>/dev/null; sleep 3; pkill -9 -f "builds/glimmer-strix-hip/bin/llama-serv[e]r" 2>/dev/null; echo CLEANUP_DONE; }
 trap cleanup EXIT

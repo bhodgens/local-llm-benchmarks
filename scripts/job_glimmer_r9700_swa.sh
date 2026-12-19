@@ -13,6 +13,7 @@ PORT=18276
 mkdir -p $OUT
 NO_PROXY="127.0.0.1,localhost"; export NO_PROXY no_proxy=127.0.0.1,localhost
 export HIP_VISIBLE_DEVICES=0
+[ -x "$B/llama-server" ] || { echo "WAIT_SWA_BUILD $(date -u +%T)"; for i in $(seq 1 90); do sleep 60; [ -x "$B/llama-server" ] && break; done; }
 [ -x "$B/llama-server" ] || { echo NO_BUILD; exit 3; }
 [ -s "$M" ] || { echo NO_PACK; exit 3; }
 # prod stop (authorized by parent queue; R9700 legs stop/restart flashnext+paiton)
