@@ -3770,7 +3770,7 @@
       "name": "Paiton-Qwen4-35B-A3B W4A8 (R9700)",
       "file": "paiton-w4a8/fnq-container-1",
       "gpu": "borg R9700 (gfx1201 34GB)",
-      "status": "speed_done_depth_ladder",
+      "status": "completed",
       "engine": "Paiton plugin + vLLM 0.29 (rootful podman; rootless = KFD SET_MEMORY_POLICY ESRCH, ROCm#3144)",
       "decode_tps": 173.6,
       "decode_tps_long": 200.4,
@@ -3783,10 +3783,19 @@
         "pass_count": "61/75",
         "empty_outputs": 0
       },
-      "note": "Vendor claim 230 decode / 9000 prefill. LCB easy-75 thinking-off; beats Strata UD-IQ4_XS (77.3% same card) at 2.3x decode. Lane record: borg:~/llm-benchmarks/results/paiton-w4a8-r9700-retest.json Depth ladder jobd 1005: pp 2.6K/7.1K/8.5K/8.3K/8.3K @512/8K/16K/64K/131K (streamed prod :8090); 262K = 400 at max_model_len edge. tau2 leg = jobd 1009 (in flight).",
+      "note": "Vendor claim 230 decode / 9000 prefill. LCB easy-75 thinking-off; beats Strata UD-IQ4_XS (77.3% same card) at 2.3x decode. Lane record: borg:~/llm-benchmarks/results/paiton-w4a8-r9700-retest.json Depth ladder jobd 1005: pp 2.6K/7.1K/8.5K/8.3K/8.3K @512/8K/16K/64K/131K (streamed prod :8090); 262K = 400 at max_model_len edge. tau2 leg = jobd 1009 (in flight). tau2 airline 15q s42 (1009): 0.0667, 13 timeouts = user-sim harness tax (never-certified lane now certified). Depth ladder 1005 recorded.",
       "end_time": "2026-12-09T03:30:00Z",
       "head": "DFlash2",
-      "head_note": "accept 2.5-3.7 recorded"
+      "head_note": "accept 2.5-3.7 recorded",
+      "tau2": {
+        "reward": 0.0667,
+        "pass_count": "1/15 valid",
+        "scored_mean_all15": 0.0667,
+        "timeout_terminations": 13,
+        "empty_response_terminations": 1,
+        "user_stop": 1,
+        "user_sim": "LFM2.5-8B-A1B-Clean-RealWorld-v2 Q4_K_M on socrates 3060"
+      }
     },
     {
       "name": "Qwen3.8-Flash-Next GSQ-RCO Q2_0 (V100 prefill probe)",

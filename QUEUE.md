@@ -1073,3 +1073,9 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
   262K 400 at max_model_len edge -> results/paiton-w4a8-r9700/ (first 1003 run discarded,
   contaminated by mid-probe prod restart). In flight: 987-989 ernie/glimmer-iGPU, 1009
   paiton tau2, then leg5 hy4-quality decision. PAITON_RESTORE timing fixed 4b71f1ea.
+
+- PAITON CERTIFIED 18:50Z (jobd 1009 done rc=0): tau2 airline 15q s42 = 0.0667 (1/15 valid;
+  13 user-sim timeouts = harness tax per house rule, empty=1, user_stop=1 with the passing
+  trial COMMUNICATE+DB clean). LCB stands at Dec-9 0.8133 (1009 LCB alias KeyError fixed in
+  lm_styles for future). Depth ladder 1005: pp flat 8.3-8.5K 16K-131K, 262K=engine-cap 400.
+  results/paiton-w4a8-r9700/QUALITY.md + tau2.json recorded; progress row -> completed.

@@ -1045,7 +1045,19 @@
       "131072": 8267.2,
       "261120": "HTTP400 at max_model_len edge (262144 - output headroom)"
     },
-    "depth_hold_note": "pp flat 8.3-8.5K from 16K-131K (prod endpoint, streamed, jobd 1005 CPU leg); ttft 16.2s @131K. decode 1484 t/s @131K is spec-decode artifact (DFlash2 accept burst), steady decode remains ~173-213."
+    "depth_hold_note": "pp flat 8.3-8.5K from 16K-131K (prod endpoint, streamed, jobd 1005 CPU leg); ttft 16.2s @131K. decode 1484 t/s @131K is spec-decode artifact (DFlash2 accept burst), steady decode remains ~173-213.",
+    "tau2_airline_20261219": {
+      "reward_valid_avg": 0.0667,
+      "scored": "1/15",
+      "all15": "avg 0.0667",
+      "terms": {
+        "timeout": 13,
+        "empty_response": 1,
+        "user_stop": 1
+      },
+      "jobs": "1009 (jobd, socrates 3060 user-sim, ssh tunnel -> borg :8090)",
+      "note": "First-ever tau2 on paiton. 13 TIMEOUTs at ~40min/trial = user-sim-loop harness tax on a 200+ t/s streaming engine (house precedent: not model fault); the 1 scored trial passed both COMMUNICATE+DB. empty_response=1."
+    }
   },
   "strata-q4_lite-pack [prefill]": {
     "prefill": {
