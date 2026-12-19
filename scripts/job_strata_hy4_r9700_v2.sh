@@ -15,10 +15,10 @@ export NO_PROXY="$NO_PROXY_ALL" no_proxy="$NO_PROXY_ALL"
 
 
 # ---- prod guard (R9700): stop services, restore on exit ----
-restore() { sudo -n systemctl restart flashnext 2>>"$OUT/prod.log" || true; sudo -n podman start paiton-qwen4-35b-prod 2>>"$OUT/prod.log" || true; for i in $(seq 1 24); do curl -s --max-time 3 localhost:8080/health >/dev/null 2>&1 && { echo PROD_OK; break; }; sleep 5; done; }
+restore() { sudo -n systemctl restart flashnext paiton-qwen4 2>>"$OUT/prod.log" || true; for i in $(seq 1 24); do curl -s --max-time 3 localhost:8080/health >/dev/null 2>&1 && { echo PROD_OK; break; }; sleep 5; done; }
 trap restore EXIT
 sudo -n systemctl stop flashnext 2>>"$OUT/prod.log" || true
-sudo -n podman stop -t 15 paiton-qwen4-35b-prod 2>>"$OUT/prod.log" || true
+sudo -n systemctl stop paiton-qwen4 2>>"$OUT/prod.log" || true
 sleep 5
 # ---- gate: finished SQ-64 (exact size), engram present, run config exists ----
 for i in $(seq 1 240); do
