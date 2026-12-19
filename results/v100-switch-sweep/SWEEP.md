@@ -56,6 +56,7 @@ qsa-rows 429 (-6% — round-2 +17% did NOT reproduce).
   should stay out.
 - No combo leg was run: the sweep produced zero confirmed winners, so "best 2 winners"
   is empty by construction.
+- QSA_ROWS quality gate (job 965, post-tie-out check): 10/10 greedy byte-identical vs baseline, LCB-25 0.96 / 0 empty — switch is output-safe, just speed-negative at depth (+17% pp512 was jitter; tie-out -6%). Confirms the keep-defaults verdict is a performance call, not a correctness one.
 
 ## Ship recommendation (V100 qwen4 row)
 
