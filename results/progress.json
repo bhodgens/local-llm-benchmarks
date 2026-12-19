@@ -3227,13 +3227,16 @@
     "empties": 4,
     "recorded": "2026-12-18T10:15:00+00:00",
     "jobs": [
-     "641"
-    ]
+     "641",
+     "710",
+     "719"
+    ],
+    "note": "empty_response count is user-sim truncation (see rootcause doc)"
    },
    "engine": "NInfer 0.19.0",
    "quant": "q8 .ninfer",
    "size_gib": 22.3,
-   "notes": "ROOT-CAUSED 12-18 (jobs 712/714/715/717): LCB empties = harness reasoning_effort=none on Inkling template -> ramble-to-budget, content empty (finish=length); DSpark NOT implicated (spec ON/OFF byte-identical replays); engine-side loop guard unavailable (warmup FATAL: Inkling-2 has no reasoning-loop guard, job 716). FIX shipped: lanes send effort=low (lane_generic LCB_INKLING_EFFORT_LOW + oai_runner). VALIDATION 75q effort=low DSpark ON: pass@1 0.7867, 9/75 empty (10/17 old empties resolved; residual 7 overlap llama.cpp Q8 empty sets - Inkling ramble, engine-shared). Baseline audit: 'llama.cpp Q8 0.80/0 empty' misattributed - 0.80 is the no-reasoning rerun WITH 15/75 empties (intake 0.7333/19); tau2 0.533 was never an Inkling number (LFM2.5-8B user-sim row / Bonsai Qwythos-era); llama.cpp Inkling Q8_0 canonical tau2 = 0.0667 (intake) -> NInfer 0.20-0.267 is a family improvement, not a regression. tau2 empty_response x4 = user-sim (LFM2.5 b13171 3060) finish=length truncation - fleet-wide harness tax (564 strata-3090 same fingerprint, non-causal CONFIRMED; its '17/75 LCB empties' never existed - 564 ran 0/75). tau2 rerun effort=low pending job 719. || PRIOR FULL QUALITY 12-18 (job 641, DSpark ON, effort=none): LCB 0.7733 (17/75 empty); tau2 0.20. Raw outputs preserved: LCB output dir suffix -job641-effortnone; sims tau2_..._s42-job641-default-thinking. Speed king holds (105/2220). || PRIOR: 12-17 audit head=DSpark +2.3pct byte-equal (lane_report_20261126); job 561 speed leader (1,436/48.8 llama.cpp, NInfer 2,129pp@2K).",
+   "notes": "ROOT-CAUSED 12-18 (jobs 712/714/715/717): LCB empties = harness reasoning_effort=none on Inkling template -> ramble-to-budget, content empty (finish=length); DSpark NOT implicated (spec ON/OFF byte-identical replays); engine-side loop guard unavailable (warmup FATAL: Inkling-2 has no reasoning-loop guard, job 716). FIX shipped: lanes send effort=low (lane_generic LCB_INKLING_EFFORT_LOW + oai_runner). VALIDATION 75q effort=low DSpark ON: pass@1 0.7867, 9/75 empty (10/17 old empties resolved; residual 7 overlap llama.cpp Q8 empty sets - Inkling ramble, engine-shared). Baseline audit: 'llama.cpp Q8 0.80/0 empty' misattributed - 0.80 is the no-reasoning rerun WITH 15/75 empties (intake 0.7333/19); tau2 0.533 was never an Inkling number (LFM2.5-8B user-sim row / Bonsai Qwythos-era); llama.cpp Inkling Q8_0 canonical tau2 = 0.0667 (intake) -> NInfer 0.20-0.267 is a family improvement, not a regression. tau2 empty_response x4 = user-sim (LFM2.5 b13171 3060) finish=length truncation - fleet-wide harness tax (564 strata-3090 same fingerprint, non-causal CONFIRMED; its '17/75 LCB empties' never existed - 564 ran 0/75). tau2 rerun effort=low pending job 719. || PRIOR FULL QUALITY 12-18 (job 641, DSpark ON, effort=none): LCB 0.7733 (17/75 empty); tau2 0.20. Raw outputs preserved: LCB output dir suffix -job641-effortnone; sims tau2_..._s42-job641-default-thinking. Speed king holds (105/2220). || PRIOR: 12-17 audit head=DSpark +2.3pct byte-equal (lane_report_20261126); job 561 speed leader (1,436/48.8 llama.cpp, NInfer 2,129pp@2K). || TAU2 TIE-OUT (719, DSpark ON, server --reasoning-effort low): 0.133 all-15, 9 empty_response — ALL 9 are USER-SIM empty turns (0 empty assistant in any NInfer run; tool calls parse, 'tool calls 1' rounds normal) -> empty_response class conclusively user-sim (LFM2.5 3060) truncation, seed-noise band 0.133-0.267 for this harness, matching strata-564/qwengine pattern. Agent side healthy; tau2 row value: 0.20 (641) / 0.267 (710 rerun, effort=none both) — quote with the all-15 + sim-tax caveat; llama.cpp Inkling Q8_0 canonical = 0.0667, so NInfer leads the pair on this harness.",
    "head": "DSpark ON (byte-equal gate Nov; job 561 ladder: pp 2,129 @2K / 2,220 @16K, decode 105/85.5 streamed)",
    "head_note": "NInfer 0.19.0 — head state unrecorded, engine-gap row",
    "dspark": {
@@ -4500,6 +4503,65 @@
    ],
    "end_time": "2026-12-18T09:59:28Z",
    "job": "658"
+  },
+  {
+   "name": "Muse Glimmer 1.5 30B Q4_K + DFlash2 (3090, llama.cpp master e922afc)",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "category": "30B Dense VLM",
+   "gpu": "3090",
+   "card": "3090",
+   "host": "socrates",
+   "engine": "llama.cpp master e922afc6ea (PR #35153 merged day-of), fat sm_70+86, /ssd/builds/glimmer-src",
+   "quant": "official Q4_K QAD 15.69GB + dflash2 INT4 1.88GB, F16 KV",
+   "head": "DFlash-2 native ON (draft-dflash->dflash2 auto, n_max 15); head-off control measured",
+   "mtp_accept": "mean len 2.6-7.1 on filler, accept 0.11-0.41 (805 log lines); warmup 5.77@0.32",
+   "decode_tps": 47.6,
+   "prompt_tps": 1450.6,
+   "thinking": true,
+   "template": "stock + reasoning_effort=low",
+   "bench_date": "2026-12-19",
+   "status": "speed_quality_done",
+   "livecodebench": {
+    "pass_at_1": 0.9466666666666667,
+    "exit_code": 0,
+    "note": "71/75, 0 empties, effort=low (job 810)"
+   },
+   "tau2": {
+    "reward": 0.2667,
+    "valid_avg": 0.5714,
+    "empties": 4,
+    "exit_code": 0,
+    "job": "812"
+   },
+   "jobs": "800 smoke, 801 pp512/tg128, 804/805 ladder off/on, 810 LCB, 811/812 tau2",
+   "note": [
+    "Day-0 lane 2026-12-18/19. Streamed ladder head-off dec 48.0/47.6/46.9/42.2, pp 1193/1339/1451/1145 @512/2K/16K/131K; head ON dec 125/74/86/49 (+161/+56/+82/+17%, noisy, depth-decay). Canonical llama-bench 1621.9 pp / 47.51 tg. LCB 0.9467/0-empty -> vs 1.0 era 0.7467/15-empty: real jump. --parallel 2 + dflash killed the server silently (807 tau2 15/15 infra error) - single slot only. results/muse-glimmer-15-3090/ | tau2 airline 0.267 all-15 / 0.571 valid (7 clean sims), 4 empty_response + 4 max_steps invalid (job 812)."
+   ],
+   "recorded": "2026-12-19T01:35:00+00:00"
+  },
+  {
+   "name": "Muse Glimmer 1.5 30B Q4_K (V100, llama.cpp master, head-off recommended)",
+   "file": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+   "category": "30B Dense VLM",
+   "gpu": "V100",
+   "card": "V100",
+   "host": "socrates",
+   "engine": "same fat build (sm_70 leg)",
+   "quant": "official Q4_K QAD",
+   "head": "OFF = lane (head net-negative at depth on sm_70; head-on 32.6-36.7 vs off 40-42 @2K/16K)",
+   "decode_tps": 42.4,
+   "prompt_tps": 727.7,
+   "thinking": true,
+   "template": "stock + reasoning_effort=low",
+   "bench_date": "2026-12-19",
+   "status": "speed_done",
+   "livecodebench": {},
+   "tau2": {},
+   "jobs": "808/809",
+   "note": [
+    "Volta-GO confirmed day-0: Q4_K dequant-FMA path clean, no IQ/MMQ exposure (dense arch, official K-quant pack). pp 599/728/726, dec 42.7/42.4/40.0 @512/2K/16K. Head negative at depth (draft pass FMA-bound). 131K leg not run (documented)."
+   ],
+   "recorded": "2026-12-19T01:35:00+00:00"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

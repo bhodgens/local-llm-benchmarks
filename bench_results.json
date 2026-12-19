@@ -1773,5 +1773,99 @@
   },
   "entry_name": "ERNIE-5.5-Flash HTR v3 + DSpark head (borg Strix iGPU gfx1151)",
   "note": "streamed 512-rung cold-fill prefill (engine has no llama-bench); [prefill]-suffixed join key for report row"
+ },
+ "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf [dflash2-3090]": {
+  "engine": "llama.cpp origin/master e922afc6ea (b525-era, Glimmer 1.5 mtmd PR #35153 merged 2026-12-18), fat CUDA sm_70+86 build /ssd/builds/glimmer-src",
+  "gpu": "socrates RTX 3090 (model:3090, jobs 800/801/804/805)",
+  "quant": "official Q4_K INT4 QAD pack 15.69GB + dflash-INT4 drafter 1.88GB (meta-models GGUF repo, day-0)",
+  "head": "DFlash-2 native drafter ON (--spec-type draft-dflash -> auto draft-dflash2, block 16, n_max 15, -ngld 999); head-off control measured",
+  "canonical_pp512_tg128": {
+   "pp512": 1621.9,
+   "tg128": 47.51,
+   "note": "llama-bench no-draft (rejects --model-draft: invalid parameter); job 801, -r 2"
+  },
+  "prefill": {
+   "pp512": 1193.4,
+   "ctx_ladder_headon": {
+    "512": 1154.8,
+    "2048": 1285.5,
+    "16384": 1412.9,
+    "131072": 1126.3
+   },
+   "ctx_ladder_headoff": {
+    "512": 1193.4,
+    "2048": 1338.7,
+    "16384": 1450.6,
+    "131072": 1144.7
+   },
+   "note": "streamed cold-fill, reps x2; pp rises 512->16K then -22% at 131K (F16 KV, no SWA-cache PR #35154 yet)"
+  },
+  "depth_ramp_decode": {
+   "512": 125.2,
+   "2048": 74.3,
+   "16384": 85.6,
+   "131072": 49.3
+  },
+  "headoff_decode_ramp": {
+   "512": 48.0,
+   "2048": 47.6,
+   "16384": 46.9,
+   "131072": 42.2
+  },
+  "head_benefit_pct": {
+   "512": 161,
+   "2048": 56,
+   "16384": 82,
+   "131072": 17
+  },
+  "head_off_control": true,
+  "dflash_accept": {
+   "mean_tok_per_step": "2.6-7.1 (filler); warmup arm 5.77@0.32, 1.0-sample 3.00",
+   "note": "print_timing draft-acceptance lines (job 805 log); gain noisy across 128-token reps: 512 rep161/89, 131K rep 59.1/39.5",
+   "depth_decay": true
+  },
+  "lcb_pass_at_1": 0.9467,
+  "lcb": "71/75",
+  "empty": 0,
+  "quality_jobs": "810 LCB (0.9467/0-empty); 812 tau2 (0.267/0.571, 4 empties)",
+  "vram_gb": 18.0,
+  "entry_name": "Muse Glimmer 1.5 30B Q4_K + DFlash2 (3090, llama.cpp master)",
+  "timestamp": "2026-12-19T01:20:00+00:00",
+  "note": "Day-0 lane. 30B dense VLM (52L, 3:1 SWA/full, 1M ctx, logit-cap 20), Apache-2.0 open weights. 3090 full-resident 17.6GB pack; decode 42-48 bare, head +56-161% short ctx collapsing to +17% @131K. V100 secondary row separate key. LCB 0.9467/0-empty at effort=low; 1.5 >> 1.0 (0.7467/15-empty broken artifact). Vendor AA-IQ 34 claim not applicable.",
+  "tau2_all15": 0.2667,
+  "tau2_valid": 0.5714,
+  "empties": 4,
+  "tau2_detail": "airline/15 seed42 (job 812, single-slot + effort=low): 4/15 pass all-15=0.267; valid-avg (7 user_stop sims) 4/7=0.571; invalid: 4 empty_response + 4 max_steps. 807 leg = 15/15 infrastructure_error (parallel2+dflash server death, archived .INFRA807). 3060-hosted user-sim tax applies (house known issue) — don't blame the model for empty_response share."
+ },
+ "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf [dflash2-v100]": {
+  "engine": "same build (fat sm_70+86)",
+  "gpu": "socrates V100 32GB (model:v100, jobs 808/809)",
+  "quant": "official Q4_K INT4 + INT4 drafter — loads clean on Volta (dequant-FMA K-class path, no MMQ/IQ kernels involved, no MoE)",
+  "head": "DFlash-2 ON leg (809) + head-off control (808); ladder 512/2K/16K only (c=33792)",
+  "prefill": {
+   "ctx_ladder_headoff": {
+    "512": 599.0,
+    "2048": 727.7,
+    "16384": 726.4
+   },
+   "ctx_ladder_headon": {
+    "512": 545.5,
+    "2048": 693.9,
+    "16384": 706.7
+   }
+  },
+  "headoff_decode_ramp": {
+   "512": 42.7,
+   "2048": 42.4,
+   "16384": 40.0
+  },
+  "depth_ramp_decode": {
+   "512": 68.0,
+   "2048": 32.6,
+   "16384": 36.7
+  },
+  "verdict": "Volta-GO confirmed; head NET-NEGATIVE at depth on sm_70 (32.6 vs 42.4 @2K) — draft pass runs at Volta FMA speed, accept 2.6-7.1 doesn't pay. Run head-OFF on V100.",
+  "entry_name": "Muse Glimmer 1.5 30B Q4_K (V100, llama.cpp master)",
+  "timestamp": "2026-12-19T01:20:00+00:00"
  }
 }

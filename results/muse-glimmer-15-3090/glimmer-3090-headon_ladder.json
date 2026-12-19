@@ -1,0 +1,127 @@
+{
+ "port": 18330,
+ "tag": "glimmer-3090-headon",
+ "ladder": [
+  512,
+  2048,
+  16384,
+  131072
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-19T00:49:00Z",
+ "runs": [
+  {
+   "ctx": 512,
+   "rep": 0,
+   "prompt_tokens": 414,
+   "completion_tokens": 128,
+   "prefill_tps": 1150.0,
+   "decode_tps": 161.2,
+   "decode_chars_per_s": 406.8,
+   "ttft_s": 0.36,
+   "decode_wall_s": 0.794,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 512,
+   "rep": 1,
+   "prompt_tokens": 407,
+   "completion_tokens": 128,
+   "prefill_tps": 1159.5,
+   "decode_tps": 89.1,
+   "decode_chars_per_s": 369.5,
+   "ttft_s": 0.351,
+   "decode_wall_s": 1.437,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 2048,
+   "rep": 0,
+   "prompt_tokens": 1984,
+   "completion_tokens": 128,
+   "prefill_tps": 1323.5,
+   "decode_tps": 72.7,
+   "decode_chars_per_s": 225.6,
+   "ttft_s": 1.499,
+   "decode_wall_s": 1.76,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 2048,
+   "rep": 1,
+   "prompt_tokens": 1956,
+   "completion_tokens": 128,
+   "prefill_tps": 1247.4,
+   "decode_tps": 75.8,
+   "decode_chars_per_s": 191.2,
+   "ttft_s": 1.568,
+   "decode_wall_s": 1.689,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 16384,
+   "rep": 0,
+   "prompt_tokens": 16409,
+   "completion_tokens": 119,
+   "prefill_tps": 1427.2,
+   "decode_tps": 98.0,
+   "decode_chars_per_s": 458.0,
+   "ttft_s": 11.497,
+   "decode_wall_s": 1.214,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 16384,
+   "rep": 1,
+   "prompt_tokens": 16362,
+   "completion_tokens": 128,
+   "prefill_tps": 1398.5,
+   "decode_tps": 73.1,
+   "decode_chars_per_s": 336.8,
+   "ttft_s": 11.7,
+   "decode_wall_s": 1.752,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 131072,
+   "rep": 0,
+   "prompt_tokens": 131257,
+   "completion_tokens": 128,
+   "prefill_tps": 1134.4,
+   "decode_tps": 59.1,
+   "decode_chars_per_s": 257.6,
+   "ttft_s": 115.711,
+   "decode_wall_s": 2.166,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 131072,
+   "rep": 1,
+   "prompt_tokens": 131406,
+   "completion_tokens": 128,
+   "prefill_tps": 1118.2,
+   "decode_tps": 39.5,
+   "decode_chars_per_s": 123.8,
+   "ttft_s": 117.518,
+   "decode_wall_s": 3.24,
+   "first_txt": "Summ"
+  }
+ ],
+ "model_id": "/ssd/llms/muse-glimmer-1.5/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+ "warmup": {
+  "ttft_s": 0.727,
+  "decode_wall_s": 0.0,
+  "decode_chars": 0,
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 445,
+   "total_tokens": 449,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "first_txt": "Summ",
+  "total_s": 0.73
+ },
+ "ts_end": "2026-12-19T00:53:36Z"
+}

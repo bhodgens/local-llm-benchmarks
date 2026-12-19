@@ -1,0 +1,25 @@
+{
+ "name": "glimmer15-3090-quality",
+ "display": "Muse Glimmer 1.5 30B Q4_K llama.cpp master + DFlash2 (3090)",
+ "alias": "local/glimmer15-3090",
+ "bin": "/ssd/builds/glimmer-src/build/bin/llama-server",
+ "lib": "/ssd/builds/glimmer-src/build/bin",
+ "cva": "RTX 3090",
+ "model": "/ssd/llms/muse-glimmer-1.5/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+ "ctx": 32768,
+ "extra": [
+  "--jinja",
+  "--reasoning-effort", "low",
+  "--model-draft", "/ssd/llms/muse-glimmer-1.5/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+  "--spec-type", "draft-dflash",
+  "--spec-draft-n-max", "15",
+  "-ngld", "999"
+ ],
+ "tau2_modelid": "local/glimmer15-3090",
+ "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
+ "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
+ "sim_cva": "RTX 3060",
+ "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf",
+ "port": 18332,
+ "sim_port": 18333
+}
