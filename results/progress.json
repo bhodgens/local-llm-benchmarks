@@ -4578,16 +4578,20 @@
    "recorded": "2026-12-19T01:35:00+00:00"
   },
   {
-   "name": "Hy4-Flash SQ-64 (Strata iGPU, DFly2)",
+   "name": "Hy4-Flash SQ-64 (Strata, DFly2) \u2014 iGPU + R9700",
    "model": "tencent/Hy4-flash via strata-engine/Hy4-Flash-Strata SQ-64 + Engram-Q8 (sha b2cc38fe/ab0cf9b3)",
-   "card": "iGPU",
+   "card": "iGPU + R9700 (borg)",
    "host": "borg",
    "engine": "strata-hy4 0.1.83 hip-halo (commit 4f07a6b18)",
    "head": "dfly2 ON \u2014 fired: 1.266 accepted drafts/verify step, histogram 65/71/48/15..., K=7 adaptive tree; benefit mild at depth (16K +12%, 2K +6%) ~neutral at 512",
-   "speed": "pp512 canon 423 on / 392 off; decode 33.5 on / 25.2 off (+33%); ladder 434->629@16K RISES; 126K rung 400s (pending body diag)",
+   "speed": "iGPU: pp 434->629@16K, dec 33.5 head-on / 25.2 off. R9700: pp 110->651@16K, dec 36.1 on / 33.6 off; 131K 400s engine-side (both cards)",
    "jobs": [
     "952",
-    "953"
+    "953",
+    "981",
+    "982",
+    "995",
+    "996"
    ],
    "recorded": "2026-12-19T08:05:00+00:00",
    "file": "Hy4-Flash-SQ-64.strata",
@@ -4603,7 +4607,7 @@
    "livecodebench": {},
    "mtp_accept": "1.266 accepted drafts/verify step (K=7 adaptive tree, histogram 65/71/48/15/...); verify cost m2 66ms -> m8 117ms",
    "dspark": "DFly2 (native to strata-hy4 engine)",
-   "note": "981/982 v7 re-measure CONFIRMED iGPU (canon 512: pp 423 dec 33.5 head-ON vs pp 392 dec 25.2 OFF \u2014 +33% decode, sharper than the short-ladder read; 126K deep rung still 400 despite filler<ctx \u2014 response body needed, retry next iGPU window chained after 994). R9700 LEGS v7 RESUBMITTED (991 headon -> 992 headoff): 979 quarantined \u2014 root cause: prod guard stopped systemd units flashnext + NONEXISTENT paiton.service; paiton is a podman container (paiton-qwen4-35b-prod) still holding 30.8GB, so strata-hy4 booted vs full card and thrashed: pp 63-65 / dec 2.2-2.5 (NOT recorded as perf \u2014 artifact clobber: same $MODE names, iGPU originals preserved in results/hy4-strata-sq/ ts 07:51). Fix: podman stop -t15 / podman start in trap, OUT->.../r9700/ subdir, e7cc12c. STRATA SQ-REGIME ANTI-COLLAPSE CONFIRMED vs llama.cpp offload (7af3fea: pp 180->65 @131K collapse, +49/+32/+16% head). Here resident-flat like ERNIE: pp RISES 434->629 512->16K; head benefit neutral on iGPU (verify cost, m8 117ms). DFly2 native to strata-hy4 (no separate dfly GGUF needed; --dfly-model optional external Q8_0). Packs: SQ-64 62.03GB + Engram 67.58GB on NVMe mmap.",
+   "note": "R9700 v8 LEGS DONE (995/996): resident regime CONFIRMS on 32GB dedicated card \u2014 pp RISES 110->344->651 512->2K->16K (llama.cpp R9700 collapsed); decode 36.1 on / 33.6 off @16K, canon 33.9/30.8 (+10%); head ~neutral-short like iGPU. DEEP-RUNG MYSTERY: 131K/126K chat 400s on BOTH cards incl. DEEP=126000 rerun (981/982) \u2014 filler safely under ctx, serve logs silent => engine deep-chat cap, not filler math. Ladder recorded to 16K only. Quadlet prod guard WORKED (paiton active post-leg, flashnext cycling = pre-existing owner bug). 981/982 v7 re-measure CONFIRMED iGPU (canon 512: pp 423 dec 33.5 head-ON vs pp 392 dec 25.2 OFF \u2014 +33% decode, sharper than the short-ladder read; 126K deep rung still 400 despite filler<ctx \u2014 response body needed, retry next iGPU window chained after 994). R9700 LEGS v7 RESUBMITTED (991 headon -> 992 headoff): 979 quarantined \u2014 root cause: prod guard stopped systemd units flashnext + NONEXISTENT paiton.service; paiton is a podman container (paiton-qwen4-35b-prod) still holding 30.8GB, so strata-hy4 booted vs full card and thrashed: pp 63-65 / dec 2.2-2.5 (NOT recorded as perf \u2014 artifact clobber: same $MODE names, iGPU originals preserved in results/hy4-strata-sq/ ts 07:51). Fix: podman stop -t15 / podman start in trap, OUT->.../r9700/ subdir, e7cc12c. STRATA SQ-REGIME ANTI-COLLAPSE CONFIRMED vs llama.cpp offload (7af3fea: pp 180->65 @131K collapse, +49/+32/+16% head). Here resident-flat like ERNIE: pp RISES 434->629 512->16K; head benefit neutral on iGPU (verify cost, m8 117ms). DFly2 native to strata-hy4 (no separate dfly GGUF needed; --dfly-model optional external Q8_0). Packs: SQ-64 62.03GB + Engram 67.58GB on NVMe mmap.",
    "notes": [
     "2026-12-19 jobd 952/953 (v5 chain after launch-gate + HIP-env failures 820/932/939/944-948). RESIDENT-FLAT CONFIRMED: pp 434@512 -> 629@16K (RISES) vs llama.cpp offload 180->65 collapse (7af3fea); ERNIE-like depth behavior, ~3rd data point on the resident-vs-offload axis. DFly2 +12% @16K only (vs hy4-MTP +49/+32/+16). 131K rung: probe filler > engine max-context 131072 -> 400s; rerun queued at 0.98x ctx. results/hy4-strata-sq/"
    ]
@@ -4623,8 +4627,13 @@
    "decode_tps": 152.15,
    "prompt_tps": 2346.95,
    "speed": "V100 canonical pp512 2,346.95 / tg128 152.15 (job 915, full-fit ngl99); 3090 spill 104.36/23.62 (912); ladder pp 884->2,265@16K->1,590@131K, dec 152->143->106@131K (V100, jobs 966/976)",
-   "status": "speed_done",
-   "livecodebench": {},
+   "status": "speed_done_quality_partial",
+   "livecodebench": {
+    "pass_at_1": 0.4133,
+    "empty": 42,
+    "of": 75,
+    "validity": "effort-mismatch (none), rerun pending"
+   },
    "lcb": null,
    "tau2": null,
    "bench_date": "2026-12-19",
@@ -4647,7 +4656,7 @@
     "131K rung now MEASURED on V100 (job 976, full ladder re-run): pp@131K 1,586-1,593, dec@131K 105.7-107.3 \u2014 depth penalty is mild (-30% prefill vs 16K peak) vs hy4-offload collapse; mamba-hybrid keeps host state cheap. 3090-spill ladder stays secondary."
    ],
    "ladder": "V100 ladder 512/2K/16K/131K (966+976): pp 884/1,862/2,265/1,590 \u2014 RISES to 16K then -30% at 131K; decode 152/148/143/106 (mamba state constant, KV decay only at depth); ttft@131K 82s",
-   "note": "POST-RUN PACKS CONFIRMED parent-side 09:13: Jpluethe GGUF + dsif2012 oQ4e/oQ6e/oQ8e landed (all created 12-19) \u2014 ZERO draft/eagle/dflash/mtp files in any; nvidia org re-page: no Cascade-3 companion repo exists \u2014 head=none STILL stands after packs arrived. Quality legs now running via parent (986: LCB-75 alias local/c3-v100 + tau2 retry s42). Watcher relaunched session-owned (gguf_watch.py -> results/cascade-3/watch.log, 30 cycles). 131K rung MEASURED (966/976 V100): pp 884->1,862->2,265@16K->1,590@131K (-30% off peak, no collapse), decode 152->143->106, ttft 82s \u2014 mamba-hybrid state cheap, resident-regime depth behavior (contrast hy4-offload collapse 7af3fea). tau2 v1 = 15/15 empty-at-tool-call (prose/tool probes fine \u2014 quirk candidate, retry 986). day-0: no community packs existed; BF16->Q8_0->Q4_K_M lane built on box. OpenMDW-1.1 license. 131K rung projected >40min on spill lane -> documented skip; ladder rungs 512/2K/16K. | 3090-spill ladder (930): pp up-ramp 39->107 (PHOTON-like), decode 10-26 noisy \u2014 spill regime, not the pick. V100 ladder retry on job 966 queue. Mamba-hybrid state is host-RAM-cheap; V100 dequant-FMA path clean. Day-0: first loadable C3 lane on any runtime (no GGUFs existed at dispatch; BF16->GGUF conversion on-box). | 131K rung now MEASURED on V100 (job 976, full ladder re-run): pp@131K 1,586-1,593, dec@131K 105.7-107.3 \u2014 depth penalty is mild (-30% prefill vs 16K peak) vs hy4-offload collapse; mamba-hybrid keeps host state cheap. 3090-spill ladder stays secondary."
+   "note": "LCB 0.4133/75 WITH 42 EMPTY (986) = effort=none misroute (alias lacks __effort -> runner parsed none; C3 template leaves reasoning open at none = INKLING-641 class). VALIDITY FLAG, not the model number; effort=low rerun queued. tau2 v1 dir quarantined (.invalid-985); v5 rerun 1010. POST-RUN PACKS CONFIRMED parent-side 09:13: Jpluethe GGUF + dsif2012 oQ4e/oQ6e/oQ8e landed (all created 12-19) \u2014 ZERO draft/eagle/dflash/mtp files in any; nvidia org re-page: no Cascade-3 companion repo exists \u2014 head=none STILL stands after packs arrived. Quality legs now running via parent (986: LCB-75 alias local/c3-v100 + tau2 retry s42). Watcher relaunched session-owned (gguf_watch.py -> results/cascade-3/watch.log, 30 cycles). 131K rung MEASURED (966/976 V100): pp 884->1,862->2,265@16K->1,590@131K (-30% off peak, no collapse), decode 152->143->106, ttft 82s \u2014 mamba-hybrid state cheap, resident-regime depth behavior (contrast hy4-offload collapse 7af3fea). tau2 v1 = 15/15 empty-at-tool-call (prose/tool probes fine \u2014 quirk candidate, retry 986). day-0: no community packs existed; BF16->Q8_0->Q4_K_M lane built on box. OpenMDW-1.1 license. 131K rung projected >40min on spill lane -> documented skip; ladder rungs 512/2K/16K. | 3090-spill ladder (930): pp up-ramp 39->107 (PHOTON-like), decode 10-26 noisy \u2014 spill regime, not the pick. V100 ladder retry on job 966 queue. Mamba-hybrid state is host-RAM-cheap; V100 dequant-FMA path clean. Day-0: first loadable C3 lane on any runtime (no GGUFs existed at dispatch; BF16->GGUF conversion on-box). | 131K rung now MEASURED on V100 (job 976, full ladder re-run): pp@131K 1,586-1,593, dec@131K 105.7-107.3 \u2014 depth penalty is mild (-30% prefill vs 16K peak) vs hy4-offload collapse; mamba-hybrid keeps host state cheap. 3090-spill ladder stay"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

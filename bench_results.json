@@ -2175,5 +2175,56 @@
   },
   "deep_rung": "126000 -> HTTP 400 both arms (filler math < ctx; need response body next window)",
   "method": "strata serve cfg-profile, hy4_depth_probe canon 512 x2, T=0"
+ },
+ "Hy4-Flash-SQ-64.strata [r9700]": {
+  "entry_name": "Hy4-Flash SQ-64 (Strata R9700, DFly2)",
+  "file": "Hy4-Flash-SQ-64.strata",
+  "gpu": "R9700",
+  "host": "borg",
+  "date": "2026-12-19",
+  "jobs": [
+   995,
+   996
+  ],
+  "pp512_headon": 109.6,
+  "pp16k_headon": 651.0,
+  "dec16k_headon": 36.1,
+  "pp512_headoff": 90.8,
+  "pp16k_headoff": 657.1,
+  "dec16k_headoff": 33.6,
+  "canon": {
+   "headon": {
+    "pp": [
+     87.7
+    ],
+    "dec": [
+     33.9
+    ]
+   },
+   "headoff": {
+    "pp": [
+     88.0
+    ],
+    "dec": [
+     30.8
+    ]
+   }
+  },
+  "deep_rung": "131072 -> HTTP 400 BOTH arms AND both iGPU rerun legs (981/982, DEEP=126000): engine-level deep-chat cap, not filler math; serve logs silent. Row records ladder to 16K only.",
+  "method": "hy4_depth_probe streamed cold-filler, T=0, 2 reps; cfg-only gpu pin (v8), podman-quadlet prod guard verified (PROD restore, paiton active after)",
+  "note_headon": "ladder_headon 512 reps: 97.9/77.6 (pp) 30.6/20.0 (dec) - short-ctx cold jitter; 16K: 651.9/650.1, 33.9/38.3"
+ },
+ "cascade-3-q4_k_m.gguf [lcb-v100]": {
+  "entry_name": "Nemotron-Labs Cascade-3-30B-A3B Q4_K_M (llama.cpp, self-convert)",
+  "file": "cascade-3-q4_k_m.gguf",
+  "gpu": "V100",
+  "lcb_pass_at_1": 0.4133,
+  "lcb_empty": 42,
+  "lcb_of": 75,
+  "jobs": [
+   986
+  ],
+  "date": "2026-12-19",
+  "note": "EFFORT MISMATCH vs house rows: lane alias lacked __effort suffix -> runner sent effort=none (oai_runner parses model__effort). C3 template leaves reasoning open at none -> 42/75 empty-code (INKLING 641 class). Valid-effort rerun required before column use."
  }
 }

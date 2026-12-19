@@ -1052,3 +1052,5 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
   NOTE for parent: flashnext unit broken (strata-0211 path missing; crash-loop counter 50+;
   I stopped+disabled it, paiton-qwen4 :8090 serves prod). 940 died on `strata serve`
   missing --profile arg (job_strata_hy4_strix_v2.sh headoff run).
+
+- 2026-12-19 INGEST: hy4 R9700 v8 clean (995/996): R9700 ladder 110->344->651 RISES, dec 36.1/33.6 head on/off, quadlet prod guard OK; 131K rung 400s = ENGINE deep-chat cap (fails even at DEEP=126K; both cards) — ladder-to-16K recorded, cap investigation watch-item. C3 LCB 0.4133 = effort=none misroute w/ 42 empties (INVALID vs house protocol — alias __effort shape; effort-low rerun next). tau2 v1 dir quarantined, rerun 1010. G5 998/999 failed: I passed model path where job_pp_probe wants a LANE JSON — resubmit correct shape.
