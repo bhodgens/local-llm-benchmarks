@@ -18,13 +18,13 @@
   }
  ],
  "forensics_v8_1015": {
-  "pattern": "agent answers turns 1-2 normally (greeting + booking-ask), then returns content=\"\" with NO tool_calls at turn 3 in 14 sims",
-  "user_sim_anomaly": "user-role messages carry agent-flavored text (\"Hi! How can I help you today?\", \"I have located your reservation EHGLP3. Let me check the cancellation policy for you.\") \u2014 role reversal in user sim, NOT present for other models in the same harness (91 healthy tau2 rows incl. Muse Glimmer same week)",
-  "counterexample": "the single user_stop sim reached 21 msgs with real tool_calls firing (assistant msg idx4 content=0 tool_calls=True then tool response 917B) \u2014 the model CAN drive the loop; failure is turn-3 content-empty sampling, inconsistent run-to-run",
-  "direct_probe": "985-era probes: single-turn prose OK, function-calling OK finish=tool_calls \u2014 anomaly only emerges at multi-turn agent-policy depth in this harness"
+  "pattern": "REFINED: all 15 sims' LAST assistant message = content '' AND no tool_calls; death depths vary 5-21 msgs (not only turn 3). Failure = collapse to fully-null completion in sustained agentic loop.",
+  "user_sim_anomaly": "CORRECTED \u2014 theory falsified: assistant-authored msg0 opener is STANDARD (all 15 Muse Glimmer sims share it and 7/15 user_stop healthy); 'EHGLP3' agent-flavored text is the user-sim role-playing \u2014 also present in healthy runs. NOT the differentiator.",
+  "counterexample": "the sole user_stop sim never fired a tool call either (last asst 1761B, tools False); across scored runs ZERO reliable tool-calls. 985-era 21-msg sample fired tools once before dying.",
+  "direct_probe": "985-era probes clean (prose + finish=tool_calls). Day-0 nvidia model defect (null completions under sustained agentic system prompt) \u2014 reproduced 985 + 1015."
  },
  "root_cause_status": "UNRESOLVED day-0 anomaly: either (a) C3 post-training mis-consumes the role-reversed user-sim opener at depth (model-side), or (b) harness/user-sim prompt-assembly defect specific to models whose greeting text collides with the airline user-sim script. No engine error logged; server healthy both runs.",
- "decision": "QUARANTINE per house rule (repeat = quarantine with evidence, do not fake a score). Row keeps LCB 0.48 valid-only; tau2 recorded null + link here. Revisit only if nvidia ships fixes or a community report names the cause.",
+ "decision": "QUARANTINE per house rule (repeated + zero-tool = do not fake). LCB 0.48 reasonoff-VALID = sole quality axis. Revisit on nvidia fix/heads or GGUF rebuild.",
  "artifacts": {
   "v8_results_json": "/home/caimlas/git/tau2-bench/data/simulations/tau2_Cascade-3-30B-A3B-Q4K-llama-V100_s42.invalid-1015/results.json",
   "v985_quarantine": "/home/caimlas/git/tau2-bench/data/simulations/tau2_Cascade-3-30B-A3B-Q4_K_M-llama.cpp-V100_s42.invalid-985"
