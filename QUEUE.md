@@ -1079,3 +1079,11 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
   trial COMMUNICATE+DB clean). LCB stands at Dec-9 0.8133 (1009 LCB alias KeyError fixed in
   lm_styles for future). Depth ladder 1005: pp flat 8.3-8.5K 16K-131K, 262K=engine-cap 400.
   results/paiton-w4a8-r9700/QUALITY.md + tau2.json recorded; progress row -> completed.
+
+- LEG-5 SUBMITTED (19:35Z): hy4 quality = iGPU winner (ladder comparison from 939/953
+  vs 995/996 logs: iGPU head-on pp 1908-3178/dec 2667-3765 @512-16K vs R9700 78-651/20-38;
+  R9700 ~4-5x slower everywhere). Chain: 1018 serve-hold (strata-hy4 iGPU dfly2 :18271,
+  marker-gated <=10h) -> 1019 quality (socrates 3060 tunnel, LCB75 effort=low + tau2 15q,
+  ETE=1 per strata-lane precedent). hy4 lm_styles aliases verified + lane-alias added
+  (local/hy4-strata-igpu). 131K rungs = engine-cap 400s on BOTH cards (documented, parent
+  notes 981/982 too). iGPU legs (987-989) + 1018 all queue behind parent 993 card1 lease.
