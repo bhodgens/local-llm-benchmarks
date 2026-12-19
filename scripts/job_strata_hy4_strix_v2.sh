@@ -48,7 +48,9 @@ cd "$APP"
 # free our probe port from any stale engine (previous leg crash)
 STALE=$(ss -tlnp 2>/dev/null | grep ":$PORT " | grep -oP 'pid=\K[0-9]+' | sort -u)
 [ -n "$STALE" ] && { echo "clearing stale port pids: $STALE"; kill $STALE 2>/dev/null; sleep 4; kill -9 $STALE 2>/dev/null || true; }
-HIP_VISIBLE_DEVICES="$CARD" ROCR_VISIBLE_DEVICES="$CARD" ./bin/strata serve --profile "$CFGW" --port "$PORT" --quiet >"$OUT/serve_$MODE.log" 2>&1 &
+# NO device env from us: server.py sets the engine's HIP_VISIBLE_DEVICES from cfg["gpu"]
+# (serve/server.py:4452 hip_visible()); adding an outer ROCR/HIP filter double-masks -> HIP error 100.
+./bin/strata serve --profile "$CFGW" --port "$PORT" --quiet >"$OUT/serve_$MODE.log" 2>&1 &
 SPID=$!
 echo "SERVE_PID=$SPID"
 

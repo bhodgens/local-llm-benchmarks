@@ -4603,6 +4603,45 @@
    "notes": [
     "2026-12-19 jobd 952/953 (v5 chain after launch-gate + HIP-env failures 820/932/939/944-948). RESIDENT-FLAT CONFIRMED: pp 434@512 -> 629@16K (RISES) vs llama.cpp offload 180->65 collapse (7af3fea); ERNIE-like depth behavior, ~3rd data point on the resident-vs-offload axis. DFly2 +12% @16K only (vs hy4-MTP +49/+32/+16). 131K rung: probe filler > engine max-context 131072 -> 400s; rerun queued at 0.98x ctx. results/hy4-strata-sq/"
    ]
+  },
+  {
+   "name": "Nemotron-Labs Cascade-3-30B-A3B Q4_K_M (llama.cpp, self-convert)",
+   "model": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B (BF16 63.2GB -> self-converted Q8_0 -> Q4_K_M 24.5GB; OpenMDW-1.1)",
+   "card": "V100 32GB primary (+3090 spill secondary)",
+   "host": "socrates",
+   "gpu": "socrates V100 32GB",
+   "card_kind": "v100",
+   "engine": "llama.cpp master 79513e8fbb b528 (nemotron_h_moe arch merged 2026-12-16)",
+   "head": "none exists upstream \u2014 verified: 0 head tensors in ckpt index, no nvidia companion repo, card silent; head legs skipped with evidence",
+   "file": "cascade-3-q4_k_m.gguf",
+   "quant": "Q4_K_M 24.5 GB (self-convert day-0; no community packs existed)",
+   "category": "30B-A3.5B-mamba-hybrid-moe",
+   "decode_tps": 152.15,
+   "prompt_tps": 2346.95,
+   "speed": "V100 canonical pp512 2,346.95 / tg128 152.15 (job 915, full-fit ngl99); 3090 spill 104.36/23.62 (912)",
+   "status": "speed_done",
+   "livecodebench": {},
+   "lcb": null,
+   "tau2": null,
+   "bench_date": "2026-12-19",
+   "jobs": [
+    "887",
+    "899",
+    "903",
+    "904",
+    "909",
+    "910",
+    "912",
+    "915",
+    "930",
+    "936",
+    "966"
+   ],
+   "recorded": "2026-12-19T08:36:42+00:00",
+   "notes": [
+    "day-0: no community packs existed; BF16->Q8_0->Q4_K_M lane built on box. OpenMDW-1.1 license. 131K rung projected >40min on spill lane -> documented skip; ladder rungs 512/2K/16K. | 3090-spill ladder (930): pp up-ramp 39->107 (PHOTON-like), decode 10-26 noisy \u2014 spill regime, not the pick. V100 ladder retry on job 966 queue. Mamba-hybrid state is host-RAM-cheap; V100 dequant-FMA path clean. Day-0: first loadable C3 lane on any runtime (no GGUFs existed at dispatch; BF16->GGUF conversion on-box)."
+   ],
+   "ladder": "3090 spill ladder 512/2K/16K done (930): pp 39-107 up-ramp, dec 10-26 noisy; V100 ladder retry job 966"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
