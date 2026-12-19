@@ -4572,6 +4572,23 @@
     "Volta-GO confirmed day-0: Q4_K dequant-FMA path clean, no IQ/MMQ exposure (dense arch, official K-quant pack). pp 599/728/726, dec 42.7/42.4/40.0 @512/2K/16K. Head negative at depth (draft pass FMA-bound). 131K leg not run (documented)."
    ],
    "recorded": "2026-12-19T01:35:00+00:00"
+  },
+  {
+   "name": "Hy4-Flash SQ-64 (Strata iGPU, DFly2)",
+   "model": "tencent/Hy4-flash via strata-engine/Hy4-Flash-Strata SQ-64 + Engram-Q8 (sha b2cc38fe/ab0cf9b3)",
+   "card": "Strix iGPU (gfx1151, 124GiB UMA)",
+   "host": "borg",
+   "engine": "strata-hy4 0.1.83 hip-halo (commit 4f07a6b18)",
+   "head": "dfly2 ON \u2014 fired: 1.266 accepted drafts/verify step, histogram 65/71/48/15..., K=7 adaptive tree; benefit mild at depth (16K +12%, 2K +6%) ~neutral at 512",
+   "speed": "pp512 ~434, pp16K ~629 (RISES with depth), decode 31.2/29.7/25.5 head-on, 31.2/28.0/22.6 head-off; 131K pending rerun",
+   "lcb": null,
+   "tau2": null,
+   "jobs": [
+    "952",
+    "953"
+   ],
+   "recorded": "2026-12-19T08:05:00+00:00",
+   "notes": "STRATA SQ-REGIME ANTI-COLLAPSE CONFIRMED vs llama.cpp offload (7af3fea: pp 180->65 @131K collapse, +49/+32/+16% head). Here resident-flat like ERNIE: pp RISES 434->629 512->16K; head benefit neutral on iGPU (verify cost, m8 117ms). DFly2 native to strata-hy4 (no separate dfly GGUF needed; --dfly-model optional external Q8_0). Packs: SQ-64 62.03GB + Engram 67.58GB on NVMe mmap."
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

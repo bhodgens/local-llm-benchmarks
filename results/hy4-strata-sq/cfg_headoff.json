@@ -1,0 +1,38 @@
+{
+ "exe": "/home/caimlas/strata-hy4/app/strata-hy4",
+ "args": [
+  "--native",
+  "/home/caimlas/.local/share/strata/Strata-data/models/hy4-flash/Hy4-Flash-SQ-64.strata",
+  "--engram",
+  "/home/caimlas/.local/share/strata/Strata-data/models/hy4-flash/Hy4-Flash-Engram-Q8.strata",
+  "--max-context",
+  "131072",
+  "--session-reuse",
+  "1"
+ ],
+ "cwd": "/home/caimlas/strata-hy4/app",
+ "tokenizer": "/home/caimlas/.local/share/strata/Strata-data/packs/hy4-flash-sq-64/tokenizer",
+ "model_name": "hy4-flash-sq-64",
+ "arch": "hy4flash",
+ "log": "/home/caimlas/.local/share/strata/install/strata-hy4-flash-sq-64.log",
+ "lib_dirs": [],
+ "port": 18272,
+ "drafting": "off",
+ "backend": "hip",
+ "gpu": [
+  1
+ ],
+ "gpus_asked": true,
+ "shape_title": "Tencent Hy4-Flash",
+ "args_written": [
+  "--native",
+  "/home/caimlas/.local/share/strata/Strata-data/models/hy4-flash/Hy4-Flash-SQ-64.strata",
+  "--engram",
+  "/home/caimlas/.local/share/strata/Strata-data/models/hy4-flash/Hy4-Flash-Engram-Q8.strata",
+  "--max-context",
+  "131072",
+  "--session-reuse",
+  "1"
+ ],
+ "state_epoch": 1
+}

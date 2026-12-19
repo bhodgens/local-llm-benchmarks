@@ -1026,7 +1026,7 @@
    "scenario": "easy-75 release_latest, temp 0, max_tokens 4096, thinking-off",
    "source": "LiveCodeBench output/Inkling-2-Mini UD-IQ2_XXS (3060 llama.cpp)/Scenario.codegeneration_1_0.0_eval.json"
   },
-  "note": "Second cliff rung (run because IQ1_M gate passed): retention 0.60/0.7067 = 0.849 -> marginally BELOW 0.85 gate at this rung; no further rung defined. Anomaly: UD-IQ2_XXS (8.49GB) scores 6 points BELOW UD-IQ1_M (8.02GB, 68%) despite larger size — unsloth UD mix non-monotonic at low bits. Same setup as IQ1_M row: 32K ctx q8_0 KV, thinking-off, correctness gate clean; V100 untouched; haru restored.",
+  "note": "Second cliff rung (run because IQ1_M gate passed): retention 0.60/0.7067 = 0.849 -> marginally BELOW 0.85 gate at this rung; no further rung defined. Anomaly: UD-IQ2_XXS (8.49GB) scores 6 points BELOW UD-IQ1_M (8.02GB, 68%) despite larger size \u2014 unsloth UD mix non-monotonic at low bits. Same setup as IQ1_M row: 32K ctx q8_0 KV, thinking-off, correctness gate clean; V100 untouched; haru restored.",
   "vram_gb": 10.8,
   "date": "2026-12-08"
  },
@@ -1073,7 +1073,7 @@
  "nefon-hip-igpu-exl3-photon [prefill]": {
   "prefill": {
    "pp512": 2331,
-   "note": "armed PHOTON v3+DSA: 16K 910 / 131K 2,331 / 262K 2,995 — +154%/+258%"
+   "note": "armed PHOTON v3+DSA: 16K 910 / 131K 2,331 / 262K 2,995 \u2014 +154%/+258%"
   },
   "gpu": "borg iGPU",
   "mode": "photon-armed",
@@ -1141,7 +1141,7 @@
  "Apprentice-19B-A3B.gguf [prefill]": {
   "prefill": {
    "pp512": 11.47,
-   "note": "llama-bench job 274; --n-cpu-moe passthrough -> prefill CPU-expert-bound. Serving plain ≈ same; speed row 32.1 is with DFlash spec."
+   "note": "llama-bench job 274; --n-cpu-moe passthrough -> prefill CPU-expert-bound. Serving plain \u2248 same; speed row 32.1 is with DFlash spec."
   },
   "gpu": "V100",
   "decode_tps": 6.61,
@@ -1154,13 +1154,13 @@
  "qwen4_iq.q4iq [prefill]": {
   "prefill": {
    "pp512": 5250,
-   "note": "engine [gen] lines (llama-bench cannot load .q4iq pack): nospec 11,767tok pp=5,032 / 124,249tok pp=5,250 / 248,928 pp=5,251; hybrid identical 5,251. tg engine-accounting includes spec/graph batching — NOT plain decode. Jobs 270 (nospec) / 271 (hybrid), RTX 3060, --kv int4, 262K PASS. | DECODE (client STREAMCTX): 175 t/s @2K, 46.7 @12K, 5.0 @131K, 2.5 @262K (nospec; job 270/321) — decode collapses with ctx = host-RAM expert streaming. SPEED leg via usage.completion_tokens is FAKE on q4f: 512 tok in 0.17s because its thinking-budget path prefills phase2 tokens (engine log: phase2_prefill=853 tok/s, decode=82,703 t/s absurd). Use STREAMCTX client numbers only."
+   "note": "engine [gen] lines (llama-bench cannot load .q4iq pack): nospec 11,767tok pp=5,032 / 124,249tok pp=5,250 / 248,928 pp=5,251; hybrid identical 5,251. tg engine-accounting includes spec/graph batching \u2014 NOT plain decode. Jobs 270 (nospec) / 271 (hybrid), RTX 3060, --kv int4, 262K PASS. | DECODE (client STREAMCTX): 175 t/s @2K, 46.7 @12K, 5.0 @131K, 2.5 @262K (nospec; job 270/321) \u2014 decode collapses with ctx = host-RAM expert streaming. SPEED leg via usage.completion_tokens is FAKE on q4f: 512 tok in 0.17s because its thinking-budget path prefills phase2 tokens (engine log: phase2_prefill=853 tok/s, decode=82,703 t/s absurd). Use STREAMCTX client numbers only."
   },
   "gpu": "3060",
   "decode_tps": 175.0,
   "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
   "timestamp": "2026-12-15T06:15:00+00:00",
-  "note": "decode_tps=12.5 = client-measured STREAMCTX single-stream @ctx12288 nospec (hybrid client decode 1.3-12.5 — speculation NEGATIVE e2e for long prompts, engine accounting paradox). multilane 2x72K: 27.8s nospec / 28.0s hybrid."
+  "note": "decode_tps=12.5 = client-measured STREAMCTX single-stream @ctx12288 nospec (hybrid client decode 1.3-12.5 \u2014 speculation NEGATIVE e2e for long prompts, engine accounting paradox). multilane 2x72K: 27.8s nospec / 28.0s hybrid."
  },
  "Inkling-2-Mini-Q8_0.gguf [prefill]": {
   "prefill": {
@@ -1308,7 +1308,7 @@
    },
    "short_decode_tps": 135.8,
    "multilane2_72k_s": 76.0,
-   "note": "jobs 252/330 thinking-off probe. STREAMCTX 12K arm: 1211/102.2 (330) vs 1334/103.2 (252) — 330 ran CONCURRENT with q4f 262K RAM-streaming (DRAM contention: prefill -9%, multilane n=0 18047s) -> 330 ladder QUARANTINED, 252 authoritative."
+   "note": "jobs 252/330 thinking-off probe. STREAMCTX 12K arm: 1211/102.2 (330) vs 1334/103.2 (252) \u2014 330 ran CONCURRENT with q4f 262K RAM-streaming (DRAM contention: prefill -9%, multilane n=0 18047s) -> 330 ladder QUARANTINED, 252 authoritative."
   },
   "gpu": "V100",
   "entry_name": "Qwen4 Strata #9651 stock (V100)",
@@ -1333,7 +1333,7 @@
    },
    "short_decode_tps": 135.7,
    "multilane2_72k_s": 77.0,
-   "note": "job 253. REVISED VERDICT vs Dec-14 262K-only probe: armed pp +21% @12K (1610 vs 1334), parity @131K, decode +9/+−4/−4% — PHOTON not a uniform loss; the -13/-25% loss claims were single-262K-arm artifacts. Adapter load line not captured (shared log overwritten) — 331 rerun gates on it."
+   "note": "job 253. REVISED VERDICT vs Dec-14 262K-only probe: armed pp +21% @12K (1610 vs 1334), parity @131K, decode +9/+\u22124/\u22124% \u2014 PHOTON not a uniform loss; the -13/-25% loss claims were single-262K-arm artifacts. Adapter load line not captured (shared log overwritten) \u2014 331 rerun gates on it."
   },
   "gpu": "V100",
   "entry_name": "Qwen4 Strata #9651 PHOTON-armed (V100)",
@@ -1377,7 +1377,7 @@
     }
    },
    "short_decode_tps": 33.6,
-   "note": "job 258 V100 n-cpu-moe-12 offload ctx65536 p1: warm short decode 33.6 (first-hit 2.7). Long-ctx prefill COLLAPSES to 80-209 t/s — expert DRAM streaming dominates (same regime as q4f long-ctx 2.5 t/s decode). Swift speed story = 34 t/s short, unusable pp at 16K+ offload."
+   "note": "job 258 V100 n-cpu-moe-12 offload ctx65536 p1: warm short decode 33.6 (first-hit 2.7). Long-ctx prefill COLLAPSES to 80-209 t/s \u2014 expert DRAM streaming dominates (same regime as q4f long-ctx 2.5 t/s decode). Swift speed story = 34 t/s short, unusable pp at 16K+ offload."
   },
   "gpu": "V100",
   "entry_name": "Swift-Qwen4-35B-A3B Q4_K_M (V100)",
@@ -1835,12 +1835,12 @@
   "tau2_all15": 0.2667,
   "tau2_valid": 0.5714,
   "empties": 4,
-  "tau2_detail": "airline/15 seed42 (job 812, single-slot + effort=low): 4/15 pass all-15=0.267; valid-avg (7 user_stop sims) 4/7=0.571; invalid: 4 empty_response + 4 max_steps. 807 leg = 15/15 infrastructure_error (parallel2+dflash server death, archived .INFRA807). 3060-hosted user-sim tax applies (house known issue) — don't blame the model for empty_response share."
+  "tau2_detail": "airline/15 seed42 (job 812, single-slot + effort=low): 4/15 pass all-15=0.267; valid-avg (7 user_stop sims) 4/7=0.571; invalid: 4 empty_response + 4 max_steps. 807 leg = 15/15 infrastructure_error (parallel2+dflash server death, archived .INFRA807). 3060-hosted user-sim tax applies (house known issue) \u2014 don't blame the model for empty_response share."
  },
  "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf [dflash2-v100]": {
   "engine": "same build (fat sm_70+86)",
   "gpu": "socrates V100 32GB (model:v100, jobs 808/809)",
-  "quant": "official Q4_K INT4 + INT4 drafter — loads clean on Volta (dequant-FMA K-class path, no MMQ/IQ kernels involved, no MoE)",
+  "quant": "official Q4_K INT4 + INT4 drafter \u2014 loads clean on Volta (dequant-FMA K-class path, no MMQ/IQ kernels involved, no MoE)",
   "head": "DFlash-2 ON leg (809) + head-off control (808); ladder 512/2K/16K only (c=33792)",
   "prefill": {
    "ctx_ladder_headoff": {
@@ -1864,8 +1864,151 @@
    "2048": 32.6,
    "16384": 36.7
   },
-  "verdict": "Volta-GO confirmed; head NET-NEGATIVE at depth on sm_70 (32.6 vs 42.4 @2K) — draft pass runs at Volta FMA speed, accept 2.6-7.1 doesn't pay. Run head-OFF on V100.",
+  "verdict": "Volta-GO confirmed; head NET-NEGATIVE at depth on sm_70 (32.6 vs 42.4 @2K) \u2014 draft pass runs at Volta FMA speed, accept 2.6-7.1 doesn't pay. Run head-OFF on V100.",
   "entry_name": "Muse Glimmer 1.5 30B Q4_K (V100, llama.cpp master)",
   "timestamp": "2026-12-19T01:20:00+00:00"
+ },
+ "cascade-3-q4_k_m.gguf [3090-spill]": {
+  "engine": "llama.cpp origin/master 79513e8fbb (build 528, fat CUDA sm_70+86, /home/caimlas/git/llama.cpp-c3; nemotron_h_moe arch \u2014 merged only 2026-12-16+, installed 8953 LACKS it)",
+  "gpu": "socrates RTX 3090 24GB (model:3090, jobs 909 testload/912 bench/930 ladder)",
+  "quant": "self-converted: nvidia BF16 63.2GB -> Q8_0 33.59GB (base, kept) -> Q4_K_M 24.52GB requant (--allow-requantize), /ssd/llms/cascade-3/gguf/; no community GGUF existed day-0 (poller watched unsloth/bartowski/mradermacher/ggml-org/DevQuasar every ~12min \u2014 none appeared)",
+  "head": "NO native head exists (verified 2026-12-19: zero head tensors in 6243-tensor index; no nvidia Cascade-3 Eagle3/DFlash/MTP companion in full org listing; guessed names 401 = indistinguishable from nonexistent); head-ON leg = documented skip, head-OFF = the only lane",
+  "canonical_pp512_tg128": {
+   "pp512": 104.36,
+   "tg128": 23.62,
+   "note": "llama-bench -r 2, ngl99 + --n-cpu-moe 45 (24.5GB pack > 24GB card: 45/52 MoE layers expert-spilled to CPU; numbers are spill-bound, not card-bound)"
+  },
+  "testload": "one-token CLI pass RC=0 (9.8/8.3 t/s), Volta+sm_86 dequant-FMA path OK on Q4_K K-class",
+  "prefill": {
+   "ctx_ladder": {
+    "512": [
+     38.9,
+     55.9
+    ],
+    "2048": [
+     75.1,
+     95.1
+    ],
+    "16384": [
+     103.3,
+     106.7
+    ]
+   }
+  },
+  "decode_ramp": {
+   "512": [
+    19.7,
+    20.2
+   ],
+   "2048": [
+    10.5,
+    24.0
+   ],
+   "16384": [
+    12.2,
+    25.8
+   ]
+  },
+  "ladder_note": "streamed cold-filler (job 930, --reasoning off): prefill RISES with depth (CPU-spill weights dominate short-prompt graph overhead), decode noisy 10-26 t/s; 131K rung skipped: projected ttft ~20min/run >40min budget on spill lane"
+ },
+ "cascade-3-q4_k_m.gguf [v100]": {
+  "engine": "same build (fat sm_70+86)",
+  "gpu": "socrates V100 32GB (model:v100, jobs 910 testload/915 bench/936 ladder)",
+  "quant": "Q4_K_M 24.52GB full-fit ngl 99 (no spill needed)",
+  "canonical_pp512_tg128": {
+   "pp512": 2346.95,
+   "tg128": 152.15,
+   "note": "llama-bench -r 2 (915); V100 is the GO lane for this pack"
+  },
+  "testload": "RC=0 on Volta \u2014 nemotron_h_moe mamba2 path runs sm_70 via dequant-FMA (no sm_75+ instrs in K-class quant path)"
+ },
+ "Hy4-Flash-SQ-64.strata [dflat-sq64-iGPU]": {
+  "engine": "strata-hy4 0.1.83 (hip-halo build 158d71b461b2+rocm)",
+  "model_id": "hy4-flash-sq-64",
+  "card": "borg Strix iGPU gfx1151",
+  "host": "borg",
+  "entry_name": "Hy4-Flash-SQ-64.strata",
+  "head": "dfly2 ON",
+  "streamctx": {
+   "512": {
+    "prefill": [
+     438.5,
+     428.4
+    ],
+    "decode": [
+     29.3,
+     33.1
+    ]
+   },
+   "2048": {
+    "prefill": [
+     617.7,
+     616.6
+    ],
+    "decode": [
+     28.5,
+     30.9
+    ]
+   },
+   "16384": {
+    "prefill": [
+     640.7,
+     617.7
+    ],
+    "decode": [
+     23.8,
+     27.1
+    ]
+   }
+  },
+  "jobs": [
+   "952"
+  ],
+  "recorded": "2026-12-19T08:01:20+00:00",
+  "notes": "SQ-64 mmap from NVMe (no load phase); 131K rung 400s (filler>max-ctx), retry queued"
+ },
+ "Hy4-Flash-SQ-64.strata [dflat-sq64-iGPU-off]": {
+  "engine": "strata-hy4 0.1.83 (hip-halo)",
+  "model_id": "hy4-flash-sq-64",
+  "card": "borg Strix iGPU gfx1151",
+  "host": "borg",
+  "entry_name": "Hy4-Flash-SQ-64.strata",
+  "head": "off (control)",
+  "streamctx": {
+   "512": {
+    "prefill": [
+     442.6,
+     406.3
+    ],
+    "decode": [
+     29.7,
+     32.6
+    ]
+   },
+   "2048": {
+    "prefill": [
+     608.6,
+     608.2
+    ],
+    "decode": [
+     30.4,
+     25.5
+    ]
+   },
+   "16384": {
+    "prefill": [
+     620.2,
+     622.6
+    ],
+    "decode": [
+     23.0,
+     22.2
+    ]
+   }
+  },
+  "jobs": [
+   "953"
+  ],
+  "recorded": "2026-12-19T08:01:20+00:00"
  }
 }

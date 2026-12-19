@@ -1002,3 +1002,17 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
 - Board GPU-own.log IN/OUT from my side (socrates->Mac ssh works; borg->Mac blocked).
 - LCB aliases registered (repo LiveCodeBench 9453693): local/ernie55-htr-igpu,
   local/glimmer15-r9700-swa, local/hy4-flash-strata-{igpu,r9700}.
+
+---
+
+## Cascade-3-30B-A3B day-0 speed lane (2026-12-19, hermes-cascade3)
+- DONE: BF16 -> Q8_0 -> Q4_K_M self-conv lane on lcpp master 79513e8f (nemotron_h_moe);
+  testloads 3090+V100 pass; canonical V100 2346.95/152.15, 3090-spill 104.36/23.62;
+  3090 ladder done; no head exists (documented skip). See results/cascade-3/README.md.
+- OPEN: V100 ladder retry (job 966). LCB 75q + tau2 airline quality legs NOT run (speed-only
+  day-0 per task scope; quality = next lane, needs --reasoning low-effort parity + served-id alias).
+- WATCH: community GGUF packs (poller ran ~6h day-0: none). If bartowski/unsloth ship Q4_K_XL/Q8
+  with imatrix, re-run canonical vs self-conv requant. NemotronH LiteTree drafting PRs #35096/#35097
+  open (unmerged) — future head lane candidate.
+
+- 2026-12-19 STRATA-HY4 iGPU DONE (jobs 952/953, results/hy4-strata-sq/): SQ-64 resident-flat — pp 434@512 -> 629@16K (rises; llama.cpp offload collapsed 180->65), decode ~31/29/25 on vs 31/28/22 off, DFly2 mild at depth (+12% 16K); 131K rung 400s = filler exceeded --max-context 131072, rerun at 0.98x queued; R9700 legs 954/955 in chain (flashnext prod loop is pre-existing /root/strata-0211 deletion — owner fix, trap restart will not cure it).

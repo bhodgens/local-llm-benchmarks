@@ -1,0 +1,55 @@
+{
+ "port": 18272,
+ "tag": "strata-canon-headoff",
+ "ladder": [
+  512
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-19T07:55:54Z",
+ "runs": [
+  {
+   "ctx": 512,
+   "rep": 0,
+   "prompt_tokens": 303,
+   "completion_tokens": 128,
+   "prefill_tps": 415.6,
+   "decode_tps": 24.7,
+   "decode_chars_per_s": 115.8,
+   "ttft_s": 0.729,
+   "decode_wall_s": 5.172,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 512,
+   "rep": 1,
+   "prompt_tokens": 295,
+   "completion_tokens": 128,
+   "prefill_tps": 417.8,
+   "decode_tps": 24.5,
+   "decode_chars_per_s": 122.4,
+   "ttft_s": 0.706,
+   "decode_wall_s": 5.22,
+   "first_txt": "We"
+  }
+ ],
+ "model_id": "hy4-flash-sq-64",
+ "warmup": {
+  "ttft_s": 0.769,
+  "decode_wall_s": 0.122,
+  "decode_chars": 17,
+  "usage": {
+   "prompt_tokens": 339,
+   "completion_tokens": 4,
+   "total_tokens": 343,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4
+   }
+  },
+  "first_txt": "We",
+  "total_s": 0.89
+ },
+ "ts_end": "2026-12-19T07:56:07Z"
+}

@@ -1,0 +1,41 @@
+{
+ "port": 18272,
+ "tag": "strata-headoff",
+ "ladder": [
+  131072
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-19T07:55:53Z",
+ "runs": [
+  {
+   "ctx": 131072,
+   "rep": 0,
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  },
+  {
+   "ctx": 131072,
+   "rep": 1,
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  }
+ ],
+ "model_id": "hy4-flash-sq-64",
+ "warmup": {
+  "ttft_s": 0.785,
+  "decode_wall_s": 0.121,
+  "decode_chars": 17,
+  "usage": {
+   "prompt_tokens": 364,
+   "completion_tokens": 4,
+   "total_tokens": 368,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4
+   }
+  },
+  "first_txt": "We",
+  "total_s": 0.91
+ },
+ "ts_end": "2026-12-19T07:55:54Z"
+}

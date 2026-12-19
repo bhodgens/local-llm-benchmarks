@@ -1,0 +1,105 @@
+{
+ "port": 18271,
+ "tag": "strata-headon",
+ "ladder": [
+  512,
+  2048,
+  16384
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-19T07:51:41Z",
+ "runs": [
+  {
+   "ctx": 512,
+   "rep": 0,
+   "prompt_tokens": 310,
+   "completion_tokens": 128,
+   "prefill_tps": 438.5,
+   "decode_tps": 29.3,
+   "decode_chars_per_s": 144.5,
+   "ttft_s": 0.707,
+   "decode_wall_s": 4.367,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 512,
+   "rep": 1,
+   "prompt_tokens": 320,
+   "completion_tokens": 128,
+   "prefill_tps": 428.4,
+   "decode_tps": 33.1,
+   "decode_chars_per_s": 154.7,
+   "ttft_s": 0.747,
+   "decode_wall_s": 3.865,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 2048,
+   "rep": 0,
+   "prompt_tokens": 1908,
+   "completion_tokens": 128,
+   "prefill_tps": 617.7,
+   "decode_tps": 28.5,
+   "decode_chars_per_s": 147.2,
+   "ttft_s": 3.089,
+   "decode_wall_s": 4.497,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 2048,
+   "rep": 1,
+   "prompt_tokens": 1917,
+   "completion_tokens": 128,
+   "prefill_tps": 616.6,
+   "decode_tps": 30.9,
+   "decode_chars_per_s": 160.8,
+   "ttft_s": 3.109,
+   "decode_wall_s": 4.147,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 16384,
+   "rep": 0,
+   "prompt_tokens": 17279,
+   "completion_tokens": 128,
+   "prefill_tps": 640.7,
+   "decode_tps": 23.8,
+   "decode_chars_per_s": 125.6,
+   "ttft_s": 26.967,
+   "decode_wall_s": 5.368,
+   "first_txt": "We"
+  },
+  {
+   "ctx": 16384,
+   "rep": 1,
+   "prompt_tokens": 17269,
+   "completion_tokens": 128,
+   "prefill_tps": 617.7,
+   "decode_tps": 27.1,
+   "decode_chars_per_s": 144.0,
+   "ttft_s": 27.956,
+   "decode_wall_s": 4.728,
+   "first_txt": "We"
+  }
+ ],
+ "model_id": "hy4-flash-sq-64",
+ "warmup": {
+  "ttft_s": 0.788,
+  "decode_wall_s": 0.158,
+  "decode_chars": 17,
+  "usage": {
+   "prompt_tokens": 356,
+   "completion_tokens": 4,
+   "total_tokens": 360,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 4
+   }
+  },
+  "first_txt": "We",
+  "total_s": 0.95
+ },
+ "ts_end": "2026-12-19T07:53:12Z"
+}
