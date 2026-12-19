@@ -13,6 +13,7 @@ OUT=/home/caimlas/luce-26b-r9700-out
 mkdir -p $OUT
 NO_PROXY="127.0.0.1,localhost"; export NO_PROXY no_proxy=127.0.0.1,localhost
 export HIP_VISIBLE_DEVICES=0
+[ -f /home/caimlas/luce_build_done.txt ] || { echo "WAIT_LUCE_BUILD $(date -u +%T)"; for i in $(seq 1 90); do sleep 60; [ -f /home/caimlas/luce_build_done.txt ] && break; done; }
 [ -x "$LUCE" ] || { echo NO_LUCE_BUILD; exit 3; }
 [ -s "$M" ] || { echo NO_PACK; exit 3; }
 [ "$(stat -c %s $SIDECAR 2>/dev/null || echo 0)" = "635801416" ] && SIDECAR_OK=1 || SIDECAR_OK=0
