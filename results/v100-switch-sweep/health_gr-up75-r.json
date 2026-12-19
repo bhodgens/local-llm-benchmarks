@@ -1,0 +1,12 @@
+{
+ "status": "ok",
+ "max_context": 270336,
+ "model": "qwen4-gsq-sw-gr-up75-r",
+ "family": "qwen4",
+ "images": false,
+ "api_key": false,
+ "image_generation": false,
+ "loaded": true,
+ "service": "strata",
+ "photon": null
+}

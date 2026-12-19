@@ -1,0 +1,6 @@
+{
+ "pass_at_1": 0.96,
+ "problems": 3,
+ "empties": 0,
+ "source": "/home/caimlas/git/LiveCodeBench/output/Qwen4 GSQ IQ3_XXS Strata stock quality (V100)/Scenario.codegeneration_1_0.0_eval.json"
+}

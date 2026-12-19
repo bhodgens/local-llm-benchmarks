@@ -2010,5 +2010,61 @@
    "953"
   ],
   "recorded": "2026-12-19T08:01:20+00:00"
+ },
+ "pack_gsq_rco [v100-switch-sweep]": {
+  "entry_name": "Qwen4 GSQ IQ3_XXS Strata V100 dormant-switch sweep (task #6)",
+  "gpu": "V100 32GB",
+  "host": "socrates",
+  "timestamp": "2026-12-19T08:28:20Z",
+  "engine": "Strata PR#9651 build-v100 q4_lite sm_70 @217f15d",
+  "speed": {
+   "baseline": {
+    "pp512": 463,
+    "pp12288": 1877,
+    "pp131072": 1897,
+    "pp262144": 1670,
+    "dec512": 148,
+    "dec12288": 156,
+    "dec131072": 128.6,
+    "dec262144": 119.7
+   },
+   "method": "photon_probe streamed ladder, clean serial round jobs 917-929 + tie-out 961-963; pp512 cold-jitter-bound (baseline swing 345-562)",
+   "verdict": "NO winner >5% at serving depth; all arms 0..-27%. PF_WMMA pp512 +38/+42% repro & quality-PASS (10/10 greedy byte-eq, LCB-25q 0.88/0-empty) but 12K pp -29% both rounds -> sub-1K cold-prompt only. QSA_ROWS +17% pp512 failed tie-out (-6%).",
+   "losers": "DEQUANT_SIDE -11..-27% pp; GU_SWIGLU -34% @12K; GR_V70 -10..-20%; PEER+Q8 pair no-op/negative single-card (dual-V100 path, as predicted)",
+   "ship": "KEEP sm_70 defaults as-is; add NONE of the ten switches to the V100 qwen4 lane"
+  },
+  "jobs": [
+   827,
+   833,
+   834,
+   835,
+   836,
+   837,
+   838,
+   839,
+   840,
+   841,
+   842,
+   855,
+   917,
+   918,
+   919,
+   920,
+   921,
+   922,
+   923,
+   924,
+   925,
+   926,
+   927,
+   928,
+   929,
+   961,
+   962,
+   963,
+   964,
+   965
+  ],
+  "artifacts": "results/v100-switch-sweep/ (SWEEP.md, matrix_clean.json)"
  }
 }

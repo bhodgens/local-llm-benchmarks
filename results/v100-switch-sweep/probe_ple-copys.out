@@ -1,0 +1,13 @@
+UP after 66s
+HEALTH {"api_key": false, "family": "qwen4", "image_generation": false, "images": false, "loaded": true, "max_context": 270336, "model": "qwen4-gsq-sw-ple-copys", "photon": null, "service": "strata", "status": "ok"}
+SPEED run0: 18.6 t/s (usage ctok=18 wall=0.97s content_chars=66 think_chars=0)
+SPEED run1: 74.6 t/s (usage ctok=18 wall=0.24s content_chars=66 think_chars=0)
+STREAMCTX ctx=512 ptok=516 pp_tok_s=327 decode_tok_s=93.7 prefill_s=1.6 (n=128)
+STREAMCTX ctx=12288 ptok=11762 pp_tok_s=1328 decode_tok_s=121.6 prefill_s=8.9 (n=79)
+STREAMCTX ctx=131072 ptok=124274 pp_tok_s=1852 decode_tok_s=98.9 prefill_s=67.1 (n=128)
+STREAMCTX ctx=262144 ptok=248920 pp_tok_s=1652 decode_tok_s=98.9 prefill_s=150.7 (n=128)
+MULTILANE2 n=2 wall=14.5s aggregate_ptok=13,527
+  lane0: (14.2966468334198, 6751)
+  lane1: (14.484092712402344, 6776)
+PROBE_LOOPS_DONE
+PROBE_TORNDOWN

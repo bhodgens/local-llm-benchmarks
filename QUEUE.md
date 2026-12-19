@@ -1030,3 +1030,4 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
   present), 938 luce_server rebuild f31770f OK (--no-draft flag), 853 packs on borg
   (Q4_K 15.7GB + dflash 1.88GB size-verified). hy4 quality leg (5) anchors after 973;
   card decision from /home/caimlas/strata-hy4-out ladder JSONs (939 headon + 953 headoff + 954/955).
+- 2026-12-19 V100 Strata dormant-switch sweep CLOSED (jobs 917-929,961-965, results/v100-switch-sweep/SWEEP.md): 10 Volta-safe switches A/B on Qwen4 GSQ IQ3_XXS V100 lane, contention-free serial round + pp512 tie-out + quality gates. ZERO wins >5% at serving depth (long-ctx pp/dec 0..-27%); PF_WMMA +38/+42% pp512 only, quality PASS (10/10 greedy byte-eq, LCB-25q 0.88/0-empty) but -29% 12K-prefill -> cold-short-prompt niche, not shipped; DEQUANT_SIDE/GU_SWIGLU/GR_V70/PEER+Q8 losers; QSA_ROWS pp512 win failed tie-out. Ship = keep sm_70 defaults, add none.
