@@ -567,12 +567,12 @@ for m in progress['models']:
     if lcb_score is None and 'livecodebench_3060' in m:
         lcb_score = m['livecodebench_3060'].get('pass_at_1')
 
-    he_score = m.get('humaneval', {}).get('pass_at_1')
+    he_score = (m.get('humaneval') or {}).get('pass_at_1')
     if he_score is not None and he_score == 0.0:
         he_score = None
 
-    tau2_reward = m.get('tau2', {}).get('reward')
-    tau2_time = m.get('tau2', {}).get('wall_time_s', 0)
+    tau2_reward = (m.get('tau2') or {}).get('reward')
+    tau2_time = (m.get('tau2') or {}).get('wall_time_s', 0)
     if tau2_reward is None and 'tau2_3060' in m:
         tau2_reward = m['tau2_3060'].get('reward')
         tau2_time = m['tau2_3060'].get('wall_time_s', 0)
