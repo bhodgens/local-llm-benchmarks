@@ -1037,3 +1037,5 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
 - 2026-12-19 HY4-R9700 v7: 979 QUARANTINED (pp63/dec2.5 was CPU-thrash — engine booted while podman paiton container kept 30.8GB; my guard stopped a phantom systemd unit). Resubmit 991->992 (podman stop/start guard, r9700/ artifact dir). 980 canceled pre-lease (same bug, no data lost). DSV41: cancel wave 967-972 by api actor (unit re-queued 987-990); my 974/975 canceled (lease held idle through ~2.5h download) -> v2 993->994 chained behind 982, download lane verified single-writer shard3 46/78.6GiB. Board: hy4 r9700 + dsv41 legs re-IN.
 
 - 2026-12-19 HY4 iGPU v7: 981/982 done — canon re-measure reproduces (pp423/dec33.5 vs 392/25.2, head +33% decode); 126K rung 400s on BOTH arms with filler safely under ctx — engine-side cap suspect, next iGPU window will capture the 400 response body before retry (queued behind dsv41 993/994).
+
+- 2026-12-19 CASCADE-3 unit CLOSED (deleg_2e7f86ba, 3a40005). Parent recheck: 4 community packs exist but NO head files anywhere; companion repos absent (401 = nonexistent). Quality on 986. Watcher relaunched (dies with children otherwise).
