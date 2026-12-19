@@ -2106,5 +2106,37 @@
    965
   ],
   "artifacts": "results/v100-switch-sweep/ (SWEEP.md, matrix_clean.json)"
+ },
+ "cascade-3-q4_k_m.gguf [v100-ladder]": {
+  "entry_name": "cascade-3-q4_k_m.gguf [v100-ladder]",
+  "pp512": 884,
+  "prompt_tps": 884,
+  "decode_tps": 152.8,
+  "ladder": {
+   "512": {
+    "pp": 884,
+    "dec": 151.8
+   },
+   "2048": {
+    "pp": 1862,
+    "dec": 147.6
+   },
+   "16384": {
+    "pp": 2265,
+    "dec": 142.7
+   },
+   "131072": {
+    "pp": 1590,
+    "dec": 106.5
+   }
+  },
+  "file": "/ssd/llms/cascade-3/gguf/cascade-3-q4_k_m.gguf",
+  "gpu": "V100",
+  "jobs": [
+   966,
+   976
+  ],
+  "date": "2026-12-19",
+  "method": "hy4_depth_probe streamed, T=0, 2 reps/rung, cold unique filler"
  }
 }
