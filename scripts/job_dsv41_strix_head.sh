@@ -80,7 +80,7 @@ stop
 # ---------- Leg 1: streamed ladder ----------
 echo "=== LEG1 ladder $MODE $(date -u +%FT%TZ)"
 serve $PORT "${HEADARGS[@]}" || exit 7
-$PY /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe.py $PORT "dsv41-$MODE" 2048,16384 $RUN/ladder_${MODE}_early.json --reps 2 || echo PROBE_PARTIAL
+$PY /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe_v2.py $PORT "dsv41-$MODE" 2048,16384 $RUN/ladder_${MODE}_early.json --reps 2 || echo PROBE_PARTIAL
 P131=99999
 if [ -f $RUN/ladder_${MODE}_early.json ]; then
 P131=$($PY - <<EOF
@@ -93,7 +93,7 @@ EOF
 fi
 echo "PROJ_131K_prefill_s=$P131"
 if [ "$P131" -lt 2400 ]; then
-  $PY /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe.py $PORT "dsv41-$MODE" 131072 $RUN/ladder_${MODE}_131k.json --reps 1 || echo PROBE131_PARTIAL
+  $PY /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe_v2.py $PORT "dsv41-$MODE" 131072 $RUN/ladder_${MODE}_131k.json --reps 1 || echo PROBE131_PARTIAL
 else
   echo "SKIP_131K projection ${P131}s > 2400s/leg"
 fi
@@ -123,7 +123,7 @@ if [ "$MODE" = headoff ]; then
   # ---------- Leg 3: q8_0 KV + FA probe (brief: try -cache-type-k q8_0, FA on) ----------
   echo "=== LEG3 q8kv probe $(date -u +%FT%TZ)"
   serve $PORT -cache-type-k q8_0 || echo Q8KV_SERVE_FAIL
-  $PY /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe.py $PORT "dsv41-q8kv" 2048,16384 $RUN/ladder_q8kv.json --reps 1 || echo PROBE_PARTIAL
+  $PY /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe_v2.py $PORT "dsv41-q8kv" 2048,16384 $RUN/ladder_q8kv.json --reps 1 || echo PROBE_PARTIAL
   stop
 fi
 
