@@ -1016,3 +1016,17 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
   open (unmerged) — future head lane candidate.
 
 - 2026-12-19 STRATA-HY4 iGPU DONE (jobs 952/953, results/hy4-strata-sq/): SQ-64 resident-flat — pp 434@512 -> 629@16K (rises; llama.cpp offload collapsed 180->65), decode ~31/29/25 on vs 31/28/22 off, DFly2 mild at depth (+12% 16K); 131K rung 400s = filler exceeded --max-context 131072, rerun at 0.98x queued; R9700 legs 954/955 in chain (flashnext prod loop is pre-existing /root/strata-0211 deletion — owner fix, trap restart will not cure it).
+
+- v3 RE-ANCHOR (same day): parent chain moved 932/933->939-942->952-955 (940 failed on
+  strata serve --profile arg, fixed by parent; my v1 jobs 884/888/891/894/896-898 all
+  canceled — one stale-leg risk caught: 894 had stopped prod before cancel, restored
+  paiton manually; flashnext unit itself is BROKEN: run-ud262k-prod.sh -> missing
+  /root/strata-0211/squashfs-root control path, crash-loop counter 50+; stopped+disabled
+  by me, REPORTED to parent, NOT fixed (foreign /root). paiton-qwen4 :8090 = prod now).
+  My serial chain resubmitted on new tail 955: 967 ernie-qprep -> 968 ernie-quality ->
+  969 glimmer-iGPU -> 970 glimmer-R9700-SWA -> 971 paiton-tau2 -> 972 paiton-depth ->
+  973 luce26b. R9700 legs restore paiton ONLY (no flashnext start).
+- Staging done: 851 strix HIP build e922afc6e OK, 937 SWA build e09483cc OK (--cache-type-k-swa
+  present), 938 luce_server rebuild f31770f OK (--no-draft flag), 853 packs on borg
+  (Q4_K 15.7GB + dflash 1.88GB size-verified). hy4 quality leg (5) anchors after 973;
+  card decision from /home/caimlas/strata-hy4-out ladder JSONs (939 headon + 953 headoff + 954/955).
