@@ -2138,5 +2138,42 @@
   ],
   "date": "2026-12-19",
   "method": "hy4_depth_probe streamed, T=0, 2 reps/rung, cold unique filler"
+ },
+ "Hy4-Flash-SQ-64.strata [strix-igpu-v7]": {
+  "entry_name": "Hy4-Flash-SQ-64.strata [strix-igpu-v7]",
+  "file": "Hy4-Flash-SQ-64.strata",
+  "gpu": "iGPU",
+  "date": "2026-12-19",
+  "jobs": [
+   981,
+   982
+  ],
+  "pp512": 423.4,
+  "decode_tps_headon": 33.5,
+  "decode_tps_headoff": 25.2,
+  "canon": {
+   "headon": {
+    "pp": [
+     418.4,
+     428.4
+    ],
+    "dec": [
+     32.4,
+     34.6
+    ]
+   },
+   "headoff": {
+    "pp": [
+     408.6,
+     376.3
+    ],
+    "dec": [
+     23.7,
+     26.7
+    ]
+   }
+  },
+  "deep_rung": "126000 -> HTTP 400 both arms (filler math < ctx; need response body next window)",
+  "method": "strata serve cfg-profile, hy4_depth_probe canon 512 x2, T=0"
  }
 }
