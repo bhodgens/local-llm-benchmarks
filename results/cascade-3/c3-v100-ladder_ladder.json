@@ -1,0 +1,53 @@
+{
+ "port": 18340,
+ "tag": "c3-v100-ladder",
+ "ladder": [
+  512,
+  2048,
+  16384
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-19T07:52:48Z",
+ "runs": [
+  {
+   "ctx": 512,
+   "rep": 0,
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "ctx": 512,
+   "rep": 1,
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "ctx": 2048,
+   "rep": 0,
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "ctx": 2048,
+   "rep": 1,
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "ctx": 16384,
+   "rep": 0,
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  },
+  {
+   "ctx": 16384,
+   "rep": 1,
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+  }
+ ],
+ "model_id": "/ssd/llms/cascade-3/gguf/cascade-3-q4_k_m.gguf",
+ "warmup": {
+  "ttft_s": null,
+  "decode_wall_s": null,
+  "decode_chars": 0,
+  "usage": null,
+  "first_txt": "",
+  "total_s": 52.04
+ },
+ "ts_end": "2026-12-19T07:53:41Z"
+}

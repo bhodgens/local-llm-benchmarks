@@ -274,5 +274,31 @@
   "job": 638,
   "results": "results/hy4-strix-head/HY4-STRIX-HEAD-RESULTS.json",
   "verified": true
+ },
+ {
+  "date": "2026-12-19",
+  "model": "Nemotron-Labs-Cascade-3-30B-A3B Q4_K_M (self-conv)",
+  "gpu": "socrates V100 32GB primary + 3090 spill secondary",
+  "engine": "llama.cpp master 79513e8f (nemotron_h_moe, merged 2026-12-16)",
+  "head": "none exists (verified: 0 head tensors, no nvidia companion, card silent) \u2014 head legs documented skip",
+  "speed": "V100 canonical 2346.95/152.15 pp/tg (915, full-fit); 3090 spill 104.36/23.62 (912)",
+  "ladder": "3090 spill ladder 512/2K/16K done (930): pp 39-107 up-ramp, dec 10-26 noisy; V100 ladder retry job 966",
+  "lcb": "pending",
+  "tau2": "pending",
+  "jobs": [
+   887,
+   899,
+   903,
+   904,
+   909,
+   910,
+   912,
+   915,
+   930,
+   936
+  ],
+  "recorded": "2026-12-19 07:58 UTC",
+  "notes": "day-0: no community packs existed; BF16->Q8_0->Q4_K_M lane built on box. OpenMDW-1.1 license. 131K rung projected >40min on spill lane -> documented skip; ladder rungs 512/2K/16K.",
+  "verified": true
  }
 ]

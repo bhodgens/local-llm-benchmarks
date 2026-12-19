@@ -1,0 +1,102 @@
+{
+ "port": 18340,
+ "tag": "c3-3090-ladder",
+ "ladder": [
+  512,
+  2048,
+  16384
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-19T07:47:13Z",
+ "runs": [
+  {
+   "ctx": 512,
+   "rep": 0,
+   "prompt_tokens": 271,
+   "completion_tokens": 17,
+   "prefill_tps": 38.9,
+   "decode_tps": 19.7,
+   "decode_chars_per_s": 89.1,
+   "ttft_s": 6.974,
+   "decode_wall_s": 0.864,
+   "first_txt": "This"
+  },
+  {
+   "ctx": 512,
+   "rep": 1,
+   "prompt_tokens": 275,
+   "completion_tokens": 23,
+   "prefill_tps": 55.9,
+   "decode_tps": 20.2,
+   "decode_chars_per_s": 84.5,
+   "ttft_s": 4.921,
+   "decode_wall_s": 1.136,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 2048,
+   "rep": 0,
+   "prompt_tokens": 1788,
+   "completion_tokens": 23,
+   "prefill_tps": 75.1,
+   "decode_tps": 10.5,
+   "decode_chars_per_s": 49.5,
+   "ttft_s": 23.794,
+   "decode_wall_s": 2.183,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 2048,
+   "rep": 1,
+   "prompt_tokens": 1791,
+   "completion_tokens": 28,
+   "prefill_tps": 95.1,
+   "decode_tps": 24.0,
+   "decode_chars_per_s": 126.0,
+   "ttft_s": 18.839,
+   "decode_wall_s": 1.167,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 16384,
+   "rep": 0,
+   "prompt_tokens": 16275,
+   "completion_tokens": 23,
+   "prefill_tps": 103.3,
+   "decode_tps": 12.2,
+   "decode_chars_per_s": 58.9,
+   "ttft_s": 157.594,
+   "decode_wall_s": 1.883,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 16384,
+   "rep": 1,
+   "prompt_tokens": 16143,
+   "completion_tokens": 22,
+   "prefill_tps": 106.7,
+   "decode_tps": 25.8,
+   "decode_chars_per_s": 129.1,
+   "ttft_s": 151.238,
+   "decode_wall_s": 0.852,
+   "first_txt": "The"
+  }
+ ],
+ "model_id": "/ssd/llms/cascade-3/gguf/cascade-3-q4_k_m.gguf",
+ "warmup": {
+  "ttft_s": 10.158,
+  "decode_wall_s": 0.626,
+  "decode_chars": 17,
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 311,
+   "total_tokens": 315,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "first_txt": "This",
+  "total_s": 10.78
+ },
+ "ts_end": "2026-12-19T07:53:40Z"
+}
