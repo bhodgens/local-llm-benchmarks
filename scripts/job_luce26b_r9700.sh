@@ -29,8 +29,11 @@ sleep 5
 restore_prod() {
   pkill -9 -f "build-hip/luce_serv[e]r" 2>/dev/null
   sudo -n systemctl start paiton-qwen4 2>/dev/null || true
-  sleep 30
-  curl -s -m 15 http://127.0.0.1:8090/v1/models 2>/dev/null | grep -q qwen4 && echo PAITON_RESTORED || echo PAITON_RESTORE_FAIL
+  for i in $(seq 1 24); do
+    sleep 15
+    curl -s -m 15 http://127.0.0.1:8090/v1/models 2>/dev/null | grep -q qwen4 && { echo PAITON_RESTORED polls=$i; return 0; }
+  done
+  echo PAITON_RESTORE_FAIL
 }
 trap restore_prod EXIT
 # probe head-off flag name
@@ -38,8 +41,8 @@ $LUCE --help 2>&1 | grep -iE "draft|mtp|spec" | head -8 > $OUT/help_flags.txt ||
 cat $OUT/help_flags.txt
 
 run_arm() { # $1 tag $2 extra flags
-  local tag=$1; shift
-  "$LUCE" "$M" --port $PORT $2 > "$OUT/server_$tag.log" 2>&1 &
+  local tag="$1" extra="${2:-}"
+  "$LUCE" "$M" --port $PORT $extra > "$OUT/server_$tag.log" 2>&1 &
   SRV=$!
   local READY=0
   for i in $(seq 1 200); do curl -s -m 3 http://127.0.0.1:$PORT/health 2>/dev/null | grep -qiE "ok|true|alive" && { READY=1; break; }; sleep 3; done

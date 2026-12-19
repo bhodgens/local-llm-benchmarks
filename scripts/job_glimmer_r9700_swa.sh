@@ -34,9 +34,9 @@ $B/llama-server --help 2>&1 | grep -q cache-type-k-swa && SWA=1 || SWA=0
 echo "PR35154_FLAGS_PRESENT=$SWA"
 
 run_arm() { # $1 tag  $2 extra-server-flags  $3 extra-bench-flags
-  local tag=$1; shift
+  local tag="$1" extra="${2:-}" benchx="${3:-}"
   "$B/llama-server" -m "$M" -ngl 99 -fa on --jinja -c 135168 --port $PORT --host 127.0.0.1 \
-    --cache-type-k f16 --cache-type-v f16 $2 > "$OUT/server_$tag.log" 2>&1 &
+    --cache-type-k f16 --cache-type-v f16 $extra > "$OUT/server_$tag.log" 2>&1 &
   SRV=$!
   local READY=0
   for i in $(seq 1 240); do curl -s -m 3 http://127.0.0.1:$PORT/health 2>/dev/null | grep -q '"ok"' && { READY=1; break; }; sleep 3; done
