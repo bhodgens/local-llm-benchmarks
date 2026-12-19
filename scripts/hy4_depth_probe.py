@@ -94,6 +94,10 @@ for ctx in ladder:
             pr = stream_run(m, cold_prompt(pn), NOUT)
         except Exception as e:
             rec["error"] = f"{type(e).__name__}: {e}"
+            try:
+                rec["error_body"] = e.read().decode('utf-8', 'replace')[:400]
+            except Exception:
+                pass
             out["runs"].append(rec); json.dump(out, open(outp, "w"), indent=1)
             continue
         u = pr.get("usage") or {}
