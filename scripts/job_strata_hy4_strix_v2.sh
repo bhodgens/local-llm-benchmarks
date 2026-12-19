@@ -4,7 +4,7 @@
 # Runs ON BORG under a jobd lease.  Args: $1=mode(headon|headoff) $2=port $3=card(1=iGPU Strix, 0=R9700)
 set -uo pipefail
 APP=/home/caimlas/strata-hy4/app
-MODE="${1:-headon}"; PORT="${2:-18271}"; CARD="${3:-1}"
+MODE="${1:-headon}"; PORT="${2:-18271}"; CARD="${3:-1}"; DEEP="${4:-131072}"
 OUT="${JOB_LOG_DIR:-$HOME/strata-hy4-out}"; mkdir -p "$OUT"
 SD=/home/caimlas/.local/share/strata
 DATA="$SD/Strata-data/models/hy4-flash"
@@ -68,7 +68,7 @@ grep -iE 'ctx|context|kv|expert|resident' "$OUT/serve_$MODE.log" | head -20 >>"$
 
 # ---- streamed ladder: short rungs x2, then deep rungs (prefill priority) ----
 python3 /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe.py "$PORT" "strata-$MODE" 512,2048,16384 "$OUT/ladder_$MODE.json" || echo LADDER_SHORT_FAIL
-python3 /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe.py "$PORT" "strata-$MODE" 131072 "$OUT/ladder_${MODE}_131k.json" || echo LADDER_131K_FAIL
+python3 /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe.py "$PORT" "strata-$MODE" "$DEEP" "$OUT/ladder_${MODE}_131k.json" || echo LADDER_131K_FAIL
 
 # ---- canonical llama-bench-style leg via the same endpoint ----
 python3 /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe.py "$PORT" "strata-canon-$MODE" 512 "$OUT/canon_$MODE.json" || true
