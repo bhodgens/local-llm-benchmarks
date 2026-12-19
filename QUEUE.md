@@ -952,3 +952,53 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
 - 2026-12-18: 3060 inkling re-probes evicted twice by actor "hermes"/"api" outside my sessions (575/576 @11:39 UTC, 644/645 @07:17 UTC) — resubmitting as G4. NInfer quality landed (641): LCB 0.7733/tau2 0.20 = regression vs llama.cpp; agentic pick reverts pending harness root-cause. ERNIE-5.5 pushed 527fd8b; hy4 other-engine intel: Strata hy4 = per-family engine add (NOT full strata update: 0.2.32 swapped qwen4 main engines).
 - 2026-12-18 ROOT-CAUSED (jobs 712-717, results/ninfer-641-rootcause.md): NInfer Inkling LCB empties = harness effort=none -> Inkling template rambles in reasoning to budget (finish=length, content empty). Spec ON/OFF byte-identical = DSpark innocent; server loop-guard unavailable on Inkling (716 FATAL). Fix = lanes send effort=low -> 75q rerun 0.7867 / 9 empty (was 0.7733/17). Baseline audit: llama.cpp 'Q8 0.80/0 empty' misattributed (0.80 row has 15/75; intake 0.7333/19; tau2 0.533 was never Inkling - Inkling Q8_0 canonical tau2 = 0.0667). tau2 0.20 = user-sim truncation tax, same fingerprint as strata-564 -> non-causal CONFIRMED for BOTH (564 LCB actually 0/75 empty). NInfer V100 agentic pick: unflag - quality stands with corrected comparison; full-protocol tie-out vs llama.cpp no-reasoning pending (effort-low LCB + 719 tau2).
 - 2026-12-19 COMPLETE (jobs 800-812, results/muse-glimmer-15-3090/GLIMMER.md): Muse Glimmer 1.5-30B day-0 — REAL, meta-models (Meta), Apache-2.0 open weights, dense 52L hybrid-SWA VLM, 1M ctx, native DFlash-2 drafter. llama.cpp master lane (PR #35153 merged day-of; PR #35154 hybrid SWA-KV OPEN = watch item; --cache-type-k-swa unavailable until it lands). 3090 PRIMARY: canonical 1621.9 pp / 47.51 tg; streamed ladder head-off dec 48.0/47.6/46.9/42.2 vs head-on 125/74/86/49 (+161/+56/+82/+17%, accept 2.6-7.1); LCB 0.9467 / 0 empties (effort=low, head ON); tau2 airline 0.267 all-15 / 0.571 valid, 4 empties+4 max_steps (3060-sim tax caveat; 807 parallel2+dflash server-death = infra, archived). V100 SECONDARY GO: dec 42.7/42.4/40.0 head-OFF — head NET-NEGATIVE on sm_70 at depth; run V100 lanes headless. 3060: no lane (15.7GB pack > 11.9GB usable). NVFP4 repo = sm_120 only, dead fleet-wide; EXL3 sm_75+ = 3090-only alt. borg R9700 (gfx1201): plausible later via llama.cpp-ROCm once #35154 + hip FA q4_1 land — RECOMMENDATION ONLY, lane queue held by 757-760.
+
+
+## 2026-12-19 borg follow-up queue SUBMITTED (unit: sa borg-followup, wait-target 820->823 chain)
+- Prereqs staged as CPU jobs: 851 glimmer-strix HIP build (master e922afc6ea, gfx1151),
+  852 glimmer-SWA build (PR #35154 head e09483c — PR still OPEN at submit, branch
+  ruanslv/swa-kv-cache-types pinned; bonus SWA arms run on R9700 leg either way),
+  853 pack push socrates->borg (Q4_K 15.7GB + dflash 1.88GB, size-verified),
+  854 lucebox main-ff + luce_server rebuild (gfx1201+gfx1151, dec-7 binary rollback kept).
+- Serial GPU chain after parent 823 done + prod health gate:
+  884 ERNIE qprep (iGPU: HTR v0.3.1 head-on sample30 -> head-off sample30 -> DSpark
+  byte-equality gate -> head-off server LEFT UP on :8095)
+  -> 888 ERNIE quality (socrates 3060-sim: tunnel :18098 + rewrite-proxy :18099,
+  LCB75 ETE + tau2-15; fixes speed_done row)
+  -> 891 Glimmer iGPU ladder (head-off + DFlash-2 head-on; 512/2K/16K x2, 64K/131K/262K x1,
+  pp512/tg128 canonical llama-bench; KV-alloc datum captured; HIP_VISIBLE_DEVICES=1)
+  -> 894 Glimmer R9700 SWA-KV (prod stop/restore; f16 arms + swa q8_0 bonus arms if
+  --cache-type-k-swa present in build; compare vs 3090 canonical 1621.9/47.51)
+  -> 896 Paiton tau2 cert (socrates 3060-sim, prod :8090 endpoint, model qwen4, no rebuild)
+  -> 897 Paiton depth ladder (borg cpu, streamed 512..261120 vs prod)
+  -> 898 LuceLoop-26B R9700 (luce_server DSpark head-on via sidecar auto-discovery vs
+  --draft none control; ladder 512..131K; vs Dec-7 plain row 74.5/3143)
+- hy4 quality (leg 5) submitted after reading 820-823 ladder JSONs + parent-recorded rows.
+- Board GPU-own.log IN/OUT from my side (socrates->Mac ssh works; borg->Mac blocked).
+- LCB aliases registered (repo LiveCodeBench 9453693): local/ernie55-htr-igpu,
+  local/glimmer15-r9700-swa, local/hy4-flash-strata-{igpu,r9700}.
+
+
+## 2026-12-19 borg follow-up queue SUBMITTED (unit: sa borg-followup, wait-target chain 820->823)
+- Prereqs staged as CPU jobs: 851 glimmer-strix HIP build (master e922afc6ea, gfx1151),
+  852 glimmer-SWA build (PR #35154 head e09483c — PR still OPEN at submit, branch
+  ruanslv/swa-kv-cache-types pinned; bonus SWA arms run on R9700 leg either way),
+  853 pack push socrates->borg (Q4_K 15.7GB + dflash 1.88GB, size-verified),
+  854 lucebox main-ff + luce_server rebuild (gfx1201+gfx1151, dec-7 binary rollback kept).
+- Serial GPU chain after parent 823 done + prod health gate:
+  884 ERNIE qprep (iGPU: HTR v0.3.1 head-on sample30 -> head-off sample30 -> DSpark
+  byte-equality gate -> head-off server LEFT UP on :8095)
+  -> 888 ERNIE quality (socrates 3060-sim: tunnel :18098 + rewrite-proxy :18099,
+  LCB75 ETE + tau2-15; fixes speed_done row)
+  -> 891 Glimmer iGPU ladder (head-off + DFlash-2 head-on; 512/2K/16K x2, 64K/131K/262K x1,
+  pp512/tg128 canonical llama-bench; KV-alloc datum captured; HIP_VISIBLE_DEVICES=1)
+  -> 894 Glimmer R9700 SWA-KV (prod stop/restore; f16 arms + swa q8_0 bonus arms if
+  --cache-type-k-swa present in build; compare vs 3090 canonical 1621.9/47.51)
+  -> 896 Paiton tau2 cert (socrates 3060-sim, prod :8090 endpoint, model qwen4, no rebuild)
+  -> 897 Paiton depth ladder (borg cpu, streamed 512..261120 vs prod)
+  -> 898 LuceLoop-26B R9700 (luce_server DSpark head-on via sidecar auto-discovery vs
+  --draft none control; ladder 512..131K; vs Dec-7 plain row 74.5/3143)
+- hy4 quality (leg 5) submitted after reading 820-823 ladder JSONs + parent-recorded rows.
+- Board GPU-own.log IN/OUT from my side (socrates->Mac ssh works; borg->Mac blocked).
+- LCB aliases registered (repo LiveCodeBench 9453693): local/ernie55-htr-igpu,
+  local/glimmer15-r9700-swa, local/hy4-flash-strata-{igpu,r9700}.
