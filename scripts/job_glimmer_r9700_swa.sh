@@ -16,16 +16,16 @@ export HIP_VISIBLE_DEVICES=0
 [ -x "$B/llama-server" ] || { echo "WAIT_SWA_BUILD $(date -u +%T)"; for i in $(seq 1 90); do sleep 60; [ -x "$B/llama-server" ] && break; done; }
 [ -x "$B/llama-server" ] || { echo NO_BUILD; exit 3; }
 [ -s "$M" ] || { echo NO_PACK; exit 3; }
-# prod stop (authorized by parent queue; R9700 legs stop/restart flashnext+paiton)
-sudo -n systemctl stop flashnext paiton 2>/dev/null || true
+# prod stop (authorized by parent queue). flashnext unit is BROKEN (references missing
+# /root/strata-0211 path, crash-loops) -> do NOT start it on restore; paiton-qwen4 only.
+sudo -n systemctl stop flashnext paiton-qwen4 2>/dev/null || true
 sudo -n podman stop paiton 2>/dev/null || true
 sleep 5
 restore_prod() {
   pkill -9 -f "builds/glimmer-swa-hip/bin/llama-serv[e]r" 2>/dev/null
-  sudo -n systemctl start flashnext paiton 2>/dev/null || true
-  sleep 25
-  curl -s -m 10 http://127.0.0.1:8080/health >/dev/null 2>&1 && echo PROD_RESTORED || echo PROD_RESTORE_FAIL
-  curl -s -m 10 http://127.0.0.1:8090/health >/dev/null 2>&1 && echo PAITON_UP || echo PAITON_CHECK_LATER
+  sudo -n systemctl start paiton-qwen4 2>/dev/null || true
+  sleep 30
+  curl -s -m 15 http://127.0.0.1:8090/v1/models 2>/dev/null | grep -q qwen4 && echo PAITON_RESTORED || echo PAITON_RESTORE_FAIL
 }
 trap restore_prod EXIT
 cleanup_srv() { [ -n "${SRV:-}" ] && kill $SRV 2>/dev/null; sleep 3; }

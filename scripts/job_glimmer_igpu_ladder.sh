@@ -13,7 +13,9 @@ PORT=18275
 mkdir -p $OUT
 NO_PROXY="127.0.0.1,localhost"; export NO_PROXY no_proxy=127.0.0.1,localhost
 export HIP_VISIBLE_DEVICES=1
-rocminfo 2>/dev/null | grep -q gfx1151 || { echo NO_IGPU; exit 1; }
+IGPU_OK=0
+for i in 1 2 3; do rocminfo 2>/dev/null | grep -q gfx1151 && { IGPU_OK=1; break; }; sleep 5; done
+[ "$IGPU_OK" = 1 ] || echo "IGPU_PROBE_WARN: gfx1151 not listed by rocminfo x3 (jobd leased card1 anyway)"
 # iGPU exclusivity: clear any leftover lane containers/processes
 sudo -n podman rm -f ernie55_qlane ernie55_lane 2>/dev/null || true
 pgrep -f "builds/glimmer-strix-hip/bin/llama-serv[e]r" >/dev/null && { echo STRAY_SERVER; exit 2; }

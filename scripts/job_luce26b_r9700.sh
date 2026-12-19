@@ -21,14 +21,16 @@ echo "SIDECAR_OK=$SIDECAR_OK"
 # sidecar must sit BESIDE the gguf for auto-discovery; model lives in ~/models already
 ls -la "$(dirname $M)/mtp.safetensors" 2>/dev/null || true
 
-sudo -n systemctl stop flashnext paiton 2>/dev/null || true
+# flashnext unit is BROKEN (missing /root/strata-0211 path, crash-loops) -> stop only,
+# restore paiton-qwen4 (boot prod). Do NOT start flashnext.
+sudo -n systemctl stop flashnext paiton-qwen4 2>/dev/null || true
 sudo -n podman stop paiton 2>/dev/null || true
 sleep 5
 restore_prod() {
   pkill -9 -f "build-hip/luce_serv[e]r" 2>/dev/null
-  sudo -n systemctl start flashnext paiton 2>/dev/null || true
-  sleep 25
-  curl -s -m 10 http://127.0.0.1:8080/health >/dev/null 2>&1 && echo PROD_RESTORED || echo PROD_RESTORE_FAIL
+  sudo -n systemctl start paiton-qwen4 2>/dev/null || true
+  sleep 30
+  curl -s -m 15 http://127.0.0.1:8090/v1/models 2>/dev/null | grep -q qwen4 && echo PAITON_RESTORED || echo PAITON_RESTORE_FAIL
 }
 trap restore_prod EXIT
 # probe head-off flag name
