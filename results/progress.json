@@ -1882,7 +1882,7 @@
    "engine": "freetoken",
    "template": "stock",
    "thinking": false,
-   "lcb_error": "FreeToken KeyError: model.layers.0.self_attn.qkv_proj.weight — google w4a16-ct checkpoint uses unfused q/k/v naming; FreeToken gemma4 loader expects fused qkv_proj",
+   "lcb_error": "FreeToken KeyError: model.layers.0.self_attn.qkv_proj.weight \u2014 google w4a16-ct checkpoint uses unfused q/k/v naming; FreeToken gemma4 loader expects fused qkv_proj",
    "status": "failed"
   },
   {
@@ -3027,7 +3027,7 @@
    "end_time": "2026-11-19T02:18:50",
    "benchkit": {
     "sanity": {
-     "error": "benchkit gate server produced no parseable score (None/None in 0s) — not a model failure; sanity leg needs a clean rerun"
+     "error": "benchkit gate server produced no parseable score (None/None in 0s) \u2014 not a model failure; sanity leg needs a clean rerun"
     }
    },
    "livecodebench": {
@@ -3041,7 +3041,7 @@
      "timestamp": "2026-11-19T02:18:50"
     }
    ],
-   "tau2_error": "user sim (LFM2.5 on 3060) failed to create_context — infra; requires rerun, not a scored tau2",
+   "tau2_error": "user sim (LFM2.5 on 3060) failed to create_context \u2014 infra; requires rerun, not a scored tau2",
    "head": "plain"
   },
   {
@@ -3071,7 +3071,7 @@
    "head": "plain",
    "head_note": "llama.cpp upstream intake server, no draft",
    "speed_note": " | 12-17 memclock-fix rerun V100 job 513: pp512 1,436 / tg128 48.8 = NO CHANGE (V100 mem clock was pinned 1107 all along; bug only hit consumer cards)",
-   "note": "12-17 memclock rerun (513): 1,436pp/48.8tg unchanged — V100 pinned clock, bug was consumer cards"
+   "note": "12-17 memclock rerun (513): 1,436pp/48.8tg unchanged \u2014 V100 pinned clock, bug was consumer cards"
   },
   {
    "name": "Inkling-2-Mini IQ4_NL (V100) [intake]",
@@ -3099,7 +3099,7 @@
    ],
    "head": "plain",
    "head_note": "llama.cpp upstream intake server, no draft",
-   "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe — re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)",
+   "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe \u2014 re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)",
    "note": "12-17 reruns: V100 570/50 (514, old 1,427 was warm-cache artifact); 3090 2,668pp/94tg (524) fastest llama.cpp inkling"
   },
   {
@@ -3116,7 +3116,7 @@
    "head": "plain",
    "head_note": "intake config row",
    "speed_note": " | 12-17 memclock-fix rerun V100 job 513: pp512 1,436 / tg128 48.8 = NO CHANGE (V100 mem clock was pinned 1107 all along; bug only hit consumer cards)",
-   "note": "12-17 memclock rerun (513): 1,436pp/48.8tg unchanged — V100 pinned clock, bug was consumer cards"
+   "note": "12-17 memclock rerun (513): 1,436pp/48.8tg unchanged \u2014 V100 pinned clock, bug was consumer cards"
   },
   {
    "name": "Ling-3.2-air IQ1_S (V100)",
@@ -3236,9 +3236,9 @@
    "engine": "NInfer 0.19.0",
    "quant": "q8 .ninfer",
    "size_gib": 22.3,
-   "notes": "ROOT-CAUSED 12-18 (jobs 712/714/715/717): LCB empties = harness reasoning_effort=none on Inkling template -> ramble-to-budget, content empty (finish=length); DSpark NOT implicated (spec ON/OFF byte-identical replays); engine-side loop guard unavailable (warmup FATAL: Inkling-2 has no reasoning-loop guard, job 716). FIX shipped: lanes send effort=low (lane_generic LCB_INKLING_EFFORT_LOW + oai_runner). VALIDATION 75q effort=low DSpark ON: pass@1 0.7867, 9/75 empty (10/17 old empties resolved; residual 7 overlap llama.cpp Q8 empty sets - Inkling ramble, engine-shared). Baseline audit: 'llama.cpp Q8 0.80/0 empty' misattributed - 0.80 is the no-reasoning rerun WITH 15/75 empties (intake 0.7333/19); tau2 0.533 was never an Inkling number (LFM2.5-8B user-sim row / Bonsai Qwythos-era); llama.cpp Inkling Q8_0 canonical tau2 = 0.0667 (intake) -> NInfer 0.20-0.267 is a family improvement, not a regression. tau2 empty_response x4 = user-sim (LFM2.5 b13171 3060) finish=length truncation - fleet-wide harness tax (564 strata-3090 same fingerprint, non-causal CONFIRMED; its '17/75 LCB empties' never existed - 564 ran 0/75). tau2 rerun effort=low pending job 719. || PRIOR FULL QUALITY 12-18 (job 641, DSpark ON, effort=none): LCB 0.7733 (17/75 empty); tau2 0.20. Raw outputs preserved: LCB output dir suffix -job641-effortnone; sims tau2_..._s42-job641-default-thinking. Speed king holds (105/2220). || PRIOR: 12-17 audit head=DSpark +2.3pct byte-equal (lane_report_20261126); job 561 speed leader (1,436/48.8 llama.cpp, NInfer 2,129pp@2K). || TAU2 TIE-OUT (719, DSpark ON, server --reasoning-effort low): 0.133 all-15, 9 empty_response — ALL 9 are USER-SIM empty turns (0 empty assistant in any NInfer run; tool calls parse, 'tool calls 1' rounds normal) -> empty_response class conclusively user-sim (LFM2.5 3060) truncation, seed-noise band 0.133-0.267 for this harness, matching strata-564/qwengine pattern. Agent side healthy; tau2 row value: 0.20 (641) / 0.267 (710 rerun, effort=none both) — quote with the all-15 + sim-tax caveat; llama.cpp Inkling Q8_0 canonical = 0.0667, so NInfer leads the pair on this harness.",
+   "notes": "ROOT-CAUSED 12-18 (jobs 712/714/715/717): LCB empties = harness reasoning_effort=none on Inkling template -> ramble-to-budget, content empty (finish=length); DSpark NOT implicated (spec ON/OFF byte-identical replays); engine-side loop guard unavailable (warmup FATAL: Inkling-2 has no reasoning-loop guard, job 716). FIX shipped: lanes send effort=low (lane_generic LCB_INKLING_EFFORT_LOW + oai_runner). VALIDATION 75q effort=low DSpark ON: pass@1 0.7867, 9/75 empty (10/17 old empties resolved; residual 7 overlap llama.cpp Q8 empty sets - Inkling ramble, engine-shared). Baseline audit: 'llama.cpp Q8 0.80/0 empty' misattributed - 0.80 is the no-reasoning rerun WITH 15/75 empties (intake 0.7333/19); tau2 0.533 was never an Inkling number (LFM2.5-8B user-sim row / Bonsai Qwythos-era); llama.cpp Inkling Q8_0 canonical tau2 = 0.0667 (intake) -> NInfer 0.20-0.267 is a family improvement, not a regression. tau2 empty_response x4 = user-sim (LFM2.5 b13171 3060) finish=length truncation - fleet-wide harness tax (564 strata-3090 same fingerprint, non-causal CONFIRMED; its '17/75 LCB empties' never existed - 564 ran 0/75). tau2 rerun effort=low pending job 719. || PRIOR FULL QUALITY 12-18 (job 641, DSpark ON, effort=none): LCB 0.7733 (17/75 empty); tau2 0.20. Raw outputs preserved: LCB output dir suffix -job641-effortnone; sims tau2_..._s42-job641-default-thinking. Speed king holds (105/2220). || PRIOR: 12-17 audit head=DSpark +2.3pct byte-equal (lane_report_20261126); job 561 speed leader (1,436/48.8 llama.cpp, NInfer 2,129pp@2K). || TAU2 TIE-OUT (719, DSpark ON, server --reasoning-effort low): 0.133 all-15, 9 empty_response \u2014 ALL 9 are USER-SIM empty turns (0 empty assistant in any NInfer run; tool calls parse, 'tool calls 1' rounds normal) -> empty_response class conclusively user-sim (LFM2.5 3060) truncation, seed-noise band 0.133-0.267 for this harness, matching strata-564/qwengine pattern. Agent side healthy; tau2 row value: 0.20 (641) / 0.267 (710 rerun, effort=none both) \u2014 quote with the all-15 + sim-tax caveat; llama.cpp Inkling Q8_0 canonical = 0.0667, so NInfer leads the pair on this harness.",
    "head": "DSpark ON (byte-equal gate Nov; job 561 ladder: pp 2,129 @2K / 2,220 @16K, decode 105/85.5 streamed)",
-   "head_note": "NInfer 0.19.0 — head state unrecorded, engine-gap row",
+   "head_note": "NInfer 0.19.0 \u2014 head state unrecorded, engine-gap row",
    "dspark": {
     "decode_tps": 86.3,
     "gain_pct": 2.3,
@@ -3247,7 +3247,7 @@
    },
    "category": "Inkling",
    "base": "Inkling-2-Mini (upstream)",
-   "lcb_scope": "25q sanity slice only — NOT comparable to house 75q; full LCB + pp512 queued jobd 12-17",
+   "lcb_scope": "25q sanity slice only \u2014 NOT comparable to house 75q; full LCB + pp512 queued jobd 12-17",
    "prompt_tps_16384": 2220,
    "lcb": {
     "pass_at_1": 0.7867,
@@ -3403,7 +3403,7 @@
    "size_gib": 23.33,
    "mtp_enabled": false,
    "notes": [
-    "NO MTP tensors in GGUF — drafting n/a. intake: 39.79B total / ~2.82B active (256e top-6+2 shared, SW-513)",
+    "NO MTP tensors in GGUF \u2014 drafting n/a. intake: 39.79B total / ~2.82B active (256e top-6+2 shared, SW-513)",
     "LCB 53.3% well below SWE-V-74.2 marketing claim class; best prefill of session (2.66K pp512, 2.78K pp8K)",
     "template has no thinking switch (quality run thinking-ON-equivalent, native)",
     "report: results/intake_gigachat37b_flint_sage_20261129.md"
@@ -3441,7 +3441,7 @@
    "notes": [
     "intake: 35.51B total / ~3.52B active (256e top-8, qwen35moe hybrid SSM) matches 35B-A3B; 4 nextn tensors, MTP-3 live",
     "fastest decode of session (114.9 tg128, 152 deep@26K served)",
-    "tau2 0.000: 10 empty assistant turns + 8 timeouts (enable_thinking template routes poorly under suppression); HE 31.7% vs LCB 74.7% split — recommend thinking-ON rerun before fleet use",
+    "tau2 0.000: 10 empty assistant turns + 8 timeouts (enable_thinking template routes poorly under suppression); HE 31.7% vs LCB 74.7% split \u2014 recommend thinking-ON rerun before fleet use",
     "report: results/intake_gigachat37b_flint_sage_20261129.md"
    ],
    "decode_tps_mtp_served": 120.2,
@@ -3483,7 +3483,7 @@
     "empty": 0,
     "of": 75,
     "job": 327,
-    "note": "RECONFIRM under b13171 redo config; Dec-4 0.8667 (65/75) was on unreproducible config (head/args unrecorded) — downgraded to historical"
+    "note": "RECONFIRM under b13171 redo config; Dec-4 0.8667 (65/75) was on unreproducible config (head/args unrecorded) \u2014 downgraded to historical"
    },
    "tau2": {
     "reward": 0.1333,
@@ -3553,7 +3553,7 @@
    "head": "plain (redo; original 42.7 was UNKNOWN-head)",
    "head_note": "b13171 lineage: Dec-4 run, no server-args recorded; rerun in flight",
    "pp512": 15.81,
-   "note": " | REDO job 320: plain serving decode 34.0 (run1; run0 3.6 cold), pp512 15.8 (job 306). LCB+tau2 legs 322/327/running. Dec-4 42.7 row superseded (redo: decode 34.0 plain, tau2 0.1333/0 empty) — head unrecordable. | 12-17 reruns: V100 13.9/3.3 (516); 3090 158.8/6.0 (527) 11x prefill, CPU-bound; qwengine/strata = real 3090 lanes",
+   "note": " | REDO job 320: plain serving decode 34.0 (run1; run0 3.6 cold), pp512 15.8 (job 306). LCB+tau2 legs 322/327/running. Dec-4 42.7 row superseded (redo: decode 34.0 plain, tau2 0.1333/0 empty) \u2014 head unrecordable. | 12-17 reruns: V100 13.9/3.3 (516); 3090 158.8/6.0 (527) 11x prefill, CPU-bound; qwengine/strata = real 3090 lanes",
    "tau2_all15_avg": 0.1333,
    "tau2_empties": 0
   },
@@ -3636,13 +3636,13 @@
    },
    "head": "DSpark sidecar FIRED (sha 7c3b6513 auto-discovered by luce_server; accept 37.9% shallow / 24.8% @16K)",
    "head_note": "llama.cpp-HIP fork, no draft arg recorded",
-   "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe — re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)",
+   "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe \u2014 re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)",
    "note": "12-17 reruns: V100 570/50 (514, old 1,427 was warm-cache artifact); 3090 2,668pp/94tg (524) fastest llama.cpp inkling",
    "decode_16k": 68.5,
    "prompt_tps_16384": 3514,
    "prompt_tps_131k": 1983,
    "notes": [
-    "2026-12-17 jobd 569: 77.9->106.9 (prior was HTTP wall-clock incl prefill); cold pp ~150K = 1,983 t/s in 75.7s. FLAG: Inkling & LuceLoop mtp.safetensors identical file (vendor filename convention) — provenance check open."
+    "2026-12-17 jobd 569: 77.9->106.9 (prior was HTTP wall-clock incl prefill); cold pp ~150K = 1,983 t/s in 75.7s. FLAG: Inkling & LuceLoop mtp.safetensors identical file (vendor filename convention) \u2014 provenance check open."
    ]
   },
   {
@@ -3665,7 +3665,7 @@
     "exit_code": 0,
     "user_sim": "LFM2.5-8B-A1B-Clean-RealWorld-v2 Q4_K_M on socrates 3060"
    },
-   "head": "plain (BY OMISSION — verified 2026-12-17: pack ships no embedded MTP tensors (all 704 parsed, zero mtp/draft/nextn); vendor DSpark speculator = sidecar mtp.safetensors 636MB, auto-consumed by luce_server only; Dec-7 lane ran llama.cpp-HIP which ignores sidecars. Sidecar now downloaded to borg:/home/caimlas/models/mtp.safetensors; luce_server build+re-lane queued.)",
+   "head": "plain (BY OMISSION \u2014 verified 2026-12-17: pack ships no embedded MTP tensors (all 704 parsed, zero mtp/draft/nextn); vendor DSpark speculator = sidecar mtp.safetensors 636MB, auto-consumed by luce_server only; Dec-7 lane ran llama.cpp-HIP which ignores sidecars. Sidecar now downloaded to borg:/home/caimlas/models/mtp.safetensors; luce_server build+re-lane queued.)",
    "notes": "MTP gap root-caused 12-17: sidecar-based DSpark (vendor claims 2.01x decode on same R9700); needs luce_server not llama.cpp-HIP."
   },
   {
@@ -3699,7 +3699,7 @@
    "decode_tps": 50.6,
    "head": "plain",
    "head_note": "llama.cpp-HIP, no draft",
-   "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe — re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)",
+   "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe \u2014 re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)",
    "note": "12-17 reruns: V100 570/50 (514, old 1,427 was warm-cache artifact); 3090 2,668pp/94tg (524) fastest llama.cpp inkling",
    "pp512_bench": 2282,
    "notes": [
@@ -3986,7 +3986,7 @@
    "tau2": {
     "reward": 0.451
    },
-   "note": "seeds 42/43/44 valid-avg 0.400/0.667/0.286 (mean 0.451 sd 0.19); all-15 0.267/0.267/0.133; empties 5/9/8 — instability mostly empty_response terminations; jobs 139-141",
+   "note": "seeds 42/43/44 valid-avg 0.400/0.667/0.286 (mean 0.451 sd 0.19); all-15 0.267/0.267/0.133; empties 5/9/8 \u2014 instability mostly empty_response terminations; jobs 139-141",
    "end_time": "2026-12-14T06:50:00Z",
    "head": "plain"
   },
@@ -4016,7 +4016,7 @@
    "tau2": {
     "reward": 0.5455
    },
-   "note": "new-protocol rerun: valid 0.545/all15 0.400/4 empty — parity-or-better vs 8B on tau2; job 234 | pp512 rerun 11936 / tg128 338 (job 279, CVA-pinned)",
+   "note": "new-protocol rerun: valid 0.545/all15 0.400/4 empty \u2014 parity-or-better vs 8B on tau2; job 234 | pp512 rerun 11936 / tg128 338 (job 279, CVA-pinned)",
    "end_time": "2026-12-14T10:20:00Z",
    "category": "1.2B",
    "decode_tps": 338.15,
@@ -4032,7 +4032,7 @@
    "tau2": {
     "reward": 0.5
    },
-   "note": "valid 0.50/all15 0.267/7 empty — reproduces old 0.533 in seed noise; empties now flagged; job 228",
+   "note": "valid 0.50/all15 0.267/7 empty \u2014 reproduces old 0.533 in seed noise; empties now flagged; job 228",
    "end_time": "2026-12-14T10:00:00Z",
    "category": "8B-A1B-moe",
    "decode_tps": 106,
@@ -4045,7 +4045,7 @@
    "engine": "strata q4_lite sm_70-exp @217f15d",
    "thinking": null,
    "template": "stock",
-   "note": "A/B prefill t/s @249K ctx: stock 1,671 vs armed 1,246 (-25%); @124K: 1,873 vs 1,622 (-13%); multilane 2x72K wall 75.5s vs 87.4s; 262K PASS both arms on ONE V100 (q4_lite+KV int8+CPU experts); PHOTON v3+DSA costs speed on sm_70, value = KV footprint. Jobs 223/225 | decode STREAMCTX 120.2 @2K (job 308) | decode STREAMCTX 111.2 @2K = −7.5% vs stock (job 310)",
+   "note": "A/B prefill t/s @249K ctx: stock 1,671 vs armed 1,246 (-25%); @124K: 1,873 vs 1,622 (-13%); multilane 2x72K wall 75.5s vs 87.4s; 262K PASS both arms on ONE V100 (q4_lite+KV int8+CPU experts); PHOTON v3+DSA costs speed on sm_70, value = KV footprint. Jobs 223/225 | decode STREAMCTX 120.2 @2K (job 308) | decode STREAMCTX 111.2 @2K = \u22127.5% vs stock (job 310)",
    "end_time": "2026-12-16T08:20:00+00:00",
    "decode_tps": 135.8,
    "head": "MTP --spec 3 (mtp-rt)",
@@ -4097,7 +4097,7 @@
    "engine": "nefon 0.4.1 HIP gfx1151",
    "thinking": null,
    "template": "stock",
-   "note": "stock: 16K 892 / 131K 919 / 262K 836 agg t/s (262K PASS). ARMED (--photon v3.hfp + photon-dsa): 910 / 2,331 / 2,995 — +154%/+258% at long ctx. OPPOSITE of Strata/V100: PHOTON DSA is a big prefill WIN on RDNA3.5 iGPU UMA (30GB model + 262K KV in 32GB). R9700/gfx1201 blocked by upstream bit-cast bug (mcg_codebook.cuh). Lease 32 | decode leg (lease 39, client): 51.0 t/s best-of-2 @short, 37.2 @8K streamed",
+   "note": "stock: 16K 892 / 131K 919 / 262K 836 agg t/s (262K PASS). ARMED (--photon v3.hfp + photon-dsa): 910 / 2,331 / 2,995 \u2014 +154%/+258% at long ctx. OPPOSITE of Strata/V100: PHOTON DSA is a big prefill WIN on RDNA3.5 iGPU UMA (30GB model + 262K KV in 32GB). R9700/gfx1201 blocked by upstream bit-cast bug (mcg_codebook.cuh). Lease 32 | decode leg (lease 39, client): 51.0 t/s best-of-2 @short, 37.2 @8K streamed",
    "end_time": "2026-12-14T11:20:00Z",
    "category": "35B-A3B-moe",
    "head": "MTP on",
@@ -4127,12 +4127,12 @@
    "engine": "strata q4_lite sm_70-exp @217f15d",
    "thinking": null,
    "template": "stock",
-   "note": "A/B arm vs stock row: prefill 12K 1,338 / 131K 1,622 (-13.4%) / 262K 1,246 t/s (-25.4%); 2x72K multilane 87.4s vs 75.5s; peak VRAM 28.3 vs 23 GB; /health photon.enabled verified. VERDICT: loses speed on Volta, value = KV footprint. Job 225 | decode STREAMCTX 111.2 @2K = −7.5% vs stock (job 310)",
+   "note": "A/B arm vs stock row: prefill 12K 1,338 / 131K 1,622 (-13.4%) / 262K 1,246 t/s (-25.4%); 2x72K multilane 87.4s vs 75.5s; peak VRAM 28.3 vs 23 GB; /health photon.enabled verified. VERDICT: loses speed on Volta, value = KV footprint. Job 225 | decode STREAMCTX 111.2 @2K = \u22127.5% vs stock (job 310)",
    "end_time": "2026-12-16T08:25:00+00:00",
    "head": "MTP --spec 3 (mtp-rt) both arms identical -> clean PHOTON A/B",
    "head_note": "decode rerun job 310",
    "decode_tps": 135.7,
-   "notes": " | CONFIRMED by 331 re-run (behavioral arm proof; two independent runs 253/331 agree): armed pp 1835/1900/1675 vs stock 1334/1887/1675 = +38% @12K, parity @131/262K; decode-at-depth 125/120/114 vs 103/114/102; short decode 135.7 parity; multilane 77.0s parity. REVISED VERDICT: PHOTON on V100 = big short/mid-ctx prefill win, no long-ctx loss; Dec-14 loss was thinking-token artifact | QUALITY 12-16 job 356: LCB 0.9200 stock-parity; tau2 0.600 (all-15, 0 empty) — agentic -20pp cost of the arm, code quality free",
+   "notes": " | CONFIRMED by 331 re-run (behavioral arm proof; two independent runs 253/331 agree): armed pp 1835/1900/1675 vs stock 1334/1887/1675 = +38% @12K, parity @131/262K; decode-at-depth 125/120/114 vs 103/114/102; short decode 135.7 parity; multilane 77.0s parity. REVISED VERDICT: PHOTON on V100 = big short/mid-ctx prefill win, no long-ctx loss; Dec-14 loss was thinking-token artifact | QUALITY 12-16 job 356: LCB 0.9200 stock-parity; tau2 0.600 (all-15, 0 empty) \u2014 agentic -20pp cost of the arm, code quality free",
    "livecodebench": {
     "pass_at_1": 0.92,
     "empty": 0,
@@ -4184,7 +4184,7 @@
    "head": "MTP on",
    "head_note": "decode rerun pending",
    "decode_tps": 31,
-   "notes": " | 12-15 lease-35: pp 1196/3237/3744 = +187/+286% @131/262K BUT decode-at-depth 30-32 vs stock 41-57 (-25..-45%). 8K-only +7.5% claim superseded — PHOTON iGPU = prefill/lane-density trade, pays on long generations"
+   "notes": " | 12-15 lease-35: pp 1196/3237/3744 = +187/+286% @131/262K BUT decode-at-depth 30-32 vs stock 41-57 (-25..-45%). 8K-only +7.5% claim superseded \u2014 PHOTON iGPU = prefill/lane-density trade, pays on long generations"
   },
   {
    "name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
@@ -4199,7 +4199,7 @@
     "reward": 0.4167,
     "wall_time_s": 805
    },
-   "note": "concise-reasoning Qwen4 (Lucebox). tau2 valid 0.4167 / all-15 0.3333 / 3 empties vs Swift 0.0909 (collapse) and base 0.200, same protocol. Speed run1 35.9 t/s (run0 6.9 cold). 13,020 completion tokens / 169 msgs — stays terse and functional. Maker claim 2.62x wall (-50.6% tokens, +18% decode) was vs base on R9700 luce_server, not directly comparable. Job 260 | pp512 342 (auto-fit, no forced cpu-moe; not comparable to Swift pp512 14 which forces 32 CPU experts) | job 277 | LCB 0.7333 (0/75 empty, job 322) — below Betelgeuse 0.7867/Swift 0.7733 but ONLY usable agentic Qwen4 (tau2 0.4167) | 12-17 reruns: V100 348/52 (515)~=old; 3090 335/13.4 (526) INVALID-for-speed 33.5GB>24GB offload",
+   "note": "concise-reasoning Qwen4 (Lucebox). tau2 valid 0.4167 / all-15 0.3333 / 3 empties vs Swift 0.0909 (collapse) and base 0.200, same protocol. Speed run1 35.9 t/s (run0 6.9 cold). 13,020 completion tokens / 169 msgs \u2014 stays terse and functional. Maker claim 2.62x wall (-50.6% tokens, +18% decode) was vs base on R9700 luce_server, not directly comparable. Job 260 | pp512 342 (auto-fit, no forced cpu-moe; not comparable to Swift pp512 14 which forces 32 CPU experts) | job 277 | LCB 0.7333 (0/75 empty, job 322) \u2014 below Betelgeuse 0.7867/Swift 0.7733 but ONLY usable agentic Qwen4 (tau2 0.4167) | 12-17 reruns: V100 348/52 (515)~=old; 3090 335/13.4 (526) INVALID-for-speed 33.5GB>24GB offload",
    "end_time": "2026-12-16T07:05:00+00:00",
    "pp512": 342.05,
    "head": "plain (no spec; same config family as base redo)",
@@ -4220,7 +4220,7 @@
     "62000": 327
    },
    "speed_job": 359,
-   "notes": " | SPEED REGIME 12-16 job 359 (V100 name-pin, streamed): decode 35.6 @16K -> 15.2 @62K; pp 453 @16K -> 327 @62K (config CONFIRMED from wrapper: n-cpu-moe 12 partial CPU experts + --fit on + q8_0 KV — explains pp 453). Short warm decode 28.9 (non-thinking, usage cross-checked ctok19/0.66s OK). Luce decode-at-depth ~matches base Qwen4 shape; prefill ~3x base"
+   "notes": " | SPEED REGIME 12-16 job 359 (V100 name-pin, streamed): decode 35.6 @16K -> 15.2 @62K; pp 453 @16K -> 327 @62K (config CONFIRMED from wrapper: n-cpu-moe 12 partial CPU experts + --fit on + q8_0 KV \u2014 explains pp 453). Short warm decode 28.9 (non-thinking, usage cross-checked ctok19/0.66s OK). Luce decode-at-depth ~matches base Qwen4 shape; prefill ~3x base"
   },
   {
    "name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
@@ -4230,7 +4230,7 @@
    "engine": "qwen4_fast d0e0fcf (sm_86 build, serve.py + engine_iq nvcc 12.8)",
    "thinking": null,
    "template": "stock",
-   "note": "ENGINE-REPORTED prefill ~5,250 t/s @124K/249K nospec+hybrid (vs llama.cpp Strata V100 1,873 @131K — 2.8x on a 12 GB card); 262K PASS int4 KV; multilane 2x72K wall 27.8-28.0s (vs Strata V100 stock 75.5s = 2.7x); SPEED 2,428-3,174 t/s engine-accounted (tg metric includes spec/graph batching — e2e client decode 12.5-22.5 plain, 1.3-12.5 hybrid; do NOT quote 2,400 as decode). V100/sm_70 impossible: m16n8k32 INT8 MMA Turing+ (2,628 ptxas errors). Jobs 270/271 | decode caveat: 12.5 = client e2e single-stream nospec; engine tg-accounting inflated — see bench entry | DECODE FIXED job 321: client 175/46.7/5.0/2.5 t/s @2K/12K/131K/262K; engine 82,703 t/s counter = thinking-budget prefill artifact | hybrid decode 47.6 @2K (< nospec 175 — speculation HURTS e2e decode); SPEED usage 86,223 rejected as accept-batch artifact (job 329)",
+   "note": "ENGINE-REPORTED prefill ~5,250 t/s @124K/249K nospec+hybrid (vs llama.cpp Strata V100 1,873 @131K \u2014 2.8x on a 12 GB card); 262K PASS int4 KV; multilane 2x72K wall 27.8-28.0s (vs Strata V100 stock 75.5s = 2.7x); SPEED 2,428-3,174 t/s engine-accounted (tg metric includes spec/graph batching \u2014 e2e client decode 12.5-22.5 plain, 1.3-12.5 hybrid; do NOT quote 2,400 as decode). V100/sm_70 impossible: m16n8k32 INT8 MMA Turing+ (2,628 ptxas errors). Jobs 270/271 | decode caveat: 12.5 = client e2e single-stream nospec; engine tg-accounting inflated \u2014 see bench entry | DECODE FIXED job 321: client 175/46.7/5.0/2.5 t/s @2K/12K/131K/262K; engine 82,703 t/s counter = thinking-budget prefill artifact | hybrid decode 47.6 @2K (< nospec 175 \u2014 speculation HURTS e2e decode); SPEED usage 86,223 rejected as accept-batch artifact (job 329)",
    "end_time": "2026-12-16T06:45:00+00:00",
    "decode_tps": 175.0,
    "head": "nospec (DFlash2+SamLookup OFF, accept=1.00x verified)",
@@ -4252,7 +4252,7 @@
    },
    "tau2_all15_avg": 0.8,
    "tau2_empties": 0,
-   "notes": " | QUALITY 12-16 job 348: LCB 0.8800 (66/75, 0 empty), tau2 0.800 valid=all-15 (12/15, 13 user_stop + 2 max_steps, 0 empty) — FLEET BEST tau2; native engine drives harness via shim_q4f_serve (bench-venv python fix)"
+   "notes": " | QUALITY 12-16 job 348: LCB 0.8800 (66/75, 0 empty), tau2 0.800 valid=all-15 (12/15, 13 user_stop + 2 max_steps, 0 empty) \u2014 FLEET BEST tau2; native engine drives harness via shim_q4f_serve (bench-venv python fix)"
   },
   {
    "name": "Qwen4-35B-A3B UD-IQ4_XS Betelgeuse (3060)",
@@ -4286,12 +4286,12 @@
    },
    "tau2": {
     "reward": 0.4,
-    "note": "FULL 50-task set — non-comparable to house 15-task protocol"
+    "note": "FULL 50-task set \u2014 non-comparable to house 15-task protocol"
    },
    "tau2_all15_avg": null,
    "tau2_empties": null,
    "speed_job": 360,
-   "notes": "V100 impossible: bel-server prebuilt sm_86-only (job 344 no-kernel-image). Dec-14: plain 9.5 / DFlash2 41.4 agg. NVMe RE-LADDER 12-16 job 360 (3060, streamed): decode 31.7/30.7/22.9 @2K/16K/30K, pp 528/1381/1387 — honest streamed ~31.7 vs agg-claim 41.4 (regime inflation ~30%). 358 on 3090 with model on /home HDD = pp 21-83, STORAGE-bound not GPU (quarantined). Vendor 63.3->104.7 claim is DDR4-bandwidth-conditional: FAST profile forces n-cpu-moe 25 + CPU experts + PLE on host; socrates AM4 DDR4-1866 caps host stream ~30 GB/s. LCB 0.7867 superseded as fleet-best by Strata 0.9200 / q4f 0.8800 | report Prefill cell = 528 t/s @2K streamed pp rung (no pp512 llama-bench probe exists for bel-server; full ladder 528/1381/1387 in ctx_depth)",
+   "notes": "V100 impossible: bel-server prebuilt sm_86-only (job 344 no-kernel-image). Dec-14: plain 9.5 / DFlash2 41.4 agg. NVMe RE-LADDER 12-16 job 360 (3060, streamed): decode 31.7/30.7/22.9 @2K/16K/30K, pp 528/1381/1387 \u2014 honest streamed ~31.7 vs agg-claim 41.4 (regime inflation ~30%). 358 on 3090 with model on /home HDD = pp 21-83, STORAGE-bound not GPU (quarantined). Vendor 63.3->104.7 claim is DDR4-bandwidth-conditional: FAST profile forces n-cpu-moe 25 + CPU experts + PLE on host; socrates AM4 DDR4-1866 caps host stream ~30 GB/s. LCB 0.7867 superseded as fleet-best by Strata 0.9200 / q4f 0.8800 | report Prefill cell = 528 t/s @2K streamed pp rung (no pp512 llama-bench probe exists for bel-server; full ladder 528/1381/1387 in ctx_depth)",
    "prefill_pp512": null,
    "prompt_tps": 528
   },
@@ -4304,7 +4304,7 @@
    "host": "socrates",
    "card": "socrates:0",
    "engine": "qwengine (satellitedown) main@2026-12-16, sm_86 build, CUDA 13.4 private toolchain",
-   "head": "DFlash2 (auto, 0.40 GiB) — spec 55/55 & 84/185 acceptance in engine log; thinking ON (reasoning=104/128)",
+   "head": "DFlash2 (auto, 0.40 GiB) \u2014 spec 55/55 & 84/185 acceptance in engine log; thinking ON (reasoning=104/128)",
    "status": "benchmarked",
    "date": "2026-12-16",
    "end_time": "2026-12-16T21:50:00+00:00",
@@ -4326,7 +4326,7 @@
    },
    "speed_leg": "engine-authoritative (request-done log lines: prompt/reused/ttft/prefill), streamed client cross-check; 262K step rejected at prompt 262145>max_ctx 262144 (off-by-one)",
    "vram": "22.43 GiB @262K ctx k8v8 (fits!); 19.54 GiB at idle ctx 65536",
-   "notes": "Qwen4's first FULLY-RESIDENT 262K card (no expert streaming, no host KV) — decode holds 68-99 t/s at 131-262K vs q4f's 2.5-22.5 on 3060 (RAM-streamed). Cold prefill ~5K at 52-96K rungs, warm cached 8-9.8K (multi-branch prefix cache: reused=63,488 on 138K prompt = TTFT 17.2s not 26s). Engine log decode 289-680 t/s during thinking bursts = accept-batch artifact per house rule; client-streamed values authoritative. Vendor table match: pp4096 ~5.0K claim vs our 4991 @16K — honest. No PHOTON (verified zero hits). Quality legs via shim_qwengine_serve: dispatched | LCB 12-16 job 426: 0.8400 (63/75, 0 empty). tau2 first pass INVALID (lane_generic sent display-name to strict engine; 14/15 infra_error) — rerun job 427 with tau2_modelid fix",
+   "notes": "Qwen4's first FULLY-RESIDENT 262K card (no expert streaming, no host KV) \u2014 decode holds 68-99 t/s at 131-262K vs q4f's 2.5-22.5 on 3060 (RAM-streamed). Cold prefill ~5K at 52-96K rungs, warm cached 8-9.8K (multi-branch prefix cache: reused=63,488 on 138K prompt = TTFT 17.2s not 26s). Engine log decode 289-680 t/s during thinking bursts = accept-batch artifact per house rule; client-streamed values authoritative. Vendor table match: pp4096 ~5.0K claim vs our 4991 @16K \u2014 honest. No PHOTON (verified zero hits). Quality legs via shim_qwengine_serve: dispatched | LCB 12-16 job 426: 0.8400 (63/75, 0 empty). tau2 first pass INVALID (lane_generic sent display-name to strict engine; 14/15 infra_error) \u2014 rerun job 427 with tau2_modelid fix",
    "livecodebench": {
     "pass_at_1": 0.84,
     "empty": 0,
@@ -4338,9 +4338,9 @@
     "valid_avg": 0.2,
     "term": "4 user_stop + 1 max_steps + 10 empty_response",
     "job": 529,
-    "note": "10 empties are USER-SIM dropouts (LFM2.5 sim returned '' after agent turn; agent completed 4/15 to user_stop) — treat as harness-interaction failure, not raw model refusal; agentic reliability clearly BELOW Strata/q4f 0.800 either way"
+    "note": "10 empties are USER-SIM dropouts (LFM2.5 sim returned '' after agent turn; agent completed 4/15 to user_stop) \u2014 treat as harness-interaction failure, not raw model refusal; agentic reliability clearly BELOW Strata/q4f 0.800 either way"
    },
-   "note": "tau2 0.200 (529): 10/15 USER-SIM dropouts (LFM sim returned empty; agent completed 4 to user_stop) — agentic reliability far below Strata/q4f 0.800; LCB 0.84 strong | 12-17 vendor-regime probe (lease 46): short-ctx coding-turn1 nospec 180 t/s (vendor 177 = MATCH), DFlash2 328-395 t/s (vendor 506 needs their accept rate; ours spec=174/361); 68-99 t/s = streamed 16K-262K depth ladder (different axis); 289-680 engine SPEED-run = accept-batch artifact, rejected. qwengine lives up to its numbers on our card."
+   "note": "tau2 0.200 (529): 10/15 USER-SIM dropouts (LFM sim returned empty; agent completed 4 to user_stop) \u2014 agentic reliability far below Strata/q4f 0.800; LCB 0.84 strong | 12-17 vendor-regime probe (lease 46): short-ctx coding-turn1 nospec 180 t/s (vendor 177 = MATCH), DFlash2 328-395 t/s (vendor 506 needs their accept rate; ours spec=174/361); 68-99 t/s = streamed 16K-262K depth ladder (different axis); 289-680 engine SPEED-run = accept-batch artifact, rejected. qwengine lives up to its numbers on our card."
   },
   {
    "name": "Inkling-2-Mini IQ4_NL (llama.cpp b13171, 3090)",
@@ -4365,7 +4365,7 @@
    "pp512": 1436.42,
    "head": "plain no draft",
    "status": "speed-only",
-   "note": "job 513. A/B vs pre-fix row (1,439/48.79): NO CHANGE — memory-frequency bug affected consumer cards only; V100 FB clock always pinned 1107. Confirms old V100 numbers stand."
+   "note": "job 513. A/B vs pre-fix row (1,439/48.79): NO CHANGE \u2014 memory-frequency bug affected consumer cards only; V100 FB clock always pinned 1107. Confirms old V100 numbers stand."
   },
   {
    "name": "Inkling-2-Mini IQ4_NL (3090, llama.cpp baseline)",
@@ -4389,7 +4389,7 @@
    "pp512": 158.75,
    "head": "plain (redo config n-cpu-moe 12)",
    "status": "speed-only",
-   "note": "job 527. vs V100 same-config rerun (516: 13.87pp/3.28tg): 11x prefill uplift, still CPU-offload-bound. NOT the 3090 recommendation — qwengine (resident NVFP4) or Strata/q4f own that card."
+   "note": "job 527. vs V100 same-config rerun (516: 13.87pp/3.28tg): 11x prefill uplift, still CPU-offload-bound. NOT the 3090 recommendation \u2014 qwengine (resident NVFP4) or Strata/q4f own that card."
   },
   {
    "name": "LuceQwen4-35B-Fast (3090, llama.cpp CPU-MoE)",
@@ -4401,7 +4401,7 @@
    "pp512": 335.33,
    "head": "plain",
    "status": "quarantined",
-   "note": "job 526. 33.5GB GGUF on 24GB card = CPU-offload decode dominates; INVALID-for-speed row (kept for completeness). V100 rerun (515: 348pp/52tg) ~= old 342/45.9 — V100 Luce numbers stand."
+   "note": "job 526. 33.5GB GGUF on 24GB card = CPU-offload decode dominates; INVALID-for-speed row (kept for completeness). V100 rerun (515: 348pp/52tg) ~= old 342/45.9 \u2014 V100 Luce numbers stand."
   },
   {
    "name": "Qwen4 GSQ-IQ3_XXS Strata PHOTON stock (3090)",
@@ -4413,7 +4413,7 @@
    "pp512": null,
    "status": "speed+context-ladder",
    "note": "job 537 post memclock fix. Streamed ladder pp/decode: 2,411/193 @12K, 2,551/181 @131K, 2,201/163 @262K. Multilane n=2 aggregate 144K prompt tok 56.5s. vs V100 stock (1,887pp@131K, 102-120 decode): 3090 +35% pp, +60-88% decode.",
-   "head": "MTP ON (--mtp /ssd/llms/gsq-iq3xxs/mtp-rt --spec in lane args; same serve config as V100 rows head=MTP --spec 3 mtp-rt) — recording was None by ingest gap, fixed 12-17"
+   "head": "MTP ON (--mtp /ssd/llms/gsq-iq3xxs/mtp-rt --spec in lane args; same serve config as V100 rows head=MTP --spec 3 mtp-rt) \u2014 recording was None by ingest gap, fixed 12-17"
   },
   {
    "name": "Qwen4 GSQ-IQ3_XXS Strata PHOTON-armed (3090)",
@@ -4424,8 +4424,8 @@
    "decode_tps": 193.3,
    "pp512": null,
    "status": "speed+context-ladder",
-   "note": "job 538. ARM_GATE_OK via /health snapshot (photon.enabled=true, adapter v3, profile photon-dsa). Ladder 2,411/193 @12K, 2,551/182 @131K, 2,201/163 @262K = stock parity (pp deterministic same-chunk, decode within noise). PHOTON arm adds KV density/adapter path, NOT speed on Ampere — same story as V100 parity finding.",
-   "head": "MTP ON (--mtp /ssd/llms/gsq-iq3xxs/mtp-rt --spec in lane args; same serve config as V100 rows head=MTP --spec 3 mtp-rt) — recording was None by ingest gap, fixed 12-17"
+   "note": "job 538. ARM_GATE_OK via /health snapshot (photon.enabled=true, adapter v3, profile photon-dsa). Ladder 2,411/193 @12K, 2,551/182 @131K, 2,201/163 @262K = stock parity (pp deterministic same-chunk, decode within noise). PHOTON arm adds KV density/adapter path, NOT speed on Ampere \u2014 same story as V100 parity finding.",
+   "head": "MTP ON (--mtp /ssd/llms/gsq-iq3xxs/mtp-rt --spec in lane args; same serve config as V100 rows head=MTP --spec 3 mtp-rt) \u2014 recording was None by ingest gap, fixed 12-17"
   },
   {
    "name": "Inkling-2-Mini IQ4_NL (iGPU llama.cpp-HIP)",
@@ -4537,7 +4537,17 @@
    "note": [
     "Day-0 lane 2026-12-18/19. Streamed ladder head-off dec 48.0/47.6/46.9/42.2, pp 1193/1339/1451/1145 @512/2K/16K/131K; head ON dec 125/74/86/49 (+161/+56/+82/+17%, noisy, depth-decay). Canonical llama-bench 1621.9 pp / 47.51 tg. LCB 0.9467/0-empty -> vs 1.0 era 0.7467/15-empty: real jump. --parallel 2 + dflash killed the server silently (807 tau2 15/15 infra error) - single slot only. results/muse-glimmer-15-3090/ | tau2 airline 0.267 all-15 / 0.571 valid (7 clean sims), 4 empty_response + 4 max_steps invalid (job 812)."
    ],
-   "recorded": "2026-12-19T01:35:00+00:00"
+   "recorded": "2026-12-19T01:35:00+00:00",
+   "lcb": {
+    "pass_at_1": 0.9467,
+    "empty": 0,
+    "total": 75,
+    "recorded": "2026-12-19T00:30:00+00:00",
+    "jobs": [
+     "810"
+    ],
+    "source": "eval_all parent-verified"
+   }
   },
   {
    "name": "Muse Glimmer 1.5 30B Q4_K (V100, llama.cpp master, head-off recommended)",
