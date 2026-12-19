@@ -1062,3 +1062,14 @@ hf download rmonsurate/Victoria --include "gguf/victoria-s410-bitexact-tbl8-*" -
 - 2026-12-19 C3 TAU2 QUARANTINED: 1015 reproduced empties (14/15, turn-3 content-empty, no tool_calls) after 985 (15/15); direct probes clean both times; user-sim role-reversal anomaly unique to this model in harness. Forensics in results/cascade-3/TAU2_QUARANTINE.json; v8 sims archived .invalid-1015. LCB 0.48 = sole quality axis.
 
 - 2026-12-19 I4 GATE RE-POLL: still zero packs (main repo 2 dl; HF search: only I2/I3 community quants), llama.cpp search shows no I4 support PRs. Parked; next poll when packs appear or weekly.
+
+- LEGS RECORDED 11:45Z: glimmer R9700 SWA lane (jobd 1007, PR#35154 head e09483ccb HIP
+  gfx1201): canonical 1444/34.4 vs 3090 1622/47.5; DFlash 7x@512 collapses 16K+; SWA-KV q8
+  +2-4 dec at depth, -6% pp; 262K = -c 135168 engine cap (400s, all arms) not VRAM ->
+  results/muse-glimmer-15-r9700/. Luce 26B native luce_server (jobd 1008, f31770f):
+  vendor 2.01x DSpark NOT reproduced (head-on==off +-5% every rung, accept 1.8-2.1/step
+  eaten by verify overhead); native decode +25-32% vs Dec-7 llama.cpp row ->
+  results/luce-26b-r9700/. Paiton depth ladder (jobd 1005): pp flat 8.3-8.5K 16K-131K,
+  262K 400 at max_model_len edge -> results/paiton-w4a8-r9700/ (first 1003 run discarded,
+  contaminated by mid-probe prod restart). In flight: 987-989 ernie/glimmer-iGPU, 1009
+  paiton tau2, then leg5 hy4-quality decision. PAITON_RESTORE timing fixed 4b71f1ea.

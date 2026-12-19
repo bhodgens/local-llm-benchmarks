@@ -1,0 +1,34 @@
+{
+ "port": 18276,
+ "tag": "glimmer-r9700-headoff-262k",
+ "ladder": [
+  261120
+ ],
+ "reps": 1,
+ "ts_start": "2026-12-19T11:13:08Z",
+ "runs": [
+  {
+   "ctx": 261120,
+   "rep": 0,
+   "error": "HTTPError: HTTP Error 400: Bad Request",
+   "error_body": "{\"error\":{\"code\":400,\"message\":\"request (261871 tokens) exceeds the available context size (135168 tokens), try increasing it\",\"type\":\"exceed_context_size_error\",\"n_prompt_tokens\":261871,\"n_ctx\":135168}}"
+  }
+ ],
+ "model_id": "/home/caimlas/models/muse-glimmer-1.5/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+ "warmup": {
+  "ttft_s": 9.762,
+  "decode_wall_s": 0.05,
+  "decode_chars": 0,
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 454,
+   "total_tokens": 458,
+   "prompt_tokens_details": {
+    "cached_tokens": 145
+   }
+  },
+  "first_txt": "Summ",
+  "total_s": 9.81
+ },
+ "ts_end": "2026-12-19T11:13:20Z"
+}

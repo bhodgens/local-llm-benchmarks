@@ -1,0 +1,33 @@
+{
+ "port": 8090,
+ "tag": "paiton-261120",
+ "ladder": [
+  261120
+ ],
+ "reps": 1,
+ "ts_start": "2026-12-19T09:39:01Z",
+ "runs": [
+  {
+   "ctx": 261120,
+   "rep": 0,
+   "error": "HTTPError: HTTP Error 400: Bad Request"
+  }
+ ],
+ "model_id": "qwen4",
+ "warmup": {
+  "ttft_s": 0.072,
+  "decode_wall_s": 0.012,
+  "decode_chars": 10,
+  "usage": {
+   "prompt_tokens": 342,
+   "total_tokens": 346,
+   "completion_tokens": 4,
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "first_txt": "This",
+  "total_s": 0.08
+ },
+ "ts_end": "2026-12-19T09:39:02Z"
+}

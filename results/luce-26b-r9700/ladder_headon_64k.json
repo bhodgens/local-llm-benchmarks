@@ -1,0 +1,54 @@
+{
+ "port": 18277,
+ "tag": "luce26b-headon-64k",
+ "ladder": [
+  65536
+ ],
+ "reps": 1,
+ "ts_start": "2026-12-19T11:30:01Z",
+ "runs": [
+  {
+   "ctx": 65536,
+   "rep": 0,
+   "prompt_tokens": 65862,
+   "completion_tokens": 128,
+   "prefill_tps": 3055.4,
+   "decode_tps": 55.6,
+   "decode_chars_per_s": 224.0,
+   "ttft_s": 21.556,
+   "decode_wall_s": 2.304,
+   "first_txt": "The u"
+  }
+ ],
+ "model_id": "luce",
+ "warmup": {
+  "ttft_s": 0.22,
+  "decode_wall_s": 0.0,
+  "decode_chars": 0,
+  "usage": {
+   "completion_tokens": 4,
+   "completion_tokens_details": {
+    "reasoning_tokens": 3
+   },
+   "prompt_tokens": 323,
+   "prompt_tokens_details": {
+    "cached_tokens": 9
+   },
+   "timings": {
+    "agent_turn_cache_hit": false,
+    "cache_hit": true,
+    "cached_prefix_tokens": 9,
+    "decode_ms": 20.3,
+    "decode_tokens_per_sec": 197.2,
+    "effective_prompt_tokens": 323,
+    "prefill_ms": 145.6,
+    "prefilled_tokens": 314,
+    "queue_ms": 0.0
+   },
+   "total_tokens": 327
+  },
+  "first_txt": "The user",
+  "total_s": 0.22
+ },
+ "ts_end": "2026-12-19T11:30:25Z"
+}

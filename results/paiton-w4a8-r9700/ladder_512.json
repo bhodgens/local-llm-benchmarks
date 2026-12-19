@@ -1,0 +1,52 @@
+{
+ "port": 8090,
+ "tag": "paiton-512",
+ "ladder": [
+  512
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-19T09:38:28Z",
+ "runs": [
+  {
+   "ctx": 512,
+   "rep": 0,
+   "prompt_tokens": 306,
+   "completion_tokens": 49,
+   "prefill_tps": 2409.4,
+   "decode_tps": 209.4,
+   "decode_chars_per_s": 1012.8,
+   "ttft_s": 0.127,
+   "decode_wall_s": 0.234,
+   "first_txt": "This"
+  },
+  {
+   "ctx": 512,
+   "rep": 1,
+   "prompt_tokens": 309,
+   "completion_tokens": 91,
+   "prefill_tps": 2809.1,
+   "decode_tps": 199.1,
+   "decode_chars_per_s": 910.3,
+   "ttft_s": 0.11,
+   "decode_wall_s": 0.457,
+   "first_txt": "The"
+  }
+ ],
+ "model_id": "qwen4",
+ "warmup": {
+  "ttft_s": 0.289,
+  "decode_wall_s": 0.001,
+  "decode_chars": 10,
+  "usage": {
+   "prompt_tokens": 358,
+   "total_tokens": 362,
+   "completion_tokens": 4,
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "first_txt": "This",
+  "total_s": 0.29
+ },
+ "ts_end": "2026-12-19T09:38:29Z"
+}

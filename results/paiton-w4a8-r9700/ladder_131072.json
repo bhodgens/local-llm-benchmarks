@@ -1,0 +1,40 @@
+{
+ "port": 8090,
+ "tag": "paiton-131072",
+ "ladder": [
+  131072
+ ],
+ "reps": 1,
+ "ts_start": "2026-12-19T09:38:45Z",
+ "runs": [
+  {
+   "ctx": 131072,
+   "rep": 0,
+   "prompt_tokens": 134202,
+   "completion_tokens": 49,
+   "prefill_tps": 8267.2,
+   "decode_tps": 1484.8,
+   "decode_chars_per_s": 7424.2,
+   "ttft_s": 16.233,
+   "decode_wall_s": 0.033,
+   "first_txt": "This"
+  }
+ ],
+ "model_id": "qwen4",
+ "warmup": {
+  "ttft_s": 0.073,
+  "decode_wall_s": 0.022,
+  "decode_chars": 14,
+  "usage": {
+   "prompt_tokens": 341,
+   "total_tokens": 345,
+   "completion_tokens": 4,
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "first_txt": "This",
+  "total_s": 0.1
+ },
+ "ts_end": "2026-12-19T09:39:01Z"
+}

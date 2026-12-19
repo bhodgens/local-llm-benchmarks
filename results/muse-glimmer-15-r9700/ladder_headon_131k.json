@@ -1,0 +1,40 @@
+{
+ "port": 18276,
+ "tag": "glimmer-r9700-headon-131k",
+ "ladder": [
+  131072
+ ],
+ "reps": 1,
+ "ts_start": "2026-12-19T11:15:46Z",
+ "runs": [
+  {
+   "ctx": 131072,
+   "rep": 0,
+   "prompt_tokens": 131224,
+   "completion_tokens": 128,
+   "prefill_tps": 853.8,
+   "decode_tps": 21.7,
+   "decode_chars_per_s": 47.2,
+   "ttft_s": 153.69,
+   "decode_wall_s": 5.888,
+   "first_txt": "Summ"
+  }
+ ],
+ "model_id": "/home/caimlas/models/muse-glimmer-1.5/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+ "warmup": {
+  "ttft_s": 0.971,
+  "decode_wall_s": 0.0,
+  "decode_chars": 0,
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 457,
+   "total_tokens": 461,
+   "prompt_tokens_details": {
+    "cached_tokens": 145
+   }
+  },
+  "first_txt": "We",
+  "total_s": 0.97
+ },
+ "ts_end": "2026-12-19T11:18:28Z"
+}

@@ -1,0 +1,116 @@
+{
+ "port": 18277,
+ "tag": "luce26b-headoff",
+ "ladder": [
+  512,
+  2048,
+  16384
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-19T11:31:32Z",
+ "runs": [
+  {
+   "ctx": 512,
+   "rep": 0,
+   "prompt_tokens": 301,
+   "completion_tokens": 128,
+   "prefill_tps": 1355.9,
+   "decode_tps": 88.9,
+   "decode_chars_per_s": 401.4,
+   "ttft_s": 0.222,
+   "decode_wall_s": 1.44,
+   "first_txt": "Th"
+  },
+  {
+   "ctx": 512,
+   "rep": 1,
+   "prompt_tokens": 275,
+   "completion_tokens": 128,
+   "prefill_tps": 1160.3,
+   "decode_tps": 98.2,
+   "decode_chars_per_s": 405.2,
+   "ttft_s": 0.237,
+   "decode_wall_s": 1.303,
+   "first_txt": "The u"
+  },
+  {
+   "ctx": 2048,
+   "rep": 0,
+   "prompt_tokens": 1827,
+   "completion_tokens": 102,
+   "prefill_tps": 2776.6,
+   "decode_tps": 102.9,
+   "decode_chars_per_s": 421.8,
+   "ttft_s": 0.658,
+   "decode_wall_s": 0.991,
+   "first_txt": "The u"
+  },
+  {
+   "ctx": 2048,
+   "rep": 1,
+   "prompt_tokens": 1828,
+   "completion_tokens": 128,
+   "prefill_tps": 2649.3,
+   "decode_tps": 98.2,
+   "decode_chars_per_s": 413.3,
+   "ttft_s": 0.69,
+   "decode_wall_s": 1.304,
+   "first_txt": "The u"
+  },
+  {
+   "ctx": 16384,
+   "rep": 0,
+   "prompt_tokens": 16352,
+   "completion_tokens": 128,
+   "prefill_tps": 3393.2,
+   "decode_tps": 85.6,
+   "decode_chars_per_s": 368.6,
+   "ttft_s": 4.819,
+   "decode_wall_s": 1.495,
+   "first_txt": "The u"
+  },
+  {
+   "ctx": 16384,
+   "rep": 1,
+   "prompt_tokens": 16427,
+   "completion_tokens": 128,
+   "prefill_tps": 3381.4,
+   "decode_tps": 94.3,
+   "decode_chars_per_s": 403.5,
+   "ttft_s": 4.858,
+   "decode_wall_s": 1.358,
+   "first_txt": "The u"
+  }
+ ],
+ "model_id": "luce",
+ "warmup": {
+  "ttft_s": 0.311,
+  "decode_wall_s": 0.0,
+  "decode_chars": 0,
+  "usage": {
+   "completion_tokens": 4,
+   "completion_tokens_details": {
+    "reasoning_tokens": 3
+   },
+   "prompt_tokens": 332,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "timings": {
+    "agent_turn_cache_hit": false,
+    "cache_hit": false,
+    "cached_prefix_tokens": 0,
+    "decode_ms": 20.2,
+    "decode_tokens_per_sec": 197.6,
+    "effective_prompt_tokens": 332,
+    "prefill_ms": 287.7,
+    "prefilled_tokens": 332,
+    "queue_ms": 0.0
+   },
+   "total_tokens": 336
+  },
+  "first_txt": "The user",
+  "total_s": 0.31
+ },
+ "ts_end": "2026-12-19T11:31:52Z"
+}

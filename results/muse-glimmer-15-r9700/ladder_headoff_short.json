@@ -1,0 +1,102 @@
+{
+ "port": 18276,
+ "tag": "glimmer-r9700-headoff",
+ "ladder": [
+  512,
+  2048,
+  16384
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-19T11:08:31Z",
+ "runs": [
+  {
+   "ctx": 512,
+   "rep": 0,
+   "prompt_tokens": 405,
+   "completion_tokens": 128,
+   "prefill_tps": 1033.2,
+   "decode_tps": 35.2,
+   "decode_chars_per_s": 78.4,
+   "ttft_s": 0.392,
+   "decode_wall_s": 3.634,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 512,
+   "rep": 1,
+   "prompt_tokens": 401,
+   "completion_tokens": 128,
+   "prefill_tps": 1036.2,
+   "decode_tps": 35.2,
+   "decode_chars_per_s": 77.5,
+   "ttft_s": 0.387,
+   "decode_wall_s": 3.64,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 2048,
+   "rep": 0,
+   "prompt_tokens": 1892,
+   "completion_tokens": 128,
+   "prefill_tps": 1260.5,
+   "decode_tps": 34.8,
+   "decode_chars_per_s": 78.1,
+   "ttft_s": 1.501,
+   "decode_wall_s": 3.673,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 2048,
+   "rep": 1,
+   "prompt_tokens": 1970,
+   "completion_tokens": 128,
+   "prefill_tps": 1247.6,
+   "decode_tps": 34.7,
+   "decode_chars_per_s": 78.9,
+   "ttft_s": 1.579,
+   "decode_wall_s": 3.687,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 16384,
+   "rep": 0,
+   "prompt_tokens": 16358,
+   "completion_tokens": 128,
+   "prefill_tps": 1239.3,
+   "decode_tps": 33.4,
+   "decode_chars_per_s": 69.9,
+   "ttft_s": 13.199,
+   "decode_wall_s": 3.832,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 16384,
+   "rep": 1,
+   "prompt_tokens": 16363,
+   "completion_tokens": 128,
+   "prefill_tps": 1055.7,
+   "decode_tps": 33.4,
+   "decode_chars_per_s": 71.7,
+   "ttft_s": 15.499,
+   "decode_wall_s": 3.836,
+   "first_txt": "Summ"
+  }
+ ],
+ "model_id": "/home/caimlas/models/muse-glimmer-1.5/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+ "warmup": {
+  "ttft_s": 0.58,
+  "decode_wall_s": 0.0,
+  "decode_chars": 0,
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 455,
+   "total_tokens": 459,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "first_txt": "Summ",
+  "total_s": 0.58
+ },
+ "ts_end": "2026-12-19T11:09:26Z"
+}
