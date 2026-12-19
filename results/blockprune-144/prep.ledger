@@ -1,0 +1,9 @@
+iter1 words=7872 tokens= target=8192
+TOKENCOUNT_FAILED iter1
+iter1 words=31464 tokens= target=32768
+TOKENCOUNT_FAILED iter1
+iter1 words=62928 tokens= target=65536
+TOKENCOUNT_FAILED iter1
+iter1 words=125832 tokens= target=131072
+TOKENCOUNT_FAILED iter1
+PREP_DONE
