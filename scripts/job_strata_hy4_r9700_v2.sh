@@ -10,7 +10,8 @@ SD=/home/caimlas/.local/share/strata
 DATA="$SD/Strata-data/models/hy4-flash"
 CFG="$SD/install/strata-hy4-flash-sq-64.json"
 SQ="$DATA/Hy4-Flash-SQ-64.strata"; SQ_EXPECT=62030467072
-export NO_PROXY=127.0.0.1,localhost,::1 no_proxy="$NO_PROXY"
+NO_PROXY_ALL="127.0.0.1,localhost,::1"
+export NO_PROXY="$NO_PROXY_ALL" no_proxy="$NO_PROXY_ALL"
 
 
 # ---- prod guard (R9700): stop services, restore on exit ----
@@ -33,37 +34,26 @@ sha256=$(sha256sum "$SQ" | cut -d' ' -f1)
 [ "$sha256" = "b2cc38fe4bded35df82a701f9e868ea09c6fcd9be52c8446289e394f804417b2" ] || { echo "SHA_MISMATCH $sha256"; exit 1; }
 echo "PACK_OK sha=$sha256"
 
-# ---- per-card engine: iGPU must use the halo (gfx1151) build, not the rx9070 component ----
-python3 - "$CFG" "$CARD" "$PORT" "$MODE" <<'PY'
+# ---- per-mode run-config COPY (never edit the installed config in place) ----
+CFGW="$OUT/cfg_$MODE.json"
+python3 - "$CFG" "$CFGW" "$CARD" "$PORT" "$MODE" <<'PY'
 import json, sys
-cfg_path, card, port, mode = sys.argv[1:5]
-c = json.load(open(cfg_path))
+src, dst, card, port, mode = sys.argv[1:6]
+c = json.load(open(src))
 c["gpu"] = [int(card)]
 c["port"] = int(port)
-eng = c.get("exe") or c.get("engine") or ""
-if int(card) == 1 and "rx9070" in str(eng):
-    c["exe"] = "/home/caimlas/strata-hy4/app/strata-hy4"   # halo build from the hip-halo bundle
-# drafting arms: head-on = engine default drafter (dfly2/mtp per --info), head-off = off
-try:
-    args = c.get("args", [])
-    if mode == "headoff":
-        args = [a for a in args if a not in ("--mtp", "--dfly-alloc-only")]
-        # remove any --draft ... pair and --draft-model/--draft-max values conservatively
-        out, skip = [], 0
-        for a in args:
-            if skip: skip -= 1; continue
-            if a in ("--draft", "--draft-model", "--draft-tokens", "--draft-max"): skip = 1 if a == "--draft" else 0; continue
-            out.append(a)
-        c["args"] = out
-    json.dump(c, open(cfg_path, "w"), indent=1)
-    print("CFG_PATCHED", c.get("exe"), c.get("gpu"), c.get("port"), mode)
-except Exception as e:
-    print("CFG_PATCH_WARN", e)
+c["drafting"] = "dfly2" if mode == "headon" else "off"
+if int(card) == 1:  # iGPU: force gfx1151 halo engine, not the rx9070 component
+    c["exe"] = "/home/caimlas/strata-hy4/app/strata-hy4"
+json.dump(c, open(dst, "w"), indent=1)
+print("CFGW_OK", c["exe"], c["gpu"], c["drafting"])
 PY
 
 # ---- serve (foreground binary backgrounded here); strata serve uses the installed run config ----
 cd "$APP"
-HIP_VISIBLE_DEVICES="$CARD" ROCR_VISIBLE_DEVICES="$CARD" ./bin/strata serve --port "$PORT" --no-api-key >"$OUT/serve_$MODE.log" 2>&1 &
+STALE=$(ss -tlnp 2>/dev/null | grep ":$PORT " | grep -oP 'pid=\K[0-9]+' | sort -u)
+[ -n "$STALE" ] && { echo "clearing stale port pids: $STALE"; kill $STALE 2>/dev/null; sleep 4; kill -9 $STALE 2>/dev/null || true; }
+HIP_VISIBLE_DEVICES="$CARD" ROCR_VISIBLE_DEVICES="$CARD" ./bin/strata serve --profile "$CFGW" --port "$PORT" --quiet >"$OUT/serve_$MODE.log" 2>&1 &
 SPID=$!
 echo "SERVE_PID=$SPID"
 
