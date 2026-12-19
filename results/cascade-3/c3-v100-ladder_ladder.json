@@ -1,53 +1,127 @@
 {
- "port": 18340,
+ "port": 18341,
  "tag": "c3-v100-ladder",
  "ladder": [
   512,
   2048,
-  16384
+  16384,
+  131072
  ],
  "reps": 2,
- "ts_start": "2026-12-19T07:52:48Z",
+ "ts_start": "2026-12-19T08:31:32Z",
  "runs": [
   {
    "ctx": 512,
    "rep": 0,
-   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   "prompt_tokens": 269,
+   "completion_tokens": 26,
+   "prefill_tps": 887.8,
+   "decode_tps": 150.3,
+   "decode_chars_per_s": 670.5,
+   "ttft_s": 0.303,
+   "decode_wall_s": 0.173,
+   "first_txt": "The"
   },
   {
    "ctx": 512,
    "rep": 1,
-   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   "prompt_tokens": 263,
+   "completion_tokens": 17,
+   "prefill_tps": 879.6,
+   "decode_tps": 153.2,
+   "decode_chars_per_s": 675.7,
+   "ttft_s": 0.299,
+   "decode_wall_s": 0.111,
+   "first_txt": "This"
   },
   {
    "ctx": 2048,
    "rep": 0,
-   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   "prompt_tokens": 1805,
+   "completion_tokens": 19,
+   "prefill_tps": 1857.0,
+   "decode_tps": 150.8,
+   "decode_chars_per_s": 706.3,
+   "ttft_s": 0.972,
+   "decode_wall_s": 0.126,
+   "first_txt": "This"
   },
   {
    "ctx": 2048,
    "rep": 1,
-   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   "prompt_tokens": 1780,
+   "completion_tokens": 26,
+   "prefill_tps": 1865.8,
+   "decode_tps": 144.4,
+   "decode_chars_per_s": 811.1,
+   "ttft_s": 0.954,
+   "decode_wall_s": 0.18,
+   "first_txt": "The"
   },
   {
    "ctx": 16384,
    "rep": 0,
-   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   "prompt_tokens": 16215,
+   "completion_tokens": 19,
+   "prefill_tps": 2270.7,
+   "decode_tps": 141.8,
+   "decode_chars_per_s": 753.7,
+   "ttft_s": 7.141,
+   "decode_wall_s": 0.134,
+   "first_txt": "The"
   },
   {
    "ctx": 16384,
    "rep": 1,
-   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   "prompt_tokens": 16141,
+   "completion_tokens": 26,
+   "prefill_tps": 2257.8,
+   "decode_tps": 143.6,
+   "decode_chars_per_s": 723.8,
+   "ttft_s": 7.149,
+   "decode_wall_s": 0.181,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 131072,
+   "rep": 0,
+   "prompt_tokens": 130466,
+   "completion_tokens": 26,
+   "prefill_tps": 1593.0,
+   "decode_tps": 105.7,
+   "decode_chars_per_s": 597.6,
+   "ttft_s": 81.902,
+   "decode_wall_s": 0.246,
+   "first_txt": "This"
+  },
+  {
+   "ctx": 131072,
+   "rep": 1,
+   "prompt_tokens": 130824,
+   "completion_tokens": 25,
+   "prefill_tps": 1586.1,
+   "decode_tps": 107.3,
+   "decode_chars_per_s": 592.3,
+   "ttft_s": 82.481,
+   "decode_wall_s": 0.233,
+   "first_txt": "The"
   }
  ],
  "model_id": "/ssd/llms/cascade-3/gguf/cascade-3-q4_k_m.gguf",
  "warmup": {
-  "ttft_s": null,
-  "decode_wall_s": null,
-  "decode_chars": 0,
-  "usage": null,
-  "first_txt": "",
-  "total_s": 52.04
+  "ttft_s": 0.337,
+  "decode_wall_s": 0.025,
+  "decode_chars": 17,
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 316,
+   "total_tokens": 320,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "first_txt": "This",
+  "total_s": 0.36
  },
- "ts_end": "2026-12-19T07:53:41Z"
+ "ts_end": "2026-12-19T08:34:36Z"
 }

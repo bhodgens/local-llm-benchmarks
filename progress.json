@@ -281,8 +281,8 @@
   "gpu": "socrates V100 32GB primary + 3090 spill secondary",
   "engine": "llama.cpp master 79513e8f (nemotron_h_moe, merged 2026-12-16)",
   "head": "none exists (verified: 0 head tensors, no nvidia companion, card silent) \u2014 head legs documented skip",
-  "speed": "V100 canonical 2346.95/152.15 pp/tg (915, full-fit); 3090 spill 104.36/23.62 (912)",
-  "ladder": "3090 spill ladder 512/2K/16K done (930): pp 39-107 up-ramp, dec 10-26 noisy; V100 ladder retry job 966",
+  "speed": "V100 canonical 2346.95/152.15 pp/tg (915, full-fit ngl99) | 3090 spill 104.36/23.62 (912)",
+  "ladder": "V100 full ladder (976): pp 888/1861/2264/1590 @512/2K/16K/131K, dec 152/148/143/106 \u2014 no collapse, -29% dec @131K; 3090 spill degenerate (39-107 pp)",
   "lcb": "pending",
   "tau2": "pending",
   "jobs": [

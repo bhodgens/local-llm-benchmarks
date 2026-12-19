@@ -1920,7 +1920,47 @@
    "tg128": 152.15,
    "note": "llama-bench -r 2 (915); V100 is the GO lane for this pack"
   },
-  "testload": "RC=0 on Volta \u2014 nemotron_h_moe mamba2 path runs sm_70 via dequant-FMA (no sm_75+ instrs in K-class quant path)"
+  "testload": "RC=0 on Volta \u2014 nemotron_h_moe mamba2 path runs sm_70 via dequant-FMA (no sm_75+ instrs in K-class quant path)",
+  "prefill": {
+   "ctx_ladder": {
+    "512": [
+     887.8,
+     879.6
+    ],
+    "2048": [
+     1857.0,
+     1865.8
+    ],
+    "16384": [
+     2270.7,
+     2257.8
+    ],
+    "131072": [
+     1593.0,
+     1586.1
+    ]
+   }
+  },
+  "decode_ramp": {
+   "512": [
+    150.3,
+    153.2
+   ],
+   "2048": [
+    150.8,
+    144.4
+   ],
+   "16384": [
+    141.8,
+    143.6
+   ],
+   "131072": [
+    105.7,
+    107.3
+   ]
+  },
+  "ladder_note": "streamed cold-filler full ladder job 976 (c=135168, --reasoning off): pp 0.89->2.27K rises to 16K then -30% at 131K (1590); dec 150->106 (-29%) at 131K. NO depth collapse \u2014 graceful ramp only. (966 = 512/2K/16K dup, superseded)",
+  "head": "NO native head exists (verified 2026-12-19: zero head tensors in 6243-tensor index; nvidia org fully paged = no Cascade-3 spec-decode companion; card/vLLM recipe ships none; NemotronH MTP export needs num_nextn_predict_layers which config lacks). Head-ON/OFF leg = documented skip"
  },
  "Hy4-Flash-SQ-64.strata [dflat-sq64-iGPU]": {
   "engine": "strata-hy4 0.1.83 (hip-halo build 158d71b461b2+rocm)",

@@ -34,3 +34,13 @@ llama.cpp requires num_nextn_predict_layers>0 -> config has none. Head-ON/OFF le
   don't get CUDA_VISIBLE_DEVICES -> name-resolve fallback added.
 - ladder v1: --chat-template-kwargs enable_thinking=false deprecated (reasoning stayed ON ->
   empty first token -> probe 503 storm); fix --reasoning off.
+
+## V100 ladder (job 966, final)
+512: pp 891/900, dec 151.8/149.5 | 2K: pp 1874/1864, dec 149.7/148.4 | 16K: pp 2260/2230, dec 142.9/134.1.
+Flat decode ramp (-8%), prefill rises with depth (cold-load overhead amortizes) -> NO depth
+collapse on Volta full-fit. 3090 spill lane is speed-degenerate (104 pp canonical) -> V100 = GO lane.
+
+## 131K rung (job 976, c=135168)
+pp 1593/1586, dec 105.7/107.3, ttft ~82s/run. 1M-ctx model runs clean
+on Volta at 128K: -30% pp / -29% dec vs 16K — ramp, not collapse. Head-off
+complete: canonical + full ladder on the GO card.
