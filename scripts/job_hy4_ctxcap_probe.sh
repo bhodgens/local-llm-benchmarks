@@ -23,6 +23,6 @@ STALE=$(ss -tlnp 2>/dev/null | grep ":$PORT " | grep -oE 'pid=[0-9]+' | cut -d= 
 SVPID=$!
 for i in $(seq 1 60); do curl -s --max-time 3 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1 && break; sleep 5; done
 curl -s --max-time 3 "http://127.0.0.1:$PORT/health" >/dev/null 2>&1 || { echo NO_HEALTH; kill $SVPID; exit 1; }
-python3 /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe.py "$PORT" ctxcap 126000,115000,100000 "$OUT/rungs.json" --reps 1
+python3 /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe.py "$PORT" ctxcap 126000,100000,80000,60000 "$OUT/rungs.json" --reps 1
 kill $SVPID 2>/dev/null
 echo CTXCAP_DONE
