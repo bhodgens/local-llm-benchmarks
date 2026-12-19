@@ -1,0 +1,22 @@
+{
+ "name": "c3-v100-quality",
+ "display": "Cascade-3-30B-A3B Q4_K_M llama.cpp (V100)",
+ "alias": "local/c3-v100",
+ "bin": "/home/caimlas/git/llama.cpp-c3/build/bin/llama-server",
+ "lib": "",
+ "cva": "Tesla",
+ "model": "/ssd/llms/cascade-3/gguf/cascade-3-q4_k_m.gguf",
+ "ctx": 131072,
+ "extra": [
+  "--no-mmap",
+  "--fit",
+  "off"
+ ],
+ "port": 18342,
+ "sim_port": 18343,
+ "tau2_modelid": "local/c3-v100",
+ "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
+ "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
+ "sim_cva": "RTX 3060",
+ "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf"
+}
