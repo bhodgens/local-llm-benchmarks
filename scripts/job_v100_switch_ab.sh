@@ -55,9 +55,9 @@ cd /ssd/builds/photon/strata-pr/terminal
 grep -iE "STRATA_[A-Z0-9_]+|v70|peer|wmma|verify device|token-split|side stream" "$RUNLOG" \
   | head -30 > "$OUT/armproof_${TAG}.txt" || true
 cp "$RUNLOG" "$OUT/engine_${TAG}.log" 2>/dev/null || true
-# teardown: the probe terminates its child; make sure no strata server survives
+# teardown: the probe terminates its child; jobd cleanup_orphans covers the group.
+# lane-scoped kill only — NEVER pkill by engine exe path (would touch sibling units' processes).
 pkill -9 -f "serve.server --engine strata --config $LANE" 2>/dev/null || true
-sleep 3
-pgrep -af "build-v100/strata" > "$OUT/leaked_procs_${TAG}.txt" 2>/dev/null || true
-pkill -9 -f "build-v100/strata" 2>/dev/null || true
+sleep 5
+pgrep -af "$LANE" > "$OUT/leaked_procs_${TAG}.txt" 2>/dev/null || true
 echo SWEEP_TAG_DONE "$TAG" env="$ENVS_JSON" port="$PORT"
