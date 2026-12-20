@@ -20,9 +20,10 @@ stopc
 
 serve() { # $1 arm
   local arm=$1 SPEC=() CG="[1,2,4,8]"
-  local GRP=()
-  getent group render >/dev/null 2>&1 && GRP+=(--group-add render)
-  getent group video  >/dev/null 2>&1 && GRP+=(--group-add video)
+  # borg host render=993/video=44 collide with GIDs inside vllm-htr image (render=29
+  # image-side) -> podman "looking up supplemental groups" crash. Image already ships
+  # render(29)+video(27); device access works via --device nodes. Numeric 29/27 only.
+  local GRP=(--group-add 29 --group-add 27)
   if [ "$arm" = headon ]; then
     SPEC=(--speculative-config "{\"method\":\"dspark\",\"model\":\"/model/draft\",\"num_speculative_tokens\":5,\"draft_sample_method\":\"probabilistic\"}")
     CG="[1,5,6]"
