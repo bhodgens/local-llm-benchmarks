@@ -1,2370 +1,2387 @@
 {
-  "Qwopus3.6-27B-Coder-MTP-Q5_K_S.gguf [no-spec]": {
-    "prompt_eval_tps": 555.3,
-    "prompt_tokens": 417,
-    "decode_tps_1": 30.6,
-    "decode_tps_2": 30.5,
-    "decode_tps_avg": 30.6,
-    "decode_tokens_avg": 256
-  },
-  "Qwopus3.6-27B-Coder-MTP-Q5_K_S.gguf [MTP-n3]": {
-    "prompt_eval_tps": 490.6,
-    "prompt_tokens": 417,
-    "decode_tps_1": 33.7,
-    "decode_tps_2": 40.1,
-    "decode_tps_avg": 36.9,
-    "decode_tokens_avg": 256,
-    "mtp_log": {
-      "lines": [
-        "1.00.398.949 I slot print_timing: id  0 | task 0 | draft acceptance = 0.83333 (    5 accepted /     6 generated), mean len =  3.50",
-        "1.02.803.783 I slot print_timing: id  0 | task 4 | draft acceptance = 0.60000 (    9 accepted /    15 generated), mean len =  2.80",
-        "1.10.958.692 I slot print_timing: id  0 | task 13 | draft acceptance = 0.52703 (  156 accepted /   296 generated), mean len =  2.58",
-        "1.17.934.436 I slot print_timing: id  0 | task 115 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10"
-      ]
-    }
-  },
-  "Qwopus3.6-27B-Coder-MTP-Q5_K_S.gguf [MTP-n5]": {
-    "prompt_eval_tps": 484.4,
-    "prompt_tokens": 417,
-    "decode_tps_1": 35.5,
-    "decode_tps_2": 33.2,
-    "decode_tps_avg": 34.4,
-    "decode_tokens_avg": 256,
-    "mtp_log": {
-      "lines": [
-        "0.12.031.382 I slot print_timing: id  0 | task 0 | draft acceptance = 0.20000 (    3 accepted /    15 generated), mean len =  1.75",
-        "0.14.452.287 I slot print_timing: id  0 | task 6 | draft acceptance = 0.50000 (   10 accepted /    20 generated), mean len =  3.50",
-        "0.22.212.241 I slot print_timing: id  0 | task 14 | draft acceptance = 0.49863 (  182 accepted /   365 generated), mean len =  3.49",
-        "0.30.453.483 I slot print_timing: id  0 | task 90 | draft acceptance = 0.44784 (  176 accepted /   393 generated), mean len =  3.23"
-      ]
-    }
-  },
-  "Qwopus3.5-27B-v3-Q4_K_M.gguf [no-spec]": {
-    "prompt_eval_tps": 489.9,
-    "prompt_tokens": 417,
-    "decode_tps_1": 31.2,
-    "decode_tps_2": 31.2,
-    "decode_tps_avg": 31.2,
-    "decode_tokens_avg": 256
-  },
-  "Qwen3.6-35B-A3B-Abliterated-Heretic-Q4_K_M.gguf [no-spec]": {
-    "prompt_eval_tps": 110.2,
-    "prompt_tokens": 417,
-    "decode_tps_1": 25.3,
-    "decode_tps_2": 25.4,
-    "decode_tps_avg": 25.4,
-    "decode_tokens_avg": 256
-  },
-  "unsloth-qwen3.6-35B-A3B-UD-Q4_K_M.gguf [no-spec]": {
-    "prompt_eval_tps": 109.6,
-    "prompt_tokens": 417,
-    "decode_tps_1": 24.1,
-    "decode_tps_2": 24.0,
-    "decode_tps_avg": 24.1,
-    "decode_tokens_avg": 256
-  },
-  "Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf [no-spec]": {
-    "prompt_eval_tps": 479.8,
-    "prompt_tokens": 417,
-    "decode_tps_1": 31.1,
-    "decode_tps_2": 31.3,
-    "decode_tps_avg": 31.2,
-    "decode_tokens_avg": 256
-  },
-  "Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf [MTP-n3]": {
-    "prompt_eval_tps": 466.6,
-    "prompt_tokens": 417,
-    "decode_tps_1": 33.6,
-    "decode_tps_2": 40.2,
-    "decode_tps_avg": 36.9,
-    "decode_tokens_avg": 256,
-    "mtp_log": {
-      "lines": [
-        "0.09.256.498 I slot print_timing: id  0 | task 0 | draft acceptance = 0.83333 (    5 accepted /     6 generated), mean len =  3.50",
-        "0.11.674.267 I slot print_timing: id  0 | task 4 | draft acceptance = 0.60000 (    9 accepted /    15 generated), mean len =  2.80",
-        "0.19.842.637 I slot print_timing: id  0 | task 13 | draft acceptance = 0.46250 (  148 accepted /   320 generated), mean len =  2.38",
-        "0.26.720.366 I slot print_timing: id  0 | task 123 | draft acceptance = 0.62879 (  166 accepted /   264 generated), mean len =  2.89"
-      ]
-    }
-  },
-  "Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf [MTP-n5]": {
-    "prompt_eval_tps": 464.3,
-    "prompt_tokens": 417,
-    "decode_tps_1": 28.7,
-    "decode_tps_2": 33.9,
-    "decode_tps_avg": 31.3,
-    "decode_tokens_avg": 256,
-    "mtp_log": {
-      "lines": [
-        "0.09.359.799 I slot print_timing: id  0 | task 0 | draft acceptance = 0.50000 (    4 accepted /     8 generated), mean len =  3.00",
-        "0.11.807.132 I slot print_timing: id  0 | task 5 | draft acceptance = 0.50000 (   10 accepted /    20 generated), mean len =  3.50",
-        "0.21.264.686 I slot print_timing: id  0 | task 13 | draft acceptance = 0.33755 (  160 accepted /   474 generated), mean len =  2.68",
-        "0.29.339.351 I slot print_timing: id  0 | task 111 | draft acceptance = 0.44304 (  175 accepted /   395 generated), mean len =  3.22"
-      ]
-    }
-  },
-  "Qwopus3.6-27B-Coder-Compat-MTP-Q4_K_M.gguf [no-spec]": {
-    "prompt_eval_tps": 527.2,
-    "prompt_tokens": 417,
-    "decode_tps_1": 31.2,
-    "decode_tps_2": 31.3,
-    "decode_tps_avg": 31.2,
-    "decode_tokens_avg": 256
-  },
-  "Qwopus3.6-27B-Coder-Compat-MTP-Q4_K_M.gguf [MTP-n3]": {
-    "prompt_eval_tps": 466.9,
-    "prompt_tokens": 417,
-    "decode_tps_1": 36.7,
-    "decode_tps_2": 43.9,
-    "decode_tps_avg": 40.3,
-    "decode_tokens_avg": 256,
-    "mtp_log": {
-      "lines": [
-        "0.11.225.228 I slot print_timing: id  0 | task 0 | draft acceptance = 0.83333 (    5 accepted /     6 generated), mean len =  3.50",
-        "0.13.642.691 I slot print_timing: id  0 | task 4 | draft acceptance = 0.60000 (    9 accepted /    15 generated), mean len =  2.80",
-        "0.21.158.231 I slot print_timing: id  0 | task 13 | draft acceptance = 0.54296 (  158 accepted /   291 generated), mean len =  2.63",
-        "0.27.512.773 I slot print_timing: id  0 | task 113 | draft acceptance = 0.72917 (  175 accepted /   240 generated), mean len =  3.19"
-      ]
-    }
-  },
-  "Qwopus3.6-27B-Coder-Compat-MTP-Q4_K_M.gguf [MTP-n5]": {
-    "prompt_eval_tps": 464.7,
-    "prompt_tokens": 417,
-    "decode_tps_1": 42.8,
-    "decode_tps_2": 37.8,
-    "decode_tps_avg": 40.3,
-    "decode_tokens_avg": 256,
-    "mtp_log": {
-      "lines": [
-        "0.09.221.067 I slot print_timing: id  0 | task 0 | draft acceptance = 0.62500 (    5 accepted /     8 generated), mean len =  3.50",
-        "0.11.666.941 I slot print_timing: id  0 | task 4 | draft acceptance = 0.50000 (   10 accepted /    20 generated), mean len =  3.50",
-        "0.18.191.356 I slot print_timing: id  0 | task 12 | draft acceptance = 0.62866 (  193 accepted /   307 generated), mean len =  4.11",
-        "0.25.470.914 I slot print_timing: id  0 | task 77 | draft acceptance = 0.52571 (  184 accepted /   350 generated), mean len =  3.59"
-      ]
-    }
-  },
-  "Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf [no-spec]": {
-    "prompt_eval_tps": 88.1,
-    "prompt_tokens": 417,
-    "decode_tps_1": 25.4,
-    "decode_tps_2": 25.7,
-    "decode_tps_avg": 25.5,
-    "decode_tokens_avg": 256
-  },
-  "Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf [MTP-n3]": {
-    "prompt_eval_tps": 110.2,
-    "prompt_tokens": 417,
-    "decode_tps_1": 17.3,
-    "decode_tps_2": 16.4,
-    "decode_tps_avg": 16.9,
-    "decode_tokens_avg": 256,
-    "mtp_log": {
-      "lines": [
-        "0.06.715.463 I slot print_timing: id  0 | task 0 | draft acceptance = 0.30000 (    3 accepted /    10 generated), mean len =  1.75",
-        "0.12.788.759 I slot print_timing: id  0 | task 6 | draft acceptance = 0.42105 (    8 accepted /    19 generated), mean len =  2.14",
-        "0.28.695.465 I slot print_timing: id  0 | task 17 | draft acceptance = 0.74786 (  175 accepted /   234 generated), mean len =  3.22",
-        "0.45.203.199 I slot print_timing: id  0 | task 100 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06"
-      ]
-    }
-  },
-  "Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf [MTP-n5]": {
-    "prompt_eval_tps": 110.5,
-    "prompt_tokens": 417,
-    "decode_tps_1": 8.5,
-    "decode_tps_2": 15.5,
-    "decode_tps_avg": 12.0,
-    "decode_tokens_avg": 256,
-    "mtp_log": {
-      "lines": [
-        "0.07.001.490 I slot print_timing: id  0 | task 0 | draft acceptance = 0.21429 (    3 accepted /    14 generated), mean len =  1.75",
-        "0.13.406.191 I slot print_timing: id  0 | task 6 | draft acceptance = 0.31034 (    9 accepted /    29 generated), mean len =  2.50",
-        "0.44.630.318 I slot print_timing: id  0 | task 16 | draft acceptance = 0.25581 (  143 accepted /   559 generated), mean len =  2.28",
-        "1.02.074.738 I slot print_timing: id  0 | task 131 | draft acceptance = 0.63279 (  193 accepted /   305 generated), mean len =  4.16"
-      ]
-    }
-  },
-  "RavenX-OpenFable-Qwopus-Coder-Holo3-Qwen3.6-35B-A3B-MTP-Q4_K_M.gguf [no-spec]": {
-    "prompt_eval_tps": 113.6,
-    "prompt_tokens": 417,
-    "decode_tps_1": 25.7,
-    "decode_tps_2": 25.7,
-    "decode_tps_avg": 25.7,
-    "decode_tokens_avg": 187,
-    "note": "Used code-continuation prompts to avoid early EOS with raw completion API"
-  },
-  "RavenX-OpenFable-Qwopus-Coder-Holo3-Qwen3.6-35B-A3B-MTP-Q4_K_M.gguf [MTP-n3]": {
-    "error": "server failed"
-  },
-  "RavenX-OpenFable-Qwopus-Coder-Holo3-Qwen3.6-35B-A3B-MTP-Q4_K_M.gguf [MTP-n5]": {
-    "error": "server failed"
-  },
-  "Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf [MTP-n1]": {
-    "prompt_eval_tps": 92.1,
-    "prompt_tokens": 417,
-    "decode_tps_1": 19.2,
-    "decode_tps_2": 18.2,
-    "decode_tps_avg": 18.7,
-    "decode_tokens_avg": 256,
-    "mtp_log": {
-      "lines": [
-        "draft acceptance = 0.92424 (122 accepted / 132 generated), mean len = 1.92",
-        "draft acceptance = 0.82143 (115 accepted / 140 generated), mean len = 1.82"
-      ]
-    }
-  },
-  "Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf [MTP-n2]": {
-    "prompt_eval_tps": 111.3,
-    "prompt_tokens": 417,
-    "decode_tps_1": 19.0,
-    "decode_tps_2": 18.6,
-    "decode_tps_avg": 18.8,
-    "decode_tokens_avg": 256,
-    "mtp_log": {
-      "lines": [
-        "draft acceptance = 0.88043 (162 accepted / 184 generated), mean len = 2.76",
-        "draft acceptance = 0.85106 (160 accepted / 188 generated), mean len = 2.70"
-      ]
-    }
-  },
-  "Qwythos-27B-MTP-Q4_K_M.gguf [no-spec]": {
-    "decode_tps_runs": [
-      30.1,
-      29.3
-    ],
-    "decode_tps_avg": 29.7,
-    "mtp_log": {
-      "lines": []
-    }
-  },
-  "Qwythos-27B-MTP-Q4_K_M.gguf [MTP-n3]": {
-    "decode_tps_runs": [
-      40.8,
-      39.8
-    ],
-    "decode_tps_avg": 40.3,
-    "mtp_log": {
-      "lines": [
-        "0.12.140.147 I slot print_timing: id  1 | task 0 | draft acceptance = 0.56250 (    9 accepted /    16 generated), mean len =  2.50",
-        "0.18.419.085 I slot print_timing: id  1 | task 10 | draft acceptance = 0.59489 (  163 accepted /   274 generated), mean len =  2.77",
-        "0.24.845.984 I slot print_timing: id  1 | task 105 | draft acceptance = 0.63740 (  167 accepted /   262 generated), mean len =  2.90"
-      ]
-    }
-  },
-  "Qwythos-27B-MTP-Q4_K_M.gguf [MTP-n5]": {
-    "decode_tps_runs": [
-      34.8,
-      33.7
-    ],
-    "decode_tps_avg": 34.2,
-    "mtp_log": {
-      "lines": [
-        "0.12.087.544 I slot print_timing: id  1 | task 0 | draft acceptance = 0.45455 (   10 accepted /    22 generated), mean len =  3.00",
-        "0.19.452.262 I slot print_timing: id  1 | task 9 | draft acceptance = 0.43069 (  174 accepted /   404 generated), mean len =  3.15",
-        "0.27.037.717 I slot print_timing: id  1 | task 93 | draft acceptance = 0.44898 (  176 accepted /   392 generated), mean len =  3.23"
-      ]
-    }
-  },
-  "Qwythos-9B-Claude-Mythos-5-1M-MTP-Q4_K_M.gguf [no-spec]": {
-    "decode_tps_runs": [
-      83.4,
-      79.5
-    ],
-    "decode_tps_avg": 81.5,
-    "mtp_log": {
-      "lines": []
-    }
-  },
-  "Qwythos-9B-Claude-Mythos-5-1M-MTP-Q4_K_M.gguf [MTP-n3]": {
-    "decode_tps_runs": [
-      99.3,
-      80.2
-    ],
-    "decode_tps_avg": 89.8,
-    "mtp_log": {
-      "lines": [
-        "0.06.618.427 I slot print_timing: id  1 | task 0 | draft acceptance = 0.90909 (   10 accepted /    11 generated), mean len =  3.50",
-        "0.09.195.892 I slot print_timing: id  1 | task 9 | draft acceptance = 0.67194 (  170 accepted /   253 generated), mean len =  3.00",
-        "0.12.389.464 I slot print_timing: id  1 | task 97 | draft acceptance = 0.50165 (  152 accepted /   303 generated), mean len =  2.49"
-      ]
-    }
-  },
-  "Qwythos-9B-Claude-Mythos-5-1M-MTP-Q4_K_M.gguf [MTP-n5]": {
-    "decode_tps_runs": [
-      95.1,
-      81.8
-    ],
-    "decode_tps_avg": 88.4,
-    "mtp_log": {
-      "lines": [
-        "0.06.704.232 I slot print_timing: id  1 | task 0 | draft acceptance = 0.73333 (   11 accepted /    15 generated), mean len =  3.75",
-        "0.09.397.138 I slot print_timing: id  1 | task 8 | draft acceptance = 0.58642 (  190 accepted /   324 generated), mean len =  3.92",
-        "0.12.526.107 I slot print_timing: id  1 | task 76 | draft acceptance = 0.50416 (  182 accepted /   361 generated), mean len =  3.49"
-      ]
-    }
-  },
-  "Qwen3.8-27B-Q4_K_M.gguf [no-spec]": {
-    "decode_tps_runs": [
-      31.1,
-      30.0
-    ],
-    "decode_tps_avg": 30.6,
-    "mtp_log": {
-      "lines": []
-    }
-  },
-  "Qwen3.8-27B-Q4_K_M.gguf [MTP-n3]": {
-    "decode_tps_runs": [
-      37.2,
-      34.0
-    ],
-    "decode_tps_avg": 35.6,
-    "mtp_log": {
-      "lines": [
-        "0.12.007.725 I slot print_timing: id  1 | task 0 | draft acceptance = 1.00000 (   11 accepted /    11 generated), mean len =  3.75",
-        "0.18.881.440 I slot print_timing: id  1 | task 8 | draft acceptance = 0.52703 (  156 accepted /   296 generated), mean len =  2.58",
-        "0.26.407.368 I slot print_timing: id  1 | task 110 | draft acceptance = 0.49351 (  152 accepted /   308 generated), mean len =  2.48"
-      ]
-    }
-  },
-  "Qwen3.8-27B-Q4_K_M.gguf [MTP-n5]": {
-    "decode_tps_runs": [
-      30.4,
-      39.6
-    ],
-    "decode_tps_avg": 35.0,
-    "mtp_log": {
-      "lines": [
-        "0.11.969.363 I slot print_timing: id  1 | task 0 | draft acceptance = 1.00000 (   12 accepted /    12 generated), mean len =  5.00",
-        "0.20.380.815 I slot print_timing: id  1 | task 7 | draft acceptance = 0.35903 (  163 accepted /   454 generated), mean len =  2.79",
-        "0.26.840.912 I slot print_timing: id  1 | task 102 | draft acceptance = 0.60063 (  191 accepted /   318 generated), mean len =  3.98"
-      ]
-    }
-  },
-  "Qwen3.8-27B-Uncensored-Q4_K_M.gguf [no-spec]": {
-    "decode_tps_runs": [
-      31.5,
-      30.0
-    ],
-    "decode_tps_avg": 30.8,
-    "mtp_log": {
-      "lines": []
-    }
-  },
-  "Qwen3.8-27B-Uncensored-Q4_K_M.gguf [MTP-n3]": {
-    "decode_tps_runs": [
-      40.7,
-      35.1
-    ],
-    "decode_tps_avg": 37.9,
-    "mtp_log": {
-      "lines": [
-        "0.10.924.802 I slot print_timing: id  1 | task 0 | draft acceptance = 0.60000 (    9 accepted /    15 generated), mean len =  2.50",
-        "0.17.220.945 I slot print_timing: id  1 | task 10 | draft acceptance = 0.60517 (  164 accepted /   271 generated), mean len =  2.80",
-        "0.24.510.368 I slot print_timing: id  1 | task 104 | draft acceptance = 0.51333 (  154 accepted /   300 generated), mean len =  2.54"
-      ]
-    }
-  },
-  "Qwen3.8-27B-Uncensored-Q4_K_M.gguf [MTP-n5]": {
-    "decode_tps_runs": [
-      34.6,
-      41.2
-    ],
-    "decode_tps_avg": 37.9,
-    "mtp_log": {
-      "lines": [
-        "0.12.071.823 I slot print_timing: id  1 | task 0 | draft acceptance = 0.47619 (   10 accepted /    21 generated), mean len =  3.00",
-        "0.19.462.518 I slot print_timing: id  1 | task 9 | draft acceptance = 0.43970 (  175 accepted /   398 generated), mean len =  3.19",
-        "0.25.679.571 I slot print_timing: id  1 | task 92 | draft acceptance = 0.63279 (  193 accepted /   305 generated), mean len =  4.11"
-      ]
-    }
-  },
-  "Qwen3.8-27B-AEON-Ultimate-Uncensored-Q4_K_M.gguf [no-spec]": {
-    "decode_tps_runs": [
-      31.3,
-      30.1
-    ],
-    "decode_tps_avg": 30.7,
-    "mtp_log": {
-      "lines": []
-    }
-  },
-  "Qwen3.8-27B-AEON-Ultimate-Uncensored-Q4_K_M.gguf [MTP-n3]": {
-    "decode_tps_runs": [
-      38.3,
-      40.1
-    ],
-    "decode_tps_avg": 39.2,
-    "mtp_log": {
-      "lines": [
-        "0.12.039.377 I slot print_timing: id  1 | task 0 | draft acceptance = 0.69231 (    9 accepted /    13 generated), mean len =  2.80",
-        "0.18.720.935 I slot print_timing: id  1 | task 10 | draft acceptance = 0.53584 (  157 accepted /   293 generated), mean len =  2.60",
-        "0.25.110.832 I slot print_timing: id  1 | task 111 | draft acceptance = 0.65116 (  168 accepted /   258 generated), mean len =  2.95"
-      ]
-    }
-  },
-  "Qwen3.8-27B-AEON-Ultimate-Uncensored-Q4_K_M.gguf [MTP-n5]": {
-    "decode_tps_runs": [
-      32.0,
-      30.0
-    ],
-    "decode_tps_avg": 31.0,
-    "mtp_log": {
-      "lines": [
-        "0.12.070.366 I slot print_timing: id  1 | task 0 | draft acceptance = 0.55556 (   10 accepted /    18 generated), mean len =  3.00",
-        "0.20.058.172 I slot print_timing: id  1 | task 9 | draft acceptance = 0.38303 (  167 accepted /   436 generated), mean len =  2.90",
-        "0.28.586.289 I slot print_timing: id  1 | task 100 | draft acceptance = 0.37162 (  165 accepted /   444 generated), mean len =  2.83"
-      ]
-    }
-  },
-  "Qwythos-27B-MTP-Q4_K_M.gguf [ecc-off]": {
-    "ecc_off": {
-      "pp512": 662.19,
-      "tg128": 31.62,
-      "decode_tps_probe": 40.61
-    },
-    "prior_speed_norm": {},
-    "gpu": "GPU0",
-    "mode": "mtp3",
-    "timestamp": "2026-09-07T16:32:06+00:00"
-  },
-  "Nail-Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf [ecc-off]": {
-    "ecc_off": {
-      "pp512": 751.98,
-      "tg128": 91.65,
-      "decode_tps_probe": 85.31
-    },
-    "prior_speed_norm": {},
-    "gpu": "GPU0",
-    "mode": "plain",
-    "timestamp": "2026-09-07T16:32:06+00:00"
-  },
-  "badtheorylabs_BTL-4-Q4_K_M.gguf [ecc-off]": {
-    "ecc_off": {
-      "pp512": 753.9,
-      "tg128": 93.69,
-      "decode_tps_probe": 88.81
-    },
-    "prior_speed_norm": {
-      "pp512": 150.88,
-      "tg128": 88.85
-    },
-    "gpu": "GPU0",
-    "mode": "plain",
-    "timestamp": "2026-09-07T16:32:06+00:00"
-  },
-  "Ornith-1.5-35B-Q4_K_M.gguf [ecc-off]": {
-    "ecc_off": {
-      "pp512": 724.98,
-      "tg128": 97.81,
-      "decode_tps_probe": 92.06
-    },
-    "prior_speed_norm": {},
-    "gpu": "GPU0",
-    "mode": "plain",
-    "timestamp": "2026-09-07T16:32:06+00:00"
-  },
-  "gemma-4-12B-it-QAT-Q4_0.gguf [ecc-off]": {
-    "ecc_off": {
-      "pp512": 1087.15,
-      "tg128": 38.13,
-      "decode_tps_probe": 39.81
-    },
-    "prior_speed_norm": {},
-    "gpu": "GPU1",
-    "mode": "plain",
-    "timestamp": "2026-09-07T16:32:06+00:00"
-  },
-  "Ternary-Bonsai-27B-Q2_0.gguf [ecc-off]": {
-    "ecc_off": {
-      "error": "server died: ad model, '/home/files/llms/Ternary-Bonsai-27B-Q2_0.gguf'\n0.00.346.711 I srv    operator(): operator(): cleaning up before exit...\n0.00.347.575 E srv  llama_server: exiting due to model loading error\n"
-    },
-    "prior_speed_norm": {},
-    "gpu": "GPU0",
-    "mode": "dspark",
-    "timestamp": "2026-09-07T16:32:06+00:00"
-  },
-  "Carnice-V3-Q4_K_M.gguf [ecc-off]": {
-    "ecc_off": {
-      "pp512": 658.71,
-      "tg128": 32.35,
-      "decode_tps_probe": 31.24
-    },
-    "prior_speed_norm": {},
-    "gpu": "GPU0",
-    "mode": "plain",
-    "timestamp": "2026-09-07T16:32:06+00:00"
-  },
-  "Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf [ecc-off]": {
-    "ecc_off": {
-      "pp512": 657.79,
-      "tg128": 32.13,
-      "decode_tps_probe": 32.03
-    },
-    "prior_speed_norm": {},
-    "gpu": "GPU0",
-    "mode": "plain",
-    "timestamp": "2026-09-07T16:32:06+00:00"
-  },
-  "LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf [ecc-off]": {
-    "ecc_off": {
-      "pp512": 4627.68,
-      "tg128": 195.27,
-      "decode_tps_probe": 205.85
-    },
-    "prior_speed_norm": {},
-    "gpu": "GPU1",
-    "mode": "plain",
-    "timestamp": "2026-09-07T16:32:06+00:00"
-  },
-  "gemma4-coding-Q4_K_M.gguf [ecc-off]": {
-    "ecc_off": {
-      "pp512": 998.47,
-      "tg128": 35.83,
-      "decode_tps_probe": 37.18
-    },
-    "prior_speed_norm": {},
-    "gpu": "GPU1",
-    "mode": "plain",
-    "timestamp": "2026-09-07T16:32:06+00:00"
-  },
-  "Nail-Qwen3.6-35B-A3B-UD-Q4_K_XL [ecc-off-origcfg]": {
-    "ecc_off_origcfg": {
-      "error": "ltiple values can be given for each parameter by separating them with ','\nor by specifying the parameter multiple times. Ranges can be given as\n'first-last' or 'first-last+step' or 'first-last*mult'.\n"
-    },
-    "gpu": "GPU0",
-    "note": "cpu-moe 262K ctx, matches original run config",
-    "timestamp": "2026-09-07T17:01:17+00:00"
-  },
-  "Ornith-1.5-35B-A3B Q4_K_M [Sharp] [ecc-off-origcfg]": {
-    "ecc_off_origcfg": {
-      "error": "ltiple values can be given for each parameter by separating them with ','\nor by specifying the parameter multiple times. Ranges can be given as\n'first-last' or 'first-last+step' or 'first-last*mult'.\n"
-    },
-    "gpu": "GPU0",
-    "note": "cpu-moe 262K ctx, matches original run config",
-    "timestamp": "2026-09-07T17:01:17+00:00"
-  },
-  "Ternary-Bonsai-27B Q2_0 [ecc-off-prismml-bench]": {
-    "bench": {
-      "error": "a |            test |                  t/s |\n| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |\n"
-    },
-    "gpu": "GPU0",
-    "note": "PrismML fork (Q2_0_g128); llama-bench cannot do dspark pairs",
-    "timestamp": "2026-09-07T17:01:17+00:00"
-  },
-  "Ternary-Bonsai-27B Q2_0 (dspark) [ecc-off-dspark-probe]": {
-    "probe": {
-      "error": "server died: ad model, '/home/files/llms/Ternary-Bonsai-27B-Q2_0.gguf'\n0.02.295.502 I srv    operator(): operator(): cleaning up before exit...\n0.02.296.759 E srv  llama_server: exiting due to model loading error\n"
-    },
-    "gpu": "GPU0",
-    "note": "PrismML + dspark draft n=4, same protocol as original 36.3 t/s",
-    "timestamp": "2026-09-07T17:01:17+00:00"
-  },
-  "Swift-Qwen3.8-27B-Q4_K_M.gguf [no-spec]": {
-    "decode_tps_runs": [
-      30.8,
-      29.5
-    ],
-    "decode_tps_avg": 30.1,
-    "acceptance_rates": [],
-    "acceptance_avg": null,
-    "draft_engaged": false,
-    "mtp_log_lines": []
-  },
-  "Swift-Qwen3.8-27B-Q4_K_M.gguf [MTP-n3]": {
-    "decode_tps_runs": [
-      39.1,
-      42.1
-    ],
-    "decode_tps_avg": 40.6,
-    "acceptance_rates": [
-      1.0,
-      0.56338,
-      0.71605
-    ],
-    "acceptance_avg": 0.76,
-    "draft_engaged": true,
-    "mtp_log_lines": [
-      "0.12.077.144 I slot print_timing: id  0 | task 0 | draft acceptance = 1.00000 (   11 accepted /    11 generated), mean len =  3.75",
-      "0.18.621.838 I slot print_timing: id  0 | task 8 | draft acceptance = 0.56338 (  160 accepted /   284 generated), mean len =  2.68",
-      "0.24.705.808 I slot print_timing: id  0 | task 106 | draft acceptance = 0.71605 (  174 accepted /   243 generated), mean len =  3.15"
-    ]
-  },
-  "Swift-Qwen3.8-27B-Q4_K_M.gguf [MTP-n5]": {
-    "decode_tps_runs": [
-      32.9,
-      41.9
-    ],
-    "decode_tps_avg": 37.4,
-    "acceptance_rates": [
-      1.0,
-      0.39765,
-      0.64452
-    ],
-    "acceptance_avg": 0.681,
-    "draft_engaged": true,
-    "mtp_log_lines": [
-      "0.10.875.376 I slot print_timing: id  0 | task 0 | draft acceptance = 1.00000 (   12 accepted /    12 generated), mean len =  5.00",
-      "0.18.663.442 I slot print_timing: id  0 | task 7 | draft acceptance = 0.39765 (  169 accepted /   425 generated), mean len =  2.99",
-      "0.24.770.774 I slot print_timing: id  0 | task 96 | draft acceptance = 0.64452 (  194 accepted /   301 generated), mean len =  4.18"
-    ]
-  },
-  "Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf [prefill]": {
-    "prefill": {
-      "pp512": 179.35,
-      "method": "XING4.0 llama-server prompt_per_second, 512-tok chat prompt, partial offload (66GB Q2_0, 32K ctx q4_0 KV), best of 3 (rep0 cold)"
-    },
-    "entry_name": "Qwen3.8-Flash-Next GSQ-RCO Q2_0 (V100 prefill probe)",
-    "gpu": "GPU0",
-    "timestamp": "2026-10-15T05:57:14+00:00"
-  },
-  "Muse-Glimmer-30B-UD-Q4_K_XL.gguf [prefill]": {
-    "prefill": {
-      "pp512": 763.45
-    },
-    "entry_name": "Muse-Glimmer-30B-UD-Q4_K_XL",
-    "gpu": "GPU0",
-    "timestamp": "2026-10-15T05:31:23+00:00"
-  },
-  "Qwythos-27B-Q4_K_M.gguf [prefill]": {
-    "prefill": {
-      "pp512": 666.89
-    },
-    "entry_name": "Qwythos-27B-v1 Q4_K_M",
-    "gpu": "GPU0",
-    "timestamp": "2026-10-15T05:31:23+00:00"
-  },
-  "BTL-4-Q4_K_M.gguf [prefill]": {
-    "prefill": {
-      "pp512": 742.15
-    },
-    "entry_name": "DogukanUrker-BTL-4 Q4_K_M",
-    "gpu": "GPU0",
-    "timestamp": "2026-10-15T05:31:23+00:00"
-  },
-  "Bonsai-2-27B-PQ2_0-CRACK.gguf [prefill]": {
-    "prefill": {
-      "pp512": 455.92,
-      "method": "PrismML prebuilt llama-server prompt_per_second, 512-tok chat prompt, -fit off, best of 3"
-    },
-    "entry_name": "Bonsai-2-27B Ternary CRACK PQ2_0 (V100)",
-    "gpu": "GPU0",
-    "timestamp": "2026-10-15T05:52:32+00:00"
-  },
-  "gemma-4-26B-A4B-it-QAT-Q4_0.gguf [prefill]": {
-    "prefill": {
-      "pp512": 1359.15
-    },
-    "entry_name": "gemma-4-26B-A4B-it-QAT Q4_0",
-    "gpu": "GPU0",
-    "timestamp": "2026-10-15T05:31:23+00:00"
-  },
-  "MiniCPM5-2B-Q8_0.gguf [prefill]": {
-    "prefill": {
-      "pp512": 4540.72
-    },
-    "entry_name": "MiniCPM5-2B Q8_0 (V100)",
-    "gpu": "GPU0",
-    "timestamp": "2026-10-15T05:31:23+00:00"
-  },
-  "Ternary-Bonsai-2-27B-PQ2_0.gguf [prefill]": {
-    "prefill": {
-      "pp512": 454.77,
-      "method": "PrismML prebuilt llama-server prompt_per_second, 512-tok chat prompt, -fit off, best of 3"
-    },
-    "entry_name": "Ternary-Bonsai-2-27B PQ2_0 (V100)",
-    "gpu": "GPU0",
-    "timestamp": "2026-10-15T05:52:32+00:00"
-  },
-  "Qwen3.8-27B-Q4_K_M.gguf [prefill]": {
-    "prefill": {
-      "pp512": 663.6
-    },
-    "entry_name": "Qwen3.8-27B Q4_K_M",
-    "gpu": "GPU0",
-    "timestamp": "2026-10-15T05:31:23+00:00"
-  },
-  "Ternary-Bonsai-2-27B-PTQ1_0.gguf [no-spec]": {
-    "prompt_eval_tps": 972.6,
-    "prompt_tokens": 4096,
-    "decode_tps_1": 55.9,
-    "decode_tps_2": 55.9,
-    "decode_tps_avg": 55.9,
-    "decode_tokens_avg": 128,
-    "gpu": "GPU0",
-    "engine": "prism-73bfe6c",
-    "note": "V100 pp4096@ub2048 972.6, tg128 55.9"
-  },
-  "Ternary-Bonsai-2-27B-PTQ1_0-mtp.gguf [MTP-n2]": {
-    "prompt_eval_tps": 58.0,
-    "decode_tps_1": 87.0,
-    "decode_tps_2": 87.0,
-    "decode_tps_avg": 87.0,
-    "decode_tokens_avg": 292,
-    "gpu": "GPU0",
-    "engine": "prism-73bfe6c",
-    "mtp_acceptance": 0.785,
-    "note": "V100 draft-mtp n_max 2, decode 87.0, acc 78.5%"
-  },
-  "Ternary-Bonsai-2-27B-PTQ1_0.gguf [3060]": {
-    "prompt_eval_tps": 591.15,
-    "decode_tps_1": 45.19,
-    "decode_tps_2": 45.06,
-    "decode_tps_avg": 45.12,
-    "decode_tokens_avg": 128,
-    "gpu": "GPU1",
-    "engine": "prism-73bfe6c",
-    "note": "3060 tg128 45.2, pp512 591; +68% vs prebuilt 26.7"
-  },
-  "Ternary-Bonsai-2-27B-PTQ1_0-mtp.gguf [3060-MTP]": {
-    "prompt_eval_tps": 168.3,
-    "decode_tps_1": 61.7,
-    "decode_tps_2": 61.7,
-    "decode_tps_avg": 61.7,
-    "decode_tokens_avg": 512,
-    "gpu": "GPU1",
-    "engine": "prism-73bfe6c",
-    "mtp_acceptance": 0.58,
-    "note": "3060 draft-mtp n_max 2, decode 61.7, acc 58%"
-  },
-  "Ternary-Bonsai-2-27B-PTQ1_0-mtp.gguf [3060-64K]": {
-    "prompt_eval_tps": 117.4,
-    "decode_tps_1": 71.1,
-    "decode_tps_2": 71.1,
-    "decode_tps_avg": 71.1,
-    "decode_tokens_avg": 512,
-    "gpu": "GPU1",
-    "engine": "prism-73bfe6c",
-    "mtp_acceptance": 0.77,
-    "note": "3060 64K ctx q4_0 KV, decode 71.1, VRAM 9956 MiB"
-  },
-  "flint-UD-Q4_K_XL.gguf [no-spec]": {
-    "prompt_eval_tps": 758.88,
-    "decode_tps_1": 89.08,
-    "decode_tps_2": 89.08,
-    "decode_tps_avg": 89.08,
-    "decode_tokens_avg": 128,
-    "gpu": "GPU0",
-    "engine": "upstream-970b51c",
-    "note": "Flint 39.8B MoE 2.5B active, tg128 89.1, pp512 758.9"
-  },
-  "Sage-A1.5-Q4_K_M.gguf [no-spec]": {
-    "prompt_eval_tps": 873.74,
-    "decode_tps_1": 115.34,
-    "decode_tps_2": 115.34,
-    "decode_tps_avg": 115.34,
-    "decode_tokens_avg": 128,
-    "gpu": "GPU0",
-    "engine": "upstream-970b51c",
-    "note": "Sage 35B MoE 3B active, tg128 115.3, pp512 873.7"
-  },
-  "Sage-A1.5-Q4_K_M.gguf [MTP-n2]": {
-    "prompt_eval_tps": 39.67,
-    "decode_tps_1": 146.13,
-    "decode_tps_2": 146.13,
-    "decode_tps_avg": 146.13,
-    "decode_tokens_avg": 256,
-    "gpu": "GPU0",
-    "engine": "upstream-970b51c",
-    "mtp_acceptance": 0.706,
-    "note": "draft-mtp n_max 2, decode 146.1, acc 70.6%"
-  },
-  "Nanbeige4.3-33B-AD-Q5_K_M.gguf [no-spec]": {
-    "decode_tps_runs": [
-      29.4,
-      29.3
-    ],
-    "decode_tps_avg": 29.38,
-    "prompt_eval_tps": null,
-    "gpu": "GPU0",
-    "engine": "upstream-970b51c",
-    "note": "Nanbeige4.3-33B AD-Q5_K_M, 33B dense 8KV; decode ~29.4 t/s on V100"
-  },
-  "Ternary-Bonsai-2-27B-PQ2_0.gguf [3060]": {
-    "prompt_eval_tps": 501.9,
-    "decode_tps_1": 36.21,
-    "decode_tps_2": 35.95,
-    "decode_tps_avg": 36.08,
-    "decode_tokens_avg": 256,
-    "gpu": "GPU1",
-    "engine": "prism-73bfe6c",
-    "note": "3060 64K ctx f16 KV, decode 36.1 best, pp30k 502; +5.5% decode vs PTQ1_0-mtp no-spec 34.3-equivalent; PP lower at long ctx (484-560 range 10k-30k); server head build"
-  },
-  "Ternary-Bonsai-2-27B-PQ2_0.gguf [3060-64K-q4kv]": {
-    "prompt_eval_tps": 489.2,
-    "decode_tps_1": 35.99,
-    "decode_tps_2": 35.65,
-    "decode_tps_avg": 35.82,
-    "decode_tokens_avg": 256,
-    "gpu": "GPU1",
-    "engine": "prism-73bfe6c",
-    "note": "3060 64K ctx q4_0 KV, VRAM 8649 MiB; decode ~same as f16 KV, pp 484-552"
-  },
-  "LFM3-1.7B-Q4_K_M.gguf [no-spec]": {
-    "pp512": 8391.07,
-    "tg128": 176.99,
-    "prompt_eval_tps": 8391.07
-  },
-  "LFM3-1.7B-Uncensored-AD-Q6_K.gguf [no-spec]": {
-    "pp512": 8081.47,
-    "tg128": 163.69,
-    "prompt_eval_tps": 8081.47
-  },
-  "gemma-coder-Q4_K_M.gguf [no-spec]": {
-    "pp512": 1701.03,
-    "tg128": 62.16,
-    "prompt_eval_tps": 1701.03
-  },
-  "Qwopus3.8-27B-Coder-Flash-Q4_K_M.gguf [no-spec]": {
-    "pp512": 792.94,
-    "tg128": 34.03,
-    "prompt_eval_tps": 792.94
-  },
-  "/var/tmp/llms/lfm3-base/LFM3-1.7B-Q4_K_M.gguf [no-spec]": {
-    "pp512": 8391.07,
-    "tg128": 176.99,
-    "prompt_eval_tps": 8391.07
-  },
-  "/var/tmp/llms/lfm3-uncensored/LFM3-1.7B-Uncensored-AD-Q6_K.gguf [no-spec]": {
-    "pp512": 8081.47,
-    "tg128": 163.69,
-    "prompt_eval_tps": 8081.47
-  },
-  "/var/tmp/llms/coding-monkey-gemma/gemma-coder-Q4_K_M.gguf [no-spec]": {
-    "pp512": 1701.03,
-    "tg128": 62.16,
-    "prompt_eval_tps": 1701.03
-  },
-  "/var/tmp/llms/qwopus-coder-flash/Qwopus3.8-27B-Coder-Flash-Q4_K_M.gguf [no-spec]": {
-    "pp512": 792.94,
-    "tg128": 34.03,
-    "prompt_eval_tps": 792.94
-  },
-  "TwIL-8B-Q4_K_M-balanced.gguf [no-spec]": {
-    "decode_tps_1": 95.58,
-    "decode_tps_2": 95.58,
-    "decode_tps_avg": 95.58,
-    "prompt_eval_tps": 2501.89,
-    "gpu": "GPU0",
-    "note": "V100 native sm70; decode=95.58 (build-bench), prefill=2501.9 (lfm3-build llama-bench pp512)"
-  },
-  "TwIL-8B-Q4_K_M-balanced.gguf [3060]": {
-    "decode_tps_1": 56.52,
-    "decode_tps_2": 56.52,
-    "decode_tps_avg": 56.52,
-    "prompt_eval_tps": 1878.6,
-    "gpu": "GPU1",
-    "note": "3060 lfm3-build sm86 native + q4_0 KV @8192 fit ctx. 65536 ctx host-offloads KV => ~13.5 t/s"
-  },
-  "Qwen4-35B-A3B-UD-Q4_K_M.gguf [V100]": {
-    "decode_tps_1": 9.4,
-    "decode_tps_2": 42.7,
-    "decode_tps_avg": 26.05,
-    "prompt_eval_tps": null,
-    "gpu": "GPU0",
-    "note": "V100 upstream master 8b8de44c2 build-v100 sm_70; UD-Q4_K_M 35.2GB n-cpu-moe 12 + fit on (weights GPU-side ~14.5GB, experts CPU ~13GB RAM), 65K ctx q8_0 KV, parallel 2. Warm decode 42.7; LCB aggregate ~14-22 t/s per slot.",
-    "tau2_thinkoff_rerun": {
-      "reward": 0.1333,
-      "note": "identical mean; tool-call adoption 4/15->11/15; refusal stochastic"
-    },
-    "tau2_thinkoff_t600": {
-      "reward": 0.2667,
-      "note": "600s sim wallclock: 0 timeouts, tasks 0/3/6 flipped to win; latency-bound confirmed"
-    }
-  },
-  "Qwen4-35B-A3B-UD-IQ4_XS.gguf [R9700]": {
-    "decode_tps_1": 46.6,
-    "decode_tps_2": 99.8,
-    "decode_tps_avg": 73.2,
-    "prompt_eval_tps": null,
-    "gpu": "borg R9700 (gfx1201, 34GB)",
-    "note": "Strata 0.2.27 HIP engine, UD-IQ4_XS 32.0GB fully resident, 131072 ctx, thinking OFF (config edit). No offload. tau2 0.400 (15/15, 0 timeouts, 9 user_stop); LCB 0.7733 (58/75, 0 empty). tau2 3x the V100 lane = wallclock-bound diagnosis confirmed.",
-    "livecodebench": {
-      "pass_at_1": 0.7733,
-      "problems": 75,
-      "empty_outputs": 0,
-      "source": "LiveCodeBench output/Qwen4-35B-A3B UD-IQ4_XS (R9700)"
-    },
-    "tau2": {
-      "reward": 0.4,
-      "tasks": 15,
-      "timeouts": 0,
-      "source": "tau2_r9700_Qwen4-35B-A3B-UD-IQ4_XS_R9700"
-    }
-  },
-  "Gemini-4-Neon-5.4B-ApexLM [V100]": {
-    "decode_tps_1": null,
-    "decode_tps_2": 16.6,
-    "decode_tps_avg": 16.6,
-    "prompt_eval_tps": null,
-    "gpu": "socrates V100 (sm_70, 32GB)",
-    "note": "PreTrainBench gemini-4-neon seed2 checkpoint, custom ApexLM arch, transformers-only (trust_remote_code, no GGUF). rumble-v100-venv torch 2.9 cu126 (sm_70 kernels; bench-venv torch cu130 lacks them), fp16 forced (V100 has no bf16), math-SDPA forced. 8K ctx, ~16.6 t/s warm decode, co-resident with qwen3-tts. Base pretrain model (no chat template): LCB 0.0133 = 1/75 - scores as raw continuation model.",
-    "livecodebench": {
-      "pass_at_1": 0.0133,
-      "problems": 75,
-      "empty_outputs": 0,
-      "source": "LiveCodeBench output/Gemini-4-Neon 5.4B ApexLM (V100)"
-    }
-  },
-  "Inkling-2-Mini-IQ4_NL.gguf [R9700 Lucebox]": {
-    "decode_tps_1": 77.5,
-    "decode_tps_2": 78.3,
-    "decode_tps_avg": 77.9,
-    "prompt_eval_tps": 3214,
-    "gpu": "borg R9700 (gfx1201, 34GB)",
-    "note": "Lucebox native HIP build (gfx1201) - no container, works on host ROCm 7.2.1 (sidesteps hipInit 100). IQ4_NL 16.4GiB + DSpark speculator (mtp.safetensors 636MB; first launch had dspark=0.0MiB - fixed by rsyncing side file). max_ctx auto 352K (262K resident profile), Q8_0 KV, disk KV cache 118GB budget. reasoning_effort=none. LCB 0.7067 (53/75). tau2 0.1333 (8/15 empty_response - Inkling2 template/tool-call behavior, NOT engine speed: same card Strata Qwen4 got 0.400). Prefill 3.2K t/s @23K. tau2 rerun 0.2667 (4/15): 9 empty_response persist = agent-side template behavior at reasoning_effort=none, not sim/harness.",
-    "livecodebench": {
-      "pass_at_1": 0.7067,
-      "problems": 75,
-      "empty_outputs": 0,
-      "source": "LiveCodeBench output/Inkling-2-Mini IQ4_NL (R9700 Lucebox)"
-    },
-    "tau2": {
-      "reward": 0.2667,
-      "tasks": 15,
-      "timeouts": 0,
-      "terms": {
-        "user_stop": 4,
-        "empty_response": 9,
-        "max_steps": 2
-      },
-      "source": "tau2_borg_Inkling-2-Mini-IQ4_NL-R9700-Lucebox-rerun2 (clean sim; initial 0.1333 had 2 harness timeouts + sim truncation artifact)"
-    }
-  },
-  "LuceLoop-26B-Fast-IQ4_NL.gguf [R9700 Lucebox]": {
-    "decode_tps_1": 68.2,
-    "decode_tps_2": 80.8,
-    "decode_tps_avg": 74.5,
-    "prompt_eval_tps": null,
-    "gpu": "borg R9700 (gfx1201, 34GB)",
-    "note": "Lucebox native HIP build (gfx1201), LuceLoop-26B-Fast weights + shared DSpark speculator. LCB 0.8533 (64/75) = +15pp over base Inkling, best AMD coding row on the leaderboard. tau2 0.3333 on clean rerun (10->4 empty_response after fixing sim launch). Decode 68-81 t/s. Blog claim 125 t/s used temp 0.7 + their harness; our greedy numbers stand.",
-    "livecodebench": {
-      "pass_at_1": 0.8533,
-      "problems": 75,
-      "empty_outputs": 0,
-      "source": "LiveCodeBench output/LuceLoop-26B-Fast IQ4_NL (R9700 Lucebox)"
-    },
-    "tau2": {
-      "reward": 0.3333,
-      "tasks": 15,
-      "timeouts": 0,
-      "terms": {
-        "empty_response": 4,
-        "user_stop": 6,
-        "max_steps": 5
-      },
-      "source": "tau2_borg_LuceLoop-26B-Fast-IQ4_NL-R9700-Lucebox rerun (sim shape fixed; initial 0.1333 was sim-thinking truncation artifact)"
-    }
-  },
-  "Inkling-2-Mini-Q4_0.gguf [R9700 ZINC]": {
-    "gpu": "borg R9700 (gfx1201 34GB)",
-    "engine": "zinc 0.2.0 rocm",
-    "quant": "Q4_0 (zinc-managed)",
-    "decode_tps_1": 80.6,
-    "decode_tps_2": 81.3,
-    "decode_tps_avg": 80.9,
-    "decode_note": "ZINC 0.2.0 ROCm gfx1201, Q4_0 fully resident 14.9GB, 131K ctx, single slot. DSpark mainline Q8_0 drafter measured LOSS: 59.4 t/s (host-RAM NextN at 131K, 20% accept rate per server log) - run plain.",
-    "livecodebench": {
-      "pass_at_1": 0.72,
-      "pass_count": "54/75",
-      "note": "thinking-on (ZINC template), temp 0"
-    },
-    "tau2": {
-      "reward": 0.0667,
-      "tasks": 15,
-      "terms": {
-        "max_steps": 10,
-        "empty_response": 4,
-        "user_stop": 1
-      },
-      "note": "ZINC 0.2.0 drops tools param (engine gap, not model behavior); not comparable to Lucebox rows"
-    },
-    "vram_gb": 20.8,
-    "date": "2026-12-07"
-  },
-  "Inkling-2-Mini-IQ4_NL.gguf [R9700 llama.cpp-HIP]": {
-    "gpu": "borg R9700 (gfx1201 34GB)",
-    "engine": "llama.cpp master HIP",
-    "quant": "IQ4_NL",
-    "decode_tps_avg": 50.3,
-    "decode_note": "upstream llama.cpp master (inkling2_loop native), -ngl 99 -fa on q8_0 KV, 65K ctx; engine-floor baseline vs Lucebox 77.9 / ZINC 80.9",
-    "livecodebench": null,
-    "tau2": null,
-    "vram_gb": 19.5,
-    "date": "2026-12-07"
-  },
-  "Inkling-2-Mini-UD-IQ1_M.gguf [3060 llama.cpp]": {
-    "gpu": "RTX 3060 12GB (socrates GPU1)",
-    "engine": "llama.cpp master CUDA",
-    "quant": "UD-IQ1_M (8.02GB)",
-    "decode_tps_1": 50.67,
-    "decode_tps_2": 51.96,
-    "decode_tps_avg": 51.3,
-    "decode_note": "512 tok haiku, temp 0.7, server timing",
-    "livecodebench": {
-      "pass_at_1": 0.68,
-      "pass_count": "51/75",
-      "problems": 75,
-      "scenario": "easy-75 release_latest, temp 0, max_tokens 4096, thinking-off",
-      "source": "LiveCodeBench output/Inkling-2-Mini UD-IQ1_M (3060 llama.cpp)/Scenario.codegeneration_1_0.0_eval.json"
-    },
-    "note": "Cliff lane vs IQ4_NL anchor 0.7067 (R9700 Lucebox row): retention 0.68/0.7067 = 0.962 >= 0.85 -> GATE PASS, IQ2_XXS rung run. 32K ctx q8_0 KV; V100 (posmask-eval, qwen3-tts) untouched; haru.service stopped/restored on GPU1. Correctness gate (17*23=391) clean, no token corruption.",
-    "vram_gb": 10.6,
-    "date": "2026-12-08"
-  },
-  "Inkling-2-Mini-UD-IQ2_XXS.gguf [3060 llama.cpp]": {
-    "gpu": "RTX 3060 12GB (socrates GPU1)",
-    "engine": "llama.cpp master CUDA",
-    "quant": "UD-IQ2_XXS (8.49GB)",
-    "decode_tps_1": 49.59,
-    "decode_tps_2": 50.12,
-    "decode_tps_avg": 49.9,
-    "decode_note": "512 tok haiku, temp 0.7, server timing",
-    "livecodebench": {
-      "pass_at_1": 0.6,
-      "pass_count": "45/75",
-      "problems": 75,
-      "scenario": "easy-75 release_latest, temp 0, max_tokens 4096, thinking-off",
-      "source": "LiveCodeBench output/Inkling-2-Mini UD-IQ2_XXS (3060 llama.cpp)/Scenario.codegeneration_1_0.0_eval.json"
-    },
-    "note": "Second cliff rung (run because IQ1_M gate passed): retention 0.60/0.7067 = 0.849 -> marginally BELOW 0.85 gate at this rung; no further rung defined. Anomaly: UD-IQ2_XXS (8.49GB) scores 6 points BELOW UD-IQ1_M (8.02GB, 68%) despite larger size \u2014 unsloth UD mix non-monotonic at low bits. Same setup as IQ1_M row: 32K ctx q8_0 KV, thinking-off, correctness gate clean; V100 untouched; haru restored.",
-    "vram_gb": 10.8,
-    "date": "2026-12-08"
-  },
-  "Paiton-Qwen4-35B-A3B-W4A8 [R9700]": {
-    "decode_tps_1": 173.6,
-    "decode_tps_long": 200.4,
-    "prompt_eval_tps": 7103,
-    "gpu": "borg R9700",
-    "lcb_pass_at_1": 0.8133,
-    "note": "Paiton plugin vLLM 0.29 r1 image, rootful podman (rootless+single-renderD = KFD SET_MEMORY_POLICY ESRCH, ROCm#3144), 4bit fnq weights + DFlash2 drafter (accept 2.5-3.7), fp8 KV, 128K ctx. Speed 2026-12-09; LCB 61/75 zero empties. Vendor claim 230/9000.",
-    "prefill_ctx_ladder_jobd1005": {
-      "512": 2609.3,
-      "8192": 7103.8,
-      "16384": 8486.2,
-      "65536": 8282.5,
-      "131072": 8267.2,
-      "261120": "HTTP400 at max_model_len edge (262144 - output headroom)"
-    },
-    "depth_hold_note": "pp flat 8.3-8.5K from 16K-131K (prod endpoint, streamed, jobd 1005 CPU leg); ttft 16.2s @131K. decode 1484 t/s @131K is spec-decode artifact (DFlash2 accept burst), steady decode remains ~173-213.",
-    "tau2_airline_20261219": {
-      "reward_valid_avg": 0.0667,
-      "scored": "1/15",
-      "all15": "avg 0.0667",
-      "terms": {
-        "timeout": 13,
-        "empty_response": 1,
-        "user_stop": 1
-      },
-      "jobs": "1009 (jobd, socrates 3060 user-sim, ssh tunnel -> borg :8090)",
-      "note": "First-ever tau2 on paiton. 13 TIMEOUTs at ~40min/trial = user-sim-loop harness tax on a 200+ t/s streaming engine (house precedent: not model fault); the 1 scored trial passed both COMMUNICATE+DB. empty_response=1."
-    }
-  },
-  "strata-q4_lite-pack [prefill]": {
-    "prefill": {
-      "pp512": 1873,
-      "note": "large-ctx prefill: 12K 1,344 / 131K 1,873 / 262K 1,671 t/s (stock arm, job 223); not pp512-identical protocol"
-    },
-    "gpu": "V100",
-    "mode": "stock",
-    "timestamp": "2026-12-15T06:55:00+00:00",
-    "entry_name": "Qwen4 GSQ-RCO IQ3_XXS Strata PR#9651 stock vs PHOTON-armed (V100)",
-    "decode_tps": 111.2
-  },
-  "strata-q4_lite-pack-photon [prefill]": {
-    "prefill": {
-      "pp512": 1622,
-      "note": "armed PHOTON v3+DSA: 12K 1,338 / 131K 1,622 / 262K 1,246 (job 225) = -13%/-25% vs stock"
-    },
-    "gpu": "V100",
-    "mode": "photon-armed",
-    "timestamp": "2026-12-15T06:55:00+00:00",
-    "entry_name": "Qwen4 GSQ-RCO IQ3_XXS + Strata PR#9651 PHOTON-armed (V100)",
-    "decode_tps": 111.2
-  },
-  "nefon-hip-igpu-exl3 [prefill]": {
-    "prefill": {
-      "pp512": 919,
-      "note": "stock: 16K 892 / 131K 919 / 262K 836 agg t/s (lease 32)"
-    },
-    "gpu": "borg iGPU",
-    "mode": "stock",
-    "timestamp": "2026-12-14T10:50:00+00:00",
-    "entry_name": "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B (borg iGPU gfx1151)"
-  },
-  "nefon-hip-igpu-exl3-photon [prefill]": {
-    "prefill": {
-      "pp512": 2331,
-      "note": "armed PHOTON v3+DSA: 16K 910 / 131K 2,331 / 262K 2,995 \u2014 +154%/+258%"
-    },
-    "gpu": "borg iGPU",
-    "mode": "photon-armed",
-    "timestamp": "2026-12-14T11:20:00+00:00",
-    "entry_name": "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)"
-  },
-  "shino-kiyo-inkling-bundle [prefill]": {
-    "prefill": {
-      "pp512": 45200,
-      "note": "HierGen engine-reported: 15,160tok/1.14s=13.3K / 120,716/2.67s=45.2K / 241,544/4.35s=55.6K t/s (job 238); distillation, not dense prefill"
-    },
-    "gpu": "V100",
-    "mode": "hiergen",
-    "timestamp": "2026-12-14T11:00:00+00:00",
-    "entry_name": "Inkling-2-Mini PHOTON bundle Shino Engine (V100)"
-  },
-  "Minico-M2-1.7B-Q8_0.gguf [prefill]": {
-    "prefill": {
-      "pp512": 7297.19,
-      "note": "llama-bench rerun job 278, CUDA_VISIBLE_DEVICES pinned to lane cva=1"
-    },
-    "gpu": "3060",
-    "decode_tps": 154.34,
-    "timestamp": "2026-12-14T23:05:00+00:00",
-    "entry_name": "Minico-M2 1.7B Q8_0 (3060)"
-  },
-  "LFM2.5-1.2B-Instruct-Q4_K_M.gguf [prefill]": {
-    "prefill": {
-      "pp512": 11936.44,
-      "note": "llama-bench rerun job 279, CVA pinned to cva=1"
-    },
-    "gpu": "3060",
-    "decode_tps": 338.15,
-    "timestamp": "2026-12-14T23:05:00+00:00",
-    "entry_name": "LFM2.5-1.2B-Instruct Q4_K_M tau2 rerun (3060)",
-    "valid": true
-  },
-  "Swift-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf [prefill]": {
-    "prefill": {
-      "pp512": 14.23,
-      "note": "llama-bench job 276 CVA pinned; --n-cpu-moe 32 passthrough from serving cfg: prefill runs CPU-expert-bound. tg128 6.44 = llama.cpp PLAIN (no MTP); serving speed row 34.9 includes MTP. Canonical 131K: N/A (lane served via longctx probe)."
-    },
-    "gpu": "V100",
-    "decode_tps": 6.44,
-    "timestamp": "2026-12-14T23:05:00+00:00",
-    "entry_name": "Swift-Qwen4-35B-A3B Q4_K_M (V100)",
-    "lcb": {
-      "full": 0.7733
-    }
-  },
-  "LuceQwen4-35B-Fast-UD-Q4_K_XL-00001-of-00002.gguf [prefill]": {
-    "prefill": {
-      "pp512": 342.05,
-      "note": "llama-bench job 277 CVA pinned; NO forced n-cpu-moe (llama.cpp auto-fit, 36GB model on 32GB card) -> pp512 342 t/s. Not directly comparable to Swift's 14.2 (which forces 32 CPU MoE layers). tg128 45.9 = llama-bench plain; serving plain 35.9; with spec 68.1."
-    },
-    "gpu": "V100",
-    "decode_tps": 45.86,
-    "timestamp": "2026-12-15T07:40:00+00:00",
-    "entry_name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
-    "lcb": {
-      "full": 0.7333,
-      "empties": "0/75"
-    }
-  },
-  "Apprentice-19B-A3B.gguf [prefill]": {
-    "prefill": {
-      "pp512": 11.47,
-      "note": "llama-bench job 274; --n-cpu-moe passthrough -> prefill CPU-expert-bound. Serving plain \u2248 same; speed row 32.1 is with DFlash spec."
-    },
-    "gpu": "V100",
-    "decode_tps": 6.61,
-    "timestamp": "2026-12-14T23:05:00+00:00",
-    "entry_name": "Apprentice-19B-A3B (V100)",
-    "lcb": {
-      "full": 0.6533
-    }
-  },
-  "qwen4_iq.q4iq [prefill]": {
-    "prefill": {
-      "pp512": 5250,
-      "note": "engine [gen] lines (llama-bench cannot load .q4iq pack): nospec 11,767tok pp=5,032 / 124,249tok pp=5,250 / 248,928 pp=5,251; hybrid identical 5,251. tg engine-accounting includes spec/graph batching \u2014 NOT plain decode. Jobs 270 (nospec) / 271 (hybrid), RTX 3060, --kv int4, 262K PASS. | DECODE (client STREAMCTX): 175 t/s @2K, 46.7 @12K, 5.0 @131K, 2.5 @262K (nospec; job 270/321) \u2014 decode collapses with ctx = host-RAM expert streaming. SPEED leg via usage.completion_tokens is FAKE on q4f: 512 tok in 0.17s because its thinking-budget path prefills phase2 tokens (engine log: phase2_prefill=853 tok/s, decode=82,703 t/s absurd). Use STREAMCTX client numbers only."
-    },
-    "gpu": "3060",
-    "decode_tps": 175.0,
-    "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
-    "timestamp": "2026-12-15T06:15:00+00:00",
-    "note": "decode_tps=12.5 = client-measured STREAMCTX single-stream @ctx12288 nospec (hybrid client decode 1.3-12.5 \u2014 speculation NEGATIVE e2e for long prompts, engine accounting paradox). multilane 2x72K: 27.8s nospec / 28.0s hybrid."
-  },
-  "Inkling-2-Mini-Q8_0.gguf [prefill]": {
-    "prefill": {
-      "pp512": 1439.11,
-      "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 48.79 = PLAIN decode (no draft head)"
-    },
-    "gpu": "V100",
-    "entry_name": "Inkling-2-Mini Q8_0 (V100) [intake]",
-    "timestamp": "2026-12-14T23:55:00+00:00",
-    "memclock_fix_rerun_v100": {
-      "inkq8-v100-r": {
-        "pp512": 1436.42,
-        "tg128": 48.83,
-        "gpu": "V100",
-        "date": "2026-12-17T01:00:00+00:00",
-        "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
-      }
-    },
-    "memclock_fix_rerun_3090": {
-      "inkq4nl-3090-r": {
-        "pp512": 2667.52,
-        "tg128": 94.18,
-        "gpu": "RTX 3090",
-        "date": "2026-12-17T01:00:00+00:00",
-        "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
-      },
-      "inkq2xxs-3090-r": {
-        "pp512": 2496.56,
-        "tg128": 101.88,
-        "gpu": "RTX 3090",
-        "date": "2026-12-17T01:00:00+00:00",
-        "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
-      }
-    }
-  },
-  "Inkling-2-Mini-IQ4_NL.gguf [prefill]": {
-    "prefill": {
-      "pp512": 1427.4,
-      "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 56.52 = PLAIN decode (no draft head)"
-    },
-    "gpu": "V100",
-    "entry_name": "Inkling-2-Mini IQ4_NL (V100) [intake]",
-    "timestamp": "2026-12-14T23:55:00+00:00",
-    "memclock_fix_rerun_v100": {
-      "inkq4nl-v100-r": {
-        "pp512": 570.32,
-        "tg128": 50.12,
-        "gpu": "V100",
-        "date": "2026-12-17T01:00:00+00:00",
-        "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
-      }
-    }
-  },
-  "Inkling-2-Mini-UD-IQ1_M.gguf [prefill]": {
-    "prefill": {
-      "pp512": 1015.0,
-      "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 64.18 = PLAIN decode (no draft head)"
-    },
-    "gpu": "3060",
-    "entry_name": "Inkling-2-Mini-UD-IQ1_M.gguf [prefill]",
-    "timestamp": "2026-12-14T23:55:00+00:00",
-    "pp512": 999.79,
-    "prompt_tps": 999.79,
-    "decode_tps": 63.23,
-    "tg128": 63.23,
-    "jobs": [
-      1014
-    ],
-    "date": "2026-12-19",
-    "file": "/home/files/llms/inkling2-mini/Inkling-2-Mini-UD-IQ1_M.gguf",
-    "method": "llama-bench b13171 -p512 -n128 -r2 -ngl99 -fa1 q8_0KV, post-memclock G5b"
-  },
-  "Inkling-2-Mini-UD-IQ2_XXS.gguf [prefill]": {
-    "prefill": {
-      "pp512": 1010.08,
-      "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 62.46 = PLAIN decode (no draft head)"
-    },
-    "gpu": "3060",
-    "entry_name": "Inkling-2-Mini-UD-IQ2_XXS.gguf [prefill]",
-    "timestamp": "2026-12-14T23:55:00+00:00",
-    "pp512": 997.05,
-    "prompt_tps": 997.05,
-    "decode_tps": 61.93,
-    "tg128": 61.93,
-    "jobs": [
-      1013
-    ],
-    "date": "2026-12-19",
-    "file": "/home/files/llms/inkling2-mini/Inkling-2-Mini-UD-IQ2_XXS.gguf",
-    "method": "llama-bench b13171 -p512 -n128 -r2 -ngl99 -fa1 q8_0KV, post-memclock G5b"
-  },
-  "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf [prefill]": {
-    "prefill": {
-      "pp512": 15.81,
-      "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 8.08 = PLAIN decode (no draft head)"
-    },
-    "gpu": "V100",
-    "entry_name": "Qwen4-35B-A3B UD-Q4_K_M (V100)",
-    "timestamp": "2026-12-14T23:55:00+00:00",
-    "memclock_fix_rerun_v100": {
-      "basev100-r": {
-        "pp512": 13.87,
-        "tg128": 3.28,
-        "gpu": "V100",
-        "date": "2026-12-17T01:00:00+00:00",
-        "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
-      }
-    },
-    "memclock_fix_rerun_3090": {
-      "base3090-r": {
-        "pp512": 158.75,
-        "tg128": 5.98,
-        "gpu": "RTX 3090",
-        "date": "2026-12-17T01:00:00+00:00",
-        "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
-      }
-    }
-  },
-  "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B": {
-    "prefill": {
-      "pp512": null,
-      "note": "nefon decode rerun under lease 39 (client-side legs, probe patched): SPEED best-of-2 = 51.0 t/s (usage ctok=303 incl thinking, wall 5.94s, content 74 chars); CTX 8192: prefill 1301 t/s client, decode 37.2 t/s streamed. Engine-accounted agg from original run: stock 16K 892 / 131K 919 / 262K 836."
-    },
-    "gpu": "iGPU-UMA",
-    "decode_tps": 37.2,
-    "entry_name": "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B (borg iGPU gfx1151)",
-    "timestamp": "2026-12-15T06:45:00+00:00"
-  },
-  "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA": {
-    "prefill": {
-      "pp512": null,
-      "note": "armed decode rerun (lease 39, probe patched, adapter verified in log): CTX 8192 prefill 1311 t/s / DECODE 40.0 t/s streamed (+7.5% vs stock 37.2); SPEED usage 52-53 rejected (thinking-batch, 77 visible chars). Engine-accounted ladder: 16K 910 / 131K 2,331 / 262K 2,995."
-    },
-    "gpu": "iGPU-UMA",
-    "decode_tps": 40.0,
-    "entry_name": "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)",
-    "timestamp": "2026-12-15T06:55:00+00:00"
-  },
-  "qwen4_iq.q4iq [q4f-hybrid-speed]": {
-    "prefill": {
-      "pp512": null,
-      "note": "job 329 hybrid @2K-only: SPEED usage 86,223 t/s ABSURD (512 tok in 0.01s wall = accept-batch counting; rejected). STREAMCTX client decode 47.6 t/s @2K (vs nospec 175). MULTILANE 2x72K 27.2s (parity vs nospec 27.8/28.0)."
-    },
-    "gpu": "3060",
-    "decode_tps": 47.6,
-    "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
-    "timestamp": "2026-12-15T07:40:00+00:00"
-  },
-  "Qwen4-35B-A3B-Strata-stock-PHOTON A/B [regime 2026-12-15]": {
-    "prefill": {
-      "pp512": null,
-      "ctx_ladder": {
-        "12288": {
-          "pp_tok_s": 1334,
-          "decode_tok_s": 103.2
-        },
-        "131072": {
-          "pp_tok_s": 1887,
-          "decode_tok_s": 114.4
-        },
-        "262144": {
-          "pp_tok_s": 1675,
-          "decode_tok_s": 101.8
-        }
-      },
-      "short_decode_tps": 135.8,
-      "multilane2_72k_s": 76.0,
-      "note": "jobs 252/330 thinking-off probe. STREAMCTX 12K arm: 1211/102.2 (330) vs 1334/103.2 (252) \u2014 330 ran CONCURRENT with q4f 262K RAM-streaming (DRAM contention: prefill -9%, multilane n=0 18047s) -> 330 ladder QUARANTINED, 252 authoritative."
-    },
-    "gpu": "V100",
-    "entry_name": "Qwen4 Strata #9651 stock (V100)",
-    "timestamp": "2026-12-15T14:40:00+00:00",
-    "valid": true
-  },
-  "Qwen4-35B-A3B-Strata-armed-PHOTON A/B [regime 2026-12-15]": {
-    "prefill": {
-      "ctx_ladder": {
-        "12288": {
-          "pp_tok_s": 1610,
-          "decode_tok_s": 112.5
-        },
-        "131072": {
-          "pp_tok_s": 1877,
-          "decode_tok_s": 110.2
-        },
-        "262144": {
-          "pp_tok_s": 1673,
-          "decode_tok_s": 97.9
-        }
-      },
-      "short_decode_tps": 135.7,
-      "multilane2_72k_s": 77.0,
-      "note": "job 253. REVISED VERDICT vs Dec-14 262K-only probe: armed pp +21% @12K (1610 vs 1334), parity @131K, decode +9/+\u22124/\u22124% \u2014 PHOTON not a uniform loss; the -13/-25% loss claims were single-262K-arm artifacts. Adapter load line not captured (shared log overwritten) \u2014 331 rerun gates on it."
-    },
-    "gpu": "V100",
-    "entry_name": "Qwen4 Strata #9651 PHOTON-armed (V100)",
-    "timestamp": "2026-12-15T14:40:00+00:00",
-    "valid": false,
-    "cause": "adapter load not proven (shared /tmp log overwritten; parity = silent-fallback signature); rerun job 331"
-  },
-  "Qwen4 Shino Engine Kiyo [regime 2026-12-15]": {
-    "prefill": {
-      "ctx_ladder": {
-        "16384": {
-          "pp_tok_s": 11693,
-          "decode_tok_s": 53.9
-        },
-        "131072": {
-          "pp_tok_s": 44391,
-          "decode_tok_s": 53.2
-        },
-        "262144": {
-          "pp_tok_s": 53412,
-          "decode_tok_s": 52.0
-        }
-      },
-      "note": "job 254 engine-authoritative print_timing: 241,544 tok in 4.52 s = 53,412 t/s pp @262K; decode steady 52-54 t/s."
-    },
-    "gpu": "V100",
-    "entry_name": "Qwen4 Shino Engine (V100)",
-    "timestamp": "2026-12-15T14:40:00+00:00",
-    "valid": true
-  },
-  "Swift-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf [regime 2026-12-15]": {
-    "prefill": {
-      "ctx_ladder": {
-        "16384": {
-          "pp_tok_s": 80,
-          "decode_tok_s": 7.9
-        },
-        "62000": {
-          "pp_tok_s": 209,
-          "decode_tok_s": 8.0
-        }
-      },
-      "short_decode_tps": 33.6,
-      "note": "job 258 V100 n-cpu-moe-12 offload ctx65536 p1: warm short decode 33.6 (first-hit 2.7). Long-ctx prefill COLLAPSES to 80-209 t/s \u2014 expert DRAM streaming dominates (same regime as q4f long-ctx 2.5 t/s decode). Swift speed story = 34 t/s short, unusable pp at 16K+ offload."
-    },
-    "gpu": "V100",
-    "entry_name": "Swift-Qwen4-35B-A3B Q4_K_M (V100)",
-    "timestamp": "2026-12-15T14:40:00+00:00",
-    "valid": true
-  },
-  "q4f-quality-339-diag": {
-    "prefill": {
-      "note": "jobs 332/339: serve.py up, engine READY, then rc=-9 at first LEG. Engine log shows torch compat traceback (serve.py tokenizer-compat loads torch). Need dmesg/oom + full server log next run. 339 was NOT killed by jobd (events show job_ended exit1 self-fail)."
-    },
-    "gpu": "3060",
-    "timestamp": "2026-12-15T14:40:00+00:00",
-    "valid": false,
-    "cause": "quality leg engine death, diagnosing"
-  },
-  "betelgeuse-fast-3090-hddstream [prefill]": {
-    "entry_name": "Betelgeuse qwen4 FAST (3090, HDD-streamed) [quarantined]",
-    "prefill": {
-      "pp512": null,
-      "note": "STREAMCTX pp 21/83/45 t/s @2K/16K/30K; model on /home HDD + cache-ram 0 -> disk-bound; superseded by NVMe rerun job 360"
-    },
-    "decode_tps": {
-      "short": 31.2,
-      "note": "SPEED run1 usage-based, content_chars=81 -> provisional; streamed 6.6-11.4 t/s disk-bound"
-    },
-    "valid": false,
-    "cause": "storage-bound expert streaming (not GPU)",
-    "job": 358,
-    "date": "2026-12-16T06:55:00+00:00",
-    "card": "RTX 3090 (jobd lease socrates:0)",
-    "engine": "bel-server v0.10.0 sm_86",
-    "head": "DFlash2 sagittarius-a"
-  },
-  "luceqwen4-fast-regime [prefill]": {
-    "entry_name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
-    "prefill": {
-      "pp512": 342,
-      "ctx_depth": {
-        "16384": 453,
-        "62000": 327
-      },
-      "regime": "streamed time-to-first-piece"
-    },
-    "decode_tps": 35.6,
-    "decode_ctx_depth": {
-      "16384": 35.6,
-      "62000": 15.2
-    },
-    "job": 359,
-    "date": "2026-12-16T07:05:00+00:00",
-    "card": "V100 32GB (socrates:1 name-pinned)",
-    "engine": "llama.cpp b13171",
-    "head": "plain (no spec)",
-    "memclock_fix_rerun_v100": {
-      "lucev100-r": {
-        "pp512": 347.91,
-        "tg128": 52.21,
-        "gpu": "V100",
-        "date": "2026-12-17T01:00:00+00:00",
-        "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
-      }
-    },
-    "memclock_fix_rerun_3090": {
-      "luce3090-r": {
-        "pp512": 335.33,
-        "tg128": 13.39,
-        "gpu": "RTX 3090",
-        "date": "2026-12-17T01:00:00+00:00",
-        "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
-      }
-    }
-  },
-  "betelgeuse-fast-nvme-3060 [prefill]": {
-    "entry_name": "Qwen4-35B-A3B UD-IQ4_XS Betelgeuse (3060)",
-    "prefill": {
-      "pp512": null,
-      "ctx_depth": {
-        "2048": 528,
-        "16384": 1381,
-        "30720": 1387
-      },
-      "regime": "streamed"
-    },
-    "decode_tps": 31.7,
-    "decode_ctx_depth": {
-      "2048": 31.7,
-      "16384": 30.7,
-      "30720": 22.9
-    },
-    "job": 360,
-    "date": "2026-12-16T07:35:00+00:00",
-    "card": "RTX 3060 12GB",
-    "engine": "bel-server v0.10.0 sm_86",
-    "head": "DFlash2 sagittarius-a"
-  },
-  "strata-armed-quality-356 [quality]": {
-    "entry_name": "Qwen4 GSQ-RCO IQ3_XXS Strata PR#9651 stock vs PHOTON-armed (V100)",
-    "lcb": 0.92,
-    "lcb_counted": "69/75",
-    "empty": 0,
-    "tau2_valid": 0.6,
-    "tau2_all15": 0.6,
-    "tau2_empties": 0,
-    "term": {
-      "user_stop": 13,
-      "timeout": 2
-    },
-    "job": 356,
-    "date": "2026-12-16T08:20:00+00:00",
-    "arm_proof": "health snapshot artifact",
-    "card": "V100 (socrates:1)"
-  },
-  "qwengine-nvfp4-3090 [prefill]": {
-    "entry_name": "Qwen4-35B-A3B NVFP4 qwengine 2.1 (3090)",
-    "prefill": {
-      "pp512": null,
-      "ctx_depth": {
-        "16384": 4991,
-        "62000": 6056,
-        "131072": 8043,
-        "cold-52K": 4874,
-        "cold-96K": 5316
-      },
-      "regime": "engine request-log prompt/reused + streamed TTFT"
-    },
-    "decode_tps": 96.6,
-    "decode_ctx_depth": {
-      "2048": 105.4,
-      "16384": 96.6,
-      "62000": 95.2,
-      "131072": 99.6,
-      "cold-52K": 69.0,
-      "cold-96K": 67.6
-    },
-    "job": "manual lease 44",
-    "date": "2026-12-16T21:35:00+00:00",
-    "card": "RTX 3090 24GB",
-    "engine": "qwengine sm_86",
-    "head": "DFlash2 auto"
-  },
-  "Qwen4 GSQ-IQ3_XXS Strata PHOTON stock 3090 [prefill]": {
-    "prefill": {
-      "pp512": null,
-      "ctx_ladder": {
-        "12288": 2411,
-        "131072": 2551,
-        "262144": 2201
-      },
-      "entry_name": "Qwen4 GSQ-IQ3_XXS Strata PHOTON stock (3090)",
-      "note": "streamed STREAMCTX job 537 post-memclock-fix; decode 193/181/163; no llama-bench pp512 (Strata-native pack)"
-    },
-    "engine": "Strata PR#9651 sm_86 build"
-  },
-  "Qwen4 GSQ-IQ3_XXS Strata PHOTON armed 3090 [prefill]": {
-    "prefill": {
-      "pp512": null,
-      "ctx_ladder": {
-        "12288": 2411,
-        "131072": 2551,
-        "262144": 2201
-      },
-      "entry_name": "Qwen4 GSQ-IQ3_XXS Strata PHOTON-armed (3090)",
-      "note": "job 538 ARM_GATE_OK health snapshot; stock parity on Ampere (arm = KV density path, not speed)"
-    },
-    "engine": "Strata PR#9651 sm_86 build + adapter v3"
-  },
-  "qwengine-3090 vendor-regime [speed]": {
-    "short_ctx": {
-      "nospec_tg": 180.3,
-      "dflash2_tg": 328.1,
-      "dflash2_warm_tg": 395.0,
-      "engine_log": "nospec 182.1/179.8 spec=0/0 | dflash2 337.4/408.1 spec=174/361 & 188/337",
-      "vendor_table_3090": "177 plain / 506 DFlash2 coding-turn1 (pp4096 5.0K)",
-      "entry_name": "Qwen4-35B-A3B NVFP4 qwengine 2.1 (3090)",
-      "note": "coding-turn1-style 60-tok prompt, 256 visible tokens, greedy, ctx65K. Vendor 506 not reached: acceptance on our prompt 48-56%, their prompt/accept best-case."
-    },
-    "date": "2026-12-17T05:20:00+00:00"
-  },
-  "q4f-native-3060 post-memclock-fix [speed]": {
-    "streamctx_ladder": {
-      "16384": {
-        "pp": 2003,
-        "decode": 9.3
-      },
-      "131072": {
-        "pp": 1889,
-        "decode": 17.0
-      },
-      "262144": {
-        "pp": 1743,
-        "decode": 7.4
-      }
-    },
-    "multilane2_pp": 1838,
-    "job": 556,
-    "recorded": "2026-12-17T08:05:00+00:00",
-    "verdict": "post-fix numbers match pre-fix band (was 12.5-22.5 at depth, pp ~5.2K eng-rptd) -> RAM-streaming decode cliff is REAL, not the memory-clock bug; 3060 recommendation unchanged",
-    "note": "short-probe 33-48 t/s rows ignored (usage ctok=15, engine-counted; house rule client-streamed only)"
-  },
-  "ninfer-inkling-q8-v100 dspark [speed]": {
-    "streamctx": {
-      "2048": {
-        "pp": 2129,
-        "decode": 105.0
-      },
-      "16384": {
-        "pp": 2220,
-        "decode": 85.5
-      }
-    },
-    "short_probe": {
-      "runs": [
-        106.0,
-        104.3
-      ],
-      "note": "ctok=512 incl thinking; STREAMCTX client-streamed authoritative"
-    },
-    "engine": "NInfer 0.19.0-rtx3090+0446a085c build-v100, --spec dspark draft-tokens 4",
-    "kv_default": "bf16 global, 32,768 tok capacity (21.6GiB weights)",
-    "job": 561,
-    "recorded": "2026-12-17T08:55:00+00:00",
-    "verdict": "Inkling/V100 new speed king: pp 2,129-2,220 vs llama.cpp Q8 1,436; decode 105/85.5 vs 48.8. Quality legs queued (577)."
-  },
-  "inkling-iq4nl-borg-remeasure-2026-12-17 [speed]": {
-    "rows": {
-      "R9700 Lucebox+DSpark": {
-        "pp512": 3022,
-        "pp16k": 3514,
-        "pp131k~150k": 1983,
-        "decode_short": 106.9,
-        "decode_16k_streamed": 68.5,
-        "kv": "q8_0",
-        "mtp": "DSpark FIRED 37.9%/24.8% accept, byte-safe drafter",
-        "job": 569
-      },
-      "R9700 llama.cpp-HIP b12843": {
-        "pp512": 2282,
-        "pp16k": 745,
-        "decode_short": 50.6,
-        "decode_16k": 46.6,
-        "kv": "f16",
-        "mtp": "plain",
-        "job": 569,
-        "note": "fresh stock build 918fe468d (Dec-7 fork build gone from borg)"
-      },
-      "iGPU llama.cpp-HIP": {
-        "pp512": 724,
-        "pp16k": 544,
-        "decode_short": 33.1,
-        "decode_16k": 25.7,
-        "mtp": "plain",
-        "job": 572
-      },
-      "iGPU nefon EXL3 sc_4.10bpw": {
-        "pp512": 1308,
-        "pp16k": 1198,
-        "decode_short": 37.8,
-        "decode_16k": 32.1,
-        "kv": "INT8 global",
-        "mtp": "none fired (spec=0)",
-        "job": 572,
-        "note": "different quant/engine, not like-for-like"
-      }
-    },
-    "sidecar_flag": "Inkling & LuceLoop mtp.safetensors on borg share sha256 7c3b6513... (same vendor filename-discovery drafter; accept-rate proves functional fit to Inkling). FLAG for provenance check.",
-    "source": "results/inkling_borg_remeasure_2026-12-17.json (subagent deleg_b1788ce3)",
-    "recorded": "2026-12-17T08:55:00+00:00"
-  },
-  "strata-3090-quality [lcb-tau2]": {
-    "lcb_pass_at_1": 0.9067,
-    "lcb": "68/75",
-    "empty": 0,
-    "tau2_all15": 0.2,
-    "tau2_valid": 0.25,
-    "empties": 3,
-    "max_steps": 4,
-    "head": "MTP --spec 3 (mtp-rt) ON",
-    "job": 564,
-    "recorded": "2026-12-17T08:55:00+00:00",
-    "caveat": "VS V100 STOCK SAME PACK/HARNESS: LCB 0.9200~0.9067 parity, but tau2 0.800->0.200 (3 agent empties + 4 max_steps). 3060-hosted user-sim placement + sm_86 serve-config divergence unresolved; do NOT call 3090 agentic-broken until rerun with sim on V100. qwengine-3090 0.20 sits suspiciously same."
-  },
-  "Hy4-flash-IQ2_AH.gguf [mtp-draft-mtp]": {
-    "engine": "llama.cpp PR#32517 hy4-flash @6234f7e HIP gfx1151 (build 50)",
-    "gpu": "borg Strix iGPU (8060S, UMA)",
-    "quant": "IQ2_AH (AngelSlim, 2-shard 135GB, engram on RAM/page-cache, --n-cpu-moe 40)",
-    "head": "MTP blk.42 built-in (--spec-type draft-mtp --spec-draft-n-max 3); DFly2 unrunnable on any llama.cpp lane",
-    "prefill": {
-      "pp512": 203.05,
-      "ctx_ladder": {
-        "2048": 180.2,
-        "16384": 156.2,
-        "131072": 64.6
-      },
-      "note": "head-on streamed; depth COLLAPSE: pp -64% 2K->131K (PHOTON lanes rose +41%; hy4 DSA+SWA does NOT save pp on UMA strxi - indexer+engram dominate)"
-    },
-    "decode_tps": 9.35,
-    "depth_ramp_decode": {
-      "2048": 9.35,
-      "16384": 8.1,
-      "131072": 5.8
-    },
-    "head_off_control": true,
-    "headoff_decode_ramp": {
-      "2048": 6.3,
-      "16384": 6.15,
-      "131072": 5.0
-    },
-    "headoff_pp_ramp": {
-      "2048": 189.4,
-      "16384": 165.6,
-      "131072": 68.4
-    },
-    "head_benefit_pct": {
-      "2048": 49,
-      "16384": 32,
-      "131072": 16
-    },
-    "mtp_accept": {
-      "short": 74,
-      "2048": 51,
-      "16384": 45,
-      "131072": 45.6,
-      "note": "random-word filler depresses accept vs natural text"
-    },
-    "canonical_tg128_headoff": 6.16,
-    "timestamp": "2026-12-18T01:35:00+00:00",
-    "entry_name": "Hy4-flash IQ2_AH + MTP head (borg Strix iGPU gfx1151)",
-    "status": "speed_done (depth ladder only; no LCB/tau2/HE quality legs in this task)",
-    "notes": "jobs 633/635/637/638/642; v1 died on 503-during-load health bug, v2 tokenizer miscalib canceled, v3 clean. results/hy4-strix-head/"
-  },
-  "ERNIE-5.5-Flash-HTR.safetensors [htr]": {
-    "engine": "vLLM-HTR fork (HawgAuto) v0.3.1 digest ecb15ba0, rootful podman, gfx1151 iGPU (Radeon 8060S, Strix Halo), zero-overlay RDNA3.5",
-    "gpu": "borg Strix iGPU (8060S, UMA 124GiB window after amdttm pages_limit=32505856 reload)",
-    "quant": "HTR halo-trellis v3 3.13bpw (hstolte/ERNIE-5.5-Flash-Preview-HTR: 101.87GiB target + 5.14GiB DSpark K2 draft/, NVFP4 KV, 1M ctx, 107.26GiB loaded per engine log)",
-    "head": "DSpark-5 bundled 3-layer drafter (--speculative-config dspark num_speculative_tokens=5 probabilistic); head proof = 7 'SpecDecoding metrics' lines in server log, mean accept length 3.0-4.0",
-    "prefill": {
-      "pp512_streamed_equiv": 382.0,
-      "ctx_ladder": {
-        "512": 382.0,
-        "2048": 800.6,
-        "16384": 806.5,
-        "131072": 738.3
-      },
-      "note": "head-on streamed; pp RISES 382->807 (2K->16K, fixed-overhead amortisation) then FLAT -8% to 131K. No hy4-style collapse (hy4 pp 180/156/65 = -64%). HCA compressed KV + NVFP4 1M pool holds the resident regime."
-    },
-    "decode_tps": 45.5,
-    "depth_ramp_decode": {
-      "512": 37.8,
-      "2048": 45.5,
-      "16384": 39.4,
-      "131072": 36.8
-    },
-    "head_off_control": true,
-    "headoff_decode_ramp": {
-      "512": 23.1,
-      "2048": 23.2,
-      "16384": 23.4,
-      "131072": 22.8
-    },
-    "headoff_pp_ramp": {
-      "512": 403.8,
-      "2048": 778.9,
-      "16384": 814.6,
-      "131072": 745.4
-    },
-    "head_benefit_pct": {
-      "512": 64,
-      "2048": 96,
-      "16384": 68,
-      "131072": 61
-    },
-    "dspark_accept": {
-      "mean_tok_per_step": "3.0-3.6 (log lines: 3.53/3.11/3.59/3.00/4.00/3.19/3.02)",
-      "avg_draft_acceptance": "40-52% at greedy temp=0 on random-word filler",
-      "note": "published mean_acc 3.08 - reproduced"
-    },
-    "canonical_pp512_tg128": "engine exposes no llama-bench; streamed 512-rung legs stand (pp 382 @~282 tok incl ~0.7s fixed overhead; tg 37.8)",
-    "timestamp": "2026-12-18T09:59:28+00:00",
-    "entry_name": "ERNIE-5.5-Flash HTR v3 + DSpark head (borg Strix iGPU gfx1151)",
-    "status": "speed_done (depth ladder head-on/off; LCB/tau2 quality legs out of scope per task)",
-    "self_reported_vs_repro": "published (author self-report): B=1 27.9-39.6 decode (34.44 6-prompt mix), cold pp 568-620 @8-32K, B=1 no-spec 18.8. REPRO here (client-streamed, greedy): decode 45.5@2K / 39.4@16K / 36.8@131K head-on, 23.2-23.4 head-off FLAT; pp 800/807/738 @2K/16K/131K. Numbers meet/exceed the published band on this box - first independent confirmation outside author hardware.",
-    "notes": "jobs 647 (dl 107GiB, sha256 target OK; draft SHA256SUMS stale upstream - local hashes == HF LFS oids verified), 648/650 (image pull, 648 SIGKILLed under probe memory pressure), 651 cancelled (podman 'Unable to find group render' - host NSS lacks the group name for root; numeric GID fix), 653-657 diag, 658 final lane. KEY ENV FIXES: (1) container baked ROCR_VISIBLE_DEVICES=0 -> iGPU invisible with --device=/dev/dri; fix = pass ONLY --device=/dev/dri/renderD129 so iGPU becomes index 0 (124.0GiB total per torch). (2) iGPU GTT window defaults 62.47GiB, pack needs ~112: runtime recipe rmmod amdgpu/amddrm_ttm_helper/amdttm; modprobe amdttm pages_limit=32505856; modprobe amdgpu gttsize=126976 no_system_mem_limit=1 -> 124GiB visible, 112GiB hipMalloc OK (118+ fails, KHO ~9GiB reserved). NOT persistent across reboot (no grub edit consented). results/ernie-strix/"
-  },
-  "ERNIE-5.5-Flash-HTR.safetensors [prefill]": {
-    "prefill": {
-      "pp512": 382.0,
-      "ctx_ladder": {
-        "512": 382.0,
-        "2048": 800.6,
-        "16384": 806.5,
-        "131072": 738.3
-      }
-    },
-    "entry_name": "ERNIE-5.5-Flash HTR v3 + DSpark head (borg Strix iGPU gfx1151)",
-    "note": "streamed 512-rung cold-fill prefill (engine has no llama-bench); [prefill]-suffixed join key for report row"
-  },
-  "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf [dflash2-3090]": {
-    "engine": "llama.cpp origin/master e922afc6ea (b525-era, Glimmer 1.5 mtmd PR #35153 merged 2026-12-18), fat CUDA sm_70+86 build /ssd/builds/glimmer-src",
-    "gpu": "socrates RTX 3090 (model:3090, jobs 800/801/804/805)",
-    "quant": "official Q4_K INT4 QAD pack 15.69GB + dflash-INT4 drafter 1.88GB (meta-models GGUF repo, day-0)",
-    "head": "DFlash-2 native drafter ON (--spec-type draft-dflash -> auto draft-dflash2, block 16, n_max 15, -ngld 999); head-off control measured",
-    "canonical_pp512_tg128": {
-      "pp512": 1621.9,
-      "tg128": 47.51,
-      "note": "llama-bench no-draft (rejects --model-draft: invalid parameter); job 801, -r 2"
-    },
-    "prefill": {
-      "pp512": 1193.4,
-      "ctx_ladder_headon": {
-        "512": 1154.8,
-        "2048": 1285.5,
-        "16384": 1412.9,
-        "131072": 1126.3
-      },
-      "ctx_ladder_headoff": {
-        "512": 1193.4,
-        "2048": 1338.7,
-        "16384": 1450.6,
-        "131072": 1144.7
-      },
-      "note": "streamed cold-fill, reps x2; pp rises 512->16K then -22% at 131K (F16 KV, no SWA-cache PR #35154 yet)"
-    },
-    "depth_ramp_decode": {
-      "512": 125.2,
-      "2048": 74.3,
-      "16384": 85.6,
-      "131072": 49.3
-    },
-    "headoff_decode_ramp": {
-      "512": 48.0,
-      "2048": 47.6,
-      "16384": 46.9,
-      "131072": 42.2
-    },
-    "head_benefit_pct": {
-      "512": 161,
-      "2048": 56,
-      "16384": 82,
-      "131072": 17
-    },
-    "head_off_control": true,
-    "dflash_accept": {
-      "mean_tok_per_step": "2.6-7.1 (filler); warmup arm 5.77@0.32, 1.0-sample 3.00",
-      "note": "print_timing draft-acceptance lines (job 805 log); gain noisy across 128-token reps: 512 rep161/89, 131K rep 59.1/39.5",
-      "depth_decay": true
-    },
-    "lcb_pass_at_1": 0.9467,
-    "lcb": "71/75",
-    "empty": 0,
-    "quality_jobs": "810 LCB (0.9467/0-empty); 812 tau2 (0.267/0.571, 4 empties)",
-    "vram_gb": 18.0,
-    "entry_name": "Muse Glimmer 1.5 30B Q4_K + DFlash2 (3090, llama.cpp master)",
-    "timestamp": "2026-12-19T01:20:00+00:00",
-    "note": "Day-0 lane. 30B dense VLM (52L, 3:1 SWA/full, 1M ctx, logit-cap 20), Apache-2.0 open weights. 3090 full-resident 17.6GB pack; decode 42-48 bare, head +56-161% short ctx collapsing to +17% @131K. V100 secondary row separate key. LCB 0.9467/0-empty at effort=low; 1.5 >> 1.0 (0.7467/15-empty broken artifact). Vendor AA-IQ 34 claim not applicable.",
-    "tau2_all15": 0.2667,
-    "tau2_valid": 0.5714,
-    "empties": 4,
-    "tau2_detail": "airline/15 seed42 (job 812, single-slot + effort=low): 4/15 pass all-15=0.267; valid-avg (7 user_stop sims) 4/7=0.571; invalid: 4 empty_response + 4 max_steps. 807 leg = 15/15 infrastructure_error (parallel2+dflash server death, archived .INFRA807). 3060-hosted user-sim tax applies (house known issue) \u2014 don't blame the model for empty_response share."
-  },
-  "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf [dflash2-v100]": {
-    "engine": "same build (fat sm_70+86)",
-    "gpu": "socrates V100 32GB (model:v100, jobs 808/809)",
-    "quant": "official Q4_K INT4 + INT4 drafter \u2014 loads clean on Volta (dequant-FMA K-class path, no MMQ/IQ kernels involved, no MoE)",
-    "head": "DFlash-2 ON leg (809) + head-off control (808); ladder 512/2K/16K only (c=33792)",
-    "prefill": {
-      "ctx_ladder_headoff": {
-        "512": 599.0,
-        "2048": 727.7,
-        "16384": 726.4
-      },
-      "ctx_ladder_headon": {
-        "512": 545.5,
-        "2048": 693.9,
-        "16384": 706.7
-      }
-    },
-    "headoff_decode_ramp": {
-      "512": 42.7,
-      "2048": 42.4,
-      "16384": 40.0
-    },
-    "depth_ramp_decode": {
-      "512": 68.0,
-      "2048": 32.6,
-      "16384": 36.7
-    },
-    "verdict": "Volta-GO confirmed; head NET-NEGATIVE at depth on sm_70 (32.6 vs 42.4 @2K) \u2014 draft pass runs at Volta FMA speed, accept 2.6-7.1 doesn't pay. Run head-OFF on V100.",
-    "entry_name": "Muse Glimmer 1.5 30B Q4_K (V100, llama.cpp master)",
-    "timestamp": "2026-12-19T01:20:00+00:00"
-  },
-  "cascade-3-q4_k_m.gguf [3090-spill]": {
-    "engine": "llama.cpp origin/master 79513e8fbb (build 528, fat CUDA sm_70+86, /home/caimlas/git/llama.cpp-c3; nemotron_h_moe arch \u2014 merged only 2026-12-16+, installed 8953 LACKS it)",
-    "gpu": "socrates RTX 3090 24GB (model:3090, jobs 909 testload/912 bench/930 ladder)",
-    "quant": "self-converted: nvidia BF16 63.2GB -> Q8_0 33.59GB (base, kept) -> Q4_K_M 24.52GB requant (--allow-requantize), /ssd/llms/cascade-3/gguf/; no community GGUF existed day-0 (poller watched unsloth/bartowski/mradermacher/ggml-org/DevQuasar every ~12min \u2014 none appeared)",
-    "head": "NO native head exists (verified 2026-12-19: zero head tensors in 6243-tensor index; no nvidia Cascade-3 Eagle3/DFlash/MTP companion in full org listing; guessed names 401 = indistinguishable from nonexistent); head-ON leg = documented skip, head-OFF = the only lane",
-    "canonical_pp512_tg128": {
-      "pp512": 104.36,
-      "tg128": 23.62,
-      "note": "llama-bench -r 2, ngl99 + --n-cpu-moe 45 (24.5GB pack > 24GB card: 45/52 MoE layers expert-spilled to CPU; numbers are spill-bound, not card-bound)"
-    },
-    "testload": "one-token CLI pass RC=0 (9.8/8.3 t/s), Volta+sm_86 dequant-FMA path OK on Q4_K K-class",
-    "prefill": {
-      "ctx_ladder": {
-        "512": [
-          38.9,
-          55.9
-        ],
-        "2048": [
-          75.1,
-          95.1
-        ],
-        "16384": [
-          103.3,
-          106.7
-        ]
-      }
-    },
-    "decode_ramp": {
-      "512": [
-        19.7,
-        20.2
-      ],
-      "2048": [
-        10.5,
-        24.0
-      ],
-      "16384": [
-        12.2,
-        25.8
-      ]
-    },
-    "ladder_note": "streamed cold-filler (job 930, --reasoning off): prefill RISES with depth (CPU-spill weights dominate short-prompt graph overhead), decode noisy 10-26 t/s; 131K rung skipped: projected ttft ~20min/run >40min budget on spill lane"
-  },
-  "cascade-3-q4_k_m.gguf [v100]": {
-    "engine": "same build (fat sm_70+86)",
-    "gpu": "socrates V100 32GB (model:v100, jobs 910 testload/915 bench/936 ladder)",
-    "quant": "Q4_K_M 24.52GB full-fit ngl 99 (no spill needed)",
-    "canonical_pp512_tg128": {
-      "pp512": 2346.95,
-      "tg128": 152.15,
-      "note": "llama-bench -r 2 (915); V100 is the GO lane for this pack"
-    },
-    "testload": "RC=0 on Volta \u2014 nemotron_h_moe mamba2 path runs sm_70 via dequant-FMA (no sm_75+ instrs in K-class quant path)",
-    "prefill": {
-      "ctx_ladder": {
-        "512": [
-          887.8,
-          879.6
-        ],
-        "2048": [
-          1857.0,
-          1865.8
-        ],
-        "16384": [
-          2270.7,
-          2257.8
-        ],
-        "131072": [
-          1593.0,
-          1586.1
-        ]
-      }
-    },
-    "decode_ramp": {
-      "512": [
-        150.3,
-        153.2
-      ],
-      "2048": [
-        150.8,
-        144.4
-      ],
-      "16384": [
-        141.8,
-        143.6
-      ],
-      "131072": [
-        105.7,
-        107.3
-      ]
-    },
-    "ladder_note": "streamed cold-filler full ladder job 976 (c=135168, --reasoning off): pp 0.89->2.27K rises to 16K then -30% at 131K (1590); dec 150->106 (-29%) at 131K. NO depth collapse \u2014 graceful ramp only. (966 = 512/2K/16K dup, superseded)",
-    "head": "NO native head exists (verified 2026-12-19: zero head tensors in 6243-tensor index; nvidia org fully paged = no Cascade-3 spec-decode companion; card/vLLM recipe ships none; NemotronH MTP export needs num_nextn_predict_layers which config lacks). Head-ON/OFF leg = documented skip"
-  },
-  "Hy4-Flash-SQ-64.strata [dflat-sq64-iGPU]": {
-    "engine": "strata-hy4 0.1.83 (hip-halo build 158d71b461b2+rocm)",
-    "model_id": "hy4-flash-sq-64",
-    "card": "borg Strix iGPU gfx1151",
-    "host": "borg",
-    "entry_name": "Hy4-Flash-SQ-64.strata",
-    "head": "dfly2 ON",
-    "streamctx": {
-      "512": {
-        "prefill": [
-          438.5,
-          428.4
-        ],
-        "decode": [
-          29.3,
-          33.1
-        ]
-      },
-      "2048": {
-        "prefill": [
-          617.7,
-          616.6
-        ],
-        "decode": [
-          28.5,
-          30.9
-        ]
-      },
-      "16384": {
-        "prefill": [
-          640.7,
-          617.7
-        ],
-        "decode": [
-          23.8,
-          27.1
-        ]
-      }
-    },
-    "jobs": [
-      "952"
-    ],
-    "recorded": "2026-12-19T08:01:20+00:00",
-    "notes": "SQ-64 mmap from NVMe (no load phase); 131K rung 400s (filler>max-ctx), retry queued"
-  },
-  "Hy4-Flash-SQ-64.strata [dflat-sq64-iGPU-off]": {
-    "engine": "strata-hy4 0.1.83 (hip-halo)",
-    "model_id": "hy4-flash-sq-64",
-    "card": "borg Strix iGPU gfx1151",
-    "host": "borg",
-    "entry_name": "Hy4-Flash-SQ-64.strata",
-    "head": "off (control)",
-    "streamctx": {
-      "512": {
-        "prefill": [
-          442.6,
-          406.3
-        ],
-        "decode": [
-          29.7,
-          32.6
-        ]
-      },
-      "2048": {
-        "prefill": [
-          608.6,
-          608.2
-        ],
-        "decode": [
-          30.4,
-          25.5
-        ]
-      },
-      "16384": {
-        "prefill": [
-          620.2,
-          622.6
-        ],
-        "decode": [
-          23.0,
-          22.2
-        ]
-      }
-    },
-    "jobs": [
-      "953"
-    ],
-    "recorded": "2026-12-19T08:01:20+00:00"
-  },
-  "pack_gsq_rco [v100-switch-sweep]": {
-    "entry_name": "Qwen4 GSQ IQ3_XXS Strata V100 dormant-switch sweep (task #6)",
-    "gpu": "V100 32GB",
-    "host": "socrates",
-    "timestamp": "2026-12-19T08:28:20Z",
-    "engine": "Strata PR#9651 build-v100 q4_lite sm_70 @217f15d",
-    "speed": {
-      "baseline": {
-        "pp512": 463,
-        "pp12288": 1877,
-        "pp131072": 1897,
-        "pp262144": 1670,
-        "dec512": 148,
-        "dec12288": 156,
-        "dec131072": 128.6,
-        "dec262144": 119.7
-      },
-      "method": "photon_probe streamed ladder, clean serial round jobs 917-929 + tie-out 961-963; pp512 cold-jitter-bound (baseline swing 345-562)",
-      "verdict": "NO winner >5% at serving depth; all arms 0..-27%. PF_WMMA pp512 +38/+42% repro & quality-PASS (10/10 greedy byte-eq, LCB-25q 0.88/0-empty) but 12K pp -29% both rounds -> sub-1K cold-prompt only. QSA_ROWS +17% pp512 failed tie-out (-6%).",
-      "losers": "DEQUANT_SIDE -11..-27% pp; GU_SWIGLU -34% @12K; GR_V70 -10..-20%; PEER+Q8 pair no-op/negative single-card (dual-V100 path, as predicted)",
-      "ship": "KEEP sm_70 defaults as-is; add NONE of the ten switches to the V100 qwen4 lane"
-    },
-    "jobs": [
-      827,
-      833,
-      834,
-      835,
-      836,
-      837,
-      838,
-      839,
-      840,
-      841,
-      842,
-      855,
-      917,
-      918,
-      919,
-      920,
-      921,
-      922,
-      923,
-      924,
-      925,
-      926,
-      927,
-      928,
-      929,
-      961,
-      962,
-      963,
-      964,
-      965
-    ],
-    "artifacts": "results/v100-switch-sweep/ (SWEEP.md, matrix_clean.json)"
-  },
-  "cascade-3-q4_k_m.gguf [v100-ladder]": {
-    "entry_name": "cascade-3-q4_k_m.gguf [v100-ladder]",
-    "pp512": 884,
-    "prompt_tps": 884,
-    "decode_tps": 152.8,
-    "ladder": {
-      "512": {
-        "pp": 884,
-        "dec": 151.8
-      },
-      "2048": {
-        "pp": 1862,
-        "dec": 147.6
-      },
-      "16384": {
-        "pp": 2265,
-        "dec": 142.7
-      },
-      "131072": {
-        "pp": 1590,
-        "dec": 106.5
-      }
-    },
-    "file": "/ssd/llms/cascade-3/gguf/cascade-3-q4_k_m.gguf",
-    "gpu": "V100",
-    "jobs": [
-      966,
-      976
-    ],
-    "date": "2026-12-19",
-    "method": "hy4_depth_probe streamed, T=0, 2 reps/rung, cold unique filler"
-  },
-  "Hy4-Flash-SQ-64.strata [strix-igpu-v7]": {
-    "entry_name": "Hy4-Flash-SQ-64.strata [strix-igpu-v7]",
-    "file": "Hy4-Flash-SQ-64.strata",
-    "gpu": "iGPU",
-    "date": "2026-12-19",
-    "jobs": [
-      981,
-      982
-    ],
-    "pp512": 423.4,
-    "decode_tps_headon": 33.5,
-    "decode_tps_headoff": 25.2,
-    "canon": {
-      "headon": {
-        "pp": [
-          418.4,
-          428.4
-        ],
-        "dec": [
-          32.4,
-          34.6
-        ]
-      },
-      "headoff": {
-        "pp": [
-          408.6,
-          376.3
-        ],
-        "dec": [
-          23.7,
-          26.7
-        ]
-      }
-    },
-    "deep_rung": "126000 -> HTTP 400 both arms (filler math < ctx; need response body next window)",
-    "method": "strata serve cfg-profile, hy4_depth_probe canon 512 x2, T=0"
-  },
-  "Hy4-Flash-SQ-64.strata [r9700]": {
-    "entry_name": "Hy4-Flash SQ-64 (Strata R9700, DFly2)",
-    "file": "Hy4-Flash-SQ-64.strata",
-    "gpu": "R9700",
-    "host": "borg",
-    "date": "2026-12-19",
-    "jobs": [
-      995,
-      996
-    ],
-    "pp512_headon": 109.6,
-    "pp16k_headon": 651.0,
-    "dec16k_headon": 36.1,
-    "pp512_headoff": 90.8,
-    "pp16k_headoff": 657.1,
-    "dec16k_headoff": 33.6,
-    "canon": {
-      "headon": {
-        "pp": [
-          87.7
-        ],
-        "dec": [
-          33.9
-        ]
-      },
-      "headoff": {
-        "pp": [
-          88.0
-        ],
-        "dec": [
-          30.8
-        ]
-      }
-    },
-    "deep_rung": "131072 -> HTTP 400 BOTH arms AND both iGPU rerun legs (981/982, DEEP=126000): engine-level deep-chat cap, not filler math; serve logs silent. Row records ladder to 16K only.",
-    "method": "hy4_depth_probe streamed cold-filler, T=0, 2 reps; cfg-only gpu pin (v8), podman-quadlet prod guard verified (PROD restore, paiton active after)",
-    "note_headon": "ladder_headon 512 reps: 97.9/77.6 (pp) 30.6/20.0 (dec) - short-ctx cold jitter; 16K: 651.9/650.1, 33.9/38.3"
-  },
-  "cascade-3-q4_k_m.gguf [lcb-v100]": {
-    "entry_name": "Nemotron-Labs Cascade-3-30B-A3B Q4_K_M (llama.cpp, self-convert)",
-    "file": "cascade-3-q4_k_m.gguf",
-    "gpu": "V100",
-    "lcb_pass_at_1": 0.4133,
-    "lcb_empty": 42,
-    "lcb_of": 75,
-    "jobs": [
-      986
-    ],
-    "date": "2026-12-19",
-    "note": "EFFORT MISMATCH vs house rows: lane alias lacked __effort suffix -> runner sent effort=none (oai_runner parses model__effort). C3 template leaves reasoning open at none -> 42/75 empty-code (INKLING 641 class). Valid-effort rerun required before column use."
-  },
-  "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf [swa-r9700]": {
-    "engine": "llama.cpp PR #35154 head e09483ccb (hybrid SWA KV), HIP gfx1201 build /home/caimlas/builds/glimmer-swa-hip (job 937). PR OPEN at leg time -> branch pinned per spec.",
-    "gpu": "borg R9700 32GB (gfx1201, jobd 1007)",
-    "quant": "official Q4_K QAD 15.69GB + dflash INT4 drafter (same pack as 3090/V100 lanes)",
-    "head": "4 arms: off/on x f16-KV / +--cache-type-k-swa q8; llama-bench head legs rejected --model-draft (documented, tg from probe)",
-    "canonical": {
-      "pp512_headoff": 1444.2,
-      "pp512_headoff_swa": 1361.4,
-      "tg128_headoff": 34.4,
-      "tg128_headoff_swa": 34.2
-    },
-    "prefill": {
-      "ctx_ladder_headoff": {
-        "512": 1034.7,
-        "2048": 1254.1,
-        "16384": 1147.5,
-        "65536": 1039.7,
-        "131072": 893.8,
-        "262144": "HTTP400 c=135168 cap"
-      },
-      "ctx_ladder_headon": {
-        "512": 1101.2,
-        "2048": 1234.7,
-        "16384": 1189.0,
-        "65536": 989.6,
-        "131072": 853.8
-      },
-      "ctx_ladder_headon_swa": {
-        "512": 1051.3,
-        "2048": 1252.1,
-        "16384": 1195.1,
-        "65536": 956.9,
-        "131072": 857.2
-      }
-    },
-    "headoff_decode_ramp": {
-      "512": 35.2,
-      "2048": 34.75,
-      "16384": 33.4,
-      "65536": 31.4,
-      "131072": 28.0
-    },
-    "depth_ramp_decode": {
-      "512": 249.5,
-      "2048": 242.0,
-      "16384": 29.85,
-      "65536": 26.6,
-      "131072": 21.7
-    },
-    "swa_kv_decode_headoff": {
-      "512": 34.35,
-      "2048": 34.05,
-      "16384": 31.95,
-      "65536": 30.6,
-      "131072": 27.5
-    },
-    "verdict": "DFlash head card-agnostic at short ctx (34->250-270 t/s @512-2K) but net-negative at 16K+ on R9700 too (29-31 vs 33). SWA-KV q8 = +2-4 dec t/s at depth, -6% pp512, modest-positive. 262K needs -c 266240 rerun (c=135168 engine cap, not VRAM).",
-    "entry_name": "Muse Glimmer 1.5 30B Q4_K (R9700, PR#35154 SWA build)",
-    "timestamp": "2026-12-19T11:42:31+00:00"
-  },
-  "LuceLoop-26B-Fast-IQ4_NL.gguf [luce-server-r9700]": {
-    "engine": "native luce_server f31770f HIP gfx1201 (job 938 rebuild; repo HAS ROCm path, CUDA gate N/A)",
-    "gpu": "borg R9700 32GB (jobd 1008)",
-    "quant": "LuceLoop-26B-Fast-IQ4_NL 17.6GB + mtp.safetensors DSpark sidecar (635801416 B) via --draft; head-off = --no-draft (banner draft=(none) verified)",
-    "prefill": {
-      "ctx_ladder_headon": {
-        "512": 1216.0,
-        "2048": 2773.1,
-        "16384": 3437.5,
-        "65536": 3055.4,
-        "131072": 2679.4
-      },
-      "ctx_ladder_headoff": {
-        "512": 1258.1,
-        "2048": 2713.0,
-        "16384": 3387.3,
-        "65536": 3081.3,
-        "131072": 2661.3
-      }
-    },
-    "headoff_decode_ramp": {
-      "512": 93.6,
-      "2048": 100.6,
-      "16384": 90.0,
-      "65536": 58.9,
-      "131072": 49.8
-    },
-    "depth_ramp_decode": {
-      "512": 97.7,
-      "2048": 103.8,
-      "16384": 84.3,
-      "65536": 55.6,
-      "131072": 48.7
-    },
-    "accept_proof": "server log dspark accepted 34.5-54.8%, 1.81-2.11 tok/step; pos_acc collapses after pos2",
-    "verdict": "Vendor 2.01x DSpark decode claim NOT reproduced on R9700: head-on ~= head-off (+-5%) every rung; ~1.9/step accept eaten by draft+verify overhead. Native luce_server decode +25-32% vs Dec-7 llama.cpp-HIP row (93-101 vs 74.5 @512-2K).",
-    "entry_name": "LuceLoop-26B-Fast IQ4_NL (R9700, native luce_server DSpark)",
-    "timestamp": "2026-12-19T11:42:31+00:00"
+ "Qwopus3.6-27B-Coder-MTP-Q5_K_S.gguf [no-spec]": {
+  "prompt_eval_tps": 555.3,
+  "prompt_tokens": 417,
+  "decode_tps_1": 30.6,
+  "decode_tps_2": 30.5,
+  "decode_tps_avg": 30.6,
+  "decode_tokens_avg": 256
+ },
+ "Qwopus3.6-27B-Coder-MTP-Q5_K_S.gguf [MTP-n3]": {
+  "prompt_eval_tps": 490.6,
+  "prompt_tokens": 417,
+  "decode_tps_1": 33.7,
+  "decode_tps_2": 40.1,
+  "decode_tps_avg": 36.9,
+  "decode_tokens_avg": 256,
+  "mtp_log": {
+   "lines": [
+    "1.00.398.949 I slot print_timing: id  0 | task 0 | draft acceptance = 0.83333 (    5 accepted /     6 generated), mean len =  3.50",
+    "1.02.803.783 I slot print_timing: id  0 | task 4 | draft acceptance = 0.60000 (    9 accepted /    15 generated), mean len =  2.80",
+    "1.10.958.692 I slot print_timing: id  0 | task 13 | draft acceptance = 0.52703 (  156 accepted /   296 generated), mean len =  2.58",
+    "1.17.934.436 I slot print_timing: id  0 | task 115 | draft acceptance = 0.69919 (  172 accepted /   246 generated), mean len =  3.10"
+   ]
   }
+ },
+ "Qwopus3.6-27B-Coder-MTP-Q5_K_S.gguf [MTP-n5]": {
+  "prompt_eval_tps": 484.4,
+  "prompt_tokens": 417,
+  "decode_tps_1": 35.5,
+  "decode_tps_2": 33.2,
+  "decode_tps_avg": 34.4,
+  "decode_tokens_avg": 256,
+  "mtp_log": {
+   "lines": [
+    "0.12.031.382 I slot print_timing: id  0 | task 0 | draft acceptance = 0.20000 (    3 accepted /    15 generated), mean len =  1.75",
+    "0.14.452.287 I slot print_timing: id  0 | task 6 | draft acceptance = 0.50000 (   10 accepted /    20 generated), mean len =  3.50",
+    "0.22.212.241 I slot print_timing: id  0 | task 14 | draft acceptance = 0.49863 (  182 accepted /   365 generated), mean len =  3.49",
+    "0.30.453.483 I slot print_timing: id  0 | task 90 | draft acceptance = 0.44784 (  176 accepted /   393 generated), mean len =  3.23"
+   ]
+  }
+ },
+ "Qwopus3.5-27B-v3-Q4_K_M.gguf [no-spec]": {
+  "prompt_eval_tps": 489.9,
+  "prompt_tokens": 417,
+  "decode_tps_1": 31.2,
+  "decode_tps_2": 31.2,
+  "decode_tps_avg": 31.2,
+  "decode_tokens_avg": 256
+ },
+ "Qwen3.6-35B-A3B-Abliterated-Heretic-Q4_K_M.gguf [no-spec]": {
+  "prompt_eval_tps": 110.2,
+  "prompt_tokens": 417,
+  "decode_tps_1": 25.3,
+  "decode_tps_2": 25.4,
+  "decode_tps_avg": 25.4,
+  "decode_tokens_avg": 256
+ },
+ "unsloth-qwen3.6-35B-A3B-UD-Q4_K_M.gguf [no-spec]": {
+  "prompt_eval_tps": 109.6,
+  "prompt_tokens": 417,
+  "decode_tps_1": 24.1,
+  "decode_tps_2": 24.0,
+  "decode_tps_avg": 24.1,
+  "decode_tokens_avg": 256
+ },
+ "Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf [no-spec]": {
+  "prompt_eval_tps": 479.8,
+  "prompt_tokens": 417,
+  "decode_tps_1": 31.1,
+  "decode_tps_2": 31.3,
+  "decode_tps_avg": 31.2,
+  "decode_tokens_avg": 256
+ },
+ "Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf [MTP-n3]": {
+  "prompt_eval_tps": 466.6,
+  "prompt_tokens": 417,
+  "decode_tps_1": 33.6,
+  "decode_tps_2": 40.2,
+  "decode_tps_avg": 36.9,
+  "decode_tokens_avg": 256,
+  "mtp_log": {
+   "lines": [
+    "0.09.256.498 I slot print_timing: id  0 | task 0 | draft acceptance = 0.83333 (    5 accepted /     6 generated), mean len =  3.50",
+    "0.11.674.267 I slot print_timing: id  0 | task 4 | draft acceptance = 0.60000 (    9 accepted /    15 generated), mean len =  2.80",
+    "0.19.842.637 I slot print_timing: id  0 | task 13 | draft acceptance = 0.46250 (  148 accepted /   320 generated), mean len =  2.38",
+    "0.26.720.366 I slot print_timing: id  0 | task 123 | draft acceptance = 0.62879 (  166 accepted /   264 generated), mean len =  2.89"
+   ]
+  }
+ },
+ "Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf [MTP-n5]": {
+  "prompt_eval_tps": 464.3,
+  "prompt_tokens": 417,
+  "decode_tps_1": 28.7,
+  "decode_tps_2": 33.9,
+  "decode_tps_avg": 31.3,
+  "decode_tokens_avg": 256,
+  "mtp_log": {
+   "lines": [
+    "0.09.359.799 I slot print_timing: id  0 | task 0 | draft acceptance = 0.50000 (    4 accepted /     8 generated), mean len =  3.00",
+    "0.11.807.132 I slot print_timing: id  0 | task 5 | draft acceptance = 0.50000 (   10 accepted /    20 generated), mean len =  3.50",
+    "0.21.264.686 I slot print_timing: id  0 | task 13 | draft acceptance = 0.33755 (  160 accepted /   474 generated), mean len =  2.68",
+    "0.29.339.351 I slot print_timing: id  0 | task 111 | draft acceptance = 0.44304 (  175 accepted /   395 generated), mean len =  3.22"
+   ]
+  }
+ },
+ "Qwopus3.6-27B-Coder-Compat-MTP-Q4_K_M.gguf [no-spec]": {
+  "prompt_eval_tps": 527.2,
+  "prompt_tokens": 417,
+  "decode_tps_1": 31.2,
+  "decode_tps_2": 31.3,
+  "decode_tps_avg": 31.2,
+  "decode_tokens_avg": 256
+ },
+ "Qwopus3.6-27B-Coder-Compat-MTP-Q4_K_M.gguf [MTP-n3]": {
+  "prompt_eval_tps": 466.9,
+  "prompt_tokens": 417,
+  "decode_tps_1": 36.7,
+  "decode_tps_2": 43.9,
+  "decode_tps_avg": 40.3,
+  "decode_tokens_avg": 256,
+  "mtp_log": {
+   "lines": [
+    "0.11.225.228 I slot print_timing: id  0 | task 0 | draft acceptance = 0.83333 (    5 accepted /     6 generated), mean len =  3.50",
+    "0.13.642.691 I slot print_timing: id  0 | task 4 | draft acceptance = 0.60000 (    9 accepted /    15 generated), mean len =  2.80",
+    "0.21.158.231 I slot print_timing: id  0 | task 13 | draft acceptance = 0.54296 (  158 accepted /   291 generated), mean len =  2.63",
+    "0.27.512.773 I slot print_timing: id  0 | task 113 | draft acceptance = 0.72917 (  175 accepted /   240 generated), mean len =  3.19"
+   ]
+  }
+ },
+ "Qwopus3.6-27B-Coder-Compat-MTP-Q4_K_M.gguf [MTP-n5]": {
+  "prompt_eval_tps": 464.7,
+  "prompt_tokens": 417,
+  "decode_tps_1": 42.8,
+  "decode_tps_2": 37.8,
+  "decode_tps_avg": 40.3,
+  "decode_tokens_avg": 256,
+  "mtp_log": {
+   "lines": [
+    "0.09.221.067 I slot print_timing: id  0 | task 0 | draft acceptance = 0.62500 (    5 accepted /     8 generated), mean len =  3.50",
+    "0.11.666.941 I slot print_timing: id  0 | task 4 | draft acceptance = 0.50000 (   10 accepted /    20 generated), mean len =  3.50",
+    "0.18.191.356 I slot print_timing: id  0 | task 12 | draft acceptance = 0.62866 (  193 accepted /   307 generated), mean len =  4.11",
+    "0.25.470.914 I slot print_timing: id  0 | task 77 | draft acceptance = 0.52571 (  184 accepted /   350 generated), mean len =  3.59"
+   ]
+  }
+ },
+ "Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf [no-spec]": {
+  "prompt_eval_tps": 88.1,
+  "prompt_tokens": 417,
+  "decode_tps_1": 25.4,
+  "decode_tps_2": 25.7,
+  "decode_tps_avg": 25.5,
+  "decode_tokens_avg": 256
+ },
+ "Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf [MTP-n3]": {
+  "prompt_eval_tps": 110.2,
+  "prompt_tokens": 417,
+  "decode_tps_1": 17.3,
+  "decode_tps_2": 16.4,
+  "decode_tps_avg": 16.9,
+  "decode_tokens_avg": 256,
+  "mtp_log": {
+   "lines": [
+    "0.06.715.463 I slot print_timing: id  0 | task 0 | draft acceptance = 0.30000 (    3 accepted /    10 generated), mean len =  1.75",
+    "0.12.788.759 I slot print_timing: id  0 | task 6 | draft acceptance = 0.42105 (    8 accepted /    19 generated), mean len =  2.14",
+    "0.28.695.465 I slot print_timing: id  0 | task 17 | draft acceptance = 0.74786 (  175 accepted /   234 generated), mean len =  3.22",
+    "0.45.203.199 I slot print_timing: id  0 | task 100 | draft acceptance = 0.68675 (  171 accepted /   249 generated), mean len =  3.06"
+   ]
+  }
+ },
+ "Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf [MTP-n5]": {
+  "prompt_eval_tps": 110.5,
+  "prompt_tokens": 417,
+  "decode_tps_1": 8.5,
+  "decode_tps_2": 15.5,
+  "decode_tps_avg": 12.0,
+  "decode_tokens_avg": 256,
+  "mtp_log": {
+   "lines": [
+    "0.07.001.490 I slot print_timing: id  0 | task 0 | draft acceptance = 0.21429 (    3 accepted /    14 generated), mean len =  1.75",
+    "0.13.406.191 I slot print_timing: id  0 | task 6 | draft acceptance = 0.31034 (    9 accepted /    29 generated), mean len =  2.50",
+    "0.44.630.318 I slot print_timing: id  0 | task 16 | draft acceptance = 0.25581 (  143 accepted /   559 generated), mean len =  2.28",
+    "1.02.074.738 I slot print_timing: id  0 | task 131 | draft acceptance = 0.63279 (  193 accepted /   305 generated), mean len =  4.16"
+   ]
+  }
+ },
+ "RavenX-OpenFable-Qwopus-Coder-Holo3-Qwen3.6-35B-A3B-MTP-Q4_K_M.gguf [no-spec]": {
+  "prompt_eval_tps": 113.6,
+  "prompt_tokens": 417,
+  "decode_tps_1": 25.7,
+  "decode_tps_2": 25.7,
+  "decode_tps_avg": 25.7,
+  "decode_tokens_avg": 187,
+  "note": "Used code-continuation prompts to avoid early EOS with raw completion API"
+ },
+ "RavenX-OpenFable-Qwopus-Coder-Holo3-Qwen3.6-35B-A3B-MTP-Q4_K_M.gguf [MTP-n3]": {
+  "error": "server failed"
+ },
+ "RavenX-OpenFable-Qwopus-Coder-Holo3-Qwen3.6-35B-A3B-MTP-Q4_K_M.gguf [MTP-n5]": {
+  "error": "server failed"
+ },
+ "Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf [MTP-n1]": {
+  "prompt_eval_tps": 92.1,
+  "prompt_tokens": 417,
+  "decode_tps_1": 19.2,
+  "decode_tps_2": 18.2,
+  "decode_tps_avg": 18.7,
+  "decode_tokens_avg": 256,
+  "mtp_log": {
+   "lines": [
+    "draft acceptance = 0.92424 (122 accepted / 132 generated), mean len = 1.92",
+    "draft acceptance = 0.82143 (115 accepted / 140 generated), mean len = 1.82"
+   ]
+  }
+ },
+ "Qwopus3.6-35B-A3B-Coder-MTP-Q4_K_M.gguf [MTP-n2]": {
+  "prompt_eval_tps": 111.3,
+  "prompt_tokens": 417,
+  "decode_tps_1": 19.0,
+  "decode_tps_2": 18.6,
+  "decode_tps_avg": 18.8,
+  "decode_tokens_avg": 256,
+  "mtp_log": {
+   "lines": [
+    "draft acceptance = 0.88043 (162 accepted / 184 generated), mean len = 2.76",
+    "draft acceptance = 0.85106 (160 accepted / 188 generated), mean len = 2.70"
+   ]
+  }
+ },
+ "Qwythos-27B-MTP-Q4_K_M.gguf [no-spec]": {
+  "decode_tps_runs": [
+   30.1,
+   29.3
+  ],
+  "decode_tps_avg": 29.7,
+  "mtp_log": {
+   "lines": []
+  }
+ },
+ "Qwythos-27B-MTP-Q4_K_M.gguf [MTP-n3]": {
+  "decode_tps_runs": [
+   40.8,
+   39.8
+  ],
+  "decode_tps_avg": 40.3,
+  "mtp_log": {
+   "lines": [
+    "0.12.140.147 I slot print_timing: id  1 | task 0 | draft acceptance = 0.56250 (    9 accepted /    16 generated), mean len =  2.50",
+    "0.18.419.085 I slot print_timing: id  1 | task 10 | draft acceptance = 0.59489 (  163 accepted /   274 generated), mean len =  2.77",
+    "0.24.845.984 I slot print_timing: id  1 | task 105 | draft acceptance = 0.63740 (  167 accepted /   262 generated), mean len =  2.90"
+   ]
+  }
+ },
+ "Qwythos-27B-MTP-Q4_K_M.gguf [MTP-n5]": {
+  "decode_tps_runs": [
+   34.8,
+   33.7
+  ],
+  "decode_tps_avg": 34.2,
+  "mtp_log": {
+   "lines": [
+    "0.12.087.544 I slot print_timing: id  1 | task 0 | draft acceptance = 0.45455 (   10 accepted /    22 generated), mean len =  3.00",
+    "0.19.452.262 I slot print_timing: id  1 | task 9 | draft acceptance = 0.43069 (  174 accepted /   404 generated), mean len =  3.15",
+    "0.27.037.717 I slot print_timing: id  1 | task 93 | draft acceptance = 0.44898 (  176 accepted /   392 generated), mean len =  3.23"
+   ]
+  }
+ },
+ "Qwythos-9B-Claude-Mythos-5-1M-MTP-Q4_K_M.gguf [no-spec]": {
+  "decode_tps_runs": [
+   83.4,
+   79.5
+  ],
+  "decode_tps_avg": 81.5,
+  "mtp_log": {
+   "lines": []
+  }
+ },
+ "Qwythos-9B-Claude-Mythos-5-1M-MTP-Q4_K_M.gguf [MTP-n3]": {
+  "decode_tps_runs": [
+   99.3,
+   80.2
+  ],
+  "decode_tps_avg": 89.8,
+  "mtp_log": {
+   "lines": [
+    "0.06.618.427 I slot print_timing: id  1 | task 0 | draft acceptance = 0.90909 (   10 accepted /    11 generated), mean len =  3.50",
+    "0.09.195.892 I slot print_timing: id  1 | task 9 | draft acceptance = 0.67194 (  170 accepted /   253 generated), mean len =  3.00",
+    "0.12.389.464 I slot print_timing: id  1 | task 97 | draft acceptance = 0.50165 (  152 accepted /   303 generated), mean len =  2.49"
+   ]
+  }
+ },
+ "Qwythos-9B-Claude-Mythos-5-1M-MTP-Q4_K_M.gguf [MTP-n5]": {
+  "decode_tps_runs": [
+   95.1,
+   81.8
+  ],
+  "decode_tps_avg": 88.4,
+  "mtp_log": {
+   "lines": [
+    "0.06.704.232 I slot print_timing: id  1 | task 0 | draft acceptance = 0.73333 (   11 accepted /    15 generated), mean len =  3.75",
+    "0.09.397.138 I slot print_timing: id  1 | task 8 | draft acceptance = 0.58642 (  190 accepted /   324 generated), mean len =  3.92",
+    "0.12.526.107 I slot print_timing: id  1 | task 76 | draft acceptance = 0.50416 (  182 accepted /   361 generated), mean len =  3.49"
+   ]
+  }
+ },
+ "Qwen3.8-27B-Q4_K_M.gguf [no-spec]": {
+  "decode_tps_runs": [
+   31.1,
+   30.0
+  ],
+  "decode_tps_avg": 30.6,
+  "mtp_log": {
+   "lines": []
+  }
+ },
+ "Qwen3.8-27B-Q4_K_M.gguf [MTP-n3]": {
+  "decode_tps_runs": [
+   37.2,
+   34.0
+  ],
+  "decode_tps_avg": 35.6,
+  "mtp_log": {
+   "lines": [
+    "0.12.007.725 I slot print_timing: id  1 | task 0 | draft acceptance = 1.00000 (   11 accepted /    11 generated), mean len =  3.75",
+    "0.18.881.440 I slot print_timing: id  1 | task 8 | draft acceptance = 0.52703 (  156 accepted /   296 generated), mean len =  2.58",
+    "0.26.407.368 I slot print_timing: id  1 | task 110 | draft acceptance = 0.49351 (  152 accepted /   308 generated), mean len =  2.48"
+   ]
+  }
+ },
+ "Qwen3.8-27B-Q4_K_M.gguf [MTP-n5]": {
+  "decode_tps_runs": [
+   30.4,
+   39.6
+  ],
+  "decode_tps_avg": 35.0,
+  "mtp_log": {
+   "lines": [
+    "0.11.969.363 I slot print_timing: id  1 | task 0 | draft acceptance = 1.00000 (   12 accepted /    12 generated), mean len =  5.00",
+    "0.20.380.815 I slot print_timing: id  1 | task 7 | draft acceptance = 0.35903 (  163 accepted /   454 generated), mean len =  2.79",
+    "0.26.840.912 I slot print_timing: id  1 | task 102 | draft acceptance = 0.60063 (  191 accepted /   318 generated), mean len =  3.98"
+   ]
+  }
+ },
+ "Qwen3.8-27B-Uncensored-Q4_K_M.gguf [no-spec]": {
+  "decode_tps_runs": [
+   31.5,
+   30.0
+  ],
+  "decode_tps_avg": 30.8,
+  "mtp_log": {
+   "lines": []
+  }
+ },
+ "Qwen3.8-27B-Uncensored-Q4_K_M.gguf [MTP-n3]": {
+  "decode_tps_runs": [
+   40.7,
+   35.1
+  ],
+  "decode_tps_avg": 37.9,
+  "mtp_log": {
+   "lines": [
+    "0.10.924.802 I slot print_timing: id  1 | task 0 | draft acceptance = 0.60000 (    9 accepted /    15 generated), mean len =  2.50",
+    "0.17.220.945 I slot print_timing: id  1 | task 10 | draft acceptance = 0.60517 (  164 accepted /   271 generated), mean len =  2.80",
+    "0.24.510.368 I slot print_timing: id  1 | task 104 | draft acceptance = 0.51333 (  154 accepted /   300 generated), mean len =  2.54"
+   ]
+  }
+ },
+ "Qwen3.8-27B-Uncensored-Q4_K_M.gguf [MTP-n5]": {
+  "decode_tps_runs": [
+   34.6,
+   41.2
+  ],
+  "decode_tps_avg": 37.9,
+  "mtp_log": {
+   "lines": [
+    "0.12.071.823 I slot print_timing: id  1 | task 0 | draft acceptance = 0.47619 (   10 accepted /    21 generated), mean len =  3.00",
+    "0.19.462.518 I slot print_timing: id  1 | task 9 | draft acceptance = 0.43970 (  175 accepted /   398 generated), mean len =  3.19",
+    "0.25.679.571 I slot print_timing: id  1 | task 92 | draft acceptance = 0.63279 (  193 accepted /   305 generated), mean len =  4.11"
+   ]
+  }
+ },
+ "Qwen3.8-27B-AEON-Ultimate-Uncensored-Q4_K_M.gguf [no-spec]": {
+  "decode_tps_runs": [
+   31.3,
+   30.1
+  ],
+  "decode_tps_avg": 30.7,
+  "mtp_log": {
+   "lines": []
+  }
+ },
+ "Qwen3.8-27B-AEON-Ultimate-Uncensored-Q4_K_M.gguf [MTP-n3]": {
+  "decode_tps_runs": [
+   38.3,
+   40.1
+  ],
+  "decode_tps_avg": 39.2,
+  "mtp_log": {
+   "lines": [
+    "0.12.039.377 I slot print_timing: id  1 | task 0 | draft acceptance = 0.69231 (    9 accepted /    13 generated), mean len =  2.80",
+    "0.18.720.935 I slot print_timing: id  1 | task 10 | draft acceptance = 0.53584 (  157 accepted /   293 generated), mean len =  2.60",
+    "0.25.110.832 I slot print_timing: id  1 | task 111 | draft acceptance = 0.65116 (  168 accepted /   258 generated), mean len =  2.95"
+   ]
+  }
+ },
+ "Qwen3.8-27B-AEON-Ultimate-Uncensored-Q4_K_M.gguf [MTP-n5]": {
+  "decode_tps_runs": [
+   32.0,
+   30.0
+  ],
+  "decode_tps_avg": 31.0,
+  "mtp_log": {
+   "lines": [
+    "0.12.070.366 I slot print_timing: id  1 | task 0 | draft acceptance = 0.55556 (   10 accepted /    18 generated), mean len =  3.00",
+    "0.20.058.172 I slot print_timing: id  1 | task 9 | draft acceptance = 0.38303 (  167 accepted /   436 generated), mean len =  2.90",
+    "0.28.586.289 I slot print_timing: id  1 | task 100 | draft acceptance = 0.37162 (  165 accepted /   444 generated), mean len =  2.83"
+   ]
+  }
+ },
+ "Qwythos-27B-MTP-Q4_K_M.gguf [ecc-off]": {
+  "ecc_off": {
+   "pp512": 662.19,
+   "tg128": 31.62,
+   "decode_tps_probe": 40.61
+  },
+  "prior_speed_norm": {},
+  "gpu": "GPU0",
+  "mode": "mtp3",
+  "timestamp": "2026-09-07T16:32:06+00:00"
+ },
+ "Nail-Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf [ecc-off]": {
+  "ecc_off": {
+   "pp512": 751.98,
+   "tg128": 91.65,
+   "decode_tps_probe": 85.31
+  },
+  "prior_speed_norm": {},
+  "gpu": "GPU0",
+  "mode": "plain",
+  "timestamp": "2026-09-07T16:32:06+00:00"
+ },
+ "badtheorylabs_BTL-4-Q4_K_M.gguf [ecc-off]": {
+  "ecc_off": {
+   "pp512": 753.9,
+   "tg128": 93.69,
+   "decode_tps_probe": 88.81
+  },
+  "prior_speed_norm": {
+   "pp512": 150.88,
+   "tg128": 88.85
+  },
+  "gpu": "GPU0",
+  "mode": "plain",
+  "timestamp": "2026-09-07T16:32:06+00:00"
+ },
+ "Ornith-1.5-35B-Q4_K_M.gguf [ecc-off]": {
+  "ecc_off": {
+   "pp512": 724.98,
+   "tg128": 97.81,
+   "decode_tps_probe": 92.06
+  },
+  "prior_speed_norm": {},
+  "gpu": "GPU0",
+  "mode": "plain",
+  "timestamp": "2026-09-07T16:32:06+00:00"
+ },
+ "gemma-4-12B-it-QAT-Q4_0.gguf [ecc-off]": {
+  "ecc_off": {
+   "pp512": 1087.15,
+   "tg128": 38.13,
+   "decode_tps_probe": 39.81
+  },
+  "prior_speed_norm": {},
+  "gpu": "GPU1",
+  "mode": "plain",
+  "timestamp": "2026-09-07T16:32:06+00:00"
+ },
+ "Ternary-Bonsai-27B-Q2_0.gguf [ecc-off]": {
+  "ecc_off": {
+   "error": "server died: ad model, '/home/files/llms/Ternary-Bonsai-27B-Q2_0.gguf'\n0.00.346.711 I srv    operator(): operator(): cleaning up before exit...\n0.00.347.575 E srv  llama_server: exiting due to model loading error\n"
+  },
+  "prior_speed_norm": {},
+  "gpu": "GPU0",
+  "mode": "dspark",
+  "timestamp": "2026-09-07T16:32:06+00:00"
+ },
+ "Carnice-V3-Q4_K_M.gguf [ecc-off]": {
+  "ecc_off": {
+   "pp512": 658.71,
+   "tg128": 32.35,
+   "decode_tps_probe": 31.24
+  },
+  "prior_speed_norm": {},
+  "gpu": "GPU0",
+  "mode": "plain",
+  "timestamp": "2026-09-07T16:32:06+00:00"
+ },
+ "Qwopus3.6-27B-v2-MTP-Q4_K_M.gguf [ecc-off]": {
+  "ecc_off": {
+   "pp512": 657.79,
+   "tg128": 32.13,
+   "decode_tps_probe": 32.03
+  },
+  "prior_speed_norm": {},
+  "gpu": "GPU0",
+  "mode": "plain",
+  "timestamp": "2026-09-07T16:32:06+00:00"
+ },
+ "LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf [ecc-off]": {
+  "ecc_off": {
+   "pp512": 4627.68,
+   "tg128": 195.27,
+   "decode_tps_probe": 205.85
+  },
+  "prior_speed_norm": {},
+  "gpu": "GPU1",
+  "mode": "plain",
+  "timestamp": "2026-09-07T16:32:06+00:00"
+ },
+ "gemma4-coding-Q4_K_M.gguf [ecc-off]": {
+  "ecc_off": {
+   "pp512": 998.47,
+   "tg128": 35.83,
+   "decode_tps_probe": 37.18
+  },
+  "prior_speed_norm": {},
+  "gpu": "GPU1",
+  "mode": "plain",
+  "timestamp": "2026-09-07T16:32:06+00:00"
+ },
+ "Nail-Qwen3.6-35B-A3B-UD-Q4_K_XL [ecc-off-origcfg]": {
+  "ecc_off_origcfg": {
+   "error": "ltiple values can be given for each parameter by separating them with ','\nor by specifying the parameter multiple times. Ranges can be given as\n'first-last' or 'first-last+step' or 'first-last*mult'.\n"
+  },
+  "gpu": "GPU0",
+  "note": "cpu-moe 262K ctx, matches original run config",
+  "timestamp": "2026-09-07T17:01:17+00:00"
+ },
+ "Ornith-1.5-35B-A3B Q4_K_M [Sharp] [ecc-off-origcfg]": {
+  "ecc_off_origcfg": {
+   "error": "ltiple values can be given for each parameter by separating them with ','\nor by specifying the parameter multiple times. Ranges can be given as\n'first-last' or 'first-last+step' or 'first-last*mult'.\n"
+  },
+  "gpu": "GPU0",
+  "note": "cpu-moe 262K ctx, matches original run config",
+  "timestamp": "2026-09-07T17:01:17+00:00"
+ },
+ "Ternary-Bonsai-27B Q2_0 [ecc-off-prismml-bench]": {
+  "bench": {
+   "error": "a |            test |                  t/s |\n| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -----: | -----: | --: | --------------: | -------------------: |\n"
+  },
+  "gpu": "GPU0",
+  "note": "PrismML fork (Q2_0_g128); llama-bench cannot do dspark pairs",
+  "timestamp": "2026-09-07T17:01:17+00:00"
+ },
+ "Ternary-Bonsai-27B Q2_0 (dspark) [ecc-off-dspark-probe]": {
+  "probe": {
+   "error": "server died: ad model, '/home/files/llms/Ternary-Bonsai-27B-Q2_0.gguf'\n0.02.295.502 I srv    operator(): operator(): cleaning up before exit...\n0.02.296.759 E srv  llama_server: exiting due to model loading error\n"
+  },
+  "gpu": "GPU0",
+  "note": "PrismML + dspark draft n=4, same protocol as original 36.3 t/s",
+  "timestamp": "2026-09-07T17:01:17+00:00"
+ },
+ "Swift-Qwen3.8-27B-Q4_K_M.gguf [no-spec]": {
+  "decode_tps_runs": [
+   30.8,
+   29.5
+  ],
+  "decode_tps_avg": 30.1,
+  "acceptance_rates": [],
+  "acceptance_avg": null,
+  "draft_engaged": false,
+  "mtp_log_lines": []
+ },
+ "Swift-Qwen3.8-27B-Q4_K_M.gguf [MTP-n3]": {
+  "decode_tps_runs": [
+   39.1,
+   42.1
+  ],
+  "decode_tps_avg": 40.6,
+  "acceptance_rates": [
+   1.0,
+   0.56338,
+   0.71605
+  ],
+  "acceptance_avg": 0.76,
+  "draft_engaged": true,
+  "mtp_log_lines": [
+   "0.12.077.144 I slot print_timing: id  0 | task 0 | draft acceptance = 1.00000 (   11 accepted /    11 generated), mean len =  3.75",
+   "0.18.621.838 I slot print_timing: id  0 | task 8 | draft acceptance = 0.56338 (  160 accepted /   284 generated), mean len =  2.68",
+   "0.24.705.808 I slot print_timing: id  0 | task 106 | draft acceptance = 0.71605 (  174 accepted /   243 generated), mean len =  3.15"
+  ]
+ },
+ "Swift-Qwen3.8-27B-Q4_K_M.gguf [MTP-n5]": {
+  "decode_tps_runs": [
+   32.9,
+   41.9
+  ],
+  "decode_tps_avg": 37.4,
+  "acceptance_rates": [
+   1.0,
+   0.39765,
+   0.64452
+  ],
+  "acceptance_avg": 0.681,
+  "draft_engaged": true,
+  "mtp_log_lines": [
+   "0.10.875.376 I slot print_timing: id  0 | task 0 | draft acceptance = 1.00000 (   12 accepted /    12 generated), mean len =  5.00",
+   "0.18.663.442 I slot print_timing: id  0 | task 7 | draft acceptance = 0.39765 (  169 accepted /   425 generated), mean len =  2.99",
+   "0.24.770.774 I slot print_timing: id  0 | task 96 | draft acceptance = 0.64452 (  194 accepted /   301 generated), mean len =  4.18"
+  ]
+ },
+ "Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf [prefill]": {
+  "prefill": {
+   "pp512": 179.35,
+   "method": "XING4.0 llama-server prompt_per_second, 512-tok chat prompt, partial offload (66GB Q2_0, 32K ctx q4_0 KV), best of 3 (rep0 cold)"
+  },
+  "entry_name": "Qwen3.8-Flash-Next GSQ-RCO Q2_0 (V100 prefill probe)",
+  "gpu": "GPU0",
+  "timestamp": "2026-10-15T05:57:14+00:00"
+ },
+ "Muse-Glimmer-30B-UD-Q4_K_XL.gguf [prefill]": {
+  "prefill": {
+   "pp512": 763.45
+  },
+  "entry_name": "Muse-Glimmer-30B-UD-Q4_K_XL",
+  "gpu": "GPU0",
+  "timestamp": "2026-10-15T05:31:23+00:00"
+ },
+ "Qwythos-27B-Q4_K_M.gguf [prefill]": {
+  "prefill": {
+   "pp512": 666.89
+  },
+  "entry_name": "Qwythos-27B-v1 Q4_K_M",
+  "gpu": "GPU0",
+  "timestamp": "2026-10-15T05:31:23+00:00"
+ },
+ "BTL-4-Q4_K_M.gguf [prefill]": {
+  "prefill": {
+   "pp512": 742.15
+  },
+  "entry_name": "DogukanUrker-BTL-4 Q4_K_M",
+  "gpu": "GPU0",
+  "timestamp": "2026-10-15T05:31:23+00:00"
+ },
+ "Bonsai-2-27B-PQ2_0-CRACK.gguf [prefill]": {
+  "prefill": {
+   "pp512": 455.92,
+   "method": "PrismML prebuilt llama-server prompt_per_second, 512-tok chat prompt, -fit off, best of 3"
+  },
+  "entry_name": "Bonsai-2-27B Ternary CRACK PQ2_0 (V100)",
+  "gpu": "GPU0",
+  "timestamp": "2026-10-15T05:52:32+00:00"
+ },
+ "gemma-4-26B-A4B-it-QAT-Q4_0.gguf [prefill]": {
+  "prefill": {
+   "pp512": 1359.15
+  },
+  "entry_name": "gemma-4-26B-A4B-it-QAT Q4_0",
+  "gpu": "GPU0",
+  "timestamp": "2026-10-15T05:31:23+00:00"
+ },
+ "MiniCPM5-2B-Q8_0.gguf [prefill]": {
+  "prefill": {
+   "pp512": 4540.72
+  },
+  "entry_name": "MiniCPM5-2B Q8_0 (V100)",
+  "gpu": "GPU0",
+  "timestamp": "2026-10-15T05:31:23+00:00"
+ },
+ "Ternary-Bonsai-2-27B-PQ2_0.gguf [prefill]": {
+  "prefill": {
+   "pp512": 454.77,
+   "method": "PrismML prebuilt llama-server prompt_per_second, 512-tok chat prompt, -fit off, best of 3"
+  },
+  "entry_name": "Ternary-Bonsai-2-27B PQ2_0 (V100)",
+  "gpu": "GPU0",
+  "timestamp": "2026-10-15T05:52:32+00:00"
+ },
+ "Qwen3.8-27B-Q4_K_M.gguf [prefill]": {
+  "prefill": {
+   "pp512": 663.6
+  },
+  "entry_name": "Qwen3.8-27B Q4_K_M",
+  "gpu": "GPU0",
+  "timestamp": "2026-10-15T05:31:23+00:00"
+ },
+ "Ternary-Bonsai-2-27B-PTQ1_0.gguf [no-spec]": {
+  "prompt_eval_tps": 972.6,
+  "prompt_tokens": 4096,
+  "decode_tps_1": 55.9,
+  "decode_tps_2": 55.9,
+  "decode_tps_avg": 55.9,
+  "decode_tokens_avg": 128,
+  "gpu": "GPU0",
+  "engine": "prism-73bfe6c",
+  "note": "V100 pp4096@ub2048 972.6, tg128 55.9"
+ },
+ "Ternary-Bonsai-2-27B-PTQ1_0-mtp.gguf [MTP-n2]": {
+  "prompt_eval_tps": 58.0,
+  "decode_tps_1": 87.0,
+  "decode_tps_2": 87.0,
+  "decode_tps_avg": 87.0,
+  "decode_tokens_avg": 292,
+  "gpu": "GPU0",
+  "engine": "prism-73bfe6c",
+  "mtp_acceptance": 0.785,
+  "note": "V100 draft-mtp n_max 2, decode 87.0, acc 78.5%"
+ },
+ "Ternary-Bonsai-2-27B-PTQ1_0.gguf [3060]": {
+  "prompt_eval_tps": 591.15,
+  "decode_tps_1": 45.19,
+  "decode_tps_2": 45.06,
+  "decode_tps_avg": 45.12,
+  "decode_tokens_avg": 128,
+  "gpu": "GPU1",
+  "engine": "prism-73bfe6c",
+  "note": "3060 tg128 45.2, pp512 591; +68% vs prebuilt 26.7"
+ },
+ "Ternary-Bonsai-2-27B-PTQ1_0-mtp.gguf [3060-MTP]": {
+  "prompt_eval_tps": 168.3,
+  "decode_tps_1": 61.7,
+  "decode_tps_2": 61.7,
+  "decode_tps_avg": 61.7,
+  "decode_tokens_avg": 512,
+  "gpu": "GPU1",
+  "engine": "prism-73bfe6c",
+  "mtp_acceptance": 0.58,
+  "note": "3060 draft-mtp n_max 2, decode 61.7, acc 58%"
+ },
+ "Ternary-Bonsai-2-27B-PTQ1_0-mtp.gguf [3060-64K]": {
+  "prompt_eval_tps": 117.4,
+  "decode_tps_1": 71.1,
+  "decode_tps_2": 71.1,
+  "decode_tps_avg": 71.1,
+  "decode_tokens_avg": 512,
+  "gpu": "GPU1",
+  "engine": "prism-73bfe6c",
+  "mtp_acceptance": 0.77,
+  "note": "3060 64K ctx q4_0 KV, decode 71.1, VRAM 9956 MiB"
+ },
+ "flint-UD-Q4_K_XL.gguf [no-spec]": {
+  "prompt_eval_tps": 758.88,
+  "decode_tps_1": 89.08,
+  "decode_tps_2": 89.08,
+  "decode_tps_avg": 89.08,
+  "decode_tokens_avg": 128,
+  "gpu": "GPU0",
+  "engine": "upstream-970b51c",
+  "note": "Flint 39.8B MoE 2.5B active, tg128 89.1, pp512 758.9"
+ },
+ "Sage-A1.5-Q4_K_M.gguf [no-spec]": {
+  "prompt_eval_tps": 873.74,
+  "decode_tps_1": 115.34,
+  "decode_tps_2": 115.34,
+  "decode_tps_avg": 115.34,
+  "decode_tokens_avg": 128,
+  "gpu": "GPU0",
+  "engine": "upstream-970b51c",
+  "note": "Sage 35B MoE 3B active, tg128 115.3, pp512 873.7"
+ },
+ "Sage-A1.5-Q4_K_M.gguf [MTP-n2]": {
+  "prompt_eval_tps": 39.67,
+  "decode_tps_1": 146.13,
+  "decode_tps_2": 146.13,
+  "decode_tps_avg": 146.13,
+  "decode_tokens_avg": 256,
+  "gpu": "GPU0",
+  "engine": "upstream-970b51c",
+  "mtp_acceptance": 0.706,
+  "note": "draft-mtp n_max 2, decode 146.1, acc 70.6%"
+ },
+ "Nanbeige4.3-33B-AD-Q5_K_M.gguf [no-spec]": {
+  "decode_tps_runs": [
+   29.4,
+   29.3
+  ],
+  "decode_tps_avg": 29.38,
+  "prompt_eval_tps": null,
+  "gpu": "GPU0",
+  "engine": "upstream-970b51c",
+  "note": "Nanbeige4.3-33B AD-Q5_K_M, 33B dense 8KV; decode ~29.4 t/s on V100"
+ },
+ "Ternary-Bonsai-2-27B-PQ2_0.gguf [3060]": {
+  "prompt_eval_tps": 501.9,
+  "decode_tps_1": 36.21,
+  "decode_tps_2": 35.95,
+  "decode_tps_avg": 36.08,
+  "decode_tokens_avg": 256,
+  "gpu": "GPU1",
+  "engine": "prism-73bfe6c",
+  "note": "3060 64K ctx f16 KV, decode 36.1 best, pp30k 502; +5.5% decode vs PTQ1_0-mtp no-spec 34.3-equivalent; PP lower at long ctx (484-560 range 10k-30k); server head build"
+ },
+ "Ternary-Bonsai-2-27B-PQ2_0.gguf [3060-64K-q4kv]": {
+  "prompt_eval_tps": 489.2,
+  "decode_tps_1": 35.99,
+  "decode_tps_2": 35.65,
+  "decode_tps_avg": 35.82,
+  "decode_tokens_avg": 256,
+  "gpu": "GPU1",
+  "engine": "prism-73bfe6c",
+  "note": "3060 64K ctx q4_0 KV, VRAM 8649 MiB; decode ~same as f16 KV, pp 484-552"
+ },
+ "LFM3-1.7B-Q4_K_M.gguf [no-spec]": {
+  "pp512": 8391.07,
+  "tg128": 176.99,
+  "prompt_eval_tps": 8391.07
+ },
+ "LFM3-1.7B-Uncensored-AD-Q6_K.gguf [no-spec]": {
+  "pp512": 8081.47,
+  "tg128": 163.69,
+  "prompt_eval_tps": 8081.47
+ },
+ "gemma-coder-Q4_K_M.gguf [no-spec]": {
+  "pp512": 1701.03,
+  "tg128": 62.16,
+  "prompt_eval_tps": 1701.03
+ },
+ "Qwopus3.8-27B-Coder-Flash-Q4_K_M.gguf [no-spec]": {
+  "pp512": 792.94,
+  "tg128": 34.03,
+  "prompt_eval_tps": 792.94
+ },
+ "/var/tmp/llms/lfm3-base/LFM3-1.7B-Q4_K_M.gguf [no-spec]": {
+  "pp512": 8391.07,
+  "tg128": 176.99,
+  "prompt_eval_tps": 8391.07
+ },
+ "/var/tmp/llms/lfm3-uncensored/LFM3-1.7B-Uncensored-AD-Q6_K.gguf [no-spec]": {
+  "pp512": 8081.47,
+  "tg128": 163.69,
+  "prompt_eval_tps": 8081.47
+ },
+ "/var/tmp/llms/coding-monkey-gemma/gemma-coder-Q4_K_M.gguf [no-spec]": {
+  "pp512": 1701.03,
+  "tg128": 62.16,
+  "prompt_eval_tps": 1701.03
+ },
+ "/var/tmp/llms/qwopus-coder-flash/Qwopus3.8-27B-Coder-Flash-Q4_K_M.gguf [no-spec]": {
+  "pp512": 792.94,
+  "tg128": 34.03,
+  "prompt_eval_tps": 792.94
+ },
+ "TwIL-8B-Q4_K_M-balanced.gguf [no-spec]": {
+  "decode_tps_1": 95.58,
+  "decode_tps_2": 95.58,
+  "decode_tps_avg": 95.58,
+  "prompt_eval_tps": 2501.89,
+  "gpu": "GPU0",
+  "note": "V100 native sm70; decode=95.58 (build-bench), prefill=2501.9 (lfm3-build llama-bench pp512)"
+ },
+ "TwIL-8B-Q4_K_M-balanced.gguf [3060]": {
+  "decode_tps_1": 56.52,
+  "decode_tps_2": 56.52,
+  "decode_tps_avg": 56.52,
+  "prompt_eval_tps": 1878.6,
+  "gpu": "GPU1",
+  "note": "3060 lfm3-build sm86 native + q4_0 KV @8192 fit ctx. 65536 ctx host-offloads KV => ~13.5 t/s"
+ },
+ "Qwen4-35B-A3B-UD-Q4_K_M.gguf [V100]": {
+  "decode_tps_1": 9.4,
+  "decode_tps_2": 42.7,
+  "decode_tps_avg": 26.05,
+  "prompt_eval_tps": null,
+  "gpu": "GPU0",
+  "note": "V100 upstream master 8b8de44c2 build-v100 sm_70; UD-Q4_K_M 35.2GB n-cpu-moe 12 + fit on (weights GPU-side ~14.5GB, experts CPU ~13GB RAM), 65K ctx q8_0 KV, parallel 2. Warm decode 42.7; LCB aggregate ~14-22 t/s per slot.",
+  "tau2_thinkoff_rerun": {
+   "reward": 0.1333,
+   "note": "identical mean; tool-call adoption 4/15->11/15; refusal stochastic"
+  },
+  "tau2_thinkoff_t600": {
+   "reward": 0.2667,
+   "note": "600s sim wallclock: 0 timeouts, tasks 0/3/6 flipped to win; latency-bound confirmed"
+  }
+ },
+ "Qwen4-35B-A3B-UD-IQ4_XS.gguf [R9700]": {
+  "decode_tps_1": 46.6,
+  "decode_tps_2": 99.8,
+  "decode_tps_avg": 73.2,
+  "prompt_eval_tps": null,
+  "gpu": "borg R9700 (gfx1201, 34GB)",
+  "note": "Strata 0.2.27 HIP engine, UD-IQ4_XS 32.0GB fully resident, 131072 ctx, thinking OFF (config edit). No offload. tau2 0.400 (15/15, 0 timeouts, 9 user_stop); LCB 0.7733 (58/75, 0 empty). tau2 3x the V100 lane = wallclock-bound diagnosis confirmed.",
+  "livecodebench": {
+   "pass_at_1": 0.7733,
+   "problems": 75,
+   "empty_outputs": 0,
+   "source": "LiveCodeBench output/Qwen4-35B-A3B UD-IQ4_XS (R9700)"
+  },
+  "tau2": {
+   "reward": 0.4,
+   "tasks": 15,
+   "timeouts": 0,
+   "source": "tau2_r9700_Qwen4-35B-A3B-UD-IQ4_XS_R9700"
+  }
+ },
+ "Gemini-4-Neon-5.4B-ApexLM [V100]": {
+  "decode_tps_1": null,
+  "decode_tps_2": 16.6,
+  "decode_tps_avg": 16.6,
+  "prompt_eval_tps": null,
+  "gpu": "socrates V100 (sm_70, 32GB)",
+  "note": "PreTrainBench gemini-4-neon seed2 checkpoint, custom ApexLM arch, transformers-only (trust_remote_code, no GGUF). rumble-v100-venv torch 2.9 cu126 (sm_70 kernels; bench-venv torch cu130 lacks them), fp16 forced (V100 has no bf16), math-SDPA forced. 8K ctx, ~16.6 t/s warm decode, co-resident with qwen3-tts. Base pretrain model (no chat template): LCB 0.0133 = 1/75 - scores as raw continuation model.",
+  "livecodebench": {
+   "pass_at_1": 0.0133,
+   "problems": 75,
+   "empty_outputs": 0,
+   "source": "LiveCodeBench output/Gemini-4-Neon 5.4B ApexLM (V100)"
+  }
+ },
+ "Inkling-2-Mini-IQ4_NL.gguf [R9700 Lucebox]": {
+  "decode_tps_1": 77.5,
+  "decode_tps_2": 78.3,
+  "decode_tps_avg": 77.9,
+  "prompt_eval_tps": 3214,
+  "gpu": "borg R9700 (gfx1201, 34GB)",
+  "note": "Lucebox native HIP build (gfx1201) - no container, works on host ROCm 7.2.1 (sidesteps hipInit 100). IQ4_NL 16.4GiB + DSpark speculator (mtp.safetensors 636MB; first launch had dspark=0.0MiB - fixed by rsyncing side file). max_ctx auto 352K (262K resident profile), Q8_0 KV, disk KV cache 118GB budget. reasoning_effort=none. LCB 0.7067 (53/75). tau2 0.1333 (8/15 empty_response - Inkling2 template/tool-call behavior, NOT engine speed: same card Strata Qwen4 got 0.400). Prefill 3.2K t/s @23K. tau2 rerun 0.2667 (4/15): 9 empty_response persist = agent-side template behavior at reasoning_effort=none, not sim/harness.",
+  "livecodebench": {
+   "pass_at_1": 0.7067,
+   "problems": 75,
+   "empty_outputs": 0,
+   "source": "LiveCodeBench output/Inkling-2-Mini IQ4_NL (R9700 Lucebox)"
+  },
+  "tau2": {
+   "reward": 0.2667,
+   "tasks": 15,
+   "timeouts": 0,
+   "terms": {
+    "user_stop": 4,
+    "empty_response": 9,
+    "max_steps": 2
+   },
+   "source": "tau2_borg_Inkling-2-Mini-IQ4_NL-R9700-Lucebox-rerun2 (clean sim; initial 0.1333 had 2 harness timeouts + sim truncation artifact)"
+  }
+ },
+ "LuceLoop-26B-Fast-IQ4_NL.gguf [R9700 Lucebox]": {
+  "decode_tps_1": 68.2,
+  "decode_tps_2": 80.8,
+  "decode_tps_avg": 74.5,
+  "prompt_eval_tps": null,
+  "gpu": "borg R9700 (gfx1201, 34GB)",
+  "note": "Lucebox native HIP build (gfx1201), LuceLoop-26B-Fast weights + shared DSpark speculator. LCB 0.8533 (64/75) = +15pp over base Inkling, best AMD coding row on the leaderboard. tau2 0.3333 on clean rerun (10->4 empty_response after fixing sim launch). Decode 68-81 t/s. Blog claim 125 t/s used temp 0.7 + their harness; our greedy numbers stand.",
+  "livecodebench": {
+   "pass_at_1": 0.8533,
+   "problems": 75,
+   "empty_outputs": 0,
+   "source": "LiveCodeBench output/LuceLoop-26B-Fast IQ4_NL (R9700 Lucebox)"
+  },
+  "tau2": {
+   "reward": 0.3333,
+   "tasks": 15,
+   "timeouts": 0,
+   "terms": {
+    "empty_response": 4,
+    "user_stop": 6,
+    "max_steps": 5
+   },
+   "source": "tau2_borg_LuceLoop-26B-Fast-IQ4_NL-R9700-Lucebox rerun (sim shape fixed; initial 0.1333 was sim-thinking truncation artifact)"
+  }
+ },
+ "Inkling-2-Mini-Q4_0.gguf [R9700 ZINC]": {
+  "gpu": "borg R9700 (gfx1201 34GB)",
+  "engine": "zinc 0.2.0 rocm",
+  "quant": "Q4_0 (zinc-managed)",
+  "decode_tps_1": 80.6,
+  "decode_tps_2": 81.3,
+  "decode_tps_avg": 80.9,
+  "decode_note": "ZINC 0.2.0 ROCm gfx1201, Q4_0 fully resident 14.9GB, 131K ctx, single slot. DSpark mainline Q8_0 drafter measured LOSS: 59.4 t/s (host-RAM NextN at 131K, 20% accept rate per server log) - run plain.",
+  "livecodebench": {
+   "pass_at_1": 0.72,
+   "pass_count": "54/75",
+   "note": "thinking-on (ZINC template), temp 0"
+  },
+  "tau2": {
+   "reward": 0.0667,
+   "tasks": 15,
+   "terms": {
+    "max_steps": 10,
+    "empty_response": 4,
+    "user_stop": 1
+   },
+   "note": "ZINC 0.2.0 drops tools param (engine gap, not model behavior); not comparable to Lucebox rows"
+  },
+  "vram_gb": 20.8,
+  "date": "2026-12-07"
+ },
+ "Inkling-2-Mini-IQ4_NL.gguf [R9700 llama.cpp-HIP]": {
+  "gpu": "borg R9700 (gfx1201 34GB)",
+  "engine": "llama.cpp master HIP",
+  "quant": "IQ4_NL",
+  "decode_tps_avg": 50.3,
+  "decode_note": "upstream llama.cpp master (inkling2_loop native), -ngl 99 -fa on q8_0 KV, 65K ctx; engine-floor baseline vs Lucebox 77.9 / ZINC 80.9",
+  "livecodebench": null,
+  "tau2": null,
+  "vram_gb": 19.5,
+  "date": "2026-12-07"
+ },
+ "Inkling-2-Mini-UD-IQ1_M.gguf [3060 llama.cpp]": {
+  "gpu": "RTX 3060 12GB (socrates GPU1)",
+  "engine": "llama.cpp master CUDA",
+  "quant": "UD-IQ1_M (8.02GB)",
+  "decode_tps_1": 50.67,
+  "decode_tps_2": 51.96,
+  "decode_tps_avg": 51.3,
+  "decode_note": "512 tok haiku, temp 0.7, server timing",
+  "livecodebench": {
+   "pass_at_1": 0.68,
+   "pass_count": "51/75",
+   "problems": 75,
+   "scenario": "easy-75 release_latest, temp 0, max_tokens 4096, thinking-off",
+   "source": "LiveCodeBench output/Inkling-2-Mini UD-IQ1_M (3060 llama.cpp)/Scenario.codegeneration_1_0.0_eval.json"
+  },
+  "note": "Cliff lane vs IQ4_NL anchor 0.7067 (R9700 Lucebox row): retention 0.68/0.7067 = 0.962 >= 0.85 -> GATE PASS, IQ2_XXS rung run. 32K ctx q8_0 KV; V100 (posmask-eval, qwen3-tts) untouched; haru.service stopped/restored on GPU1. Correctness gate (17*23=391) clean, no token corruption.",
+  "vram_gb": 10.6,
+  "date": "2026-12-08"
+ },
+ "Inkling-2-Mini-UD-IQ2_XXS.gguf [3060 llama.cpp]": {
+  "gpu": "RTX 3060 12GB (socrates GPU1)",
+  "engine": "llama.cpp master CUDA",
+  "quant": "UD-IQ2_XXS (8.49GB)",
+  "decode_tps_1": 49.59,
+  "decode_tps_2": 50.12,
+  "decode_tps_avg": 49.9,
+  "decode_note": "512 tok haiku, temp 0.7, server timing",
+  "livecodebench": {
+   "pass_at_1": 0.6,
+   "pass_count": "45/75",
+   "problems": 75,
+   "scenario": "easy-75 release_latest, temp 0, max_tokens 4096, thinking-off",
+   "source": "LiveCodeBench output/Inkling-2-Mini UD-IQ2_XXS (3060 llama.cpp)/Scenario.codegeneration_1_0.0_eval.json"
+  },
+  "note": "Second cliff rung (run because IQ1_M gate passed): retention 0.60/0.7067 = 0.849 -> marginally BELOW 0.85 gate at this rung; no further rung defined. Anomaly: UD-IQ2_XXS (8.49GB) scores 6 points BELOW UD-IQ1_M (8.02GB, 68%) despite larger size \u2014 unsloth UD mix non-monotonic at low bits. Same setup as IQ1_M row: 32K ctx q8_0 KV, thinking-off, correctness gate clean; V100 untouched; haru restored.",
+  "vram_gb": 10.8,
+  "date": "2026-12-08"
+ },
+ "Paiton-Qwen4-35B-A3B-W4A8 [R9700]": {
+  "decode_tps_1": 173.6,
+  "decode_tps_long": 200.4,
+  "prompt_eval_tps": 7103,
+  "gpu": "borg R9700",
+  "lcb_pass_at_1": 0.8133,
+  "note": "Paiton plugin vLLM 0.29 r1 image, rootful podman (rootless+single-renderD = KFD SET_MEMORY_POLICY ESRCH, ROCm#3144), 4bit fnq weights + DFlash2 drafter (accept 2.5-3.7), fp8 KV, 128K ctx. Speed 2026-12-09; LCB 61/75 zero empties. Vendor claim 230/9000.",
+  "prefill_ctx_ladder_jobd1005": {
+   "512": 2609.3,
+   "8192": 7103.8,
+   "16384": 8486.2,
+   "65536": 8282.5,
+   "131072": 8267.2,
+   "261120": "HTTP400 at max_model_len edge (262144 - output headroom)"
+  },
+  "depth_hold_note": "pp flat 8.3-8.5K from 16K-131K (prod endpoint, streamed, jobd 1005 CPU leg); ttft 16.2s @131K. decode 1484 t/s @131K is spec-decode artifact (DFlash2 accept burst), steady decode remains ~173-213.",
+  "tau2_airline_20261219": {
+   "reward_valid_avg": 0.0667,
+   "scored": "1/15",
+   "all15": "avg 0.0667",
+   "terms": {
+    "timeout": 13,
+    "empty_response": 1,
+    "user_stop": 1
+   },
+   "jobs": "1009 (jobd, socrates 3060 user-sim, ssh tunnel -> borg :8090)",
+   "note": "First-ever tau2 on paiton. 13 TIMEOUTs at ~40min/trial = user-sim-loop harness tax on a 200+ t/s streaming engine (house precedent: not model fault); the 1 scored trial passed both COMMUNICATE+DB. empty_response=1."
+  }
+ },
+ "strata-q4_lite-pack [prefill]": {
+  "prefill": {
+   "pp512": 1873,
+   "note": "large-ctx prefill: 12K 1,344 / 131K 1,873 / 262K 1,671 t/s (stock arm, job 223); not pp512-identical protocol"
+  },
+  "gpu": "V100",
+  "mode": "stock",
+  "timestamp": "2026-12-15T06:55:00+00:00",
+  "entry_name": "Qwen4 GSQ-RCO IQ3_XXS Strata PR#9651 stock vs PHOTON-armed (V100)",
+  "decode_tps": 111.2
+ },
+ "strata-q4_lite-pack-photon [prefill]": {
+  "prefill": {
+   "pp512": 1622,
+   "note": "armed PHOTON v3+DSA: 12K 1,338 / 131K 1,622 / 262K 1,246 (job 225) = -13%/-25% vs stock"
+  },
+  "gpu": "V100",
+  "mode": "photon-armed",
+  "timestamp": "2026-12-15T06:55:00+00:00",
+  "entry_name": "Qwen4 GSQ-RCO IQ3_XXS + Strata PR#9651 PHOTON-armed (V100)",
+  "decode_tps": 111.2
+ },
+ "nefon-hip-igpu-exl3 [prefill]": {
+  "prefill": {
+   "pp512": 919,
+   "note": "stock: 16K 892 / 131K 919 / 262K 836 agg t/s (lease 32)"
+  },
+  "gpu": "borg iGPU",
+  "mode": "stock",
+  "timestamp": "2026-12-14T10:50:00+00:00",
+  "entry_name": "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B (borg iGPU gfx1151)"
+ },
+ "nefon-hip-igpu-exl3-photon [prefill]": {
+  "prefill": {
+   "pp512": 2331,
+   "note": "armed PHOTON v3+DSA: 16K 910 / 131K 2,331 / 262K 2,995 \u2014 +154%/+258%"
+  },
+  "gpu": "borg iGPU",
+  "mode": "photon-armed",
+  "timestamp": "2026-12-14T11:20:00+00:00",
+  "entry_name": "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)"
+ },
+ "shino-kiyo-inkling-bundle [prefill]": {
+  "prefill": {
+   "pp512": 45200,
+   "note": "HierGen engine-reported: 15,160tok/1.14s=13.3K / 120,716/2.67s=45.2K / 241,544/4.35s=55.6K t/s (job 238); distillation, not dense prefill"
+  },
+  "gpu": "V100",
+  "mode": "hiergen",
+  "timestamp": "2026-12-14T11:00:00+00:00",
+  "entry_name": "Inkling-2-Mini PHOTON bundle Shino Engine (V100)"
+ },
+ "Minico-M2-1.7B-Q8_0.gguf [prefill]": {
+  "prefill": {
+   "pp512": 7297.19,
+   "note": "llama-bench rerun job 278, CUDA_VISIBLE_DEVICES pinned to lane cva=1"
+  },
+  "gpu": "3060",
+  "decode_tps": 154.34,
+  "timestamp": "2026-12-14T23:05:00+00:00",
+  "entry_name": "Minico-M2 1.7B Q8_0 (3060)"
+ },
+ "LFM2.5-1.2B-Instruct-Q4_K_M.gguf [prefill]": {
+  "prefill": {
+   "pp512": 11936.44,
+   "note": "llama-bench rerun job 279, CVA pinned to cva=1"
+  },
+  "gpu": "3060",
+  "decode_tps": 338.15,
+  "timestamp": "2026-12-14T23:05:00+00:00",
+  "entry_name": "LFM2.5-1.2B-Instruct Q4_K_M tau2 rerun (3060)",
+  "valid": true
+ },
+ "Swift-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf [prefill]": {
+  "prefill": {
+   "pp512": 14.23,
+   "note": "llama-bench job 276 CVA pinned; --n-cpu-moe 32 passthrough from serving cfg: prefill runs CPU-expert-bound. tg128 6.44 = llama.cpp PLAIN (no MTP); serving speed row 34.9 includes MTP. Canonical 131K: N/A (lane served via longctx probe)."
+  },
+  "gpu": "V100",
+  "decode_tps": 6.44,
+  "timestamp": "2026-12-14T23:05:00+00:00",
+  "entry_name": "Swift-Qwen4-35B-A3B Q4_K_M (V100)",
+  "lcb": {
+   "full": 0.7733
+  }
+ },
+ "LuceQwen4-35B-Fast-UD-Q4_K_XL-00001-of-00002.gguf [prefill]": {
+  "prefill": {
+   "pp512": 342.05,
+   "note": "llama-bench job 277 CVA pinned; NO forced n-cpu-moe (llama.cpp auto-fit, 36GB model on 32GB card) -> pp512 342 t/s. Not directly comparable to Swift's 14.2 (which forces 32 CPU MoE layers). tg128 45.9 = llama-bench plain; serving plain 35.9; with spec 68.1."
+  },
+  "gpu": "V100",
+  "decode_tps": 45.86,
+  "timestamp": "2026-12-15T07:40:00+00:00",
+  "entry_name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
+  "lcb": {
+   "full": 0.7333,
+   "empties": "0/75"
+  }
+ },
+ "Apprentice-19B-A3B.gguf [prefill]": {
+  "prefill": {
+   "pp512": 11.47,
+   "note": "llama-bench job 274; --n-cpu-moe passthrough -> prefill CPU-expert-bound. Serving plain \u2248 same; speed row 32.1 is with DFlash spec."
+  },
+  "gpu": "V100",
+  "decode_tps": 6.61,
+  "timestamp": "2026-12-14T23:05:00+00:00",
+  "entry_name": "Apprentice-19B-A3B (V100)",
+  "lcb": {
+   "full": 0.6533
+  }
+ },
+ "qwen4_iq.q4iq [prefill]": {
+  "prefill": {
+   "pp512": 5250,
+   "note": "engine [gen] lines (llama-bench cannot load .q4iq pack): nospec 11,767tok pp=5,032 / 124,249tok pp=5,250 / 248,928 pp=5,251; hybrid identical 5,251. tg engine-accounting includes spec/graph batching \u2014 NOT plain decode. Jobs 270 (nospec) / 271 (hybrid), RTX 3060, --kv int4, 262K PASS. | DECODE (client STREAMCTX): 175 t/s @2K, 46.7 @12K, 5.0 @131K, 2.5 @262K (nospec; job 270/321) \u2014 decode collapses with ctx = host-RAM expert streaming. SPEED leg via usage.completion_tokens is FAKE on q4f: 512 tok in 0.17s because its thinking-budget path prefills phase2 tokens (engine log: phase2_prefill=853 tok/s, decode=82,703 t/s absurd). Use STREAMCTX client numbers only."
+  },
+  "gpu": "3060",
+  "decode_tps": 175.0,
+  "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
+  "timestamp": "2026-12-15T06:15:00+00:00",
+  "note": "decode_tps=12.5 = client-measured STREAMCTX single-stream @ctx12288 nospec (hybrid client decode 1.3-12.5 \u2014 speculation NEGATIVE e2e for long prompts, engine accounting paradox). multilane 2x72K: 27.8s nospec / 28.0s hybrid."
+ },
+ "Inkling-2-Mini-Q8_0.gguf [prefill]": {
+  "prefill": {
+   "pp512": 1439.11,
+   "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 48.79 = PLAIN decode (no draft head)"
+  },
+  "gpu": "V100",
+  "entry_name": "Inkling-2-Mini Q8_0 (V100) [intake]",
+  "timestamp": "2026-12-14T23:55:00+00:00",
+  "memclock_fix_rerun_v100": {
+   "inkq8-v100-r": {
+    "pp512": 1436.42,
+    "tg128": 48.83,
+    "gpu": "V100",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  },
+  "memclock_fix_rerun_3090": {
+   "inkq4nl-3090-r": {
+    "pp512": 2667.52,
+    "tg128": 94.18,
+    "gpu": "RTX 3090",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   },
+   "inkq2xxs-3090-r": {
+    "pp512": 2496.56,
+    "tg128": 101.88,
+    "gpu": "RTX 3090",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  }
+ },
+ "Inkling-2-Mini-IQ4_NL.gguf [prefill]": {
+  "prefill": {
+   "pp512": 1427.4,
+   "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 56.52 = PLAIN decode (no draft head)"
+  },
+  "gpu": "V100",
+  "entry_name": "Inkling-2-Mini IQ4_NL (V100) [intake]",
+  "timestamp": "2026-12-14T23:55:00+00:00",
+  "memclock_fix_rerun_v100": {
+   "inkq4nl-v100-r": {
+    "pp512": 570.32,
+    "tg128": 50.12,
+    "gpu": "V100",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  }
+ },
+ "Inkling-2-Mini-UD-IQ1_M.gguf [prefill]": {
+  "prefill": {
+   "pp512": 1015.0,
+   "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 64.18 = PLAIN decode (no draft head)"
+  },
+  "gpu": "3060",
+  "entry_name": "Inkling-2-Mini-UD-IQ1_M.gguf [prefill]",
+  "timestamp": "2026-12-14T23:55:00+00:00",
+  "pp512": 999.79,
+  "prompt_tps": 999.79,
+  "decode_tps": 63.23,
+  "tg128": 63.23,
+  "jobs": [
+   1014
+  ],
+  "date": "2026-12-19",
+  "file": "/home/files/llms/inkling2-mini/Inkling-2-Mini-UD-IQ1_M.gguf",
+  "method": "llama-bench b13171 -p512 -n128 -r2 -ngl99 -fa1 q8_0KV, post-memclock G5b"
+ },
+ "Inkling-2-Mini-UD-IQ2_XXS.gguf [prefill]": {
+  "prefill": {
+   "pp512": 1010.08,
+   "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 62.46 = PLAIN decode (no draft head)"
+  },
+  "gpu": "3060",
+  "entry_name": "Inkling-2-Mini-UD-IQ2_XXS.gguf [prefill]",
+  "timestamp": "2026-12-14T23:55:00+00:00",
+  "pp512": 997.05,
+  "prompt_tps": 997.05,
+  "decode_tps": 61.93,
+  "tg128": 61.93,
+  "jobs": [
+   1013
+  ],
+  "date": "2026-12-19",
+  "file": "/home/files/llms/inkling2-mini/Inkling-2-Mini-UD-IQ2_XXS.gguf",
+  "method": "llama-bench b13171 -p512 -n128 -r2 -ngl99 -fa1 q8_0KV, post-memclock G5b"
+ },
+ "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf [prefill]": {
+  "prefill": {
+   "pp512": 15.81,
+   "note": "llama-bench b13171 pp512/tg128, CVA-pinned (jobs 302/304/305/306/307); tg128 8.08 = PLAIN decode (no draft head)"
+  },
+  "gpu": "V100",
+  "entry_name": "Qwen4-35B-A3B UD-Q4_K_M (V100)",
+  "timestamp": "2026-12-14T23:55:00+00:00",
+  "memclock_fix_rerun_v100": {
+   "basev100-r": {
+    "pp512": 13.87,
+    "tg128": 3.28,
+    "gpu": "V100",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  },
+  "memclock_fix_rerun_3090": {
+   "base3090-r": {
+    "pp512": 158.75,
+    "tg128": 5.98,
+    "gpu": "RTX 3090",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  }
+ },
+ "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B": {
+  "prefill": {
+   "pp512": null,
+   "note": "nefon decode rerun under lease 39 (client-side legs, probe patched): SPEED best-of-2 = 51.0 t/s (usage ctok=303 incl thinking, wall 5.94s, content 74 chars); CTX 8192: prefill 1301 t/s client, decode 37.2 t/s streamed. Engine-accounted agg from original run: stock 16K 892 / 131K 919 / 262K 836."
+  },
+  "gpu": "iGPU-UMA",
+  "decode_tps": 37.2,
+  "entry_name": "Qwen4 EXL3 4bpw nefon-serve PHOTON A/B (borg iGPU gfx1151)",
+  "timestamp": "2026-12-15T06:45:00+00:00"
+ },
+ "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA": {
+  "prefill": {
+   "pp512": null,
+   "note": "armed decode rerun (lease 39, probe patched, adapter verified in log): CTX 8192 prefill 1311 t/s / DECODE 40.0 t/s streamed (+7.5% vs stock 37.2); SPEED usage 52-53 rejected (thinking-batch, 77 visible chars). Engine-accounted ladder: 16K 910 / 131K 2,331 / 262K 2,995."
+  },
+  "gpu": "iGPU-UMA",
+  "decode_tps": 40.0,
+  "entry_name": "Qwen4 EXL3 4bpw nefon PHOTON-armed DSA (borg iGPU gfx1151)",
+  "timestamp": "2026-12-15T06:55:00+00:00"
+ },
+ "qwen4_iq.q4iq [q4f-hybrid-speed]": {
+  "prefill": {
+   "pp512": null,
+   "note": "job 329 hybrid @2K-only: SPEED usage 86,223 t/s ABSURD (512 tok in 0.01s wall = accept-batch counting; rejected). STREAMCTX client decode 47.6 t/s @2K (vs nospec 175). MULTILANE 2x72K 27.2s (parity vs nospec 27.8/28.0)."
+  },
+  "gpu": "3060",
+  "decode_tps": 47.6,
+  "entry_name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3060)",
+  "timestamp": "2026-12-15T07:40:00+00:00"
+ },
+ "Qwen4-35B-A3B-Strata-stock-PHOTON A/B [regime 2026-12-15]": {
+  "prefill": {
+   "pp512": null,
+   "ctx_ladder": {
+    "12288": {
+     "pp_tok_s": 1334,
+     "decode_tok_s": 103.2
+    },
+    "131072": {
+     "pp_tok_s": 1887,
+     "decode_tok_s": 114.4
+    },
+    "262144": {
+     "pp_tok_s": 1675,
+     "decode_tok_s": 101.8
+    }
+   },
+   "short_decode_tps": 135.8,
+   "multilane2_72k_s": 76.0,
+   "note": "jobs 252/330 thinking-off probe. STREAMCTX 12K arm: 1211/102.2 (330) vs 1334/103.2 (252) \u2014 330 ran CONCURRENT with q4f 262K RAM-streaming (DRAM contention: prefill -9%, multilane n=0 18047s) -> 330 ladder QUARANTINED, 252 authoritative."
+  },
+  "gpu": "V100",
+  "entry_name": "Qwen4 Strata #9651 stock (V100)",
+  "timestamp": "2026-12-15T14:40:00+00:00",
+  "valid": true
+ },
+ "Qwen4-35B-A3B-Strata-armed-PHOTON A/B [regime 2026-12-15]": {
+  "prefill": {
+   "ctx_ladder": {
+    "12288": {
+     "pp_tok_s": 1610,
+     "decode_tok_s": 112.5
+    },
+    "131072": {
+     "pp_tok_s": 1877,
+     "decode_tok_s": 110.2
+    },
+    "262144": {
+     "pp_tok_s": 1673,
+     "decode_tok_s": 97.9
+    }
+   },
+   "short_decode_tps": 135.7,
+   "multilane2_72k_s": 77.0,
+   "note": "job 253. REVISED VERDICT vs Dec-14 262K-only probe: armed pp +21% @12K (1610 vs 1334), parity @131K, decode +9/+\u22124/\u22124% \u2014 PHOTON not a uniform loss; the -13/-25% loss claims were single-262K-arm artifacts. Adapter load line not captured (shared log overwritten) \u2014 331 rerun gates on it."
+  },
+  "gpu": "V100",
+  "entry_name": "Qwen4 Strata #9651 PHOTON-armed (V100)",
+  "timestamp": "2026-12-15T14:40:00+00:00",
+  "valid": false,
+  "cause": "adapter load not proven (shared /tmp log overwritten; parity = silent-fallback signature); rerun job 331"
+ },
+ "Qwen4 Shino Engine Kiyo [regime 2026-12-15]": {
+  "prefill": {
+   "ctx_ladder": {
+    "16384": {
+     "pp_tok_s": 11693,
+     "decode_tok_s": 53.9
+    },
+    "131072": {
+     "pp_tok_s": 44391,
+     "decode_tok_s": 53.2
+    },
+    "262144": {
+     "pp_tok_s": 53412,
+     "decode_tok_s": 52.0
+    }
+   },
+   "note": "job 254 engine-authoritative print_timing: 241,544 tok in 4.52 s = 53,412 t/s pp @262K; decode steady 52-54 t/s."
+  },
+  "gpu": "V100",
+  "entry_name": "Qwen4 Shino Engine (V100)",
+  "timestamp": "2026-12-15T14:40:00+00:00",
+  "valid": true
+ },
+ "Swift-Qwen4-35B-A3B-Q4_K_M-00001-of-00002.gguf [regime 2026-12-15]": {
+  "prefill": {
+   "ctx_ladder": {
+    "16384": {
+     "pp_tok_s": 80,
+     "decode_tok_s": 7.9
+    },
+    "62000": {
+     "pp_tok_s": 209,
+     "decode_tok_s": 8.0
+    }
+   },
+   "short_decode_tps": 33.6,
+   "note": "job 258 V100 n-cpu-moe-12 offload ctx65536 p1: warm short decode 33.6 (first-hit 2.7). Long-ctx prefill COLLAPSES to 80-209 t/s \u2014 expert DRAM streaming dominates (same regime as q4f long-ctx 2.5 t/s decode). Swift speed story = 34 t/s short, unusable pp at 16K+ offload."
+  },
+  "gpu": "V100",
+  "entry_name": "Swift-Qwen4-35B-A3B Q4_K_M (V100)",
+  "timestamp": "2026-12-15T14:40:00+00:00",
+  "valid": true
+ },
+ "q4f-quality-339-diag": {
+  "prefill": {
+   "note": "jobs 332/339: serve.py up, engine READY, then rc=-9 at first LEG. Engine log shows torch compat traceback (serve.py tokenizer-compat loads torch). Need dmesg/oom + full server log next run. 339 was NOT killed by jobd (events show job_ended exit1 self-fail)."
+  },
+  "gpu": "3060",
+  "timestamp": "2026-12-15T14:40:00+00:00",
+  "valid": false,
+  "cause": "quality leg engine death, diagnosing"
+ },
+ "betelgeuse-fast-3090-hddstream [prefill]": {
+  "entry_name": "Betelgeuse qwen4 FAST (3090, HDD-streamed) [quarantined]",
+  "prefill": {
+   "pp512": null,
+   "note": "STREAMCTX pp 21/83/45 t/s @2K/16K/30K; model on /home HDD + cache-ram 0 -> disk-bound; superseded by NVMe rerun job 360"
+  },
+  "decode_tps": {
+   "short": 31.2,
+   "note": "SPEED run1 usage-based, content_chars=81 -> provisional; streamed 6.6-11.4 t/s disk-bound"
+  },
+  "valid": false,
+  "cause": "storage-bound expert streaming (not GPU)",
+  "job": 358,
+  "date": "2026-12-16T06:55:00+00:00",
+  "card": "RTX 3090 (jobd lease socrates:0)",
+  "engine": "bel-server v0.10.0 sm_86",
+  "head": "DFlash2 sagittarius-a"
+ },
+ "luceqwen4-fast-regime [prefill]": {
+  "entry_name": "LuceQwen4-35B-Fast UD-Q4_K_XL (V100)",
+  "prefill": {
+   "pp512": 342,
+   "ctx_depth": {
+    "16384": 453,
+    "62000": 327
+   },
+   "regime": "streamed time-to-first-piece"
+  },
+  "decode_tps": 35.6,
+  "decode_ctx_depth": {
+   "16384": 35.6,
+   "62000": 15.2
+  },
+  "job": 359,
+  "date": "2026-12-16T07:05:00+00:00",
+  "card": "V100 32GB (socrates:1 name-pinned)",
+  "engine": "llama.cpp b13171",
+  "head": "plain (no spec)",
+  "memclock_fix_rerun_v100": {
+   "lucev100-r": {
+    "pp512": 347.91,
+    "tg128": 52.21,
+    "gpu": "V100",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  },
+  "memclock_fix_rerun_3090": {
+   "luce3090-r": {
+    "pp512": 335.33,
+    "tg128": 13.39,
+    "gpu": "RTX 3090",
+    "date": "2026-12-17T01:00:00+00:00",
+    "note": "post memory-frequency fix; llama-bench b13171 -p512 -n128 -r2 fa q8kv, idle card"
+   }
+  }
+ },
+ "betelgeuse-fast-nvme-3060 [prefill]": {
+  "entry_name": "Qwen4-35B-A3B UD-IQ4_XS Betelgeuse (3060)",
+  "prefill": {
+   "pp512": null,
+   "ctx_depth": {
+    "2048": 528,
+    "16384": 1381,
+    "30720": 1387
+   },
+   "regime": "streamed"
+  },
+  "decode_tps": 31.7,
+  "decode_ctx_depth": {
+   "2048": 31.7,
+   "16384": 30.7,
+   "30720": 22.9
+  },
+  "job": 360,
+  "date": "2026-12-16T07:35:00+00:00",
+  "card": "RTX 3060 12GB",
+  "engine": "bel-server v0.10.0 sm_86",
+  "head": "DFlash2 sagittarius-a"
+ },
+ "strata-armed-quality-356 [quality]": {
+  "entry_name": "Qwen4 GSQ-RCO IQ3_XXS Strata PR#9651 stock vs PHOTON-armed (V100)",
+  "lcb": 0.92,
+  "lcb_counted": "69/75",
+  "empty": 0,
+  "tau2_valid": 0.6,
+  "tau2_all15": 0.6,
+  "tau2_empties": 0,
+  "term": {
+   "user_stop": 13,
+   "timeout": 2
+  },
+  "job": 356,
+  "date": "2026-12-16T08:20:00+00:00",
+  "arm_proof": "health snapshot artifact",
+  "card": "V100 (socrates:1)"
+ },
+ "qwengine-nvfp4-3090 [prefill]": {
+  "entry_name": "Qwen4-35B-A3B NVFP4 qwengine 2.1 (3090)",
+  "prefill": {
+   "pp512": null,
+   "ctx_depth": {
+    "16384": 4991,
+    "62000": 6056,
+    "131072": 8043,
+    "cold-52K": 4874,
+    "cold-96K": 5316
+   },
+   "regime": "engine request-log prompt/reused + streamed TTFT"
+  },
+  "decode_tps": 96.6,
+  "decode_ctx_depth": {
+   "2048": 105.4,
+   "16384": 96.6,
+   "62000": 95.2,
+   "131072": 99.6,
+   "cold-52K": 69.0,
+   "cold-96K": 67.6
+  },
+  "job": "manual lease 44",
+  "date": "2026-12-16T21:35:00+00:00",
+  "card": "RTX 3090 24GB",
+  "engine": "qwengine sm_86",
+  "head": "DFlash2 auto"
+ },
+ "Qwen4 GSQ-IQ3_XXS Strata PHOTON stock 3090 [prefill]": {
+  "prefill": {
+   "pp512": null,
+   "ctx_ladder": {
+    "12288": 2411,
+    "131072": 2551,
+    "262144": 2201
+   },
+   "entry_name": "Qwen4 GSQ-IQ3_XXS Strata PHOTON stock (3090)",
+   "note": "streamed STREAMCTX job 537 post-memclock-fix; decode 193/181/163; no llama-bench pp512 (Strata-native pack)"
+  },
+  "engine": "Strata PR#9651 sm_86 build"
+ },
+ "Qwen4 GSQ-IQ3_XXS Strata PHOTON armed 3090 [prefill]": {
+  "prefill": {
+   "pp512": null,
+   "ctx_ladder": {
+    "12288": 2411,
+    "131072": 2551,
+    "262144": 2201
+   },
+   "entry_name": "Qwen4 GSQ-IQ3_XXS Strata PHOTON-armed (3090)",
+   "note": "job 538 ARM_GATE_OK health snapshot; stock parity on Ampere (arm = KV density path, not speed)"
+  },
+  "engine": "Strata PR#9651 sm_86 build + adapter v3"
+ },
+ "qwengine-3090 vendor-regime [speed]": {
+  "short_ctx": {
+   "nospec_tg": 180.3,
+   "dflash2_tg": 328.1,
+   "dflash2_warm_tg": 395.0,
+   "engine_log": "nospec 182.1/179.8 spec=0/0 | dflash2 337.4/408.1 spec=174/361 & 188/337",
+   "vendor_table_3090": "177 plain / 506 DFlash2 coding-turn1 (pp4096 5.0K)",
+   "entry_name": "Qwen4-35B-A3B NVFP4 qwengine 2.1 (3090)",
+   "note": "coding-turn1-style 60-tok prompt, 256 visible tokens, greedy, ctx65K. Vendor 506 not reached: acceptance on our prompt 48-56%, their prompt/accept best-case."
+  },
+  "date": "2026-12-17T05:20:00+00:00"
+ },
+ "q4f-native-3060 post-memclock-fix [speed]": {
+  "streamctx_ladder": {
+   "16384": {
+    "pp": 2003,
+    "decode": 9.3
+   },
+   "131072": {
+    "pp": 1889,
+    "decode": 17.0
+   },
+   "262144": {
+    "pp": 1743,
+    "decode": 7.4
+   }
+  },
+  "multilane2_pp": 1838,
+  "job": 556,
+  "recorded": "2026-12-17T08:05:00+00:00",
+  "verdict": "post-fix numbers match pre-fix band (was 12.5-22.5 at depth, pp ~5.2K eng-rptd) -> RAM-streaming decode cliff is REAL, not the memory-clock bug; 3060 recommendation unchanged",
+  "note": "short-probe 33-48 t/s rows ignored (usage ctok=15, engine-counted; house rule client-streamed only)"
+ },
+ "ninfer-inkling-q8-v100 dspark [speed]": {
+  "streamctx": {
+   "2048": {
+    "pp": 2129,
+    "decode": 105.0
+   },
+   "16384": {
+    "pp": 2220,
+    "decode": 85.5
+   }
+  },
+  "short_probe": {
+   "runs": [
+    106.0,
+    104.3
+   ],
+   "note": "ctok=512 incl thinking; STREAMCTX client-streamed authoritative"
+  },
+  "engine": "NInfer 0.19.0-rtx3090+0446a085c build-v100, --spec dspark draft-tokens 4",
+  "kv_default": "bf16 global, 32,768 tok capacity (21.6GiB weights)",
+  "job": 561,
+  "recorded": "2026-12-17T08:55:00+00:00",
+  "verdict": "Inkling/V100 new speed king: pp 2,129-2,220 vs llama.cpp Q8 1,436; decode 105/85.5 vs 48.8. Quality legs queued (577)."
+ },
+ "inkling-iq4nl-borg-remeasure-2026-12-17 [speed]": {
+  "rows": {
+   "R9700 Lucebox+DSpark": {
+    "pp512": 3022,
+    "pp16k": 3514,
+    "pp131k~150k": 1983,
+    "decode_short": 106.9,
+    "decode_16k_streamed": 68.5,
+    "kv": "q8_0",
+    "mtp": "DSpark FIRED 37.9%/24.8% accept, byte-safe drafter",
+    "job": 569
+   },
+   "R9700 llama.cpp-HIP b12843": {
+    "pp512": 2282,
+    "pp16k": 745,
+    "decode_short": 50.6,
+    "decode_16k": 46.6,
+    "kv": "f16",
+    "mtp": "plain",
+    "job": 569,
+    "note": "fresh stock build 918fe468d (Dec-7 fork build gone from borg)"
+   },
+   "iGPU llama.cpp-HIP": {
+    "pp512": 724,
+    "pp16k": 544,
+    "decode_short": 33.1,
+    "decode_16k": 25.7,
+    "mtp": "plain",
+    "job": 572
+   },
+   "iGPU nefon EXL3 sc_4.10bpw": {
+    "pp512": 1308,
+    "pp16k": 1198,
+    "decode_short": 37.8,
+    "decode_16k": 32.1,
+    "kv": "INT8 global",
+    "mtp": "none fired (spec=0)",
+    "job": 572,
+    "note": "different quant/engine, not like-for-like"
+   }
+  },
+  "sidecar_flag": "Inkling & LuceLoop mtp.safetensors on borg share sha256 7c3b6513... (same vendor filename-discovery drafter; accept-rate proves functional fit to Inkling). FLAG for provenance check.",
+  "source": "results/inkling_borg_remeasure_2026-12-17.json (subagent deleg_b1788ce3)",
+  "recorded": "2026-12-17T08:55:00+00:00"
+ },
+ "strata-3090-quality [lcb-tau2]": {
+  "lcb_pass_at_1": 0.9067,
+  "lcb": "68/75",
+  "empty": 0,
+  "tau2_all15": 0.2,
+  "tau2_valid": 0.25,
+  "empties": 3,
+  "max_steps": 4,
+  "head": "MTP --spec 3 (mtp-rt) ON",
+  "job": 564,
+  "recorded": "2026-12-17T08:55:00+00:00",
+  "caveat": "VS V100 STOCK SAME PACK/HARNESS: LCB 0.9200~0.9067 parity, but tau2 0.800->0.200 (3 agent empties + 4 max_steps). 3060-hosted user-sim placement + sm_86 serve-config divergence unresolved; do NOT call 3090 agentic-broken until rerun with sim on V100. qwengine-3090 0.20 sits suspiciously same."
+ },
+ "Hy4-flash-IQ2_AH.gguf [mtp-draft-mtp]": {
+  "engine": "llama.cpp PR#32517 hy4-flash @6234f7e HIP gfx1151 (build 50)",
+  "gpu": "borg Strix iGPU (8060S, UMA)",
+  "quant": "IQ2_AH (AngelSlim, 2-shard 135GB, engram on RAM/page-cache, --n-cpu-moe 40)",
+  "head": "MTP blk.42 built-in (--spec-type draft-mtp --spec-draft-n-max 3); DFly2 unrunnable on any llama.cpp lane",
+  "prefill": {
+   "pp512": 203.05,
+   "ctx_ladder": {
+    "2048": 180.2,
+    "16384": 156.2,
+    "131072": 64.6
+   },
+   "note": "head-on streamed; depth COLLAPSE: pp -64% 2K->131K (PHOTON lanes rose +41%; hy4 DSA+SWA does NOT save pp on UMA strxi - indexer+engram dominate)"
+  },
+  "decode_tps": 9.35,
+  "depth_ramp_decode": {
+   "2048": 9.35,
+   "16384": 8.1,
+   "131072": 5.8
+  },
+  "head_off_control": true,
+  "headoff_decode_ramp": {
+   "2048": 6.3,
+   "16384": 6.15,
+   "131072": 5.0
+  },
+  "headoff_pp_ramp": {
+   "2048": 189.4,
+   "16384": 165.6,
+   "131072": 68.4
+  },
+  "head_benefit_pct": {
+   "2048": 49,
+   "16384": 32,
+   "131072": 16
+  },
+  "mtp_accept": {
+   "short": 74,
+   "2048": 51,
+   "16384": 45,
+   "131072": 45.6,
+   "note": "random-word filler depresses accept vs natural text"
+  },
+  "canonical_tg128_headoff": 6.16,
+  "timestamp": "2026-12-18T01:35:00+00:00",
+  "entry_name": "Hy4-flash IQ2_AH + MTP head (borg Strix iGPU gfx1151)",
+  "status": "speed_done (depth ladder only; no LCB/tau2/HE quality legs in this task)",
+  "notes": "jobs 633/635/637/638/642; v1 died on 503-during-load health bug, v2 tokenizer miscalib canceled, v3 clean. results/hy4-strix-head/"
+ },
+ "ERNIE-5.5-Flash-HTR.safetensors [htr]": {
+  "engine": "vLLM-HTR fork (HawgAuto) v0.3.1 digest ecb15ba0, rootful podman, gfx1151 iGPU (Radeon 8060S, Strix Halo), zero-overlay RDNA3.5",
+  "gpu": "borg Strix iGPU (8060S, UMA 124GiB window after amdttm pages_limit=32505856 reload)",
+  "quant": "HTR halo-trellis v3 3.13bpw (hstolte/ERNIE-5.5-Flash-Preview-HTR: 101.87GiB target + 5.14GiB DSpark K2 draft/, NVFP4 KV, 1M ctx, 107.26GiB loaded per engine log)",
+  "head": "DSpark-5 bundled 3-layer drafter (--speculative-config dspark num_speculative_tokens=5 probabilistic); head proof = 7 'SpecDecoding metrics' lines in server log, mean accept length 3.0-4.0",
+  "prefill": {
+   "pp512_streamed_equiv": 382.0,
+   "ctx_ladder": {
+    "512": 382.0,
+    "2048": 800.6,
+    "16384": 806.5,
+    "131072": 738.3
+   },
+   "note": "head-on streamed; pp RISES 382->807 (2K->16K, fixed-overhead amortisation) then FLAT -8% to 131K. No hy4-style collapse (hy4 pp 180/156/65 = -64%). HCA compressed KV + NVFP4 1M pool holds the resident regime."
+  },
+  "decode_tps": 45.5,
+  "depth_ramp_decode": {
+   "512": 37.8,
+   "2048": 45.5,
+   "16384": 39.4,
+   "131072": 36.8
+  },
+  "head_off_control": true,
+  "headoff_decode_ramp": {
+   "512": 23.1,
+   "2048": 23.2,
+   "16384": 23.4,
+   "131072": 22.8
+  },
+  "headoff_pp_ramp": {
+   "512": 403.8,
+   "2048": 778.9,
+   "16384": 814.6,
+   "131072": 745.4
+  },
+  "head_benefit_pct": {
+   "512": 64,
+   "2048": 96,
+   "16384": 68,
+   "131072": 61
+  },
+  "dspark_accept": {
+   "mean_tok_per_step": "3.0-3.6 (log lines: 3.53/3.11/3.59/3.00/4.00/3.19/3.02)",
+   "avg_draft_acceptance": "40-52% at greedy temp=0 on random-word filler",
+   "note": "published mean_acc 3.08 - reproduced"
+  },
+  "canonical_pp512_tg128": "engine exposes no llama-bench; streamed 512-rung legs stand (pp 382 @~282 tok incl ~0.7s fixed overhead; tg 37.8)",
+  "timestamp": "2026-12-18T09:59:28+00:00",
+  "entry_name": "ERNIE-5.5-Flash HTR v3 + DSpark head (borg Strix iGPU gfx1151)",
+  "status": "speed_done (depth ladder head-on/off; LCB/tau2 quality legs out of scope per task)",
+  "self_reported_vs_repro": "published (author self-report): B=1 27.9-39.6 decode (34.44 6-prompt mix), cold pp 568-620 @8-32K, B=1 no-spec 18.8. REPRO here (client-streamed, greedy): decode 45.5@2K / 39.4@16K / 36.8@131K head-on, 23.2-23.4 head-off FLAT; pp 800/807/738 @2K/16K/131K. Numbers meet/exceed the published band on this box - first independent confirmation outside author hardware.",
+  "notes": "jobs 647 (dl 107GiB, sha256 target OK; draft SHA256SUMS stale upstream - local hashes == HF LFS oids verified), 648/650 (image pull, 648 SIGKILLed under probe memory pressure), 651 cancelled (podman 'Unable to find group render' - host NSS lacks the group name for root; numeric GID fix), 653-657 diag, 658 final lane. KEY ENV FIXES: (1) container baked ROCR_VISIBLE_DEVICES=0 -> iGPU invisible with --device=/dev/dri; fix = pass ONLY --device=/dev/dri/renderD129 so iGPU becomes index 0 (124.0GiB total per torch). (2) iGPU GTT window defaults 62.47GiB, pack needs ~112: runtime recipe rmmod amdgpu/amddrm_ttm_helper/amdttm; modprobe amdttm pages_limit=32505856; modprobe amdgpu gttsize=126976 no_system_mem_limit=1 -> 124GiB visible, 112GiB hipMalloc OK (118+ fails, KHO ~9GiB reserved). NOT persistent across reboot (no grub edit consented). results/ernie-strix/"
+ },
+ "ERNIE-5.5-Flash-HTR.safetensors [prefill]": {
+  "prefill": {
+   "pp512": 382.0,
+   "ctx_ladder": {
+    "512": 382.0,
+    "2048": 800.6,
+    "16384": 806.5,
+    "131072": 738.3
+   }
+  },
+  "entry_name": "ERNIE-5.5-Flash HTR v3 + DSpark head (borg Strix iGPU gfx1151)",
+  "note": "streamed 512-rung cold-fill prefill (engine has no llama-bench); [prefill]-suffixed join key for report row"
+ },
+ "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf [dflash2-3090]": {
+  "engine": "llama.cpp origin/master e922afc6ea (b525-era, Glimmer 1.5 mtmd PR #35153 merged 2026-12-18), fat CUDA sm_70+86 build /ssd/builds/glimmer-src",
+  "gpu": "socrates RTX 3090 (model:3090, jobs 800/801/804/805)",
+  "quant": "official Q4_K INT4 QAD pack 15.69GB + dflash-INT4 drafter 1.88GB (meta-models GGUF repo, day-0)",
+  "head": "DFlash-2 native drafter ON (--spec-type draft-dflash -> auto draft-dflash2, block 16, n_max 15, -ngld 999); head-off control measured",
+  "canonical_pp512_tg128": {
+   "pp512": 1621.9,
+   "tg128": 47.51,
+   "note": "llama-bench no-draft (rejects --model-draft: invalid parameter); job 801, -r 2"
+  },
+  "prefill": {
+   "pp512": 1193.4,
+   "ctx_ladder_headon": {
+    "512": 1154.8,
+    "2048": 1285.5,
+    "16384": 1412.9,
+    "131072": 1126.3
+   },
+   "ctx_ladder_headoff": {
+    "512": 1193.4,
+    "2048": 1338.7,
+    "16384": 1450.6,
+    "131072": 1144.7
+   },
+   "note": "streamed cold-fill, reps x2; pp rises 512->16K then -22% at 131K (F16 KV, no SWA-cache PR #35154 yet)"
+  },
+  "depth_ramp_decode": {
+   "512": 125.2,
+   "2048": 74.3,
+   "16384": 85.6,
+   "131072": 49.3
+  },
+  "headoff_decode_ramp": {
+   "512": 48.0,
+   "2048": 47.6,
+   "16384": 46.9,
+   "131072": 42.2
+  },
+  "head_benefit_pct": {
+   "512": 161,
+   "2048": 56,
+   "16384": 82,
+   "131072": 17
+  },
+  "head_off_control": true,
+  "dflash_accept": {
+   "mean_tok_per_step": "2.6-7.1 (filler); warmup arm 5.77@0.32, 1.0-sample 3.00",
+   "note": "print_timing draft-acceptance lines (job 805 log); gain noisy across 128-token reps: 512 rep161/89, 131K rep 59.1/39.5",
+   "depth_decay": true
+  },
+  "lcb_pass_at_1": 0.9467,
+  "lcb": "71/75",
+  "empty": 0,
+  "quality_jobs": "810 LCB (0.9467/0-empty); 812 tau2 (0.267/0.571, 4 empties)",
+  "vram_gb": 18.0,
+  "entry_name": "Muse Glimmer 1.5 30B Q4_K + DFlash2 (3090, llama.cpp master)",
+  "timestamp": "2026-12-19T01:20:00+00:00",
+  "note": "Day-0 lane. 30B dense VLM (52L, 3:1 SWA/full, 1M ctx, logit-cap 20), Apache-2.0 open weights. 3090 full-resident 17.6GB pack; decode 42-48 bare, head +56-161% short ctx collapsing to +17% @131K. V100 secondary row separate key. LCB 0.9467/0-empty at effort=low; 1.5 >> 1.0 (0.7467/15-empty broken artifact). Vendor AA-IQ 34 claim not applicable.",
+  "tau2_all15": 0.2667,
+  "tau2_valid": 0.5714,
+  "empties": 4,
+  "tau2_detail": "airline/15 seed42 (job 812, single-slot + effort=low): 4/15 pass all-15=0.267; valid-avg (7 user_stop sims) 4/7=0.571; invalid: 4 empty_response + 4 max_steps. 807 leg = 15/15 infrastructure_error (parallel2+dflash server death, archived .INFRA807). 3060-hosted user-sim tax applies (house known issue) \u2014 don't blame the model for empty_response share."
+ },
+ "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf [dflash2-v100]": {
+  "engine": "same build (fat sm_70+86)",
+  "gpu": "socrates V100 32GB (model:v100, jobs 808/809)",
+  "quant": "official Q4_K INT4 + INT4 drafter \u2014 loads clean on Volta (dequant-FMA K-class path, no MMQ/IQ kernels involved, no MoE)",
+  "head": "DFlash-2 ON leg (809) + head-off control (808); ladder 512/2K/16K only (c=33792)",
+  "prefill": {
+   "ctx_ladder_headoff": {
+    "512": 599.0,
+    "2048": 727.7,
+    "16384": 726.4
+   },
+   "ctx_ladder_headon": {
+    "512": 545.5,
+    "2048": 693.9,
+    "16384": 706.7
+   }
+  },
+  "headoff_decode_ramp": {
+   "512": 42.7,
+   "2048": 42.4,
+   "16384": 40.0
+  },
+  "depth_ramp_decode": {
+   "512": 68.0,
+   "2048": 32.6,
+   "16384": 36.7
+  },
+  "verdict": "Volta-GO confirmed; head NET-NEGATIVE at depth on sm_70 (32.6 vs 42.4 @2K) \u2014 draft pass runs at Volta FMA speed, accept 2.6-7.1 doesn't pay. Run head-OFF on V100.",
+  "entry_name": "Muse Glimmer 1.5 30B Q4_K (V100, llama.cpp master)",
+  "timestamp": "2026-12-19T01:20:00+00:00"
+ },
+ "cascade-3-q4_k_m.gguf [3090-spill]": {
+  "engine": "llama.cpp origin/master 79513e8fbb (build 528, fat CUDA sm_70+86, /home/caimlas/git/llama.cpp-c3; nemotron_h_moe arch \u2014 merged only 2026-12-16+, installed 8953 LACKS it)",
+  "gpu": "socrates RTX 3090 24GB (model:3090, jobs 909 testload/912 bench/930 ladder)",
+  "quant": "self-converted: nvidia BF16 63.2GB -> Q8_0 33.59GB (base, kept) -> Q4_K_M 24.52GB requant (--allow-requantize), /ssd/llms/cascade-3/gguf/; no community GGUF existed day-0 (poller watched unsloth/bartowski/mradermacher/ggml-org/DevQuasar every ~12min \u2014 none appeared)",
+  "head": "NO native head exists (verified 2026-12-19: zero head tensors in 6243-tensor index; no nvidia Cascade-3 Eagle3/DFlash/MTP companion in full org listing; guessed names 401 = indistinguishable from nonexistent); head-ON leg = documented skip, head-OFF = the only lane",
+  "canonical_pp512_tg128": {
+   "pp512": 104.36,
+   "tg128": 23.62,
+   "note": "llama-bench -r 2, ngl99 + --n-cpu-moe 45 (24.5GB pack > 24GB card: 45/52 MoE layers expert-spilled to CPU; numbers are spill-bound, not card-bound)"
+  },
+  "testload": "one-token CLI pass RC=0 (9.8/8.3 t/s), Volta+sm_86 dequant-FMA path OK on Q4_K K-class",
+  "prefill": {
+   "ctx_ladder": {
+    "512": [
+     38.9,
+     55.9
+    ],
+    "2048": [
+     75.1,
+     95.1
+    ],
+    "16384": [
+     103.3,
+     106.7
+    ]
+   }
+  },
+  "decode_ramp": {
+   "512": [
+    19.7,
+    20.2
+   ],
+   "2048": [
+    10.5,
+    24.0
+   ],
+   "16384": [
+    12.2,
+    25.8
+   ]
+  },
+  "ladder_note": "streamed cold-filler (job 930, --reasoning off): prefill RISES with depth (CPU-spill weights dominate short-prompt graph overhead), decode noisy 10-26 t/s; 131K rung skipped: projected ttft ~20min/run >40min budget on spill lane"
+ },
+ "cascade-3-q4_k_m.gguf [v100]": {
+  "engine": "same build (fat sm_70+86)",
+  "gpu": "socrates V100 32GB (model:v100, jobs 910 testload/915 bench/936 ladder)",
+  "quant": "Q4_K_M 24.52GB full-fit ngl 99 (no spill needed)",
+  "canonical_pp512_tg128": {
+   "pp512": 2346.95,
+   "tg128": 152.15,
+   "note": "llama-bench -r 2 (915); V100 is the GO lane for this pack"
+  },
+  "testload": "RC=0 on Volta \u2014 nemotron_h_moe mamba2 path runs sm_70 via dequant-FMA (no sm_75+ instrs in K-class quant path)",
+  "prefill": {
+   "ctx_ladder": {
+    "512": [
+     887.8,
+     879.6
+    ],
+    "2048": [
+     1857.0,
+     1865.8
+    ],
+    "16384": [
+     2270.7,
+     2257.8
+    ],
+    "131072": [
+     1593.0,
+     1586.1
+    ]
+   }
+  },
+  "decode_ramp": {
+   "512": [
+    150.3,
+    153.2
+   ],
+   "2048": [
+    150.8,
+    144.4
+   ],
+   "16384": [
+    141.8,
+    143.6
+   ],
+   "131072": [
+    105.7,
+    107.3
+   ]
+  },
+  "ladder_note": "streamed cold-filler full ladder job 976 (c=135168, --reasoning off): pp 0.89->2.27K rises to 16K then -30% at 131K (1590); dec 150->106 (-29%) at 131K. NO depth collapse \u2014 graceful ramp only. (966 = 512/2K/16K dup, superseded)",
+  "head": "NO native head exists (verified 2026-12-19: zero head tensors in 6243-tensor index; nvidia org fully paged = no Cascade-3 spec-decode companion; card/vLLM recipe ships none; NemotronH MTP export needs num_nextn_predict_layers which config lacks). Head-ON/OFF leg = documented skip"
+ },
+ "Hy4-Flash-SQ-64.strata [dflat-sq64-iGPU]": {
+  "engine": "strata-hy4 0.1.83 (hip-halo build 158d71b461b2+rocm)",
+  "model_id": "hy4-flash-sq-64",
+  "card": "borg Strix iGPU gfx1151",
+  "host": "borg",
+  "entry_name": "Hy4-Flash-SQ-64.strata",
+  "head": "dfly2 ON",
+  "streamctx": {
+   "512": {
+    "prefill": [
+     438.5,
+     428.4
+    ],
+    "decode": [
+     29.3,
+     33.1
+    ]
+   },
+   "2048": {
+    "prefill": [
+     617.7,
+     616.6
+    ],
+    "decode": [
+     28.5,
+     30.9
+    ]
+   },
+   "16384": {
+    "prefill": [
+     640.7,
+     617.7
+    ],
+    "decode": [
+     23.8,
+     27.1
+    ]
+   }
+  },
+  "jobs": [
+   "952"
+  ],
+  "recorded": "2026-12-19T08:01:20+00:00",
+  "notes": "SQ-64 mmap from NVMe (no load phase); 131K rung 400s (filler>max-ctx), retry queued"
+ },
+ "Hy4-Flash-SQ-64.strata [dflat-sq64-iGPU-off]": {
+  "engine": "strata-hy4 0.1.83 (hip-halo)",
+  "model_id": "hy4-flash-sq-64",
+  "card": "borg Strix iGPU gfx1151",
+  "host": "borg",
+  "entry_name": "Hy4-Flash-SQ-64.strata",
+  "head": "off (control)",
+  "streamctx": {
+   "512": {
+    "prefill": [
+     442.6,
+     406.3
+    ],
+    "decode": [
+     29.7,
+     32.6
+    ]
+   },
+   "2048": {
+    "prefill": [
+     608.6,
+     608.2
+    ],
+    "decode": [
+     30.4,
+     25.5
+    ]
+   },
+   "16384": {
+    "prefill": [
+     620.2,
+     622.6
+    ],
+    "decode": [
+     23.0,
+     22.2
+    ]
+   }
+  },
+  "jobs": [
+   "953"
+  ],
+  "recorded": "2026-12-19T08:01:20+00:00"
+ },
+ "pack_gsq_rco [v100-switch-sweep]": {
+  "entry_name": "Qwen4 GSQ IQ3_XXS Strata V100 dormant-switch sweep (task #6)",
+  "gpu": "V100 32GB",
+  "host": "socrates",
+  "timestamp": "2026-12-19T08:28:20Z",
+  "engine": "Strata PR#9651 build-v100 q4_lite sm_70 @217f15d",
+  "speed": {
+   "baseline": {
+    "pp512": 463,
+    "pp12288": 1877,
+    "pp131072": 1897,
+    "pp262144": 1670,
+    "dec512": 148,
+    "dec12288": 156,
+    "dec131072": 128.6,
+    "dec262144": 119.7
+   },
+   "method": "photon_probe streamed ladder, clean serial round jobs 917-929 + tie-out 961-963; pp512 cold-jitter-bound (baseline swing 345-562)",
+   "verdict": "NO winner >5% at serving depth; all arms 0..-27%. PF_WMMA pp512 +38/+42% repro & quality-PASS (10/10 greedy byte-eq, LCB-25q 0.88/0-empty) but 12K pp -29% both rounds -> sub-1K cold-prompt only. QSA_ROWS +17% pp512 failed tie-out (-6%).",
+   "losers": "DEQUANT_SIDE -11..-27% pp; GU_SWIGLU -34% @12K; GR_V70 -10..-20%; PEER+Q8 pair no-op/negative single-card (dual-V100 path, as predicted)",
+   "ship": "KEEP sm_70 defaults as-is; add NONE of the ten switches to the V100 qwen4 lane"
+  },
+  "jobs": [
+   827,
+   833,
+   834,
+   835,
+   836,
+   837,
+   838,
+   839,
+   840,
+   841,
+   842,
+   855,
+   917,
+   918,
+   919,
+   920,
+   921,
+   922,
+   923,
+   924,
+   925,
+   926,
+   927,
+   928,
+   929,
+   961,
+   962,
+   963,
+   964,
+   965
+  ],
+  "artifacts": "results/v100-switch-sweep/ (SWEEP.md, matrix_clean.json)"
+ },
+ "cascade-3-q4_k_m.gguf [v100-ladder]": {
+  "entry_name": "cascade-3-q4_k_m.gguf [v100-ladder]",
+  "pp512": 884,
+  "prompt_tps": 884,
+  "decode_tps": 152.8,
+  "ladder": {
+   "512": {
+    "pp": 884,
+    "dec": 151.8
+   },
+   "2048": {
+    "pp": 1862,
+    "dec": 147.6
+   },
+   "16384": {
+    "pp": 2265,
+    "dec": 142.7
+   },
+   "131072": {
+    "pp": 1590,
+    "dec": 106.5
+   }
+  },
+  "file": "/ssd/llms/cascade-3/gguf/cascade-3-q4_k_m.gguf",
+  "gpu": "V100",
+  "jobs": [
+   966,
+   976
+  ],
+  "date": "2026-12-19",
+  "method": "hy4_depth_probe streamed, T=0, 2 reps/rung, cold unique filler"
+ },
+ "Hy4-Flash-SQ-64.strata [strix-igpu-v7]": {
+  "entry_name": "Hy4-Flash-SQ-64.strata [strix-igpu-v7]",
+  "file": "Hy4-Flash-SQ-64.strata",
+  "gpu": "iGPU",
+  "date": "2026-12-19",
+  "jobs": [
+   981,
+   982
+  ],
+  "pp512": 423.4,
+  "decode_tps_headon": 33.5,
+  "decode_tps_headoff": 25.2,
+  "canon": {
+   "headon": {
+    "pp": [
+     418.4,
+     428.4
+    ],
+    "dec": [
+     32.4,
+     34.6
+    ]
+   },
+   "headoff": {
+    "pp": [
+     408.6,
+     376.3
+    ],
+    "dec": [
+     23.7,
+     26.7
+    ]
+   }
+  },
+  "deep_rung": "126000 -> HTTP 400 both arms (filler math < ctx; need response body next window)",
+  "method": "strata serve cfg-profile, hy4_depth_probe canon 512 x2, T=0"
+ },
+ "Hy4-Flash-SQ-64.strata [r9700]": {
+  "entry_name": "Hy4-Flash SQ-64 (Strata R9700, DFly2)",
+  "file": "Hy4-Flash-SQ-64.strata",
+  "gpu": "R9700",
+  "host": "borg",
+  "date": "2026-12-19",
+  "jobs": [
+   995,
+   996
+  ],
+  "pp512_headon": 109.6,
+  "pp16k_headon": 651.0,
+  "dec16k_headon": 36.1,
+  "pp512_headoff": 90.8,
+  "pp16k_headoff": 657.1,
+  "dec16k_headoff": 33.6,
+  "canon": {
+   "headon": {
+    "pp": [
+     87.7
+    ],
+    "dec": [
+     33.9
+    ]
+   },
+   "headoff": {
+    "pp": [
+     88.0
+    ],
+    "dec": [
+     30.8
+    ]
+   }
+  },
+  "deep_rung": "131072 -> HTTP 400 BOTH arms AND both iGPU rerun legs (981/982, DEEP=126000): engine-level deep-chat cap, not filler math; serve logs silent. Row records ladder to 16K only.",
+  "method": "hy4_depth_probe streamed cold-filler, T=0, 2 reps; cfg-only gpu pin (v8), podman-quadlet prod guard verified (PROD restore, paiton active after)",
+  "note_headon": "ladder_headon 512 reps: 97.9/77.6 (pp) 30.6/20.0 (dec) - short-ctx cold jitter; 16K: 651.9/650.1, 33.9/38.3"
+ },
+ "cascade-3-q4_k_m.gguf [lcb-v100]": {
+  "entry_name": "Nemotron-Labs Cascade-3-30B-A3B Q4_K_M (llama.cpp, self-convert)",
+  "file": "cascade-3-q4_k_m.gguf",
+  "gpu": "V100",
+  "lcb_pass_at_1": 0.4133,
+  "lcb_empty": 42,
+  "lcb_of": 75,
+  "jobs": [
+   986
+  ],
+  "date": "2026-12-19",
+  "note": "EFFORT MISMATCH vs house rows: lane alias lacked __effort suffix -> runner sent effort=none (oai_runner parses model__effort). C3 template leaves reasoning open at none -> 42/75 empty-code (INKLING 641 class). Valid-effort rerun required before column use."
+ },
+ "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf [swa-r9700]": {
+  "engine": "llama.cpp PR #35154 head e09483ccb (hybrid SWA KV), HIP gfx1201 build /home/caimlas/builds/glimmer-swa-hip (job 937). PR OPEN at leg time -> branch pinned per spec.",
+  "gpu": "borg R9700 32GB (gfx1201, jobd 1007)",
+  "quant": "official Q4_K QAD 15.69GB + dflash INT4 drafter (same pack as 3090/V100 lanes)",
+  "head": "4 arms: off/on x f16-KV / +--cache-type-k-swa q8; llama-bench head legs rejected --model-draft (documented, tg from probe)",
+  "canonical": {
+   "pp512_headoff": 1444.2,
+   "pp512_headoff_swa": 1361.4,
+   "tg128_headoff": 34.4,
+   "tg128_headoff_swa": 34.2
+  },
+  "prefill": {
+   "ctx_ladder_headoff": {
+    "512": 1034.7,
+    "2048": 1254.1,
+    "16384": 1147.5,
+    "65536": 1039.7,
+    "131072": 893.8,
+    "262144": "HTTP400 c=135168 cap"
+   },
+   "ctx_ladder_headon": {
+    "512": 1101.2,
+    "2048": 1234.7,
+    "16384": 1189.0,
+    "65536": 989.6,
+    "131072": 853.8
+   },
+   "ctx_ladder_headon_swa": {
+    "512": 1051.3,
+    "2048": 1252.1,
+    "16384": 1195.1,
+    "65536": 956.9,
+    "131072": 857.2
+   }
+  },
+  "headoff_decode_ramp": {
+   "512": 35.2,
+   "2048": 34.75,
+   "16384": 33.4,
+   "65536": 31.4,
+   "131072": 28.0
+  },
+  "depth_ramp_decode": {
+   "512": 249.5,
+   "2048": 242.0,
+   "16384": 29.85,
+   "65536": 26.6,
+   "131072": 21.7
+  },
+  "swa_kv_decode_headoff": {
+   "512": 34.35,
+   "2048": 34.05,
+   "16384": 31.95,
+   "65536": 30.6,
+   "131072": 27.5
+  },
+  "verdict": "DFlash head card-agnostic at short ctx (34->250-270 t/s @512-2K) but net-negative at 16K+ on R9700 too (29-31 vs 33). SWA-KV q8 = +2-4 dec t/s at depth, -6% pp512, modest-positive. 262K needs -c 266240 rerun (c=135168 engine cap, not VRAM).",
+  "entry_name": "Muse Glimmer 1.5 30B Q4_K (R9700, PR#35154 SWA build)",
+  "timestamp": "2026-12-19T11:42:31+00:00"
+ },
+ "LuceLoop-26B-Fast-IQ4_NL.gguf [luce-server-r9700]": {
+  "engine": "native luce_server f31770f HIP gfx1201 (job 938 rebuild; repo HAS ROCm path, CUDA gate N/A)",
+  "gpu": "borg R9700 32GB (jobd 1008)",
+  "quant": "LuceLoop-26B-Fast-IQ4_NL 17.6GB + mtp.safetensors DSpark sidecar (635801416 B) via --draft; head-off = --no-draft (banner draft=(none) verified)",
+  "prefill": {
+   "ctx_ladder_headon": {
+    "512": 1216.0,
+    "2048": 2773.1,
+    "16384": 3437.5,
+    "65536": 3055.4,
+    "131072": 2679.4
+   },
+   "ctx_ladder_headoff": {
+    "512": 1258.1,
+    "2048": 2713.0,
+    "16384": 3387.3,
+    "65536": 3081.3,
+    "131072": 2661.3
+   }
+  },
+  "headoff_decode_ramp": {
+   "512": 93.6,
+   "2048": 100.6,
+   "16384": 90.0,
+   "65536": 58.9,
+   "131072": 49.8
+  },
+  "depth_ramp_decode": {
+   "512": 97.7,
+   "2048": 103.8,
+   "16384": 84.3,
+   "65536": 55.6,
+   "131072": 48.7
+  },
+  "accept_proof": "server log dspark accepted 34.5-54.8%, 1.81-2.11 tok/step; pos_acc collapses after pos2",
+  "verdict": "Vendor 2.01x DSpark decode claim NOT reproduced on R9700: head-on ~= head-off (+-5%) every rung; ~1.9/step accept eaten by draft+verify overhead. Native luce_server decode +25-32% vs Dec-7 llama.cpp-HIP row (93-101 vs 74.5 @512-2K).",
+  "entry_name": "LuceLoop-26B-Fast IQ4_NL (R9700, native luce_server DSpark)",
+  "timestamp": "2026-12-19T11:42:31+00:00"
+ },
+ "NemoChonk-Nano-95B-A7B-Preview [3090-strata-bench]": {
+  "entry_name": "NemoChonk-Nano-95B-A7B-Preview [3090-strata-bench]",
+  "mode": "mtp+plain arms",
+  "pp512_best": 95.82,
+  "tg128_best": 30.25,
+  "pp2048": 95.82,
+  "tg2048": 30.25,
+  "gpu": "3090",
+  "engine": "strata-nemochonk@5876228",
+  "mtp_depth": 3,
+  "verdict": "regime-limited: MTP arm net-negative; promote-thrash; --promote 0 rerun queued",
+  "jobs": [
+   "1030",
+   "1031"
+  ],
+  "date": "2026-12-21"
+ }
 }
