@@ -803,6 +803,7 @@ tr:hover { background: #161b22; }
 .filter-grid { display: flex; flex-wrap: wrap; gap: 10px 20px; }
 .filter-item { display: flex; flex-direction: column; gap: 4px; }
 .filter-item label { color: #58a6ff; font-size: 0.78em; font-weight: 600; }
+.range-input.badre { border-color: #f85149; background: rgba(248,81,73,.08); }
 .range-wrap { display: flex; align-items: center; gap: 5px; }
 .range-input { width: 78px; background: #0d1117; border: 1px solid #30363d; color: #c9d1d9; border-radius: 4px; padding: 4px 6px; font-size: 0.82em; font-family: inherit; }
 .range-input::placeholder { color: #484f58; }
@@ -882,6 +883,12 @@ tr.filtered-out { display: none; }
       <input class="range-input" type="date" data-filter="bench_date" data-bound="min" aria-label="run date from">
       <span class="range-sep">&ndash;</span>
       <input class="range-input" type="date" data-filter="bench_date" data-bound="max" aria-label="run date to">
+    </div></div>
+    <div class="filter-item"><label>Name regex</label><div class="range-wrap">
+      <input class="range-input" type="text" id="nameRegex" placeholder="e.g. qwen4.*3090" aria-label="model name regex (case insensitive)" style="width:180px">
+    </div></div>
+    <div class="filter-item"><label>GPU regex</label><div class="range-wrap">
+      <input class="range-input" type="text" id="gpuRegex" placeholder="e.g. 3090|R9700" aria-label="gpu regex (case insensitive)" style="width:140px">
     </div></div>
   </div>
   <div class="filter-actions">
@@ -1353,11 +1360,30 @@ document.addEventListener('DOMContentLoaded', function() {
   function applyFilters() {
     const ranges = readRanges();
     const keys = Object.keys(ranges);
+    let nameRe = null, gpuRe = null;
+    const reEl = document.getElementById('nameRegex');
+    if (reEl && reEl.value.trim() !== '') {
+      try { nameRe = new RegExp(reEl.value.trim(), 'i'); reEl.classList.add('active'); reEl.classList.remove('badre'); }
+      catch (e) { reEl.classList.add('badre'); }
+    } else if (reEl) reEl.classList.remove('active', 'badre');
+    const gEl = document.getElementById('gpuRegex');
+    if (gEl && gEl.value.trim() !== '') {
+      try { gpuRe = new RegExp(gEl.value.trim(), 'i'); gEl.classList.add('active'); gEl.classList.remove('badre'); }
+      catch (e) { gEl.classList.add('badre'); }
+    } else if (gEl) gEl.classList.remove('active', 'badre');
     const rows = allRows();
     let shown = 0;
     rows.forEach(row => {
       let ok = true;
-      for (let i = 0; i < keys.length; i++) {
+      if (ok && nameRe) {
+        const nm = getCellValue(row, 'name', false);
+        if (!nameRe.test(String(nm))) ok = false;
+      }
+      if (ok && gpuRe) {
+        const gp = getCellValue(row, 'gpu', false);
+        if (!gpuRe.test(String(gp))) ok = false;
+      }
+      if (ok) for (let i = 0; i < keys.length; i++) {
         const k = keys[i];
         const v = getCellValue(row, k, true);
         if (v === null) { ok = false; break; }
@@ -1416,6 +1442,8 @@ document.addEventListener('DOMContentLoaded', function() {
   if (resetBtn) {
     resetBtn.addEventListener('click', function() {
       document.querySelectorAll('.range-input').forEach(function(inp) { inp.value = ''; });
+      const re2 = document.getElementById('nameRegex'); if (re2) re2.value = '';
+      const g2 = document.getElementById('gpuRegex'); if (g2) g2.value = '';
       applyFilters();
     });
   }
