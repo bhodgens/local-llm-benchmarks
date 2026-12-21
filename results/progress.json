@@ -4788,6 +4788,18 @@
     "1031"
    ],
    "recorded": "2026-12-21T05:15:57+00:00"
+  },
+  {
+   "name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3090)",
+   "gpu": "RTX 3090 24GB",
+   "engine": "qwen4_fast d0e0fcf (sm_86 build, serve.py + engine_iq nvcc 12.8)",
+   "head": "nospec (DFlash2+SamLookup OFF, accept=1.00x verified)",
+   "decode_tps": 496.2,
+   "pp512": 5125.0,
+   "recorded": "2026-12-21T22:47:47+00:00",
+   "note": "3090 LADDER (job 1040, client-streamed, int4 KV, max_seq 270336): pp 4,916/5,125/5,122 @12K/131K/262K \u2014 FLAT to 262K (no depth decay); decode 523.6/496.2/451.9 @12K/131K/262K (-14% at 262K). Multilane n=2 aggregate 144,247 ptok, wall 28.3s. vs 3060 lane (2,428-3,174 engine-accounted): 3090 ~2x pp, 496 dec nospec. Engine-reported SPEED 24-26K t/s = usage-counter inflation, discarded per house rule.",
+   "livecodebench": null,
+   "tau2": null
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

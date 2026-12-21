@@ -565,7 +565,7 @@ for m in progress['models']:
     name = m['name']
 
     lcb_score = None
-    if 'livecodebench' in m and m['livecodebench'].get('pass_at_1') is not None:
+    if m.get('livecodebench') and m['livecodebench'].get('pass_at_1') is not None:
         lcb_score = m['livecodebench']['pass_at_1']
     else:
         lcb_score = find_lcb_score(name)
