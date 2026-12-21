@@ -137,6 +137,7 @@ def sim_up():
 
 def speed():
     up_agent(CFG.get("speed_extra", CFG.get("extra")))
+    manifest = {}
     try:
         for rep in range(2):
             body = json.dumps({"model": "x", "temperature": 0.0, "max_tokens": 512,
@@ -147,8 +148,76 @@ def speed():
             d = json.load(ur.urlopen(req, timeout=600))
             el = time.time() - t0
             print(f"SPEED run{rep}: {d['usage']['completion_tokens']/el:.1f} t/s", flush=True)
+            manifest.setdefault("chat_smoke_tps", []).append(round(d['usage']['completion_tokens']/el, 1))
+        # Canonical numbers: llama-bench pp512/tg128 against the SAME server binary +
+        # model + flags as the lane (bin dir ships llama-bench). These are the values
+        # the report reads; chat smoke above is liveness only.
+        lb = os.path.join(os.path.dirname(CFG["bin"]), "llama-bench")
+        if not os.path.exists(lb):
+            lb = os.path.join(CFG["bin"], "llama-bench")
+        if os.path.exists(lb):
+            argv = [lb, "-m", CFG["model"], "-ngl", "99", "-fa", "1",
+                    "-p", "512", "-n", "128", "-r", "2", "-o", "json"]
+            ex = CFG.get("speed_extra", CFG.get("extra", []))
+            if "--n-cpu-moe" in ex:
+                argv += ["--n-cpu-moe", ex[ex.index("--n-cpu-moe") + 1]]
+            out = subprocess.run(argv, capture_output=True, text=True, timeout=3000,
+                                 env=env_for(CFG["lib"], CFG["cva"]))
+            dec = json.JSONDecoder(); arr = None
+            i = out.stdout.find("[")
+            if i >= 0:
+                try: arr = dec.decode(out.stdout[i:])
+                except Exception: arr = None
+            if arr is None:
+                arr = []; i = 0
+                while i < len(out.stdout):
+                    if out.stdout[i] == "{":
+                        try: obj, j = dec.raw_decode(out.stdout, i); arr.append(obj); i = j; continue
+                        except Exception: pass
+                    i += 1
+            import statistics
+            pp = [e["avg_ts"] if "avg_ts" in e else 512/(e["avg_ns"]*1e-9)
+                  for e in arr if isinstance(e, dict) and e.get("n_prompt") == 512]
+            tg = [e["avg_ts"] if "avg_ts" in e else 128/(e["avg_ns"]*1e-9)
+                  for e in arr if isinstance(e, dict) and e.get("n_gen") == 128]
+            if pp: manifest["pp512"] = round(statistics.mean(pp), 2)
+            if tg: manifest["decode_tps"] = round(statistics.mean(tg), 2)
+            if not pp and not tg:
+                print("LLAMA-BENCH NO-JSON rc=", out.returncode, out.stderr[-300:], flush=True)
+        else:
+            print(f"LLAMA-BENCH MISSING at {lb} — speed leg falls back to chat smoke only", flush=True)
+        # kv-cache/ctx extras recorded for reproducibility
+        manifest["speed_extra"] = CFG.get("speed_extra", CFG.get("extra", []))
     finally:
         down(srv); globals()["srv"] = None
+        write_lane_manifest(manifest)
+
+
+def write_lane_manifest(partial=None):
+    """Persist every measured field so far to the lane manifest dir. Called at the
+    end of EACH leg so a later-leg crash still leaves the speed/pp numbers on disk
+    (the 1028/993-class failures must not lose completed measurements)."""
+    try:
+        m = read_lane_manifest() or {}
+        if partial: m.update(partial)
+        m.setdefault("name", LANE)
+        m.setdefault("display", DISPLAY)
+        m.setdefault("engine", os.path.basename(CFG.get("bin", "")) or "llama.cpp-family")
+        m.setdefault("gpu", str(CFG.get("cva", "")))
+        m["model"] = CFG.get("model", "")
+        m["recorded"] = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime())
+        d = "/tmp/coding-bench/lane_results"
+        os.makedirs(d, exist_ok=True)
+        json.dump(m, open(f"{d}/{LANE}.json", "w"), indent=1)
+        print("MANIFEST", f"{d}/{LANE}.json", sorted(k for k in m if k not in ('name','display','engine','gpu','model','recorded')), flush=True)
+    except Exception as e:
+        print("MANIFEST-WRITE-FAIL", e, flush=True)
+
+
+def read_lane_manifest():
+    p = f"/tmp/coding-bench/lane_results/{LANE}.json"
+    try: return json.load(open(p))
+    except Exception: return None
 
 def lcb():
     up_agent()
@@ -177,14 +246,21 @@ def lcb():
         if os.path.exists(p):
             ev = json.load(open(p))
             row = [e for e in ev if isinstance(e, dict) and e.get("pass@1") is not None]
-            if row: print(f"LCB pass@1: {row[0]['pass@1']:.4f}", flush=True)
+            if row:
+                print(f"LCB pass@1: {row[0]['pass@1']:.4f}", flush=True)
+                write_lane_manifest({"livecodebench": {"pass_at_1": row[0]["pass@1"],
+                                                       "empty_count": None},
+                                     "lcb_eval_file": p})
         o = os.path.join(outdir, "Scenario.codegeneration_1_0.0.json")
         if os.path.exists(o):
             outs = json.load(open(o))
             empt = sum(1 for x in outs for g in (x.get("output_list") or []) if not (g or "").strip())
             print(f"LCB empty outputs: {empt}/75", flush=True)
+            m = read_lane_manifest() or {}
+            if m.get("livecodebench"): m["livecodebench"]["empty_count"] = empt
+            write_lane_manifest(m)
     finally:
-        down(srv)
+        down(srv); write_lane_manifest()
 
 def tau2():
     up_agent()
@@ -211,12 +287,47 @@ def tau2():
                            timeout=14400, cwd=TAU2_DIR, env=env2)
         lf.close()
         print(f"tau2 seed{CFG.get('seed',42)} exit: {r.returncode} in {time.time()-t0:.0f}s", flush=True)
+        # Persist tau2 outcome + wallclock: parse the save-to results.json for reward.
+        res_p = os.path.join(TAU2_DIR, "data", "simulations", f"tau2_{safe}_s{CFG.get('seed',42)}", "results.json")
+        tman = {}
+        try:
+            if os.path.exists(res_p):
+                sim = json.load(open(res_p)).get("simulations", [])
+                rew = [s.get("reward") for s in sim if s.get("reward") is not None]
+                terms = {}
+                for s in sim:
+                    st = str(s.get("termination_reason") or s.get("status") or "?")
+                    terms[st] = terms.get(st, 0) + 1
+                tman = {"tau2": {"reward": (sum(rew)/len(rew)) if rew else None,
+                                 "scored_mean_all15": (sum(rew)/len(sim)) if sim else None,
+                                 "tasks": len(sim), "terms": terms}}
+        except Exception as e:
+            print("TAU2-PARSE-FAIL", e, flush=True)
+        if isinstance(tman.get("tau2"), dict):
+            tman["tau2"]["wall_min"] = round((time.time() - t0) / 60)
+        write_lane_manifest(tman)
     finally:
-        down(srv); down(sim)
+        down(srv)
+        try: down(sim)
+        except Exception: pass
+        write_lane_manifest()
 
 if __name__ == "__main__":
     os.makedirs(LOGS, exist_ok=True)
     legs = sys.argv[2] if len(sys.argv) > 2 else "all"
     if legs == "all": legs = "speed,lcb,tau2"
     for leg in legs.split(","):
-        {"speed": speed, "lcb": lcb, "tau2": tau2}[leg]()
+        try:
+            {"speed": speed, "lcb": lcb, "tau2": tau2}[leg]()
+        except SystemExit:
+            write_lane_manifest()   # crash-path: keep whatever was measured
+            raise
+    # All legs done: merge the manifest into both progress.json copies with the
+    # canonical schema, so completed lanes ALWAYS land in the ledger without a
+    # separate hand-run ingest (the 1007/989-class backlog this fixes).
+    try:
+        subprocess.run(["/home/caimlas/bench-venv/bin/python",
+                        "/home/caimlas/llm-benchmarks/scripts/ingest_lane_manifest.py",
+                        f"/tmp/coding-bench/lane_results/{LANE}.json"], timeout=120)
+    except Exception as e:
+        print("AUTO-INGEST-FAIL", e, "- manifest retained; run ingest_lane_manifest.py manually", flush=True)
