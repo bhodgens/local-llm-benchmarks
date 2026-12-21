@@ -1180,7 +1180,8 @@
    "notes": "First-ever Instella-MoE inference on NVIDIA consumer GPU. Required 6 patches for transformers 5.13 compat + custom expert weight fusion + INT4 quantization. Output is coherent.",
    "timestamp": "2026-07-31T05:15:00+00:00",
    "template": "stock",
-   "head": "plain"
+   "head": "plain",
+   "note": "First-ever Instella-MoE inference on NVIDIA consumer GPU. Required 6 patches for transformers 5.13 compat + custom expert weight fusion + INT4 quantization. Output is coherent."
   },
   {
    "name": "BTL-4 IQ2_XXS (3060)",
@@ -3048,7 +3049,7 @@
    "name": "Inkling-2-Mini Q8_0 (V100) [intake]",
    "status": "complete",
    "engine": "llama.cpp upstream (intake 2026-11-21)",
-   "decode_tps": 30.82,
+   "decode_tps": 48.8,
    "decode_tps_fork": 48.23,
    "prompt_tps_fork": 1510.09,
    "livecodebench": {
@@ -3071,13 +3072,14 @@
    "head": "plain",
    "head_note": "llama.cpp upstream intake server, no draft",
    "speed_note": " | 12-17 memclock-fix rerun V100 job 513: pp512 1,436 / tg128 48.8 = NO CHANGE (V100 mem clock was pinned 1107 all along; bug only hit consumer cards)",
-   "note": "12-17 memclock rerun (513): 1,436pp/48.8tg unchanged \u2014 V100 pinned clock, bug was consumer cards"
+   "note": "12-17 memclock rerun (513): 1,436pp/48.8tg unchanged \u2014 V100 pinned clock, bug was consumer cards",
+   "pp512": 1436.0
   },
   {
    "name": "Inkling-2-Mini IQ4_NL (V100) [intake]",
    "status": "complete",
    "engine": "llama.cpp upstream (intake 2026-11-21)",
-   "decode_tps": 33.81,
+   "decode_tps": 50.0,
    "decode_tps_fork": 56.16,
    "prompt_tps_fork": 1516.38,
    "livecodebench": {
@@ -3100,7 +3102,8 @@
    "head": "plain",
    "head_note": "llama.cpp upstream intake server, no draft",
    "speed_note": " | 12-17 reruns: V100 570pp/50tg (job 514; was 1,427pp under old b13171 probe \u2014 re-measure dropped 2.5x, suspect prior run warm-cache artifact); 3090 2,668pp/94tg (job 524, FIRST llama.cpp inkling on 3090)",
-   "note": "12-17 reruns: V100 570/50 (514, old 1,427 was warm-cache artifact); 3090 2,668pp/94tg (524) fastest llama.cpp inkling"
+   "note": "12-17 reruns: V100 570/50 (514, old 1,427 was warm-cache artifact); 3090 2,668pp/94tg (524) fastest llama.cpp inkling",
+   "pp512": 570.0
   },
   {
    "name": "Inkling-2-Mini Q8_0 no-reasoning (V100)",
@@ -3116,7 +3119,9 @@
    "head": "plain",
    "head_note": "intake config row",
    "speed_note": " | 12-17 memclock-fix rerun V100 job 513: pp512 1,436 / tg128 48.8 = NO CHANGE (V100 mem clock was pinned 1107 all along; bug only hit consumer cards)",
-   "note": "12-17 memclock rerun (513): 1,436pp/48.8tg unchanged \u2014 V100 pinned clock, bug was consumer cards"
+   "note": "12-17 memclock rerun (513): 1,436pp/48.8tg unchanged \u2014 V100 pinned clock, bug was consumer cards",
+   "decode_tps": 48.8,
+   "pp512": 1436.0
   },
   {
    "name": "Ling-3.2-air IQ1_S (V100)",
@@ -3145,7 +3150,8 @@
    "notes": [
     "leg aborted mid-way ([Errno 2] No such file or directory: 'uv'); remaining scores from repair runs"
    ],
-   "head": "plain"
+   "head": "plain",
+   "note": "leg aborted mid-way ([Errno 2] No such file or directory: 'uv'); remaining scores from repair runs"
   },
   {
    "name": "Bonsai-2.5-27B PTQ1_0 (V100)",
@@ -3174,7 +3180,8 @@
    "notes": [
     "leg aborted mid-way ([Errno 2] No such file or directory: 'uv'); remaining scores from repair runs"
    ],
-   "head": "plain"
+   "head": "plain",
+   "note": "leg aborted mid-way ([Errno 2] No such file or directory: 'uv'); remaining scores from repair runs"
   },
   {
    "name": "SenseNova-Loop-9B Q4_K_M (V100)",
@@ -3264,7 +3271,8 @@
       "641"
      ]
     }
-   }
+   },
+   "note": "ROOT-CAUSED 12-18 (jobs 712/714/715/717): LCB empties = harness reasoning_effort=none on Inkling template -> ramble-to-budget, content empty (finish=length); DSpark NOT implicated (spec ON/OFF byte-identical replays); engine-side loop guard unavailable (warmup FATAL: Inkling-2 has no reasoning-loop guard, job 716). FIX shipped: lanes send effort=low (lane_generic LCB_INKLING_EFFORT_LOW + oai_runner). VALIDATION 75q effort=low DSpark ON: pass@1 0.7867, 9/75 empty (10/17 old empties resolved; residual 7 overlap llama.cpp Q8 empty sets - Inkling ramble, engine-shared). Baseline audit: 'llama.cpp Q8 0.80/0 empty' misattributed - 0.80 is the no-reasoning rerun WITH 15/75 empties (intake 0.7333/19); tau2 0.533 was never an Inkling number (LFM2.5-8B user-sim row / Bonsai Qwythos-era); llama.cpp Inkling Q8_0 canonical tau2 = 0.0667 (intake) -> NInfer 0.20-0.267 is a family improvement, not a regression. tau2 empty_response x4 = user-sim (LFM2.5 b13171 3060) finish=length truncation - fleet-wide harness tax (564 strata-3090 same fingerprint, non-causal CONFIRMED; its '17/75 LCB empties' never existed - 564 ran 0/75). tau2 rerun effort=low pending job 719. || PRIOR FULL QUALITY 12-18 (job 641, DSpark ON, effort=none): LCB 0.7733 (17/75 empty); tau2 0.20. Raw outputs preserved: LCB output dir suffix -job641-effortnone; sims tau2_..._s42-job641-default-thinking. Speed king holds (105/2220). || PRIOR: 12-17 audit head=DSpark +2.3pct byte-equal (lane_report_20261126); job 561 speed leader (1,436/48.8 llama.cpp, NInfer 2,129pp@2K). || TAU2 TIE-OUT (719, DSpark ON, server --reasoning-effort low): 0.133 all-15, 9 empty_response \u2014 ALL 9 are USER-SIM empty turns (0 empty assistant in any NInfer run; tool calls parse, 'tool calls 1' rounds normal) -> empty_response class conclusively user-sim (LFM2.5 3060) truncation, seed-noise band 0.133-0.267 for this harness, matching strata-564/qwengine pattern. Agent side healthy; tau2 row value: 0.20 (641) / 0.267 (710 rerun, effort=none both) \u2014 quote with the all-15 + sim-tax caveat; llama.cpp Inkling Q8_0 canonical = 0.0667, so NInfer leads the pair on this harness."
   },
   {
    "name": "Bonsai-2.5-27B PTQ1_0 + DFlash2 + LoRA (V100)",
@@ -3301,7 +3309,8 @@
     "speed_probe n-max7 shallow 56.9-57.0; deep 112 figure is boilerplate artifact",
     "report: results/bonsai25_dflash_lora_20261129.md"
    ],
-   "head": "plain"
+   "head": "plain",
+   "note": "LoRA-driven quality delta vs plain baseline: LCB -6.6pp, tau2 0.467->0.267 (9/15 max_steps). HE +26.7pp protocol-confounded, not adapter-attributable. | staged incoai drafter arch qwen35-dflash-draft REJECTED by prism builds; ARRANCORE dflash card used | speed_probe n-max7 shallow 56.9-57.0; deep 112 figure is boilerplate artifact | report: results/bonsai25_dflash_lora_20261129.md"
   },
   {
    "name": "Bonsai-2.5-27B PTQ1_0 + DFlash2 (V100, speed-only)",
@@ -3318,7 +3327,8 @@
     "sanity 391 ok; no quality legs on this row",
     "report: results/bonsai25_dflash_lora_20261129.md"
    ],
-   "head": "plain"
+   "head": "plain",
+   "note": "acceptance 47.0% (780/1660); vs bare 63.8 t/s => drafter costs ~15% on V100 at n7 | sanity 391 ok; no quality legs on this row | report: results/bonsai25_dflash_lora_20261129.md"
   },
   {
    "name": "Bonsai-2.5-27B PTQ1_0 + DFlash2 + LoRA (borg iGPU, speed-only)",
@@ -3336,7 +3346,8 @@
     "prod :8453 restored+verified after window",
     "report: results/bonsai25_dflash_lora_20261129.md"
    ],
-   "head": "plain"
+   "head": "plain",
+   "note": "ctx 65536 scratch lane (RAM gate 15GB, Strata co-tenant); acceptance 44.5% | vs bare iGPU tg128 28.5 => -44%: DFlash NEGATIVE on Strix | prod :8453 restored+verified after window | report: results/bonsai25_dflash_lora_20261129.md"
   },
   {
    "name": "GigaChat4-37B-A4B Q4_K_M (V100)",
@@ -3374,7 +3385,8 @@
    ],
    "decode_tps_mtp_served": 96.49,
    "mtp_acceptance": 62.83,
-   "head": "plain"
+   "head": "plain",
+   "note": "arch gigachat4 NOT in master; PR #32767 build required (vendor recipe). MTP-3 draft verified live (accept 62.8% probe / 56.6% tau2) | intake: 38.26B total / ~4.6B active (192e top-8+1 shared) matches A4B; 12 nextn tensors, nextn_predict_layers=1 | tau2 12/15 timeout vs CPU-mode user-sim (long reasoning turns); thinking suppression = chat_template_kwargs.reasoning=false | report: results/intake_gigachat37b_flint_sage_20261129.md | tau2 rerun 2026-11-29 GPU-sim on V100: 0.333 (5/15) supersedes intake 0.133 (12 CPU-sim timeouts); see results/gigachat37b_tau2_rerun_20261129.md"
   },
   {
    "name": "Flint UD-Q4_K_XL (V100)",
@@ -3410,7 +3422,8 @@
    ],
    "decode_tps_mtp_served": 92.67,
    "decode_tps_33k": 83.26,
-   "head": "plain"
+   "head": "plain",
+   "note": "NO MTP tensors in GGUF \u2014 drafting n/a. intake: 39.79B total / ~2.82B active (256e top-6+2 shared, SW-513) | LCB 53.3% well below SWE-V-74.2 marketing claim class; best prefill of session (2.66K pp512, 2.78K pp8K) | template has no thinking switch (quality run thinking-ON-equivalent, native) | report: results/intake_gigachat37b_flint_sage_20261129.md"
   },
   {
    "name": "Sage-A1.5 Q4_K_M (V100)",
@@ -3446,7 +3459,8 @@
    ],
    "decode_tps_mtp_served": 120.2,
    "decode_tps_33k": 152.27,
-   "head": "plain"
+   "head": "plain",
+   "note": "intake: 35.51B total / ~3.52B active (256e top-8, qwen35moe hybrid SSM) matches 35B-A3B; 4 nextn tensors, MTP-3 live | fastest decode of session (114.9 tg128, 152 deep@26K served) | tau2 0.000: 10 empty assistant turns + 8 timeouts (enable_thinking template routes poorly under suppression); HE 31.7% vs LCB 74.7% split \u2014 recommend thinking-ON rerun before fleet use | report: results/intake_gigachat37b_flint_sage_20261129.md"
   },
   {
    "name": "Bonsai-2.5-27B PTQ1_0 (borg R9700, speed-only)",
@@ -3466,7 +3480,8 @@
     "MTP-head drafting remains the only positive-drafting mechanism on this fleet (Bonsai-2 +50% V100 Oct, GigaChat4-37B +27% Nov 29)",
     "report: results/bonsai25_r9700_speed_20261129.md; borg /root/bench_bonsai9700/"
    ],
-   "head": "plain"
+   "head": "plain",
+   "note": "served -c 65536 -np 1: 56.89/56.77 t/s; fresh 8K prefill 889 t/s; sanity 391 ok | DFlash2 ARRANCORE: n7 = 32.5 (-43%, accept 27.6%), n4+p-min0 = 16.2 (-72%, accept 43.3%) -- drafter NEGATIVE on R9700 at all settings; slowest config had HIGHEST acceptance => per-round overhead binds, not acceptance | cross-device bare: R9700 56.9 / V100 63.8 (-11%) / iGPU 26.7-28.5 (2.1x); DFlash negative on all three | MTP-head drafting remains the only positive-drafting mechanism on this fleet (Bonsai-2 +50% V100 Oct, GigaChat4-37B +27% Nov 29) | report: results/bonsai25_r9700_speed_20261129.md; borg /root/bench_bonsai9700/"
   },
   {
    "name": "Qwen4-35B-A3B UD-Q4_K_M (V100)",
@@ -3666,7 +3681,8 @@
     "user_sim": "LFM2.5-8B-A1B-Clean-RealWorld-v2 Q4_K_M on socrates 3060"
    },
    "head": "plain (BY OMISSION \u2014 verified 2026-12-17: pack ships no embedded MTP tensors (all 704 parsed, zero mtp/draft/nextn); vendor DSpark speculator = sidecar mtp.safetensors 636MB, auto-consumed by luce_server only; Dec-7 lane ran llama.cpp-HIP which ignores sidecars. Sidecar now downloaded to borg:/home/caimlas/models/mtp.safetensors; luce_server build+re-lane queued.)",
-   "notes": "MTP gap root-caused 12-17: sidecar-based DSpark (vendor claims 2.01x decode on same R9700); needs luce_server not llama.cpp-HIP."
+   "notes": "MTP gap root-caused 12-17: sidecar-based DSpark (vendor claims 2.01x decode on same R9700); needs luce_server not llama.cpp-HIP.",
+   "note": "MTP gap root-caused 12-17: sidecar-based DSpark (vendor claims 2.01x decode on same R9700); needs luce_server not llama.cpp-HIP."
   },
   {
    "name": "Inkling-2-Mini Q4_0 (R9700 ZINC)",
@@ -4310,7 +4326,8 @@
    "speed_job": 360,
    "notes": "V100 impossible: bel-server prebuilt sm_86-only (job 344 no-kernel-image). Dec-14: plain 9.5 / DFlash2 41.4 agg. NVMe RE-LADDER 12-16 job 360 (3060, streamed): decode 31.7/30.7/22.9 @2K/16K/30K, pp 528/1381/1387 \u2014 honest streamed ~31.7 vs agg-claim 41.4 (regime inflation ~30%). 358 on 3090 with model on /home HDD = pp 21-83, STORAGE-bound not GPU (quarantined). Vendor 63.3->104.7 claim is DDR4-bandwidth-conditional: FAST profile forces n-cpu-moe 25 + CPU experts + PLE on host; socrates AM4 DDR4-1866 caps host stream ~30 GB/s. LCB 0.7867 superseded as fleet-best by Strata 0.9200 / q4f 0.8800 | report Prefill cell = 528 t/s @2K streamed pp rung (no pp512 llama-bench probe exists for bel-server; full ladder 528/1381/1387 in ctx_depth)",
    "prefill_pp512": null,
-   "prompt_tps": 528
+   "prompt_tps": 528,
+   "note": "V100 impossible: bel-server prebuilt sm_86-only (job 344 no-kernel-image). Dec-14: plain 9.5 / DFlash2 41.4 agg. NVMe RE-LADDER 12-16 job 360 (3060, streamed): decode 31.7/30.7/22.9 @2K/16K/30K, pp 528/1381/1387 \u2014 honest streamed ~31.7 vs agg-claim 41.4 (regime inflation ~30%). 358 on 3090 with model on /home HDD = pp 21-83, STORAGE-bound not GPU (quarantined). Vendor 63.3->104.7 claim is DDR4-bandwidth-conditional: FAST profile forces n-cpu-moe 25 + CPU experts + PLE on host; socrates AM4 DDR4-1866 caps host stream ~30 GB/s. LCB 0.7867 superseded as fleet-best by Strata 0.9200 / q4f 0.8800 | report Prefill cell = 528 t/s @2K streamed pp rung (no pp512 llama-bench probe exists for bel-server; full ladder 528/1381/1387 in ctx_depth)"
   },
   {
    "name": "Qwen4-35B-A3B NVFP4 qwengine 2.1 (3090)",
@@ -4366,11 +4383,12 @@
    "host": "socrates",
    "date": "2026-12-17T01:10:00+00:00",
    "tok_s": 94.18,
-   "pp512": 2667.52,
+   "pp512": 2668.0,
    "head": "plain, no draft",
    "notes": "post memory-frequency-fix; job 524; IQ2_XXS same card job 525: 2,497pp/102tg. Q8 27.8GB cannot fit 24GB.",
    "status": "speed-only",
-   "note": "12-17 reruns: V100 570/50 (514, old 1,427 was warm-cache artifact); 3090 2,668pp/94tg (524) fastest llama.cpp inkling"
+   "note": "12-17 reruns: V100 570/50 (514, old 1,427 was warm-cache artifact); 3090 2,668pp/94tg (524) fastest llama.cpp inkling",
+   "decode_tps": 94.0
   },
   {
    "name": "Inkling-2-Mini Q8_0 (V100, post-memclock-fix A/B)",
@@ -4427,9 +4445,9 @@
    "host": "socrates",
    "date": "2026-12-17T03:20:00+00:00",
    "decode_tps": 193.0,
-   "pp512": null,
+   "pp512": 2411.0,
    "status": "speed+context-ladder",
-   "note": "job 537 post memclock fix. Streamed ladder pp/decode: 2,411/193 @12K, 2,551/181 @131K, 2,201/163 @262K. Multilane n=2 aggregate 144K prompt tok 56.5s. vs V100 stock (1,887pp@131K, 102-120 decode): 3090 +35% pp, +60-88% decode.",
+   "note": "job 537 post memclock fix. Streamed ladder pp/decode: 2,411/193 @12K, 2,551/181 @131K, 2,201/163 @262K. Multilane n=2 aggregate 144K prompt tok 56.5s. vs V100 stock (1,887pp@131K, 102-120 decode): 3090 +35% pp, +60-88% decode. [prefill col = 12K rung pp; no pp512 probe run for 3090 stock]",
    "head": "MTP ON (--mtp /ssd/llms/gsq-iq3xxs/mtp-rt --spec in lane args; same serve config as V100 rows head=MTP --spec 3 mtp-rt) \u2014 recording was None by ingest gap, fixed 12-17"
   },
   {
@@ -4439,9 +4457,9 @@
    "host": "socrates",
    "date": "2026-12-17T03:20:00+00:00",
    "decode_tps": 193.3,
-   "pp512": null,
+   "pp512": 2411.0,
    "status": "speed+context-ladder",
-   "note": "job 538. ARM_GATE_OK via /health snapshot (photon.enabled=true, adapter v3, profile photon-dsa). Ladder 2,411/193 @12K, 2,551/182 @131K, 2,201/163 @262K = stock parity (pp deterministic same-chunk, decode within noise). PHOTON arm adds KV density/adapter path, NOT speed on Ampere \u2014 same story as V100 parity finding.",
+   "note": "job 538. ARM_GATE_OK via /health snapshot (photon.enabled=true, adapter v3, profile photon-dsa). Ladder 2,411/193 @12K, 2,551/182 @131K, 2,201/163 @262K = stock parity (pp deterministic same-chunk, decode within noise). PHOTON arm adds KV density/adapter path, NOT speed on Ampere \u2014 same story as V100 parity finding. [prefill col = 12K rung pp; no pp512 probe]",
    "head": "MTP ON (--mtp /ssd/llms/gsq-iq3xxs/mtp-rt --spec in lane args; same serve config as V100 rows head=MTP --spec 3 mtp-rt) \u2014 recording was None by ingest gap, fixed 12-17"
   },
   {
@@ -4456,7 +4474,8 @@
    "head": "plain (no draft)",
    "notes": [
     "2026-12-17 jobd 572 first-ever iGPU Inkling row: pp512 724 / 16K 544 / decode 33.1 (25.7 @16K). f16 KV."
-   ]
+   ],
+   "note": "2026-12-17 jobd 572 first-ever iGPU Inkling row: pp512 724 / 16K 544 / decode 33.1 (25.7 @16K). f16 KV."
   },
   {
    "name": "Inkling-2-Mini (iGPU nefon EXL3 sc_4.10bpw)",
@@ -4470,7 +4489,8 @@
    "head": "none fired (spec=0)",
    "notes": [
     "2026-12-17 jobd 572: EXL3 sc_4.10bpw ~14GB INT8 KV: pp512 1,308 / 16K 1,198 / decode 37.8. 1.8x llama.cpp-HIP iGPU prefill; different quant class."
-   ]
+   ],
+   "note": "2026-12-17 jobd 572: EXL3 sc_4.10bpw ~14GB INT8 KV: pp512 1,308 / 16K 1,198 / decode 37.8. 1.8x llama.cpp-HIP iGPU prefill; different quant class."
   },
   {
    "name": "Qwen4 GSQ IQ3_XXS Strata PR#9651 quality (3090, MTP on)",
@@ -4494,7 +4514,8 @@
    },
    "notes": [
     "2026-12-17 job 564. LCB parity V100 (0.9067 vs 0.92). tau2 all15 0.20 vs V100 0.80: 3 empties+4 max_steps, 0 infra. NON-CAUSAL pending: sim host differs (3060 vs V100-for-stock) & qwengine-3090 landed same 0.20 (user-sim flaky). Rerun sim-on-V100 before altering 3090 rec."
-   ]
+   ],
+   "note": "2026-12-17 job 564. LCB parity V100 (0.9067 vs 0.92). tau2 all15 0.20 vs V100 0.80: 3 empties+4 max_steps, 0 infra. NON-CAUSAL pending: sim host differs (3060 vs V100-for-stock) & qwengine-3090 landed same 0.20 (user-sim flaky). Rerun sim-on-V100 before altering 3090 rec."
   },
   {
    "name": "ERNIE-5.5-Flash HTR v3 + DSpark head (borg Strix iGPU gfx1151)",

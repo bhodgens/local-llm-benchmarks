@@ -18,7 +18,9 @@ REPORT_OUT = '/home/caimlas/llm-benchmarks/report.html'
 # newer end_time wins; if tied/unknown, prefer the entry with more filled score
 # fields, then the repo file (reviewed history beats scratch).
 def _filled(m):
-    return sum(1 for k in ('livecodebench', 'tau2') if m.get(k)) + (1 if m.get('decode_tps') else 0)
+    n = sum(1 for k in ('livecodebench', 'tau2', 'decode_tps') if m.get(k))
+    n += sum(1 for k in ('pp512', 'prefill_pp512', 'pp512_bench', 'prompt_tps', 'head', 'note', 'bench_date') if m.get(k))
+    return n
 
 def _load_merged():
     repo = json.load(open(PROGRESS_REPO)) if os.path.exists(PROGRESS_REPO) else None
@@ -614,6 +616,14 @@ for m in progress['models']:
         prefill_tps = round(_pf2['pp'], 1)
     if prefill_tps is None:
         prefill_tps = m.get('prompt_tps')
+    if prefill_tps is None:
+        # progress.json rows often carry the pp512 probe directly under one of
+        # these keys (lane ingests); use the first numeric one.
+        for _pk in ('pp512', 'prefill_pp512', 'pp512_bench', 'prefill_pp10k_tps', 'prefill_pp30k_tps'):
+            _pv = m.get(_pk)
+            if isinstance(_pv, (int, float)) and _pv > 0:
+                prefill_tps = round(_pv, 1)
+                break
 
     # dspark draft-pair measurements (ecc_dspark_retry / dspark_draft subdicts):
     # show as annotated main tok/s + detail-modal line, never as a separate column
