@@ -2377,11 +2377,21 @@
   "gpu": "3090",
   "engine": "strata-nemochonk@5876228",
   "mtp_depth": 3,
-  "verdict": "regime-limited: MTP arm net-negative; promote-thrash; --promote 0 rerun queued",
+  "verdict": "regime-limited: p3 unstable page-in; p0 stable 62/22 but MTP net-negative; LCB/tau2 gated off (dec<10)",
   "jobs": [
    "1030",
-   "1031"
+   "1031",
+   "1038",
+   "1039"
   ],
-  "date": "2026-12-21"
+  "date": "2026-12-21",
+  "pp512_p3_best": 95.82,
+  "tg128_p3_best": 30.25,
+  "pp512_p0_stable": 61.97,
+  "tg128_p0_stable": 21.96,
+  "pp2048_p0": 62.42,
+  "tg2048_p0": 21.87,
+  "pp4096_p0": 61.98,
+  "tg4096_p0": 21.83
  }
 }

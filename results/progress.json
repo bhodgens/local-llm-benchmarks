@@ -4693,10 +4693,8 @@
    "livecodebench": {},
    "tau2": {},
    "jobs": "937/1007",
-   "note": [
-    "Canonical pp512 1444/tg128 34.4 vs 3090 1622/47.5. DFlash 7x @512 (250-270) collapses at 16K+. SWA-KV q8 +2-4 dec at depth, -6% pp512. 262K blocked by -c 135168 cap, not VRAM. Lane: results/muse-glimmer-15-r9700/GLIMMER-R9700.md"
-   ],
-   "recorded": "2026-12-19T11:42:31+00:00"
+   "note": "1007 FULL LADDER (Dec 19-20): head-off f16 512: 1033-1036 pp / 35.2 dec; 2K: 1260/34.8; 16K: 1239/33.4; 64K: 1040/31.4; 131K: 893.8/28.0. head-on DFlash2 ~7x @512-2K (249-271 t/s \u2014 engine-counter readings, NOT client-streamed; client-streamed 64K: 26.6, 131K: 21.7-26.3). SWA-KV q8 (PR#35154): +2-4 dec @64K-131K head-off, -6% pp512, modest depth-hold; main value KV footprint. 262K all arms HTTP 400 = server -c 135168 cap (not VRAM; KV ~7GB @131K). Canon head-on llama-bench rc=1 (--model-draft rejected, documented). Canonical 1444.2 pp / 34.4 tg head-off f16 vs 3090 1622/47.5 (0.89x/0.72x). Ladder shape matches 3090 lane (pp decay ~64K). Lane: results/muse-glimmer-15-r9700/GLIMMER-R9700.md",
+   "recorded": "2026-12-21T08:30:00+00:00"
   },
   {
    "name": "LuceLoop-26B-Fast IQ4_NL (R9700, native luce_server DSpark)",
@@ -4733,7 +4731,7 @@
    "status": "speed_only",
    "prompt_tps": 95.82,
    "decode_tps": 30.25,
-   "note": "DAY-0 REGIME-LIMITED: canon best rep 95.8 pp / 30.3 tg @2048; MTP arm DEGRADED vs plain (10.8-11.2 tg vs 22.5-30.3) \u2014 MTP verify cost exceeds gain at 30.9% VRAM expert residency w/ promote=3 host-thrash (1518 promotes @512 vs vendor profile expecting higher residency). Vendor claim 92.9-96 t/s NOT reproduced: our box shows promote-thrash signature (VRAM Hit% 57->87 ramping across reps = page-in dominated). Next: rerun with --promote 0 (lowest-RAM footprint mode, vendor claims 96.1 t/s on math) to eliminate paging; LCB/tau2 gated on decode>10 t/s. Jobs 1030/1031. Engine+checkpoint proven good (boot clean 2x, unit tests bit-exact).",
+   "note": "DAY-0 REGIME-LIMITED + PROMOTE-0 CONTROL: p3 best-rep 95.8 pp / 30.3 tg @2048 but UNSTABLE (2.85 first rep, page-in dominated, 1518 promotes); p0 rerun (1038/1039) STABLE-but-lower: MTP ~57.9 pp / 18.3 tg, plain ~61.5 pp / 21.9 tg, 0 promotes, 29-31% VRAM hit, flat across all rungs. Paging hypothesis CONFIRMED as cause of variance; BUT stable-state is expert-bandwidth-limited on 3090 (~62 pp). MTP net-negative in both regimes (verify cost > draft gain at this expert residency). Vendor 92.9-96 t/s claim NOT reproduced on our box in either promote mode; likely higher-bandwidth host RAM or different expert split. LCB/tau2 gated OFF: decode < 10 t/s in stable mode (house rule). Jobs 1030/1031/1038/1039. Engine+checkpoint proven (boot 2x, bit-exact tests).",
    "tau2": null,
    "lcb": null,
    "jobs": [

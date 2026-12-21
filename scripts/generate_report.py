@@ -101,7 +101,7 @@ def find_bench_date(model_name):
     _bf = BACKFILL_DATES.get(model_name['name'])
     if _bf:
         return _bf
-    for k in ('timestamp', 'start_time', 'end_time'):
+    for k in ('timestamp', 'start_time', 'end_time', 'recorded', 'date'):
         v = model_name.get(k)
         if v:
             return str(v)[:10]
@@ -248,6 +248,10 @@ BACKFILL_DATES = {
     'Qwopus3.6-27B-Coder-MTP Q5_K_S (speed-only)': '2026-08-19',   # 43ada47 new benches
     'Qwopus3.6-27B-Coder-Compat-MTP Q4_K_M (speed-only)': '2026-08-19',  # 43ada47
     'Xing4.0-29B-A4B IQ4_NL (3060)': '2026-10-06',                 # c26f51c bench-0918 batch
+    'Whittle-MoE-27B-A18B v2.1 Q4_K_M': '2026-09-06',              # ffdfc6b (same batch as BF16 row; matches pre-warning-suffix name)
+    'Whittle-MoE-27B-A18B v2.1 Q4_K_M (3060)': '2026-09-06',       # ffdfc6b
+    'Flint UD-Q4_K_XL (V100)': '2026-11-29',                       # dc946ce
+    'Qwen4 GSQ IQ3_XXS Strata PR#9651 quality (3090, MTP on)': '2026-12-17',  # e04273a
 }
 
 BASE_MODELS = {
@@ -864,6 +868,11 @@ tr.filtered-out { display: none; }
       <span class="range-sep">&ndash;</span>
       <input class="range-input" type="number" step="any" data-filter="tau2_time" data-bound="max" placeholder="max" aria-label="tau2 time maximum">
     </div></div>
+    <div class="filter-item"><label>Run date</label><div class="range-wrap">
+      <input class="range-input" type="date" data-filter="bench_date" data-bound="min" aria-label="run date from">
+      <span class="range-sep">&ndash;</span>
+      <input class="range-input" type="date" data-filter="bench_date" data-bound="max" aria-label="run date to">
+    </div></div>
   </div>
   <div class="filter-actions">
     <button id="resetFilters" type="button">Reset filters</button>
@@ -1263,7 +1272,7 @@ document.addEventListener('DOMContentLoaded', function() {
   const headers = Array.from(table.querySelectorAll('thead th'));
   const COL_IDX = {};
   headers.forEach((th, i) => { COL_IDX[th.getAttribute('data-key')] = i; });
-  const FILTER_KEYS = ['tps', 'prefill', 'he', 'lcb', 'tau2', 'mtp', 'tau2_time'];
+  const FILTER_KEYS = ['tps', 'prefill', 'he', 'lcb', 'tau2', 'mtp', 'tau2_time', 'bench_date'];
 
   let sortDir = 'desc';
   let sortKey = 'tau2';
@@ -1307,6 +1316,17 @@ document.addEventListener('DOMContentLoaded', function() {
     FILTER_KEYS.forEach(k => {
       const minEl = document.querySelector('.range-input[data-filter="' + k + '"][data-bound="min"]');
       const maxEl = document.querySelector('.range-input[data-filter="' + k + '"][data-bound="max"]');
+      if (k === 'bench_date') {
+        // date inputs carry YYYY-MM-DD strings; compare lexicographically (ISO dates sort correctly)
+        let mn = minEl && minEl.value.trim() !== '' ? minEl.value.trim() : null;
+        let mx = maxEl && maxEl.value.trim() !== '' ? maxEl.value.trim() : null;
+        if (minEl) minEl.classList.toggle('active', mn !== null);
+        if (maxEl) maxEl.classList.toggle('active', mx !== null);
+        if (mn !== null || mx !== null) {
+          ranges[k] = [mn === null ? '' : mn, mx === null ? '9999-99-99' : mx];
+        }
+        return;
+      }
       let mn = minEl && minEl.value.trim() !== '' ? parseFloat(minEl.value) : null;
       let mx = maxEl && maxEl.value.trim() !== '' ? parseFloat(maxEl.value) : null;
       if (mn !== null && isNaN(mn)) mn = null;
