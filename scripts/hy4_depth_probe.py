@@ -51,7 +51,16 @@ def stream_run(model, prompt, n_out):
     req = ur.Request(BASE + "/v1/chat/completions", json.dumps(body).encode(),
                      {"Content-Type": "application/json"})
     t0 = time.time(); ttft = None; ntok = 0; usage = None; first_txt = ""
-    for line in ur.urlopen(req, timeout=3600):
+    WALL_DEADLINE = 3600          # hard cap on one stream_run (v3 fix, 1032 lesson)
+    SOCKET_GAP = 300              # no bytes for 300s = wedged server, abort
+    last_byte = time.time()
+    for line in ur.urlopen(req, timeout=SOCKET_GAP):
+        now = time.time()
+        if now - last_byte > SOCKET_GAP:
+            raise TimeoutError(f"socket gap >{SOCKET_GAP}s at tok {ntok} — server wedged")
+        last_byte = now
+        if now - t0 > WALL_DEADLINE:
+            raise TimeoutError(f"wall deadline {WALL_DEADLINE}s exceeded at tok {ntok}")
         s = line.decode("utf-8", "replace").strip()
         if not s.startswith("data:"):
             continue
