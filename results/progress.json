@@ -4803,5 +4803,22 @@
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
- "updated": true
+ "updated": true,
+ "('Muse-Glimmer-1.5-30B GSQ-RCO IQ3_XXS nospec (3090 native sm86)', None, 63.5)": {
+  "model": "Muse-Glimmer-1.5-30B GSQ-RCO IQ3_XXS nospec (3090 native sm86)",
+  "gpu": "3090",
+  "tps": 63.5,
+  "pp512": 1934.6,
+  "head": "none",
+  "quant": "IQ3_XXS int8 KV",
+  "note": "alesha-pro muse-glimmer15-sm86 native engine; 12K pp 1993; 131K pp 1677; 262K rejected (capacity-16); recorded 2026-12-23T06:05:17Z"
+ },
+ "('Muse-Glimmer-1.5-30B GSQ-RCO IQ3_XXS dflash2 (3090 native sm86)', None, 105.0)": {
+  "model": "Muse-Glimmer-1.5-30B GSQ-RCO IQ3_XXS dflash2 (3090 native sm86)",
+  "gpu": "3090",
+  "tps": 105.0,
+  "pp512": 1883.2,
+  "head": "DFlash-2 Q4_K (draft)",
+  "note": "accept-boosted decode; 12K dec 124.9 vs 63.6 nospec; 262K rejected; recorded 2026-12-23T06:05:17Z"
+ }
 }

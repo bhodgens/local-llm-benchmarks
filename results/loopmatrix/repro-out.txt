@@ -1,0 +1,14 @@
+WALL:@-1
+FINISH:length
+---
+We need answer user: "Write a Python function that reverses a list". Simple. Need final with code maybe explanation. Ensure not overdo? User asks simple. Provide function. Could include in-place and return new list? "reverses a list" ambiguous. Provide simple function returning reversed list, maybe also in-place option. Final concise.
+||```python
+def reverse_list(lst):
+    """Return a new list with the elements in reverse order."""
+    return lst[::-1]
+```
+
+Example:
+
+```python
+numbers = [1, 2, 3, 4, 5

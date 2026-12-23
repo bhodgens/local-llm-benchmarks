@@ -1,0 +1,6 @@
+{"q": "2779", "tag": "probeT3", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "27a919da1cda6188", "sec": 29.5, "tok": 1532}
+{"q": "2802", "tag": "probeT3", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "16cb88f5d0d4ce33", "sec": 62.8, "tok": 3252}
+{"q": "2810", "tag": "probeT3", "seed": 42, "finish": "length", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "06a0e78bf8feb9fa", "sec": 162.5, "tok": 8192}
+{"q": "abc307_c", "tag": "probeT3", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "c608b23e74e6ef3a", "sec": 146.1, "tok": 7258}
+{"q": "abc309_c", "tag": "probeT3", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "dd3b0f56bb8bbea1", "sec": 117.7, "tok": 5928}
+{"q": "2882", "tag": "probeT3", "seed": 42, "finish": "stop", "wall": "", "pos": -1, "poison_sha": false, "pos0_poison": false, "sha16": "89eff66c2320fe8d", "sec": 22.9, "tok": 1149}

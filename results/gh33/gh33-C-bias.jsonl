@@ -1,0 +1,5 @@
+{"q": "2779", "tag": "C-bias", "seed": 42, "finish": "stop", "reasoning_chars": 5299, "content_chars": 940, "reasoning_starts_fence": 2052, "sec": 44.3, "tok": 1737}
+{"q": "2802", "tag": "C-bias", "seed": 42, "finish": "length", "reasoning_chars": 6859, "content_chars": 0, "reasoning_starts_fence": 4684, "sec": 52.3, "tok": 2048}
+{"q": "2810", "tag": "C-bias", "seed": 42, "finish": "length", "reasoning_chars": 8211, "content_chars": 0, "reasoning_starts_fence": -1, "sec": 52.6, "tok": 2048}
+{"q": "abc307_c", "tag": "C-bias", "seed": 42, "finish": "length", "reasoning_chars": 7239, "content_chars": 0, "reasoning_starts_fence": -1, "sec": 54.4, "tok": 2048}
+{"q": "abc309_c", "tag": "C-bias", "seed": 42, "finish": "length", "reasoning_chars": 6422, "content_chars": 0, "reasoning_starts_fence": 5994, "sec": 53.8, "tok": 2048}

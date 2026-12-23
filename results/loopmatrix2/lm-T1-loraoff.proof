@@ -1,0 +1,4 @@
+passes=1 lora=disabled
+loop lora: core=96 coda=72 gated=yes disabled_env=1 coda_attach_at_t1=0
+loop lora: core=96 coda=72 gated=yes disabled_env=1 coda_attach_at_t1=0
+loop lora: core=96 coda=72 gated=yes disabled_env=1 coda_attach_at_t1=0

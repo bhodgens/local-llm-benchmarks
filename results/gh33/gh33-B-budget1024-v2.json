@@ -1,0 +1,76 @@
+{
+ "grader_version": "lcb-harness-v2/2026-12-06",
+ "dataset": "LiveCodeBench@381aa0b release_latest",
+ "dataset_commit": "8e663f26aa4b7f0615be8e7e3e2f2d378783b6c3",
+ "qid_file": "gh33-qids.json",
+ "qid_file_sha256": "69b9f1426f2b0fe89015d1ad531201107403982246fe0d3633aa88e8a40aad53",
+ "raw_recovery": "raw-jsonl",
+ "tag": "gh33-B-budget1024",
+ "n": 5,
+ "pass_count": 3,
+ "pass@1_compat": 0.6,
+ "aggregates": {
+  "pass": 3,
+  "fail_exec": 1,
+  "fail_extract": 1,
+  "wall": 0
+ },
+ "extraction_strategy_tally": {
+  "last_fence": 4,
+  "none": 1
+ },
+ "per_q": {
+  "2779": "pass",
+  "2802": "pass",
+  "2810": "fail_extract",
+  "abc307_c": "fail_exec",
+  "abc309_c": "pass"
+ },
+ "cells": {
+  "2779": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 932
+  },
+  "2802": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1291
+  },
+  "2810": {
+   "outcome": "fail_extract",
+   "strategy": "none",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 0
+  },
+  "abc307_c": {
+   "outcome": "fail_exec",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 1923
+  },
+  "abc309_c": {
+   "outcome": "pass",
+   "strategy": "last_fence",
+   "wall": false,
+   "wall_char": "",
+   "finish": null,
+   "sha16": "",
+   "code_chars": 820
+  }
+ }
+}

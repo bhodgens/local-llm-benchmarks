@@ -1,0 +1,5 @@
+{"q": "2779", "tag": "D-budget256", "seed": 42, "finish": "stop", "reasoning_chars": 918, "content_chars": 939, "reasoning_starts_fence": -1, "sec": 13.1, "tok": 497}
+{"q": "2802", "tag": "D-budget256", "seed": 42, "finish": "stop", "reasoning_chars": 974, "content_chars": 802, "reasoning_starts_fence": -1, "sec": 11.9, "tok": 449}
+{"q": "2810", "tag": "D-budget256", "seed": 42, "finish": "stop", "reasoning_chars": 1047, "content_chars": 543, "reasoning_starts_fence": -1, "sec": 11.2, "tok": 421}
+{"q": "abc307_c", "tag": "D-budget256", "seed": 42, "finish": "stop", "reasoning_chars": 964, "content_chars": 4619, "reasoning_starts_fence": -1, "sec": 38.3, "tok": 1467}
+{"q": "abc309_c", "tag": "D-budget256", "seed": 42, "finish": "stop", "reasoning_chars": 865, "content_chars": 1481, "reasoning_starts_fence": -1, "sec": 19.8, "tok": 708}

@@ -1,0 +1,34 @@
+2026-12-21 07:48:21 launch GPU0=1MiB GPU1=0MiB
+2026-12-21 07:48:21 TWO-STREAM
+2026-12-21 07:48:21 ARM T1-loraoff T=1 mtp=off port=46501 gpu=0
+2026-12-21 07:48:21 ARM T2-loraoff T=2 mtp=off port=46511 gpu=1
+DONE T1-loraoff passes=1 mtp=off lora=off
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 33...
+  0%|          | 0/33 [00:00<?, ?it/s]  3%|▎         | 1/33 [00:03<01:48,  3.38s/it]  6%|▌         | 2/33 [00:03<00:45,  1.45s/it] 12%|█▏        | 4/33 [00:03<00:17,  1.64it/s] 15%|█▌        | 5/33 [00:03<00:13,  2.08it/s] 21%|██        | 7/33 [00:03<00:07,  3.59it/s] 27%|██▋       | 9/33 [00:04<00:06,  3.76it/s] 39%|███▉      | 13/33 [00:05<00:04,  4.43it/s] 48%|████▊     | 16/33 [00:05<00:02,  5.88it/s] 58%|█████▊    | 19/33 [00:05<00:01,  7.12it/s] 64%|██████▎   | 21/33 [00:06<00:03,  3.93it/s] 67%|██████▋   | 22/33 [00:07<00:02,  4.02it/s] 73%|███████▎  | 24/33 [00:07<00:01,  5.05it/s] 76%|███████▌  | 25/33 [00:07<00:01,  5.15it/s] 79%|███████▉  | 26/33 [00:07<00:01,  5.64it/s] 82%|████████▏ | 27/33 [00:07<00:01,  4.36it/s] 85%|████████▍ | 28/33 [00:08<00:01,  4.19it/s] 88%|████████▊ | 29/33 [00:08<00:00,  4.89it/s] 91%|█████████ | 30/33 [00:08<00:00,  5.00it/s] 94%|█████████▍| 31/33 [00:10<00:01,  1.28it/s] 97%|█████████▋| 32/33 [00:11<00:00,  1.46it/s]100%|██████████| 33/33 [00:14<00:00,  1.51s/it]100%|██████████| 33/33 [00:15<00:00,  2.16it/s]
+TAG lm-T1-loraoff PASS 25 / 40 fail_exec 8 fail_extract 7 wall 0
+strategy tally: {'last_fence': 33, 'none': 7}
+non-pass: {'2802': 'fail_exec', '2810': 'fail_exec', 'abc307_c': 'fail_exec', 'abc309_c': 'fail_exec', 'abc319_c': 'fail_extract', 'abc341_c': 'fail_exec', '3394': 'fail_extract', '3464': 'fail_exec', '3479': 'fail_extract', 'abc366_d': 'fail_extract', '3654': 'fail_exec', '3683': 'fail_extract', 'abc388_d': 'fail_exec', '3743': 'fail_extract', '3779': 'fail_extract'}
+wrote /home/caimlas/llm-benchmarks/results/loopmatrix/lm-T1-loraoff-v2.json
+2026-12-21 08:33:26 GRADED T1-loraoff
+DONE T2-loraoff passes=2 mtp=off lora=off
+/home/caimlas/bench-venv/lib/python3.12/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (6.0.0.post1)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+Loaded 1055 problems
+Evaluating 32...
+  0%|          | 0/32 [00:00<?, ?it/s]  3%|▎         | 1/32 [00:03<01:55,  3.74s/it] 12%|█▎        | 4/32 [00:03<00:21,  1.31it/s] 19%|█▉        | 6/32 [00:04<00:11,  2.19it/s] 25%|██▌       | 8/32 [00:04<00:07,  3.28it/s] 31%|███▏      | 10/32 [00:04<00:05,  3.81it/s] 38%|███▊      | 12/32 [00:05<00:05,  3.78it/s] 41%|████      | 13/32 [00:05<00:04,  3.85it/s] 44%|████▍     | 14/32 [00:05<00:04,  4.25it/s] 53%|█████▎    | 17/32 [00:05<00:02,  6.28it/s] 56%|█████▋    | 18/32 [00:07<00:05,  2.69it/s] 66%|██████▌   | 21/32 [00:07<00:02,  4.47it/s] 72%|███████▏  | 23/32 [00:07<00:01,  5.06it/s] 78%|███████▊  | 25/32 [00:07<00:01,  5.17it/s] 81%|████████▏ | 26/32 [00:08<00:01,  4.78it/s] 84%|████████▍ | 27/32 [00:08<00:00,  5.18it/s] 91%|█████████ | 29/32 [00:08<00:00,  6.31it/s] 94%|█████████▍| 30/32 [00:10<00:01,  1.72it/s] 97%|█████████▋| 31/32 [00:11<00:00,  1.65it/s]100%|██████████| 32/32 [00:14<00:00,  1.27s/it]100%|██████████| 32/32 [00:15<00:00,  2.12it/s]
+TAG lm-T2-loraoff PASS 25 / 40 fail_exec 7 fail_extract 8 wall 0
+strategy tally: {'last_fence': 32, 'none': 8}
+non-pass: {'2810': 'fail_extract', 'abc309_c': 'fail_exec', '2811': 'fail_extract', 'abc319_c': 'fail_extract', '3230': 'fail_exec', 'abc341_c': 'fail_exec', '3394': 'fail_extract', '3464': 'fail_extract', '3479': 'fail_exec', 'abc366_d': 'fail_extract', 'abc376_b': 'fail_exec', '3654': 'fail_exec', 'abc388_d': 'fail_exec', '3743': 'fail_extract', '3779': 'fail_extract'}
+wrote /home/caimlas/llm-benchmarks/results/loopmatrix/lm-T2-loraoff-v2.json
+2026-12-21 09:10:02 GRADED T2-loraoff
+2026-12-21 09:10:02 ARM T3-loraoff T=3 mtp=off port=46502 gpu=0
+DONE T3-loraoff passes=3 mtp=off lora=off
+TAG lm-T3-loraoff PASS 0 / 40 fail_exec 0 fail_extract 0 wall 40
+strategy tally: {'none': 40}
+non-pass: {'2779': 'wall', '2802': 'wall', '2810': 'wall', 'abc307_c': 'wall', 'abc309_c': 'wall', '2882': 'wall', '2920': 'wall', '2811': 'wall', 'abc319_c': 'wall', 'abc321_d': 'wall', '3151': 'wall', '3171': 'wall', 'abc329_d': 'wall', '3230': 'wall', 'abc334_d': 'wall', 'abc336_c': 'wall', '3297': 'wall', 'abc341_c': 'wall', '3306': 'wall', '3374': 'wall', '3394': 'wall', '3416': 'wall', '3413': 'wall', '3464': 'wall', 'abc361_b': 'wall', '3479': 'wall', 'abc366_d': 'wall', 'abc369_c': 'wall', 'abc371_d': 'wall', 'abc373_c': 'wall', 'abc376_b': 'wall', 'abc378_c': 'wall', '3654': 'wall', 'abc383_d': 'wall', '3683': 'wall', 'abc388_d': 'wall', '3743': 'wall', '3779': 'wall', '3759': 'wall', '3809': 'wall'}
+wrote /home/caimlas/llm-benchmarks/results/loopmatrix/lm-T3-loraoff-v2.json
+2026-12-21 10:58:25 GRADED T3-loraoff
+2026-12-21 10:58:25 CHAIN DONE

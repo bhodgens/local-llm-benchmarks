@@ -1,0 +1,90 @@
+{
+ "port": 18001,
+ "tag": "glimmer15-gsq-nodraft",
+ "ladder": [
+  12288,
+  131072,
+  262144
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-23T05:57:07Z",
+ "runs": [
+  {
+   "ctx": 12288,
+   "rep": 0,
+   "prompt_tokens": 12339,
+   "completion_tokens": 128,
+   "prefill_tps": 1934.6,
+   "decode_tps": 63.7,
+   "decode_chars_per_s": 161.3,
+   "ttft_s": 6.378,
+   "decode_wall_s": 2.009,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 12288,
+   "rep": 1,
+   "prompt_tokens": 12120,
+   "completion_tokens": 128,
+   "prefill_tps": 1992.8,
+   "decode_tps": 63.5,
+   "decode_chars_per_s": 301.2,
+   "ttft_s": 6.082,
+   "decode_wall_s": 2.015,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 131072,
+   "rep": 0,
+   "prompt_tokens": 131455,
+   "completion_tokens": 126,
+   "prefill_tps": 1663.4,
+   "decode_tps": 61.7,
+   "decode_chars_per_s": 298.7,
+   "ttft_s": 79.028,
+   "decode_wall_s": 2.042,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 131072,
+   "rep": 1,
+   "prompt_tokens": 131129,
+   "completion_tokens": 128,
+   "prefill_tps": 1677.4,
+   "decode_tps": 61.7,
+   "decode_chars_per_s": 289.8,
+   "ttft_s": 78.173,
+   "decode_wall_s": 2.074,
+   "first_txt": "Summ"
+  },
+  {
+   "ctx": 262144,
+   "rep": 0,
+   "error": "HTTPError: HTTP Error 400: Bad Request",
+   "error_body": "{\"error\": {\"message\": \"prompt and output exceed capacity minus 16 reserved tokens\", \"code\": 400}}"
+  },
+  {
+   "ctx": 262144,
+   "rep": 1,
+   "error": "HTTPError: HTTP Error 400: Bad Request",
+   "error_body": "{\"error\": {\"message\": \"prompt and output exceed capacity minus 16 reserved tokens\", \"code\": 400}}"
+  }
+ ],
+ "model_id": "muse-glimmer",
+ "warmup": {
+  "ttft_s": 0.517,
+  "decode_wall_s": 0.0,
+  "decode_chars": 0,
+  "usage": {
+   "prompt_tokens": 460,
+   "completion_tokens": 4,
+   "total_tokens": 464,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "first_txt": "Summ",
+  "total_s": 0.52
+ },
+ "ts_end": "2026-12-23T06:00:07Z"
+}

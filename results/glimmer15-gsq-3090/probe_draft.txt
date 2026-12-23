@@ -1,0 +1,5 @@
+{"ctx": 12288, "rep": 0, "prompt_tokens": 12275, "completion_tokens": 128, "prefill_tps": 1883.2, "decode_tps": 124.9, "decode_chars_per_s": 575.6, "ttft_s": 6.518, "decode_wall_s": 1.025, "first_txt": "Summ"}
+{"ctx": 12288, "rep": 1, "prompt_tokens": 12182, "completion_tokens": 128, "prefill_tps": 1941.7, "decode_tps": 92.8, "decode_chars_per_s": 403.6, "ttft_s": 6.274, "decode_wall_s": 1.38, "first_txt": "Summ"}
+{"ctx": 131072, "rep": 0, "prompt_tokens": 131670, "completion_tokens": 128, "prefill_tps": 1632.2, "decode_tps": 103.5, "decode_chars_per_s": 497.2, "ttft_s": 80.672, "decode_wall_s": 1.237, "first_txt": "Summ"}
+{"ctx": 131072, "rep": 1, "prompt_tokens": 131495, "completion_tokens": 124, "prefill_tps": 1664.7, "decode_tps": 105.0, "decode_chars_per_s": 475.9, "ttft_s": 78.991, "decode_wall_s": 1.181, "first_txt": "Summ"}
+PROBE_OK /home/caimlas/llm-benchmarks/results/glimmer15-gsq-3090/probe_draft.json
