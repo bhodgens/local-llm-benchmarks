@@ -18,6 +18,12 @@ NO_PROXY="127.0.0.1,localhost"; export NO_PROXY no_proxy=127.0.0.1,localhost
 stopc() { sudo -n podman rm -f $CNAME >/dev/null 2>&1; sleep 10; }
 stopc
 
+# paiton-prod guard: ERNIE HTR needs ~102GB UMA; paiton VLLM engine holds VRAM+RAM (979 lesson)
+PAITON_STOPPED=0
+stop_paiton() { sudo -n systemctl stop paiton-qwen4.service 2>/dev/null && { PAITON_STOPPED=1; echo PAITON_STOPPED; }; sleep 8; }
+start_paiton() { [ "$PAITON_STOPPED" = 1 ] && { sudo -n systemctl start paiton-qwen4.service 2>/dev/null; echo PAITON_RESTARTED; }; }
+stop_paiton
+
 serve() { # $1 arm
   local arm=$1 SPEC=() CG="[1,2,4,8]"
   # borg host render=993/video=44 collide with GIDs inside vllm-htr image (render=29
@@ -32,10 +38,10 @@ serve() { # $1 arm
   sudo -n podman run -d --name $CNAME \
     --memory=117g --memory-swap=117g \
     --security-opt seccomp=unconfined \
-    --device=/dev/kfd --device=/dev/dri --ipc=host "${GRP[@]}" \
+    --device=/dev/kfd --device=/dev/dri/renderD129 --ipc=host "${GRP[@]}" \
     -p ${PORT}:8000 \
     -v /home/caimlas/ernie-lane/workspace:/workspace -v $M:/model:ro \
-    -e TMPDIR=/tmp -e HIP_VISIBLE_DEVICES=1 \
+    -e TMPDIR=/tmp \
     -e ERNIE_HTR_MOE_SPAD3=0 -e ERNIE_TABLE_FREE_ROPE=1 \
     -e PYTORCH_HIP_ALLOC_CONF=garbage_collection_threshold:0.6 \
     -e VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=128 \
@@ -129,3 +135,4 @@ rm -f /home/caimlas/ernie_qlane_ready.txt
 sudo -n podman ps --format "{{.Names}} {{.Status}}" --filter name=$CNAME | grep -q "$CNAME" && touch /home/caimlas/ernie_qlane_ready.txt
 echo "QLANE_UP=$(ls /home/caimlas/ernie_qlane_ready.txt 2>/dev/null | wc -l)"
 echo ERNIE_QPREP_DONE $(date -u +%FT%TZ)
+start_paiton
