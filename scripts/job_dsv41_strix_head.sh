@@ -119,11 +119,11 @@ stop
 if [ "$MODE" = headoff ]; then
   echo "=== LEG2 canonical llama-bench $(date -u +%FT%TZ)"
   NCPU_CANON=$NCPU $BIN/llama-bench -m $M -ngl 99 --n-cpu-moe $NCPU -fa on -p 512 -n 128 -r 2 \
-    -o json -o - > $RUN/llama_bench_ctl.json 2> $RUN/llama_bench_ctl.err || echo BENCH_FAIL
+    -o json > $RUN/llama_bench_ctl.json 2> $RUN/llama_bench_ctl.err || echo BENCH_FAIL
   tail -2 $RUN/llama_bench_ctl.err
   # ---------- Leg 3: q8_0 KV + FA probe (brief: try -cache-type-k q8_0, FA on) ----------
   echo "=== LEG3 q8kv probe $(date -u +%FT%TZ)"
-  serve $PORT -cache-type-k q8_0 || echo Q8KV_SERVE_FAIL
+  serve $PORT -ctk q8_0 || echo Q8KV_SERVE_FAIL
   $PY /home/caimlas/llm-benchmarks/scripts/hy4_depth_probe_v2.py $PORT "dsv41-q8kv" 2048,16384 $RUN/ladder_q8kv.json --reps 1 || echo PROBE_PARTIAL
   LEG_FAILED=1
   stop

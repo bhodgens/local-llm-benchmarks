@@ -11,6 +11,7 @@ IMAGE=ghcr.io/hawgauto/vllm-htr@sha256:ecb15ba086dcfcf394bc4dccc9174d89b8a7f6af6
 PORT=8095
 PY=/home/caimlas/photon/venv/bin/python
 CNAME=ernie55_qlane
+RGID=$(getent group render | cut -d: -f3 || echo 993)
 mkdir -p $RUN
 [ -d $M/draft ] && [ -d $M/flashindexer ] || { echo PACK_MISSING; exit 2; }
 sudo -n podman image exists "$IMAGE" || { echo IMAGE_MISSING; exit 4; }
@@ -29,7 +30,7 @@ serve() { # $1 arm
   # borg host render=993/video=44 collide with GIDs inside vllm-htr image (render=29
   # image-side) -> podman "looking up supplemental groups" crash. Image already ships
   # render(29)+video(27); device access works via --device nodes. Numeric 29/27 only.
-  local GRP=(--group-add 29 --group-add 27)
+  local GRP=(--group-add video --group-add "$RGID")  # RGID=993 host render (658 recipe; 29/27 image-side GIDs = no /dev/kfd access)
   if [ "$arm" = headon ]; then
     SPEC=(--speculative-config "{\"method\":\"dspark\",\"model\":\"/model/draft\",\"num_speculative_tokens\":5,\"draft_sample_method\":\"probabilistic\"}")
     CG="[1,5,6]"
