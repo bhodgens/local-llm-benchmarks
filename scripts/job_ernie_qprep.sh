@@ -25,6 +25,16 @@ stop_paiton() { sudo -n systemctl stop paiton-qwen4.service 2>/dev/null && { PAI
 start_paiton() { [ "$PAITON_STOPPED" = 1 ] && { sudo -n systemctl start paiton-qwen4.service 2>/dev/null; echo PAITON_RESTARTED; }; }
 stop_paiton
 
+# GTT self-heal: post-reboot amdgpu falls back to 62.47GiB ceiling (modprobe conf lost in initramfs). Re-apply live.
+if sudo -n cat /sys/module/amdgpu/parameters/no_system_mem_limit 2>/dev/null | grep -q N; then
+  echo GTT_HEAL_START
+  sudo -n systemctl stop paiton-qwen4.service 2>/dev/null
+  sleep 5
+  sudo -n rmmod amdgpu amddrm_ttm_helper amdttm 2>&1 | head -2
+  sudo -n modprobe amdttm pages_limit=32505856 && sudo -n modprobe amdgpu gttsize=126976 no_system_mem_limit=1 && echo GTT_HEAL_OK
+  sleep 4
+fi
+
 serve() { # $1 arm
   local arm=$1 SPEC=() CG="[1,2,4,8]"
   # borg host render=993/video=44 collide with GIDs inside vllm-htr image (render=29
@@ -59,7 +69,7 @@ serve() { # $1 arm
   echo "$CID" | grep -qE '^[0-9a-f]{12,64}$' || { echo "CONTAINER_CREATE_FAIL $arm attempt=$attempt: $(head -c 200 $RUN/${arm}_qid.txt)"; stopc; sleep 30; continue; }
   for i in $(seq 1 120); do
     curl -s -m 5 http://127.0.0.1:$PORT/v1/models 2>/dev/null | grep -q ernie && { echo "SERVER_READY $arm polls=$i"; return 0; }
-    sudo -n podman ps --format "{{.Status}}" --filter name=$CNAME | grep -qiE "exited|dead" && { echo "CONTAINER_DIED $arm attempt=$attempt"; sudo -n podman logs $CNAME > $RUN/${arm}_boot.log 2>&1; tail -30 $RUN/${arm}_boot.log; stopc; sleep 30; continue; }
+    sudo -n podman ps -a --format "{{.Status}}" --filter name=$CNAME | grep -qiE "exited|dead" && { echo "CONTAINER_DIED $arm attempt=$attempt"; sudo -n podman logs $CNAME > $RUN/${arm}_boot.log 2>&1; tail -30 $RUN/${arm}_boot.log; stopc; sleep 30; continue; }
     echo "BOOT_WAIT $arm poll=$i $(date -u +%T)"; sleep 30
   done
   echo "BOOT_TIMEOUT $arm"; sudo -n podman logs $CNAME > $RUN/${arm}_boot.log 2>&1; tail -30 $RUN/${arm}_boot.log; stopc; sleep 30
