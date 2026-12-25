@@ -4802,6 +4802,33 @@
    "note": "3090 LADDER (job 1040, client-streamed, int4 KV, max_seq 270336): pp 4,916/5,125/5,122 @12K/131K/262K \u2014 FLAT to 262K (no depth decay); decode 523.6/496.2/451.9 @12K/131K/262K (-14% at 262K). Multilane n=2 aggregate 144,247 ptok, wall 28.3s. vs 3060 lane (2,428-3,174 engine-accounted): 3090 ~2x pp, 496 dec nospec. Engine-reported SPEED 24-26K t/s = usage-counter inflation, discarded per house rule.",
    "livecodebench": null,
    "tau2": null
+  },
+  {
+   "name": "DeepSeek-V4.1-Flash-1214 GSQ-RCO IQ2_XXS (borg iGPU llama.cpp)",
+   "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214 -> ISTA-DASLab GSQ-RCO IQ2_XXS + Engram Q3_K (222.9 GB, 748B total/12B active)",
+   "card": "borg Strix Halo iGPU (gfx1151, 124GB UMA) via llama.cpp ROCm",
+   "host": "borg",
+   "gpu": "borg Strix iGPU gfx1151 (8060S UMA)",
+   "engine": "llama.cpp b50 build 6234f7e (PR-lineage deepseek41 arch), ngl 99 + n-cpu-moe 40",
+   "head": "DSpark native (smoke acceptance 0.875 verified twice, jobs 993/1042); full head-on lane never completed",
+   "quant": "GSQ-RCO IQ2_XXS 2.06 bpw 222.9GB (>124GB UMA -> NVMe expert streaming regime)",
+   "category": "220B-class MoE",
+   "decode_tps": 4.85,
+   "prompt_tps": 9.12,
+   "speed": "CONTROL (cold llama-bench pp512/tg128, jobd 1062-era artifact 12-24): 9.1 pp / 4.85 tg COLD-mmap floor. Warm streamed regime: server-level probes 2-3 t/s decode; 2K rung exceeded 3767s wall budget on ladder. Engine+head proven (boot 3x, SMOKE accept 0.875); FULL LADDER NOT MEASURABLE on 124GB host - pack needs ~240GB+ resident tier (RAM/PMem) to leave the streaming regime.",
+   "status": "speed_partial_regime_limited",
+   "note": "Day-0 iGPU verdict 2026-12-19..24 (jobs 982-era intake, 993 canceled-by-policy, 1042/1055/1062 chains): boots clean, DSpark head healthy, but 222GB pack on 124GB UMA page-faults experts from NVMe at ~3 GB/s effective -> decode 2-3 t/s, legs exceed wall budgets. Repeated stalls root-caused (old probe guards, stdin-EOF serve, port collisions), all fixed. Vendor/community 22-25 t/s claims (Xolotl 905P, toolhalla) require big-RAM/PMem hosts. 3090: IQ2_XXS doesn't fit 24+46GB either. Not benchable to canonical protocol on current fleet without ~240GB tiered host.",
+   "livecodebench": null,
+   "lcb": null,
+   "tau2": null,
+   "jobs": [
+    "993",
+    "1042",
+    "1055",
+    "1062"
+   ],
+   "bench_date": "2026-12-24",
+   "recorded": "2026-12-25T06:20:00+00:00"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
