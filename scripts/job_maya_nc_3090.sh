@@ -5,7 +5,7 @@
 # Probe: scripts/maya_nc_probe.py (engine stdio, own per-rung wall+READY guards).
 set -u
 ENGINE=/home/caimlas/git/project-maya/build/maya-nemochonk
-M=/home/caimlas/models/nemochonk-maya/Maya-M-00001.gguf
+M=/home/caimlas/models/nemochonk-maya/NemoChonk-Nano-95B-A7B-Preview-Maya-M-IQ3_S-00001-of-00002.gguf
 OUT=/home/caimlas/llm-benchmarks/results/maya-nc-3090
 mkdir -p $OUT
 PY=/home/caimlas/bench-venv/bin/python
@@ -16,7 +16,7 @@ echo "[pin] maya-nc arm runner on idx $CUDA_VISIBLE_DEVICES"
 
 [ -x "$ENGINE" ] || { echo ENGINE_MISSING; exit 4; }
 [ -f "$M" ] || { echo MODEL_MISSING; exit 4; }
-[ -f "$M".shard2 ] || ls /home/caimlas/models/nemochonk-maya/Maya-M-00002.gguf >/dev/null || { echo SHARD2_MISSING; exit 4; }
+ls /home/caimlas/models/nemochonk-maya/NemoChonk-Nano-95B-A7B-Preview-Maya-M-IQ3_S-00002-of-00002.gguf >/dev/null || { echo SHARD2_MISSING; exit 4; }
 
 # arm 1: drafting auto (inline MTP + lookup)
 timeout 5400 $PY $P $ENGINE $M maya-m-mtpauto 512,2048,16384,131072 $OUT/probe_mtpauto.json 2>&1 | tee $OUT/probe_mtpauto.txt
@@ -49,7 +49,7 @@ m = {
   "display": "NemoChonk-Nano-95B-A7B Maya-M IQ3_S (3090, project-maya maya-nemochonk v1.2.39)",
   "engine": "maya-nemochonk 0.1.0-dev+v1.2.39 (CUDA sm_86, self-built)",
   "gpu": "3090",
-  "model": "/home/caimlas/models/nemochonk-maya/Maya-M-00001.gguf (+shard2)",
+  "model": "Maya-M IQ3_S 2-shard GGUF (peasantsmith, sha256-verified)",
   "head": "built-in MTP + lookup (arm A=auto, arm B=off)",
 }
 # report fields: canonical pp512-analog + decode — 2048 rung decode + 512 rung pp, drafting-arm preferred
