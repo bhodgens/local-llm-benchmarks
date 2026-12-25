@@ -1,0 +1,30 @@
+{
+ "tag": "maya-m-mtpauto",
+ "ladder": [
+  512,
+  2048,
+  16384,
+  131072
+ ],
+ "runs": [
+  {
+   "ctx": 512,
+   "prefill_tps": 3.5,
+   "decode_tps": 12.0,
+   "reused": 0,
+   "secs": 158
+  },
+  {
+   "ctx": 2048,
+   "prefill_tps": 3.6,
+   "decode_tps": 10.6,
+   "reused": 0,
+   "secs": 589
+  },
+  {
+   "ctx": 16384,
+   "error": "WALL_DEADLINE PP 12224 16384 3580922.1 3.4 0|PP 12288 16384 3598431.0 3.4 0|PP 12352 16384 3616482.0 3.4 0",
+   "secs": 3616
+  }
+ ]
+}
