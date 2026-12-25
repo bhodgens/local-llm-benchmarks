@@ -50,6 +50,11 @@ def lcb():
            "--model", f"local/{LANE_NAME}", "--scenario", "codegeneration",
            "--release_version", "release_latest", "--n", "1", "--temperature", "0.0",
            "--max_tokens", "4096", "--num_problems", "75", "--openai_timeout", "900", "--evaluate"]
+    # v3: think-ON must set LCB_ENABLE_THINKING=1 (lm_styles flag gates chat template thinking);
+    # v4: robust LCB extract handles reasoning_content-only / None outputs instead of crashing
+    if os.environ.get("LCB_ENABLE_THINKING"):
+        env.setdefault("LCB_ENABLE_THINKING", "1")
+        env["LCB_ENABLE_THINKING"] = "1"
     log = open(os.path.join(LOGS, f"{LANE_NAME}_lcb.log"), "w")
     r = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=LCB_DIR, env=env)
     log.close()

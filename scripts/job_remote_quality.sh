@@ -39,7 +39,7 @@ curl -s -m 5 http://127.0.0.1:$SIMPORT/health || { echo SIM_NOT_UP; exit 5; }
 echo SIM_UP
 # ---- model-rewrite proxy (strict engines reject alias ids) ----
 PROXY_PORT=18099
-BACKEND_PORT=$TUN REAL_MODEL="$MODEL_Q" PROXY_PORT=$PROXY_PORT nohup /home/caimlas/bench-venv/bin/python \
+BACKEND_PORT=$TUN REAL_MODEL="$MODEL_Q" PROXY_PORT=$PROXY_PORT FORCE_ENABLE_THINKING="${FORCE_ENABLE_THINKING:-0}" nohup /home/caimlas/bench-venv/bin/python \
   /home/caimlas/llm-benchmarks/scripts/model_rewrite_proxy.py > $LOGS/${LANE_NAME}_proxy.log 2>&1 &
 PROXID=$!
 sleep 2

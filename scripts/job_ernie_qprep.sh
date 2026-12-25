@@ -63,6 +63,7 @@ serve() { # $1 arm
     --kv-cache-dtype nvfp4_ds_mla --kv-cache-memory-bytes 4026531840 \
     --max-num-batched-tokens 2048 --max-num-seqs 1 \
     --reasoning-parser ernie55 \
+    --enable-auto-tool-choice --tool-call-parser ernie55 \
     -cc.mode=none -cc.cudagraph_capture_sizes="$CG" \
     "${SPEC[@]}" > $RUN/${arm}_qid.txt 2>&1
   local CID; CID=$(head -c 64 $RUN/${arm}_qid.txt)

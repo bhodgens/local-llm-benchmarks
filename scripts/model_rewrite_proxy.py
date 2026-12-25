@@ -17,6 +17,10 @@ class H(http.server.BaseHTTPRequestHandler):
             try:
                 body = json.loads(raw)
                 body["model"] = REAL_MODEL
+                _fk = os.environ.get("FORCE_ENABLE_THINKING")
+                if _fk is not None and "messages" in body:
+                    ctk = body.setdefault("chat_template_kwargs", {})
+                    ctk.setdefault("enable_thinking", _fk.lower() in ("1", "true"))
                 raw = json.dumps(body).encode()
             except Exception:
                 pass
