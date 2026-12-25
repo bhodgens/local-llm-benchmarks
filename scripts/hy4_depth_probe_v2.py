@@ -45,7 +45,7 @@ def mid():
     d = json.loads(ur.urlopen(BASE + "/v1/models", timeout=10).read())
     return (d.get("data") or [{}])[0]["id"]
 
-def stream_run(model, prompt, n_out):
+def stream_run(model, prompt, n_out, wall=3600):
     body = {"model": model, "messages": [{"role": "user", "content": prompt}],
             "max_tokens": n_out, "temperature": 0, "stream": True,
             "stream_options": {"include_usage": True}}

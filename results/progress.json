@@ -4776,18 +4776,20 @@
    "host": "socrates",
    "gpu": "3090",
    "engine": "strata-nemochonk @5876228 (self-built sm_86, 25 unit-tests PASS)",
-   "head": "MTP depth-3 native (--mtp 1 --mtp-depth 3; arms measured on/off)",
+   "head": "plain (MTP d3 native exists, measured NET-NEGATIVE: 19.0 vs 21.9 tg stable)",
    "status": "speed_only",
-   "prompt_tps": 95.82,
-   "decode_tps": 30.25,
-   "note": "DAY-0 REGIME-LIMITED + PROMOTE-0 CONTROL: p3 best-rep 95.8 pp / 30.3 tg @2048 but UNSTABLE (2.85 first rep, page-in dominated, 1518 promotes); p0 rerun (1038/1039) STABLE-but-lower: MTP ~57.9 pp / 18.3 tg, plain ~61.5 pp / 21.9 tg, 0 promotes, 29-31% VRAM hit, flat across all rungs. Paging hypothesis CONFIRMED as cause of variance; BUT stable-state is expert-bandwidth-limited on 3090 (~62 pp). MTP net-negative in both regimes (verify cost > draft gain at this expert residency). Vendor 92.9-96 t/s claim NOT reproduced on our box in either promote mode; likely higher-bandwidth host RAM or different expert split. LCB/tau2 gated OFF: decode < 10 t/s in stable mode (house rule). Jobs 1030/1031/1038/1039. Engine+checkpoint proven (boot 2x, bit-exact tests).",
+   "prompt_tps": 62.0,
+   "decode_tps": 21.9,
+   "note": "CANONICAL=STABLE PROMOTE-0 PLAIN: 62.0 pp / 21.9 tg (1038/1039, 0 promotes, 29-31% VRAM hit, flat across rungs; MTP arm 57.9/19.0 = net-negative, verify cost > draft gain). Day-0 promote-3 'best-rep 95.8/30.3' was PAGE-IN THRASH (2.85 first rep, 1518 promotes/step, VRAM hit ramp 57->87%) \u2014 superseded, kept for provenance only. Vendor 92.9-96 t/s NOT reproduced in either regime; likely higher-bandwidth host RAM or different expert split. LCB/tau2 gated OFF: 21.9 tg stable is >10 t/s floor, but pp 62 at 2K+ prefill makes full LCB legs ~40min+ each and tau2 wall-heavy \u2014 re-gate decision pending user; engine+checkpoint proven (boot 2x, 25 bit-exact tests). Jobs 1030/1031/1038/1039.",
    "tau2": null,
    "lcb": null,
    "jobs": [
     "1030",
-    "1031"
+    "1031",
+    "1038",
+    "1039"
    ],
-   "recorded": "2026-12-21T05:15:57+00:00"
+   "recorded": "2026-12-24T11:40:00+00:00"
   },
   {
    "name": "Qwen4-35B-A3B qwen4_fast IQ3_XXS native (3090)",
