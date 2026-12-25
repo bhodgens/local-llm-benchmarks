@@ -19,6 +19,8 @@ rng = random.Random(42)
 
 args = [engine, "--serve", "--model", model, "--backend", os.environ.get("NC_PROBE_BACKEND", "cuda"),
         "--max-context", os.environ.get("NC_PROBE_MAXCTX") or str(max(ladder) + 512)]
+_extra = os.environ.get("NC_PROBE_EXTRA", "")
+if _extra: args += _extra.split()
 args += ["--drafting", "off"] if OFF else ["--drafting", "auto"]
 env = dict(os.environ, CUDA_VISIBLE_DEVICES=os.environ.get("CUDA_VISIBLE_DEVICES", "0"))
 
