@@ -49,8 +49,10 @@ echo PROXY_UP $PROXY_PORT
 export AGENT_BASE_OVERRIDE="http://127.0.0.1:${PROXY_PORT}/v1" LANE_NAME LANE_DISPLAY MODEL_Q
 [ "${EFFORT_LOW:-0}" = 1 ] && export LCB_INKLING_EFFORT_LOW=1
 [ "${ETE:-1}" = 1 ] && export LCB_DISABLE_THINKING=1
+if [ "${TAU2_ONLY:-0}" != 1 ]; then
 OPENAI_KEY=none OPENAI_API_KEY=none /home/caimlas/bench-venv/bin/python \
   /home/caimlas/llm-benchmarks/scripts/lane_inkling_lucebox_borg.py lcb 2>&1 | tee $LOGS/${LANE_NAME}_lcb_out.log
+fi
 OPENAI_KEY=none OPENAI_API_KEY=none /home/caimlas/bench-venv/bin/python \
   /home/caimlas/llm-benchmarks/scripts/lane_inkling_lucebox_borg.py tau2 2>&1 | tee $LOGS/${LANE_NAME}_tau2_out.log
 # ---- artifacts back to repo dirs ----

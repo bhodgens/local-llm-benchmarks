@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/caimlas/llm-benchmarks/scripts/maya_nc_probe.py", line 47, in <module>
+    read_until(lambda s: "READY" in s, time.time() + int(os.environ.get("NC_PROBE_READY_S", "900")))
+  File "/home/caimlas/llm-benchmarks/scripts/maya_nc_probe.py", line 35, in read_until
+    raise RuntimeError("ENGINE_EOF " + "|".join(buf[-3:]))
+RuntimeError: ENGINE_EOF maya-nemochonk: startup: model file parsed and mapped at 1386 ms|maya-nemochonk: startup: backend init begins at 1489 ms|maya-nemochonk: error: cuda backend: GPU 0 does not have enough free VRAM for globals/MTP/workspaces

@@ -1,0 +1,5 @@
+RUNG 512: pp=188.0 dec=19.1 reused=0
+RUNG 2048: pp=515.5 dec=19.7 reused=0
+RUNG 16384: pp=896.1 dec=20.7 reused=0
+RUNG 131072: pp=914.6 dec=16.7 reused=0
+PROBE_OK /home/caimlas/llm-benchmarks/results/maya-nc-3090/probe_draftoff.json

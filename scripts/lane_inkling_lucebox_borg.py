@@ -71,6 +71,12 @@ def lcb():
 def tau2():
     safe = DISPLAY.replace(" ", "-").replace("(", "").replace(")", "")
     save_dir = f"tau2_borg_{safe}"
+    # stale results.json from a prior attempt makes the tau2 CLI prompt for resume
+    # -> EOFError in a non-interactive job. Fresh run each time.
+    stale = os.path.join(TAU2_DIR, "data", "simulations", save_dir)
+    if os.path.exists(stale):
+        import shutil; shutil.rmtree(stale)
+        print("TAU2_STALE_DIR_CLEARED", save_dir, flush=True)
     cmd = ["uv", "run", "tau2", "run", "--domain", "airline",
            "--agent-llm", f"openai/{safe}",
            "--agent-llm-args", json.dumps({"api_key": "none", "api_base": AGENT_BASE, "temperature": 0.0}),

@@ -4581,7 +4581,10 @@
    "livecodebench": {},
    "note": "DEPTH RAMP resident-flat (contrast hy4 collapse): head-on pp 382/800/807/738 @512/2K/16K/131K, decode 37.8/45.5/39.4/36.8; head-off decode FLAT 23.1-23.4 all depths, pp 404/779/815/745. Head gain +64/+96/+68/+61% - NO decay vs hy4's +49/+32/+16%. 131K pp -8% vs 16K (hy4 -58%). HCA compressed KV + NVFP4 pool keeps the ~112GiB-resident MoE in the fast regime at depth; PHOTON-style rise 512->2K then flat, no collapse.",
    "end_time": "2026-12-18T09:59:28Z",
-   "job": "658"
+   "job": "658",
+   "lcb": 0.8533,
+   "tau2": 0.4667,
+   "notes": "quality v9 (Dec25): LCB75 think-OFF 85.3% / think-ON 78.7% (proxy-injected enable_thinking, full 75-problem evals); tau2 airline/15 think-ON 46.7% VALID (user_stop 9, empty 3, max_steps 3); think-off tau2 still 14 infra errors under debug despite --enable-auto-tool-choice --tool-call-parser ernie55. "
   },
   {
    "name": "Muse Glimmer 1.5 30B Q4_K + DFlash2 (3090, llama.cpp master e922afc)",

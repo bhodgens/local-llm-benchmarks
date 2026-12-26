@@ -1,0 +1,39 @@
+{
+ "tag": "maya-m-draftoff",
+ "ladder": [
+  512,
+  2048,
+  16384,
+  131072
+ ],
+ "runs": [
+  {
+   "ctx": 512,
+   "prefill_tps": 188.0,
+   "decode_tps": 19.1,
+   "reused": 0,
+   "secs": 9
+  },
+  {
+   "ctx": 2048,
+   "prefill_tps": 515.5,
+   "decode_tps": 19.7,
+   "reused": 0,
+   "secs": 10
+  },
+  {
+   "ctx": 16384,
+   "prefill_tps": 896.1,
+   "decode_tps": 20.7,
+   "reused": 0,
+   "secs": 24
+  },
+  {
+   "ctx": 131072,
+   "prefill_tps": 914.6,
+   "decode_tps": 16.7,
+   "reused": 0,
+   "secs": 151
+  }
+ ]
+}
