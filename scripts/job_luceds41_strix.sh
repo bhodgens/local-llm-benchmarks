@@ -16,7 +16,9 @@ echo "=== PREFLIGHT $(date -u +%FT%TZ) arm=$ARM port=$PORT"
 # gate: sha verified + rebuild landed
 [ "$(cat /home/caimlas/luceds41.sha256)" = "f2bb9889cbc62cf144d7a0a9ed0f479c8f4cbac77b43a097dd00492e21bd077f" ] || { echo SHA_MISMATCH; exit 1; }
 [ -x "$BIN" ] || { echo ENGINE_MISSING; exit 4; }
-strings "$BIN" | grep -q ds41-lucebox || { echo ENGINE_NO_DS41_PROFILE; exit 4; }
+CARD=/home/caimlas/git/lucebox/share/model_cards/deepseek-v4.1-flash.json
+[ -f "$CARD" ] || { echo MODEL_CARD_MISSING; exit 4; }
+export LUCE_SHARE_DIR=/home/caimlas/git/lucebox/share
 free -g | sed -n 2p
 
 # prod guards (same pattern as job_ernie_qprep): free UMA + R9700
@@ -32,7 +34,8 @@ restore() {
 trap restore EXIT
 
 ulimit -l unlimited 2>/dev/null || echo ULIMIT_MLOCK_WARN
-ARGS=("$M" --host 127.0.0.1 --port "$PORT" --profile ds41-lucebox --max-ctx 204800)
+# doc layout: R9700=hip:0 target, Strix=hip:1 expert-device. jobd card0=hip:0 (R9700), card1=hip:1 (Strix).
+ARGS=("$M" --host 127.0.0.1 --port "$PORT" --profile luceds41-128g --target-device hip:0 --expert-device hip:1)
 [ "$ARM" = "headon" ] && ARGS+=(--draft "$DRAFT") || ARGS+=(--no-draft)
 
 SPID=""
