@@ -4579,7 +4579,7 @@
    "bench_date": "2026-12-18",
    "status": "speed_done",
    "livecodebench": {},
-   "note": "quality v9 (Dec25): LCB75 think-OFF 85.3% / think-ON 78.7% (proxy-injected enable_thinking, full 75-problem evals); tau2 airline/15 think-ON 46.7% VALID (user_stop 9, empty 3, max_steps 3); think-off tau2 still 14 infra errors under debug despite --enable-auto-tool-choice --tool-call-parser ernie55.  [v9 fixes: tool-choice server flags, tau2 stale-dir clear, LCB None-fallback]",
+   "note": "quality v9 (Dec25): LCB75 think-OFF 85.3% / think-ON 78.7% (proxy-injected enable_thinking, full 75-problem evals); tau2 airline/15 think-ON 46.7% VALID (user_stop 9, empty 3, max_steps 3); think-off tau2 still 14 infra errors under debug despite --enable-auto-tool-choice --tool-call-parser ernie55.  [v9 fixes: tool-choice server flags, tau2 stale-dir clear, LCB None-fallback] | tau2 arms tie at 0.4667; think-off terms user_stop11/empty1/max3",
    "end_time": "2026-12-18T09:59:28Z",
    "job": "658",
    "lcb": {
@@ -4596,7 +4596,7 @@
      "empty_response": 3,
      "max_steps": 3
     },
-    "arm": "think-on",
+    "arm": "think-ON 46.7% (1107); think-OFF 46.7% identical (1110, stale-dir fix)",
     "date": "2026-12-25"
    }
   },
@@ -4846,6 +4846,22 @@
    ],
    "bench_date": "2026-12-24",
    "recorded": "2026-12-25T06:20:00+00:00"
+  },
+  {
+   "name": "NemoChonk-Nano-95B-A7B (3090 project-maya Maya-M)",
+   "model": "peasantsmith/NemoChonk-Nano-95B-A7B-Preview-Maya-GGUF Maya-M IQ3_S 2-shard (sha256 verified vs pinned upstream)",
+   "card": "RTX 3090 24GB",
+   "host": "socrates",
+   "gpu": "3090",
+   "engine": "maya-nemochonk v1.2.39 (mw00/project-maya, self-built sm_86 CUDA, cublas linked)",
+   "head": "MTP-auto vs drafting-off A/B: identical within noise (50.0 vs 49.9 tg @16K) -> inline MTP not engaging on this pack; drafts-kept INFO not captured (probe gap)",
+   "status": "speed_only",
+   "prompt_tps": 1258.2,
+   "decode_tps": 50.0,
+   "lcb": null,
+   "tau2": null,
+   "note": "CANONICAL=WARM-PAGE-CACHE 1109: 1258 pp / 50.0 tg @16K; 131K 1232/35.8 (110s). ~20x strata-nemochonk prefill (62 pp) at 2.3x decode (21.9). COLD pass (1103, pack not yet in page cache): 896 pp / 20.7 tg @16K \u2014 regime difference is page-cache residency of the 45.9GB IQ3_S experts tier, not engine variance. Physics sanity: A7B ~2GB active/token at ~2.5bpw; with hot experts in VRAM expect 40-75 tg ceiling on 3090. Repo ref 1,069/27.0 on EPYC-8ch; socrates dual-ch DDR4 beats it on warm decode. Quality legs pending: serve/ OpenAI layer exists (unlike strata), needs lane wiring. V100 arm failed: build70 boots hang in backend init on Volta (threads stack DirectFile::read_at/blk_io_schedule) \u2014 engine-side, not pack-side.",
+   "recorded": "2026-12-26"
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",

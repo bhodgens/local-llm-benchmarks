@@ -1,1 +1,1 @@
-{"reward": 0.06666666666666667, "tasks": 1, "terms": {"infrastructure_error": 14, "user_stop": 1}}
+{"reward": 0.4666666666666667, "tasks": 15, "terms": {"user_stop": 11, "empty_response": 1, "max_steps": 3}}
