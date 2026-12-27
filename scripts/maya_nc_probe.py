@@ -17,8 +17,14 @@ OFF = "--drafting-off" in sys.argv[7:]
 ladder = [int(x) for x in ladder_s.split(",")]
 rng = random.Random(42)
 
-args = [engine, "--serve", "--model", model, "--backend", os.environ.get("NC_PROBE_BACKEND", "cuda"),
-        "--max-context", os.environ.get("NC_PROBE_MAXCTX") or str(max(ladder) + 512)]
+args = [engine, "--serve"]
+if os.environ.get("NC_PROBE_FAMILY") == "hy4":
+    args += ["--pack", model]   # hy4: --pack <maya-hy4 dir>, no --backend/--model
+    _mc = os.environ.get("NC_PROBE_MAXCTX")
+    if _mc: args += ["--max-context", _mc]
+else:
+    args += ["--model", model, "--backend", os.environ.get("NC_PROBE_BACKEND", "cuda"),
+             "--max-context", os.environ.get("NC_PROBE_MAXCTX") or str(max(ladder) + 512)]
 _extra = os.environ.get("NC_PROBE_EXTRA", "")
 if _extra: args += _extra.split()
 args += ["--drafting", "off"] if OFF else ["--drafting", "auto"]
@@ -38,8 +44,14 @@ def read_until(pred, deadline):
             return buf
     raise RuntimeError("WALL_DEADLINE " + "|".join(buf[-3:]))
 
-STAT = re.compile(r"nemochonk serve: prompt (\d+) tokens \((\d+) reused\) in [\d.]+ ms, ([\d.]+) tok/s; "
-                  r"decode (\d+) tokens in [\d.]+ ms, ([\d.]+) tok/s")
+FAM = os.environ.get("NC_PROBE_FAMILY", "nemochonk")
+if FAM == "hy4":
+    STAT = re.compile(r"maya hy4 serve: prompt \d+ tokens = (?P<reused>\d+) reused \+ \d+ read in [\d.]+ ms \((?P<pp>[\d.]+) tok/s\), "
+                      r"\d+ generated in [\d.]+ ms \((?P<dec>[\d.]+) tok/s\)")
+else:
+    STAT = re.compile(r"nemochonk serve: prompt \d+ tokens \((?P<reused>\d+) reused\) in [\d.]+ ms, (?P<pp>[\d.]+) tok/s; "
+                      r"decode \d+ tokens in [\d.]+ ms, (?P<dec>[\d.]+) tok/s")
+
 
 maxid = int(os.environ.get("NC_PROBE_MAXID", "32000"))
 runs = []
@@ -58,8 +70,8 @@ try:
         m = None
         for ln in reversed(lines):
             if (m := STAT.search(ln)): break
-        pp = float(m.group(3)); dec = float(m.group(5))
-        reused = int(m.group(2))
+        pp = float(m.group("pp")); dec = float(m.group("dec"))
+        reused = int(m.group("reused"))
         runs.append({"ctx": ctx, "prefill_tps": pp, "decode_tps": dec,
                      "reused": reused, "secs": round(time.time()-t0)})
         print(f"RUNG {ctx}: pp={pp} dec={dec} reused={reused}", flush=True)
