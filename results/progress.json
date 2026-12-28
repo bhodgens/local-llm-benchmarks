@@ -4934,7 +4934,7 @@
    "host": "borg",
    "engine": "maya-hy4 v1.2.43 HIP gfx1151 (mw00/project-maya buildhip self-built; gfx1100-default build SIGSEGVs on gfx1151 - must pass CMAKE_HIP_ARCHITECTURES=gfx1151)",
    "quant": "Maya-XS IQ2_XXS + FP8 Engram",
-   "head": "DFly2.1 --draft 7 ON: 49.1 vs plain 46.6 @16K (+5% only); plain 391.9pp vs dfly 373.9pp",
+   "head": "A/B PENDING 1127: 1118 dfly arm died on engine auto-mode crash (needs HY4_DRAFT_FILE for first-run draft measurement); row values = plain arm only. 1113 dfly numbers superseded/untrusted (probe bug era).",
    "thinking": true,
    "template": "stock",
    "prompt_tps": 391.9,
@@ -4943,7 +4943,7 @@
    "recorded": "2026-12-28T05:44:00+00:00",
    "status": "speed_done",
    "jobs": "1118",
-   "note": "CANONICAL=plain arm 1118 (dfly arm 16K/131K noisy, see below). Ladder plain: 295/42.4, 607/61.5, 392/46.6, 238/35.3 @512/2K/16K/131K. 2.0x our Hy4 SQ-64 anchor decode (25.5) same iGPU; beats vendor Gorgon-Halo plain rows (67 @2K-adjacent vs our 61.5 @2K = parity). DFly2.1 gain mild at depth like Hy4 (+5%), strong at 2K (61.5 vs 76.5 1113-run?). 1113 superseded: probe argv bug made its 'arms' identical. IQ2_M llama.cpp A/B pending 1126. Engine ranking in skill ref hy41-flash-engine-ranking."
+   "note": "CANONICAL=1118 PLAIN arm ladder (dfly arm crashed, see head). Ladder plain: 295/42.4, 607/61.5, 392/46.6, 238/35.3 @512/2K/16K/131K. 2.0x our Hy4 SQ-64 anchor decode (25.5) same iGPU; beats vendor Gorgon-Halo plain rows (67 @2K-adjacent vs our 61.5 @2K = parity). Drafting head NOT yet validly measured on hy4.1-Maya (1127 queued; --drafting dfly2 explicit mode now wired). 1113 superseded: probe argv bug made its 'arms' identical. IQ2_M llama.cpp A/B pending 1126. Engine ranking in skill ref hy41-flash-engine-ranking."
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
