@@ -30,12 +30,12 @@ serve () { # $1 tag, rest: extra flags
 
 # arm 1: DFly2.1 speculative
 serve dfly --model-draft $D -nd 7 || { pgrep -f "port $PORT" | xargs -r kill; exit 5; }
-timeout 6800 $PY $P $PORT 512,2048,16384,131072 $RUN/ladder_dfly.json 2>&1 | tee $RUN/ladder_dfly.txt | tail -6
+timeout 6800 $PY $P $PORT dfly 512,2048,16384,131072 $RUN/ladder_dfly.json 2>&1 | tee $RUN/ladder_dfly.txt | tail -6
 pgrep -f "port $PORT" | xargs -r kill; sleep 12
 
 # arm 2: plain
 serve plain || { pgrep -f "port $PORT" | xargs -r kill; exit 6; }
-timeout 6800 $PY $P $PORT 512,2048,16384,131072 $RUN/ladder_plain.json 2>&1 | tee $RUN/ladder_plain.txt | tail -6
+timeout 6800 $PY $P $PORT plain 512,2048,16384,131072 $RUN/ladder_plain.json 2>&1 | tee $RUN/ladder_plain.txt | tail -6
 pgrep -f "port $PORT" | xargs -r kill; sleep 5
 
 $PY - "$RUN" <<'MEOF'
