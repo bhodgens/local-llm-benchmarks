@@ -13,7 +13,7 @@ chat numbers when that runs.
 import subprocess, sys, re, json, time, os, random
 
 engine, model, tag, ladder_s, outp = sys.argv[1:6]
-OFF = "--drafting-off" in sys.argv[7:]
+OFF = "--drafting-off" in sys.argv[6:]   # NB: out.json is argv[5]; the flag rides argv[6]
 ladder = [int(x) for x in ladder_s.split(",")]
 rng = random.Random(42)
 

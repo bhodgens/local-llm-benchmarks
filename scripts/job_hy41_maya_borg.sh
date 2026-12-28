@@ -17,13 +17,13 @@ free -g | sed -n 2p
 export NC_PROBE_FAMILY=hy4 NC_PROBE_MAXID=120800 NC_PROBE_MAXCTX=132128 NC_PROBE_READY_S=1200
 EXTRA="--gpus 0"
 
-# arm 1: DFly2.1 drafted (vendor's headline config)
-timeout 7000 $PY $P $ENGINE $PACK hy41-dfly2 512,2048,16384,131072 $RUN/probe_dfly2.json $EXTRA --dfly2 --draft 7 2>&1 | tee $RUN/probe_dfly2.txt
+# arm 1: DFly2.1 drafted (vendor's headline config). Flags must ride NC_PROBE_EXTRA (probe drops positionals)
+timeout 7000 env NC_PROBE_EXTRA="$EXTRA --dfly2 --draft 7" $PY $P $ENGINE $PACK hy41-dfly2 512,2048,16384,131072 $RUN/probe_dfly2.json 2>&1 | tee $RUN/probe_dfly2.txt
 R1=$?
 pgrep -x maya-hy4 | xargs -r kill 2>/dev/null; sleep 10
 
 # arm 2: plain decode
-timeout 7000 $PY $P $ENGINE $PACK hy41-plain 512,2048,16384,131072 $RUN/probe_plain.json --drafting-off $EXTRA 2>&1 | tee $RUN/probe_plain.txt
+timeout 7000 env NC_PROBE_EXTRA="$EXTRA" $PY $P $ENGINE $PACK hy41-plain 512,2048,16384,131072 $RUN/probe_plain.json --drafting-off 2>&1 | tee $RUN/probe_plain.txt
 R2=$?
 pgrep -x maya-hy4 | xargs -r kill 2>/dev/null
 
