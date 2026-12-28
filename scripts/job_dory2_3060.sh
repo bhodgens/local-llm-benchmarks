@@ -5,7 +5,7 @@
 # Quality (LCB+tau2) chained separately once serve is proven.
 set -uo pipefail
 RUN=/home/caimlas/llm-benchmarks/results/dory2-3060
-BIN=/home/caimlas/git/lcpp-dory-wt/build/bin
+BIN=/home/caimlas/git/lcpp-dory-wt/build128/bin
 M=/home/caimlas/models/dory2/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf
 P=/home/caimlas/llm-benchmarks/scripts/hy4_depth_probe_v2.py
 PY=/home/caimlas/bench-venv/bin/python
