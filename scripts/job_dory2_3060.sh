@@ -18,7 +18,7 @@ free -g | sed -n 2p
 nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | sed -n 3p
 
 for K in 1 2 4; do
-  $BIN/llama-server -m $M -ngl 99 -c 24576 --host 127.0.0.1 --port $PORT -fa on --temp 0 \
+  CUDA_VISIBLE_DEVICES=2 $BIN/llama-server -m $M -ngl 99 -c 24576 --host 127.0.0.1 --port $PORT -fa on --temp 0 \
     --override-kv "dory2.num_loops=int:$K" >$RUN/serve_k$K.log 2>&1 &
   local_pid=$!
   ok=0

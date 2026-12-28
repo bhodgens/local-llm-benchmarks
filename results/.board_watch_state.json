@@ -1,1 +1,1 @@
-{"seen": ["socrates orphan GPU proc pid 2091432 age 2d+ [2091432 bash -c while pgrep -f \"make -C build86 llama-server\" > /dev/n]", "job 1074 running 11.1h past stall 4h"], "ts": 1798434034.4112668}
+{"seen": ["socrates orphan GPU proc pid 2091432 age 2d+ [2091432 bash -c while pgrep -f \"make -C build86 llama-server\" > /dev/n]", "job 1074 running 11.1h past stall 4h"], "ts": 1798435236.4115791}
