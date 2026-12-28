@@ -9,31 +9,31 @@
  "runs": [
   {
    "ctx": 512,
-   "prefill_tps": 296.0,
-   "decode_tps": 45.5,
+   "prefill_tps": 292.0,
+   "decode_tps": 45.8,
    "reused": 0,
    "secs": 5
   },
   {
    "ctx": 2048,
-   "prefill_tps": 813.3,
-   "decode_tps": 47.5,
+   "prefill_tps": 745.8,
+   "decode_tps": 47.7,
    "reused": 0,
    "secs": 5
   },
   {
    "ctx": 16384,
-   "prefill_tps": 1258.2,
-   "decode_tps": 50.0,
+   "prefill_tps": 1181.7,
+   "decode_tps": 47.1,
    "reused": 0,
-   "secs": 16
+   "secs": 17
   },
   {
    "ctx": 131072,
-   "prefill_tps": 1232.2,
-   "decode_tps": 35.8,
+   "prefill_tps": 1174.4,
+   "decode_tps": 38.0,
    "reused": 0,
-   "secs": 110
+   "secs": 115
   }
  ]
 }

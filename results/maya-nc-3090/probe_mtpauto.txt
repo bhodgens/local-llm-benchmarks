@@ -1,5 +1,5 @@
-RUNG 512: pp=296.0 dec=45.5 reused=0
-RUNG 2048: pp=813.3 dec=47.5 reused=0
-RUNG 16384: pp=1258.2 dec=50.0 reused=0
-RUNG 131072: pp=1232.2 dec=35.8 reused=0
+RUNG 512: pp=292.0 dec=45.8 reused=0
+RUNG 2048: pp=745.8 dec=47.7 reused=0
+RUNG 16384: pp=1181.7 dec=47.1 reused=0
+RUNG 131072: pp=1174.4 dec=38.0 reused=0
 PROBE_OK /home/caimlas/llm-benchmarks/results/maya-nc-3090/probe_mtpauto.json

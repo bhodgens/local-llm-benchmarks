@@ -18,7 +18,7 @@ export HIP_VISIBLE_DEVICES=0 GGML_CUDA_ENABLE_UNIFIED_MEMORY=1
 serve () { # $1 tag, rest: extra flags
   local tag=$1; shift
   $BIN/llama-server -m $M -c 132128 -ngl 99 --host 127.0.0.1 --port $PORT \
-    -fa on --temp 0 -p 0 --no-mmproj "$@" >$RUN/serve_$tag.log 2>&1 &
+    -fa on --temp 0 --no-mmproj "$@" >$RUN/serve_$tag.log 2>&1 &
   local pid=$!
   for i in $(seq 1 240); do
     curl -s -m 3 http://127.0.0.1:$PORT/health 2>/dev/null | grep -q ok && break
