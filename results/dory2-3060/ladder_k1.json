@@ -1,0 +1,102 @@
+{
+ "port": 8178,
+ "tag": "k1",
+ "ladder": [
+  512,
+  2048,
+  16384
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-28T05:22:51Z",
+ "runs": [
+  {
+   "ctx": 512,
+   "rep": 0,
+   "prompt_tokens": 268,
+   "completion_tokens": 128,
+   "prefill_tps": 981.7,
+   "decode_tps": 41.3,
+   "decode_chars_per_s": 117.7,
+   "ttft_s": 0.273,
+   "decode_wall_s": 3.102,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 512,
+   "rep": 1,
+   "prompt_tokens": 279,
+   "completion_tokens": 128,
+   "prefill_tps": 1014.5,
+   "decode_tps": 41.2,
+   "decode_chars_per_s": 112.8,
+   "ttft_s": 0.275,
+   "decode_wall_s": 3.104,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 2048,
+   "rep": 0,
+   "prompt_tokens": 1803,
+   "completion_tokens": 128,
+   "prefill_tps": 1728.7,
+   "decode_tps": 40.9,
+   "decode_chars_per_s": 130.6,
+   "ttft_s": 1.043,
+   "decode_wall_s": 3.131,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 2048,
+   "rep": 1,
+   "prompt_tokens": 1819,
+   "completion_tokens": 128,
+   "prefill_tps": 1690.5,
+   "decode_tps": 40.9,
+   "decode_chars_per_s": 186.6,
+   "ttft_s": 1.076,
+   "decode_wall_s": 3.129,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 16384,
+   "rep": 0,
+   "prompt_tokens": 15914,
+   "completion_tokens": 128,
+   "prefill_tps": 1876.0,
+   "decode_tps": 39.2,
+   "decode_chars_per_s": 171.6,
+   "ttft_s": 8.483,
+   "decode_wall_s": 3.263,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 16384,
+   "rep": 1,
+   "prompt_tokens": 16043,
+   "completion_tokens": 128,
+   "prefill_tps": 1821.2,
+   "decode_tps": 39.1,
+   "decode_chars_per_s": 174.1,
+   "ttft_s": 8.809,
+   "decode_wall_s": 3.274,
+   "first_txt": "The"
+  }
+ ],
+ "model_id": "/home/caimlas/models/dory2/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf",
+ "warmup": {
+  "ttft_s": 0.37,
+  "decode_wall_s": 0.077,
+  "decode_chars": 14,
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 307,
+   "total_tokens": 311,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "first_txt": "The",
+  "total_s": 0.45
+ },
+ "ts_end": "2026-12-28T05:23:30Z"
+}

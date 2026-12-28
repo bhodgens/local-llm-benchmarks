@@ -27,7 +27,7 @@ else:
              "--max-context", os.environ.get("NC_PROBE_MAXCTX") or str(max(ladder) + 512)]
 _extra = os.environ.get("NC_PROBE_EXTRA", "")
 if _extra: args += _extra.split()
-args += ["--drafting", "off"] if OFF else ["--drafting", "auto"]
+args += ["--drafting", os.environ.get("NC_PROBE_DRAFT") or ("off" if OFF else "auto")]
 env = dict(os.environ, CUDA_VISIBLE_DEVICES=os.environ.get("CUDA_VISIBLE_DEVICES", "0"))
 
 proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,

@@ -1,0 +1,7 @@
+{"ctx": 512, "rep": 0, "prompt_tokens": 276, "completion_tokens": 128, "prefill_tps": 427.2, "decode_tps": 18.2, "decode_chars_per_s": 52.4, "ttft_s": 0.646, "decode_wall_s": 7.04, "first_txt": "The"}
+{"ctx": 512, "rep": 1, "prompt_tokens": 267, "completion_tokens": 128, "prefill_tps": 417.8, "decode_tps": 18.2, "decode_chars_per_s": 50.3, "ttft_s": 0.639, "decode_wall_s": 7.044, "first_txt": "The"}
+{"ctx": 2048, "rep": 0, "prompt_tokens": 1796, "completion_tokens": 128, "prefill_tps": 736.1, "decode_tps": 18.1, "decode_chars_per_s": 52.1, "ttft_s": 2.44, "decode_wall_s": 7.083, "first_txt": "The"}
+{"ctx": 2048, "rep": 1, "prompt_tokens": 1789, "completion_tokens": 128, "prefill_tps": 716.7, "decode_tps": 18.1, "decode_chars_per_s": 51.2, "ttft_s": 2.496, "decode_wall_s": 7.09, "first_txt": "The"}
+{"ctx": 16384, "rep": 0, "prompt_tokens": 16068, "completion_tokens": 128, "prefill_tps": 768.4, "decode_tps": 17.2, "decode_chars_per_s": 78.8, "ttft_s": 20.911, "decode_wall_s": 7.45, "first_txt": "The"}
+{"ctx": 16384, "rep": 1, "prompt_tokens": 16107, "completion_tokens": 128, "prefill_tps": 749.2, "decode_tps": 17.2, "decode_chars_per_s": 76.8, "ttft_s": 21.498, "decode_wall_s": 7.458, "first_txt": "The"}
+PROBE_OK /home/caimlas/llm-benchmarks/results/dory2-3060/ladder_k4.json

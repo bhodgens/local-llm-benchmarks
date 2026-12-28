@@ -1,0 +1,102 @@
+{
+ "port": 8178,
+ "tag": "k2",
+ "ladder": [
+  512,
+  2048,
+  16384
+ ],
+ "reps": 2,
+ "ts_start": "2026-12-28T05:23:43Z",
+ "runs": [
+  {
+   "ctx": 512,
+   "rep": 0,
+   "prompt_tokens": 279,
+   "completion_tokens": 128,
+   "prefill_tps": 704.5,
+   "decode_tps": 29.0,
+   "decode_chars_per_s": 80.0,
+   "ttft_s": 0.396,
+   "decode_wall_s": 4.411,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 512,
+   "rep": 1,
+   "prompt_tokens": 272,
+   "completion_tokens": 128,
+   "prefill_tps": 685.1,
+   "decode_tps": 29.0,
+   "decode_chars_per_s": 81.0,
+   "ttft_s": 0.397,
+   "decode_wall_s": 4.41,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 2048,
+   "rep": 0,
+   "prompt_tokens": 1788,
+   "completion_tokens": 128,
+   "prefill_tps": 1212.2,
+   "decode_tps": 28.8,
+   "decode_chars_per_s": 130.9,
+   "ttft_s": 1.475,
+   "decode_wall_s": 4.445,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 2048,
+   "rep": 1,
+   "prompt_tokens": 1834,
+   "completion_tokens": 128,
+   "prefill_tps": 1160.8,
+   "decode_tps": 28.8,
+   "decode_chars_per_s": 130.4,
+   "ttft_s": 1.58,
+   "decode_wall_s": 4.449,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 16384,
+   "rep": 0,
+   "prompt_tokens": 16011,
+   "completion_tokens": 128,
+   "prefill_tps": 1274.1,
+   "decode_tps": 27.4,
+   "decode_chars_per_s": 116.8,
+   "ttft_s": 12.567,
+   "decode_wall_s": 4.666,
+   "first_txt": "The"
+  },
+  {
+   "ctx": 16384,
+   "rep": 1,
+   "prompt_tokens": 16268,
+   "completion_tokens": 128,
+   "prefill_tps": 1236.4,
+   "decode_tps": 27.4,
+   "decode_chars_per_s": 95.7,
+   "ttft_s": 13.158,
+   "decode_wall_s": 4.679,
+   "first_txt": "The"
+  }
+ ],
+ "model_id": "/home/caimlas/models/dory2/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf",
+ "warmup": {
+  "ttft_s": 0.481,
+  "decode_wall_s": 0.111,
+  "decode_chars": 14,
+  "usage": {
+   "completion_tokens": 4,
+   "prompt_tokens": 310,
+   "total_tokens": 314,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  },
+  "first_txt": "The",
+  "total_s": 0.59
+ },
+ "ts_end": "2026-12-28T05:24:40Z"
+}
