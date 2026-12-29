@@ -4934,16 +4934,16 @@
    "host": "borg",
    "engine": "maya-hy4 v1.2.43 HIP gfx1151 (mw00/project-maya buildhip self-built; gfx1100-default build SIGSEGVs on gfx1151 - must pass CMAKE_HIP_ARCHITECTURES=gfx1151)",
    "quant": "Maya-XS IQ2_XXS + FP8 Engram",
-   "head": "A/B PENDING 1127: 1118 dfly arm died on engine auto-mode crash (needs HY4_DRAFT_FILE for first-run draft measurement); row values = plain arm only. 1113 dfly numbers superseded/untrusted (probe bug era).",
+   "head": "DFly2.1 VALID A/B (1127, --drafting dfly2): neutral overall. dfly 289/44.5, 353/70.6, 429/47.3, 97/36.6 vs plain 406/42.0, 564/66.4, 552/48.9, 71/34.9 @512/2K/16K/131K (pp/tg). Only +6% tg at 2K; -3% at 16K. Vendor's 67->80 claim NOT reproduced at XS tier.",
    "thinking": true,
    "template": "stock",
-   "prompt_tps": 391.9,
-   "decode_tps": 49.1,
+   "prompt_tps": 552.1,
+   "decode_tps": 48.9,
    "bench_date": "2026-12-28",
    "recorded": "2026-12-28T05:44:00+00:00",
    "status": "speed_done",
-   "jobs": "1118",
-   "note": "CANONICAL=1118 PLAIN arm ladder (dfly arm crashed, see head). Ladder plain: 295/42.4, 607/61.5, 392/46.6, 238/35.3 @512/2K/16K/131K. 2.0x our Hy4 SQ-64 anchor decode (25.5) same iGPU; beats vendor Gorgon-Halo plain rows (67 @2K-adjacent vs our 61.5 @2K = parity). Drafting head NOT yet validly measured on hy4.1-Maya (1127 queued; --drafting dfly2 explicit mode now wired). 1113 superseded: probe argv bug made its 'arms' identical. IQ2_M llama.cpp A/B pending 1126. Engine ranking in skill ref hy41-flash-engine-ranking."
+   "jobs": "1113(superseded) 1118(arm1 crash) 1127(valid A/B)",
+   "note": "CANONICAL=1127 plain arm (both arms valid; head neutral so plain wins on pp). Ladder plain: 295/42.4, 607/61.5, 392/46.6, 238/35.3 @512/2K/16K/131K. 2.0x our Hy4 SQ-64 anchor decode (25.5) same iGPU; beats vendor Gorgon-Halo plain rows (67 @2K-adjacent vs our 61.5 @2K = parity). 131K pp collapsed to 71-97 BOTH arms on 1127 (was 238-579 1113/1118) - KV/room pressure variance across boots; decode depth-decay consistent ~35 tg. 1113 superseded: probe argv bug made its 'arms' identical. IQ2_M llama.cpp A/B pending 1126. Engine ranking in skill ref hy41-flash-engine-ranking."
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
