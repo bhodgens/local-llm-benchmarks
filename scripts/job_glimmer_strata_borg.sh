@@ -15,15 +15,14 @@ PY=/home/caimlas/bench-venv/bin/python
 PORT=18291
 mkdir -p "$RUN"
 [ -f "$M" ] || { echo PACK_MISSING; exit 4; }
-ENG=$(ls $APP/components/engines/glimmer/strata* 2>/dev/null | head -1)
-[ -n "$ENG" ] || { echo ENGINE_MISSING; exit 4; }
+# engine resolved by strata registry (glimmer 0.1.94 hip-halo "in use, newest")
 export HIP_VISIBLE_DEVICES=0
 free -g | sed -n 2p
 
 serve () { # $1 tag; rest: extra strata flags
   local tag=$1; shift
   $APP/bin/strata launch --family glimmer \
-    --model-path "$M" --pack-path "$PACKDIR" --engine-path "$ENG" \
+    --model-path "$M" --pack-path "$PACKDIR" \
     --data-dir $APP/data --context 132128 --kv q8_0 \
     --vision off --port $PORT --no-api-key --yes --no-tui "$@" >$RUN/serve_$tag.log 2>&1 &
   local pid=$!
