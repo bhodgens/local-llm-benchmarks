@@ -22,12 +22,15 @@ if os.environ.get("NC_PROBE_FAMILY") == "hy4":
     args += ["--pack", model]   # hy4: --pack <maya-hy4 dir>, no --backend/--model
     _mc = os.environ.get("NC_PROBE_MAXCTX")
     if _mc: args += ["--max-context", _mc]
+elif os.environ.get("NC_PROBE_FAMILY") == "glimmer":
+    args += ["--model", model, "--ctx", os.environ.get("NC_PROBE_MAXCTX") or str(max(ladder) + 512)]
 else:
     args += ["--model", model, "--backend", os.environ.get("NC_PROBE_BACKEND", "cuda"),
              "--max-context", os.environ.get("NC_PROBE_MAXCTX") or str(max(ladder) + 512)]
 _extra = os.environ.get("NC_PROBE_EXTRA", "")
 if _extra: args += _extra.split()
-args += ["--drafting", os.environ.get("NC_PROBE_DRAFT") or ("off" if OFF else "auto")]
+if os.environ.get("NC_PROBE_FAMILY") != "glimmer":   # glimmer engine: no --drafting (draft via --draft file)
+    args += ["--drafting", os.environ.get("NC_PROBE_DRAFT") or ("off" if OFF else "auto")]
 env = dict(os.environ, CUDA_VISIBLE_DEVICES=os.environ.get("CUDA_VISIBLE_DEVICES", "0"))
 
 proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -48,6 +51,8 @@ FAM = os.environ.get("NC_PROBE_FAMILY", "nemochonk")
 if FAM == "hy4":
     STAT = re.compile(r"maya hy4 serve: prompt \d+ tokens = (?P<reused>\d+) reused \+ \d+ read in [\d.]+ ms \((?P<pp>[\d.]+) tok/s\), "
                       r"\d+ generated in [\d.]+ ms \((?P<dec>[\d.]+) tok/s\)")
+elif FAM == "glimmer":
+    STAT = re.compile(r"DONE (?P<gt>\d+) (?P<pt>\d+) (?P<pps>[\d.]+) (?P<dcs>[\d.]+) (?:stop|length|cancel|eos)")
 else:
     STAT = re.compile(r"nemochonk serve: prompt \d+ tokens \((?P<reused>\d+) reused\) in [\d.]+ ms, (?P<pp>[\d.]+) tok/s; "
                       r"decode \d+ tokens in [\d.]+ ms, (?P<dec>[\d.]+) tok/s")
@@ -60,7 +65,8 @@ try:
     for ctx in ladder:
         ids = ",".join(str(rng.randrange(3, maxid)) for _ in range(ctx))
         t0 = time.time()
-        proc.stdin.write(f"GEN 128 {ids}\n"); proc.stdin.flush()
+        _gopt = " temperature=0" if FAM == "glimmer" else ""
+        proc.stdin.write(f"GEN 128{_gopt} {ids}\n"); proc.stdin.flush()
         try:
             lines = read_until(lambda s: STAT.search(s), time.time() + 3600)
         except RuntimeError as e:
@@ -70,8 +76,10 @@ try:
         m = None
         for ln in reversed(lines):
             if (m := STAT.search(ln)): break
-        pp = float(m.group("pp")); dec = float(m.group("dec"))
-        reused = int(m.group("reused"))
+        if FAM == "glimmer":
+            pp = int(m.group("pt")) * 1000.0 / float(m.group("pps")); dec = int(m.group("gt")) * 1000.0 / float(m.group("dcs")); reused = 0
+        else:
+            pp = float(m.group("pp")); dec = float(m.group("dec")); reused = int(m.group("reused"))
         runs.append({"ctx": ctx, "prefill_tps": pp, "decode_tps": dec,
                      "reused": reused, "secs": round(time.time()-t0)})
         print(f"RUNG {ctx}: pp={pp} dec={dec} reused={reused}", flush=True)
