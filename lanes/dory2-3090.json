@@ -1,0 +1,22 @@
+{
+ "name": "dory2-3090-quality",
+ "display": "NVIDIA Nemotron-Labs Dory2.0-4B BF16 llama.cpp PR#32766 k=2 (3090)",
+ "alias": "local/dory2-k2",
+ "bin": "/home/caimlas/git/lcpp-dory-wt/build128/bin/llama-server",
+ "lib": "/home/caimlas/git/lcpp-dory-wt/build128/bin",
+ "cva": "RTX 3090",
+ "model": "/home/caimlas/models/dory2/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf",
+ "ctx": 32768,
+ "extra": [
+  "--jinja",
+  "--override-kv", "dory2.num_loops=int:2",
+  "-ngl", "99"
+ ],
+ "tau2_modelid": "local/dory2-k2",
+ "sim_bin": "/var/tmp/llms/rel-b13171/llama-b13171/llama-server",
+ "sim_lib": "/var/tmp/llms/rel-b13171/llama-b13171",
+ "sim_cva": "RTX 3060",
+ "sim_model": "/home/files/llms/LFM2.5-8B-A1B-Clean-RealWorld-v2-Q4_K_M.gguf",
+ "port": 18342,
+ "sim_port": 18343
+}
