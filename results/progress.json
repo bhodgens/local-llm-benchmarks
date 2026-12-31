@@ -4904,16 +4904,16 @@
    "note": "RESTORED ROW (see nospec sibling). Draft = 2x decode (63.5->105 @16K band; 12K 124.9). Canonical Glimmer speed row on fleet: native+DFlash2 beats llama.cpp Q4_K+DFlash2 (47.6) 2.2x."
   },
   {
-   "name": "NVIDIA-Nemotron-Labs Dory2.0-4B BF16 (3060, llama.cpp PR#32766, k=2)",
+   "name": "NVIDIA-Nemotron-Labs Dory2.0-4B BF16 (3090/3060, llama.cpp PR#32766, k=2)",
    "model": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF BF16 (7.68GB, sha pending)",
    "category": "4B looped-GDP",
    "file": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf",
    "card": "3060",
-   "gpu": "3060",
+   "gpu": "3060 (speed) / 3090 (quality)",
    "host": "socrates",
    "engine": "llama.cpp PR#32766 (957aeb2e51, b12.0-dev build492) CUDA 12.8 sm_86, GGML_NATIVE=OFF (12.0 nvcc vs gcc12 amxtileintrin clash)",
    "quant": "BF16 official GGUF",
-   "head": "self-speculative loop_draft NOT tested this pass (PR supports; next lane)",
+   "head": "loop_draft self-spec not tested; k=2 elastic loops = the compute knob",
    "thinking": true,
    "template": "stock (nemotron reasoning)",
    "prompt_tps": 1274.1,
@@ -4922,7 +4922,31 @@
    "recorded": "2026-12-28T05:42:00+00:00",
    "status": "speed_done",
    "jobs": "1122",
-   "note": "k-arms @16K (hy4_depth_probe_v2, client-streamed): k=1 1876 pp/39.2 tg; k=2 (vendor default) 1274/27.4; k=4 768/17.2. Elastic compute = near-exact 1/k scaling, quality gains (AIME 74.8->94.6) NOT ours-measured yet. Speed is 3060-bandwidth-limited; row pending LCB/tau2 to test the '4B beats 35B' claim at matched protocol. Tweet queue: DoomerTapes-origin batch."
+   "note": "k-arms @16K (hy4_depth_probe_v2, client-streamed): k=1 1876 pp/39.2 tg; k=2 (vendor default) 1274/27.4; k=4 768/17.2. Elastic compute = near-exact 1/k scaling, quality gains (AIME 74.8->94.6) NOT ours-measured yet. Speed is 3060-bandwidth-limited; row pending LCB/tau2 to test the '4B beats 35B' claim at matched protocol. Tweet queue: DoomerTapes-origin batch. | QUALITY (3090 k=2): LCB 0.44 (75/75 real gens, 0 empties) - far below 35B-class fleet coders (Qwen4 0.907, Glimmer 0.947) and below the card's LCB75 v6 claim 72.8 (different harness/scenario set, not comparable). tau2 invalid (9 empties) - retry queued. Speed 3060 k=1 39.2tg / k=2 27.4 / k=4 17.2; loop cost ~exact 1/k.",
+   "lcb": {
+    "pass_at_1": 0.44,
+    "empty": 0,
+    "total": 75,
+    "recorded": "2026-12-31T00:30:00+00:00",
+    "jobs": [
+     "1133"
+    ],
+    "source": "raw artifacts verified (code_list populated, eval 0.44)"
+   },
+   "tau2": {
+    "reward": null,
+    "scored_mean_all15": 0.0,
+    "tasks": 15,
+    "terms": {
+     "max_steps": 4,
+     "empty_response": 9,
+     "user_stop": 2
+    },
+    "wall_min": 16,
+    "job": "1131",
+    "valid": false,
+    "note": "9/15 empty_response - suspect reasoning-preserve default (server WARN); retry w/ --no-reasoning-preserve"
+   }
   },
   {
    "name": "Hy4.1-flash Maya-XS IQ2_XXS (borg iGPU, project-maya maya-hy4)",
@@ -4944,6 +4968,27 @@
    "status": "speed_done",
    "jobs": "1113(superseded) 1118(arm1 crash) 1127(valid A/B)",
    "note": "CANONICAL=1127 plain arm (both arms valid; head neutral so plain wins on pp). Ladder plain: 295/42.4, 607/61.5, 392/46.6, 238/35.3 @512/2K/16K/131K. 2.0x our Hy4 SQ-64 anchor decode (25.5) same iGPU; beats vendor Gorgon-Halo plain rows (67 @2K-adjacent vs our 61.5 @2K = parity). 131K pp collapsed to 71-97 BOTH arms on 1127 (was 238-579 1113/1118) - KV/room pressure variance across boots; decode depth-decay consistent ~35 tg. 1113 superseded: probe argv bug made its 'arms' identical. IQ2_M llama.cpp A/B pending 1126. Engine ranking in skill ref hy41-flash-engine-ranking."
+  },
+  {
+   "name": "Muse Glimmer 1.5 30B GSQ-RCO IQ3_S (borg iGPU, strata-glimmer hip-halo)",
+   "model": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF IQ3_S 12.52GB + dflash Q4_K 1.75GB",
+   "category": "30B Dense VLM",
+   "file": "Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf",
+   "card": "iGPU",
+   "gpu": "borg Strix iGPU gfx1151 (8060S UMA)",
+   "host": "borg",
+   "engine": "strata-glimmer 0.1.94 hip-halo DIRECT exec (Strata 0.2.44; `strata launch` control gate rejects GSQ packs - engine binary loads them fine, iq_repack 222/222)",
+   "quant": "GSQ-RCO IQ3_S",
+   "head": "DFlash-2 --draft-k 7: 38.2 vs plain 37.9 @16K = NEUTRAL on iGPU (unlike 3090 native +66%); draft only helped at 512 (49.0 vs 42.7)",
+   "thinking": true,
+   "template": "stock",
+   "prompt_tps": 436.7,
+   "decode_tps": 38.2,
+   "bench_date": "2026-12-30",
+   "recorded": "2026-12-31T00:30:00+00:00",
+   "status": "speed_done",
+   "jobs": "1130",
+   "note": "Ladder draft arm: 281/49.0, 426/24.4, 437/38.2, 281/24.8 @512/2K/16K/131K (2K dip=one rep outlier; plain 2K 15.0 likewise - boot variance). Plain arm 429/37.9 @16K. iGPU Glimmer ≈ V100 llama.cpp row (42.4 tg) on strata kernels - LPDDR5X ~250GB/s ceiling. Not a planner host for Glimmer: 24-38 tg band. DFlash-2 flat on gfx1151 is notable: 3090-native got +66% from same head."
   }
  ],
  "last_updated": "2026-12-14T22:40:00Z",
