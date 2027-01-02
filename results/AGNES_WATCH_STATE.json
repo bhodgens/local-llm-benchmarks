@@ -1,0 +1,19 @@
+{
+ "pr_state": "open",
+ "pr_merged": false,
+ "pr_updated": "2027-01-02T00:12",
+ "latest_release": "v0.2.49",
+ "releases_seen": [
+  "v0.2.49",
+  "v0.2.48",
+  "v0.2.47",
+  "v0.2.46",
+  "v0.2.45"
+ ],
+ "models_md_has_agnes": false,
+ "agnes_sources_json": false,
+ "fork_pushed": "2027-01-02T03:14",
+ "hf_strata_packs": [
+  "genomechan/Agnes-3.1-Flash-abliterated-GSQ-RCO-GGUF"
+ ]
+}
